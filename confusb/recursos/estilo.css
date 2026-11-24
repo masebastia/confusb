@@ -25,14 +25,14 @@ window.confusb headerbar label.title { font-weight: 600; }
 .datos-valor { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-size: 12px; font-feature-settings: "tnum"; }
 .caja { border-radius: 8px; padding: 8px 10px; background-color: alpha(@cx_text, 0.06); }
 
-/* ---- Navegación en píldoras ---- */
+/* ---- Navegación en botones: el elegido lleva el color de acento; los demás son botones normales ---- */
 .pastillas { padding: 0 20px; }
 .pastilla {
-  background-image: none; background-color: transparent; color: @cx_dim; box-shadow: none; min-height: 0;
-  padding: 7px 16px; margin: 8px 4px 8px 0; border: 1px solid transparent; border-radius: 15px;
+  background-image: none; background-color: @cx_panel; color: @cx_text; box-shadow: none; min-height: 0;
+  padding: 7px 16px; margin: 8px 6px 8px 0; border: 1px solid @cx_border; border-radius: 15px;
 }
-.pastilla:hover { color: @cx_text; background-color: @cx_panel; border-color: @cx_border; }
-.pastilla:checked { color: @accent_fg_color; background-color: @accent_bg_color; font-weight: 600; }
+.pastilla:hover { background-color: @cx_panel_hover; }
+.pastilla:checked { color: @accent_fg_color; background-color: @accent_bg_color; border-color: transparent; font-weight: 600; }
 
 /* ---- Botones de la cabecera y de las tarjetas ---- */
 button.suggested-action { border-radius: 7px; padding: 6px 14px; }

@@ -250,12 +250,11 @@ class Masonry(Gtk.Box):
 # ------------------------------------------------- cabecera, píldoras, barra inferior
 
 class Cabecera(Gtk.Box):
-    """Fila superior: [botones a la izquierda] emblema + marca + subtítulo ........ [botones]."""
+    """Fila superior: emblema + marca + subtítulo ........ [botones]. El emblema está siempre en el mismo sitio, en
+    todas las ventanas; los botones, a la derecha, son los de cada ventana."""
 
     def __init__(self, subtitulo: str):
         super().__init__(spacing=12, margin_start=20, margin_end=20, margin_top=14, margin_bottom=4)
-        self.izquierda = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
-        self.append(self.izquierda)
         self.emblema = Gtk.Image(pixel_size=46)
         self.append(self.emblema)
         txt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
@@ -273,16 +272,16 @@ class Cabecera(Gtk.Box):
         if tex:
             self.emblema.set_from_paintable(tex)
 
-    def boton(self, texto: str, al_pulsar: Callable[[], None], tip: str = "", izquierda: bool = False) -> Gtk.Button:
+    def boton(self, texto: str, al_pulsar: Callable[[], None], tip: str = "") -> Gtk.Button:
         b = boton(texto, tip=tip)
         b.set_cursor_from_name("pointer")
         b.connect("clicked", lambda *_: al_pulsar())
-        (self.izquierda if izquierda else self.derecha).append(b)
+        self.derecha.append(b)
         return b
 
 
 def pastillas(opciones: list[tuple[str, str]], al_elegir: Callable[[str], None]) -> Gtk.Box:
-    """Navegación en píldoras (la selecciona se rellena de acento)."""
+    """Navegación en botones (el elegido se rellena de acento; los demás son botones normales, sin color)."""
     box = Gtk.Box(spacing=0)
     box.add_css_class("pastillas")
     botones, primero = [], None

@@ -313,9 +313,10 @@ class DeviceWindow(VentanaBase):
         self.disconnected = False
         self.gen = 0
 
-        # ---- cabecera: solo lo propio de esta ventana (volver y copiar). «Interfaz», «Acerca de» y el idioma son
-        # globales: están en la ventana principal, y repetirlos aquí hacía parecer esta ventana una copia de aquella.
-        self.cabecera.boton("←  " + _("Back"), self.volver, _("Back to the list of devices"), izquierda=True)
+        # ---- cabecera: solo lo propio de esta ventana, a la derecha y juntos (volver y copiar). «Interfaz», «Acerca
+        # de» y el idioma son globales: están en la ventana principal, y repetirlos aquí hacía parecer esta ventana
+        # una copia de aquella.
+        self.cabecera.boton("←  " + _("Back"), self.volver, _("Back to the list of devices"))
         self.cabecera.boton("📋  " + _("Copy"), self.copiar, _("Copy all the information to the clipboard"))
 
         # ---- páginas, con navegación en píldoras

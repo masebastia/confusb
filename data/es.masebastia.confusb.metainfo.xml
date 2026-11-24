@@ -26,6 +26,8 @@
     <ul>
       <li>Window with the connected USB devices, updated automatically</li>
       <li xml:lang="es">Ventana con los dispositivos USB conectados, que se actualiza sola</li>
+      <li>Live graph of the data moving between the computer and each device</li>
+      <li xml:lang="es">Gráfica en vivo de los datos que se mueven entre el equipo y cada dispositivo</li>
       <li>Full details of each device, ready to copy and share</li>
       <li xml:lang="es">Detalle completo de cada dispositivo, listo para copiar y compartir</li>
       <li>Recommended packages by device class and manufacturer, Debian and Flatpak packages, and firmware updates</li>

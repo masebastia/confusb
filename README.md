@@ -10,6 +10,13 @@ detecta y ofrece instalarlo.
 
 - **Ventana principal** (se abre maximizada): los dispositivos USB conectados, que se actualiza sola al
   conectar o desconectar. Pulsa uno para ver su detalle.
+- **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
+  derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
+  dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
+  tanto 1 KB/s como 100 MB/s). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
+  dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
+  el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin dirección ni
+  bytes: las partículas van entonces en los dos sentidos y en gris. Se puede ocultar en *Interfaz*.
 - **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
@@ -33,7 +40,7 @@ detecta y ofrece instalarlo.
   los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
 - **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, color de los títulos, marco
-  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», **fondo de la ventana
+  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad, **fondo de la ventana
   principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
   color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
   (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento). Los cambios se ven al momento y se guardan en

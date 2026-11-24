@@ -527,6 +527,9 @@ class InterfazDialogo(CristalDialogo):
         self.pie = Gtk.CheckButton(label=_("Show «View information →» on the cards"), active=AJUSTES.pie)
         self.pie.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(pie=w.get_active()))
         c.append(self.pie)
+        self.actividad = Gtk.CheckButton(label=_("Show the device activity graph"), active=AJUSTES.actividad)
+        self.actividad.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(actividad=w.get_active()))
+        c.append(self.actividad)
 
         c.append(rubrica(_("Main window background")))
         self.fondos = self._radios(FONDOS, AJUSTES.fondo, self._al_elegir_fondo, c)
@@ -601,6 +604,7 @@ class InterfazDialogo(CristalDialogo):
         self.colores.set_selected(list(COLORES).index(DEFECTOS["titulo"]))
         self.sombra.set_active(DEFECTOS["sombra"])
         self.pie.set_active(DEFECTOS["pie"])
+        self.actividad.set_active(DEFECTOS["actividad"])
         self.marcos[DEFECTOS["marco"]].set_active(True)
         self.fondos[DEFECTOS["fondo"]].set_active(True)
         self._poner_color(DEFECTOS["color_fondo"])

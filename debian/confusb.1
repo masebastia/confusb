@@ -26,6 +26,15 @@ Android phone with USB debugging enabled and authorized it reads, through
 the model, Android version, processor, memory, screen, battery and storage; for any
 device it adds the full udev attribute tree.
 .PP
+The main window also shows the activity of the connected devices as a live graph:
+the computer on one side, each device on the other and, along a thread between them,
+particles moving in the direction of the data (to the device or from it). It is
+measured without special permissions: real bytes for disks, network adapters and
+Bluetooth, the nominal rate of running audio streams and, for the rest of the
+devices, only how busy they are (requests per second). It can be hidden from the
+.B Interface
+button.
+.PP
 A
 .B Configuration
 tab tells whether the device can be configured (from its HID report descriptor,

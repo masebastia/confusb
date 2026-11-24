@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:38+0100\n"
+"POT-Creation-Date: 2026-11-24 06:57+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Íslenska\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:291 confusb/ui.py:384
+#: confusb/ui.py:303 confusb/ui.py:396
 msgid "Capacity"
 msgstr "Geymslurými"
 
@@ -381,13 +381,34 @@ msgstr "Biðja libratbag um að styðja hana"
 msgid "Configuration tools"
 msgstr "Stillingarverkfæri"
 
-#: confusb/configuracion.py:523 confusb/ui.py:295 confusb/ui.py:336
+#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
 msgid "Configuration"
 msgstr "Stillingar"
 
-#: confusb/configuracion.py:523 confusb/ui.py:451
+#: confusb/configuracion.py:523 confusb/ui.py:463
 msgid "Can it be configured?"
 msgstr "Er hægt að stilla það?"
+
+#: confusb/grafica.py:74
+#, python-brace-format
+msgid "{n} requests/s"
+msgstr "{n} beiðnir/s"
+
+#: confusb/grafica.py:240
+msgid "Computer"
+msgstr "Tölva"
+
+#: confusb/grafica.py:261
+msgid "Device activity"
+msgstr "Virkni tækja"
+
+#: confusb/grafica.py:281
+msgid "To the device"
+msgstr "Til tækisins"
+
+#: confusb/grafica.py:282
+msgid "From the device"
+msgstr "Frá tækinu"
 
 #: confusb/preferencias.py:17
 msgid "Like the theme"
@@ -457,7 +478,7 @@ msgstr "Gera ekkert"
 msgid "USB device connected"
 msgstr "USB-tæki tengt"
 
-#: confusb/servicio.py:190 confusb/ui.py:223
+#: confusb/servicio.py:190 confusb/ui.py:232
 msgid "View information"
 msgstr "Sýna upplýsingar"
 
@@ -699,7 +720,7 @@ msgstr "Tungumál"
 msgid "Close the notice"
 msgstr "Loka tilkynningu"
 
-#: confusb/componentes.py:502 confusb/ui.py:90
+#: confusb/componentes.py:502 confusb/ui.py:93
 msgid "Interface"
 msgstr "Viðmót"
 
@@ -731,52 +752,56 @@ msgstr "Skuggi undir spjöldum"
 msgid "Show «View information →» on the cards"
 msgstr "Sýna «Skoða upplýsingar →» á spjöldum"
 
-#: confusb/componentes.py:531
+#: confusb/componentes.py:530
+msgid "Show the device activity graph"
+msgstr "Sýna virknirit tækjanna"
+
+#: confusb/componentes.py:534
 msgid "Main window background"
 msgstr "Bakgrunnur aðalgluggans"
 
-#: confusb/componentes.py:534 confusb/componentes.py:536
+#: confusb/componentes.py:537 confusb/componentes.py:539
 msgid "Background color"
 msgstr "Bakgrunnslitur"
 
-#: confusb/componentes.py:543
+#: confusb/componentes.py:546
 msgid "When a device is connected"
 msgstr "Þegar tæki er tengt"
 
-#: confusb/componentes.py:545
+#: confusb/componentes.py:548
 msgid "Only for devices not seen before"
 msgstr "Aðeins fyrir tæki sem hafa ekki sést áður"
 
-#: confusb/componentes.py:548
+#: confusb/componentes.py:551
 msgid "Open storage drives with the default application"
 msgstr "Opna geymsludrif með sjálfgefna forritinu"
 
-#: confusb/componentes.py:553
+#: confusb/componentes.py:556
 msgid "Forget known devices"
 msgstr "Gleyma þekktum tækjum"
 
-#: confusb/componentes.py:553
+#: confusb/componentes.py:556
 msgid "The next time they are connected they will count as new"
 msgstr "Næst þegar þau eru tengd teljast þau ný"
 
-#: confusb/componentes.py:558
+#: confusb/componentes.py:561
 msgid "Reset"
 msgstr "Endurstilla"
 
-#: confusb/componentes.py:558 confusb/componentes.py:630
+#: confusb/componentes.py:561 confusb/componentes.py:634
 msgid "Close"
 msgstr "Loka"
 
-#: confusb/componentes.py:614
+#: confusb/componentes.py:618
 msgid "About confusb"
 msgstr "Um confusb"
 
-#: confusb/componentes.py:621
+#: confusb/componentes.py:625
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Útgáfa {version}"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:626
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -784,11 +809,11 @@ msgstr ""
 "Lætur vita þegar USB-tæki er tengt, sýnir upplýsingar um það og leitar að "
 "reklinum og forritunum til að nota það."
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:630
 msgid "License GPL-3.0-or-later"
 msgstr "Leyfi GPL-3.0-or-later"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:631
 msgid "Source code on GitHub"
 msgstr "Frumkóði á GitHub"
 
@@ -1182,12 +1207,12 @@ msgstr "USB-tengibox"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Stýrt af «hub»-reklinum í kjarnanum."
 
-#: confusb/resolver.py:206 confusb/ui.py:399
+#: confusb/resolver.py:206 confusb/ui.py:411
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Viðmót {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:404
+#: confusb/resolver.py:207 confusb/ui.py:416
 msgid "none found"
 msgstr "ekkert fannst"
 
@@ -1344,224 +1369,224 @@ msgstr "Leitarvilla"
 msgid "Error while querying"
 msgstr "Villa í fyrirspurn"
 
-#: confusb/ui.py:91
+#: confusb/ui.py:94
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Útlit forritsins og hvað gerist þegar tæki er tengt"
 
-#: confusb/ui.py:92
+#: confusb/ui.py:95
 msgid "About"
 msgstr "Um"
 
-#: confusb/ui.py:155
+#: confusb/ui.py:158
 msgid "(no output)"
 msgstr "(ekkert úttak)"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:175
 msgid "Connected USB devices"
 msgstr "Tengd USB-tæki"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:175
 msgid "USB devices"
 msgstr "USB-tæki"
 
-#: confusb/ui.py:178
+#: confusb/ui.py:181
 msgid "Refresh"
 msgstr "Endurnýja"
 
-#: confusb/ui.py:178
+#: confusb/ui.py:181
 msgid "Read the connected devices again"
 msgstr "Lesa tengd tæki aftur"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:216
 msgid "Notices"
 msgstr "Tilkynningar"
 
-#: confusb/ui.py:211
+#: confusb/ui.py:220
 msgid "Dismiss all"
 msgstr "Hunsa allt"
 
-#: confusb/ui.py:221
+#: confusb/ui.py:230
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Tengt kl. {time}"
 
-#: confusb/ui.py:225
+#: confusb/ui.py:234
 msgid "Dismiss"
 msgstr "Hunsa"
 
-#: confusb/ui.py:243
+#: confusb/ui.py:253
 msgid "Reading devices…"
 msgstr "Les tæki…"
 
-#: confusb/ui.py:259
+#: confusb/ui.py:269
 msgid "Could not read the devices"
 msgstr "Ekki tókst að lesa tækin"
 
-#: confusb/ui.py:260
+#: confusb/ui.py:270
 msgid "Error reading the devices"
 msgstr "Villa við lestur tækja"
 
-#: confusb/ui.py:266
+#: confusb/ui.py:278
 msgid "No USB devices connected"
 msgstr "Engin USB-tæki tengd"
 
-#: confusb/ui.py:267
+#: confusb/ui.py:279
 msgid "Connect one and it will appear here automatically."
 msgstr "Tengdu eitt og það birtist hér sjálfkrafa."
 
-#: confusb/ui.py:269
+#: confusb/ui.py:281
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Tengd USB-tæki: {n}"
 
-#: confusb/ui.py:286 confusb/ui.py:340 confusb/ui.py:382
+#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
 msgid "Unknown manufacturer"
 msgstr "Óþekktur framleiðandi"
 
-#: confusb/ui.py:289
+#: confusb/ui.py:301
 msgid "Type"
 msgstr "Gerð"
 
-#: confusb/ui.py:292
+#: confusb/ui.py:304
 msgid "Port"
 msgstr "Tengi"
 
-#: confusb/ui.py:293
+#: confusb/ui.py:305
 msgid "Driver"
 msgstr "Rekill"
 
-#: confusb/ui.py:293 confusb/ui.py:403
+#: confusb/ui.py:305 confusb/ui.py:415
 msgid "none"
 msgstr "enginn"
 
-#: confusb/ui.py:297
+#: confusb/ui.py:309
 msgid "View information →"
 msgstr "Skoða upplýsingar →"
 
-#: confusb/ui.py:325
+#: confusb/ui.py:337
 msgid "Back"
 msgstr "Til baka"
 
-#: confusb/ui.py:325
+#: confusb/ui.py:337
 msgid "Back to the list of devices"
 msgstr "Aftur á tækjalistann"
 
-#: confusb/ui.py:326
+#: confusb/ui.py:338
 msgid "Copy"
 msgstr "Afrita"
 
-#: confusb/ui.py:326
+#: confusb/ui.py:338
 msgid "Copy all the information to the clipboard"
 msgstr "Afrita allar upplýsingar á klippiborðið"
 
-#: confusb/ui.py:335
+#: confusb/ui.py:347
 msgid "Information"
 msgstr "Upplýsingar"
 
-#: confusb/ui.py:335
+#: confusb/ui.py:347
 msgid "Drivers and applications"
 msgstr "Reklar og forrit"
 
-#: confusb/ui.py:344
+#: confusb/ui.py:356
 msgid "Connected"
 msgstr "Tengt"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:380
 msgid "Information copied to the clipboard"
 msgstr "Upplýsingar afritaðar á klippiborðið"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:409
 msgid "Interfaces"
 msgstr "Viðmót"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:409
 msgid "Each interface can have its own driver"
 msgstr "Hvert viðmót getur haft sinn eigin rekil"
 
-#: confusb/ui.py:401
+#: confusb/ui.py:413
 msgid "Class"
 msgstr "Flokkur"
 
-#: confusb/ui.py:402
+#: confusb/ui.py:414
 msgid "Subclass / protocol"
 msgstr "Undirflokkur / samskiptaregla"
 
-#: confusb/ui.py:403
+#: confusb/ui.py:415
 msgid "Bound driver"
 msgstr "Bundinn rekill"
 
-#: confusb/ui.py:404
+#: confusb/ui.py:416
 msgid "Kernel modules"
 msgstr "Kjarnaeiningar"
 
-#: confusb/ui.py:411
+#: confusb/ui.py:423
 msgid "Nodes created in the system"
 msgstr "Hnútar sem búnir eru til í kerfinu"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:427
 msgid "Raw data"
 msgstr "Hrá gögn"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:428
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-eiginleikar ({n})"
 
-#: confusb/ui.py:422
+#: confusb/ui.py:434
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Úttak lsusb -v (fullar USB-lýsingar)"
 
-#: confusb/ui.py:437
+#: confusb/ui.py:449
 msgid "Checking what can be configured…"
 msgstr "Athuga hvað er hægt að stilla…"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:489
 msgid "Reading more information from the device…"
 msgstr "Les frekari upplýsingar úr tækinu…"
 
-#: confusb/ui.py:495
+#: confusb/ui.py:507
 msgid "Tips"
 msgstr "Ábendingar"
 
-#: confusb/ui.py:520
+#: confusb/ui.py:532
 msgid "Looking for drivers and applications…"
 msgstr "Leita að reklum og forritum…"
 
-#: confusb/ui.py:573
+#: confusb/ui.py:585
 msgid "No terminal emulator found"
 msgstr "Enginn skjáhermir fannst"
 
-#: confusb/ui.py:575
+#: confusb/ui.py:587
 msgid "Press Enter to close…"
 msgstr "Ýttu á Enter til að loka…"
 
-#: confusb/ui.py:586
+#: confusb/ui.py:598
 msgid "Working…"
 msgstr "Er að vinna…"
 
-#: confusb/ui.py:592
+#: confusb/ui.py:604
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Villa: {error}"
 
-#: confusb/ui.py:595
+#: confusb/ui.py:607
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(skilakóði {code})"
 
-#: confusb/ui.py:599
+#: confusb/ui.py:611
 msgid "Installation completed"
 msgstr "Uppsetningu lokið"
 
-#: confusb/ui.py:603
+#: confusb/ui.py:615
 msgid "The installation failed"
 msgstr "Uppsetning mistókst"
 
-#: confusb/ui.py:612
+#: confusb/ui.py:624
 msgid "Disconnected"
 msgstr "Aftengt"
 
-#: confusb/ui.py:613
+#: confusb/ui.py:625
 msgid "The device has been disconnected"
 msgstr "Tækið var aftengt"
 

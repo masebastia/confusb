@@ -18,6 +18,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import almacenamiento, configuracion, fondo, resolver, sondas, usbinfo  # noqa: E402
+from .grafica import TarjetaActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InterfazDialogo, Masonry, SelectorIdioma,  # noqa: E402
@@ -189,8 +190,14 @@ class DevicesWindow(VentanaBase):
         self.caja_avisos.set_margin_start(20)
         self.caja_avisos.set_margin_end(20)
         self.caja_avisos.set_margin_top(8)
+        self.actividad = TarjetaActividad(emoji_de)        # el movimiento de datos de cada dispositivo, en vivo
+        self.actividad.set_margin_start(20)
+        self.actividad.set_margin_end(20)
+        self.actividad.set_margin_top(8)
+        self.actividad.set_visible(False)
         contenido = pila(0)
         contenido.append(self.caja_avisos)
+        contenido.append(self.actividad)
         contenido.append(self.grid)
         self.cuerpo.append(desplazable(contenido))
         self.pintar_avisos()
@@ -234,6 +241,7 @@ class DevicesWindow(VentanaBase):
     def al_cambiar_ajustes(self):
         for p in self.pies:
             p.set_visible(AJUSTES.pie)
+        self.actividad.set_visible(AJUSTES.actividad and self.actividad.hay)
 
     def refresh(self, aviso: str | None = None):
         self.gen += 1
@@ -262,6 +270,8 @@ class DevicesWindow(VentanaBase):
                 self.barra.poner(_("Error reading the devices"))
                 return
             lista = [i for i in res if i.vid != "1d6b"]  # sin los root hubs del kernel
+            self.actividad.poner(lista)
+            self.actividad.set_visible(AJUSTES.actividad and bool(lista))
             for info in lista:
                 self.grid.add(self.tarjeta_dispositivo(info))
             if not lista:

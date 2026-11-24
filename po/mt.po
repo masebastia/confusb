@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:38+0100\n"
+"POT-Creation-Date: 2026-11-24 06:57+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Malti\n"
@@ -19,7 +19,7 @@ msgstr ""
 "n%100<11) ? 1 : (n%100>10 && n%100<20 ) ? 2 : 3);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:291 confusb/ui.py:384
+#: confusb/ui.py:303 confusb/ui.py:396
 msgid "Capacity"
 msgstr "Kapaċità"
 
@@ -386,13 +386,34 @@ msgstr "Itlob lil libratbag jappoġġjah"
 msgid "Configuration tools"
 msgstr "Għodod tal-konfigurazzjoni"
 
-#: confusb/configuracion.py:523 confusb/ui.py:295 confusb/ui.py:336
+#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
 msgid "Configuration"
 msgstr "Konfigurazzjoni"
 
-#: confusb/configuracion.py:523 confusb/ui.py:451
+#: confusb/configuracion.py:523 confusb/ui.py:463
 msgid "Can it be configured?"
 msgstr "Jista' jiġi kkonfigurat?"
+
+#: confusb/grafica.py:74
+#, python-brace-format
+msgid "{n} requests/s"
+msgstr "{n} talbiet/s"
+
+#: confusb/grafica.py:240
+msgid "Computer"
+msgstr "Kompjuter"
+
+#: confusb/grafica.py:261
+msgid "Device activity"
+msgstr "Attività tal-apparati"
+
+#: confusb/grafica.py:281
+msgid "To the device"
+msgstr "Lejn l-apparat"
+
+#: confusb/grafica.py:282
+msgid "From the device"
+msgstr "Mill-apparat"
 
 #: confusb/preferencias.py:17
 msgid "Like the theme"
@@ -462,7 +483,7 @@ msgstr "Taġixxi xejn"
 msgid "USB device connected"
 msgstr "Apparat USB konness"
 
-#: confusb/servicio.py:190 confusb/ui.py:223
+#: confusb/servicio.py:190 confusb/ui.py:232
 msgid "View information"
 msgstr "Uri l-informazzjoni"
 
@@ -705,7 +726,7 @@ msgstr "Lingwa"
 msgid "Close the notice"
 msgstr "Agħlaq in-notifika"
 
-#: confusb/componentes.py:502 confusb/ui.py:90
+#: confusb/componentes.py:502 confusb/ui.py:93
 msgid "Interface"
 msgstr "Interfaċċja"
 
@@ -737,52 +758,56 @@ msgstr "Dell taħt il-karti"
 msgid "Show «View information →» on the cards"
 msgstr "Uri «Ara l-informazzjoni →» fuq il-karti"
 
-#: confusb/componentes.py:531
+#: confusb/componentes.py:530
+msgid "Show the device activity graph"
+msgstr "Uri l-grafiku tal-attività tal-apparati"
+
+#: confusb/componentes.py:534
 msgid "Main window background"
 msgstr "Sfond it-tieqa prinċipali"
 
-#: confusb/componentes.py:534 confusb/componentes.py:536
+#: confusb/componentes.py:537 confusb/componentes.py:539
 msgid "Background color"
 msgstr "Kulur tas-sfond"
 
-#: confusb/componentes.py:543
+#: confusb/componentes.py:546
 msgid "When a device is connected"
 msgstr "Meta jiġi konness apparat"
 
-#: confusb/componentes.py:545
+#: confusb/componentes.py:548
 msgid "Only for devices not seen before"
 msgstr "Biss għal apparati li ma dehrux qabel"
 
-#: confusb/componentes.py:548
+#: confusb/componentes.py:551
 msgid "Open storage drives with the default application"
 msgstr "Iftaħ id-drajvs tal-ħażna bl-applikazzjoni predefinita"
 
-#: confusb/componentes.py:553
+#: confusb/componentes.py:556
 msgid "Forget known devices"
 msgstr "Insa l-apparati magħrufa"
 
-#: confusb/componentes.py:553
+#: confusb/componentes.py:556
 msgid "The next time they are connected they will count as new"
 msgstr "Meta jerġgħu jitqabbdu, jingħaddu bħala ġodda"
 
-#: confusb/componentes.py:558
+#: confusb/componentes.py:561
 msgid "Reset"
 msgstr "Irrisettja"
 
-#: confusb/componentes.py:558 confusb/componentes.py:630
+#: confusb/componentes.py:561 confusb/componentes.py:634
 msgid "Close"
 msgstr "Agħlaq"
 
-#: confusb/componentes.py:614
+#: confusb/componentes.py:618
 msgid "About confusb"
 msgstr "Dwar confusb"
 
-#: confusb/componentes.py:621
+#: confusb/componentes.py:625
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Verżjoni {version}"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:626
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -790,11 +815,11 @@ msgstr ""
 "Jinnotifika meta jiġi konness apparat USB, juri l-informazzjoni tiegħu u "
 "jfittex id-driver tiegħu u l-applikazzjonijiet biex jintuża."
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:630
 msgid "License GPL-3.0-or-later"
 msgstr "Liċenzja GPL-3.0-or-later"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:631
 msgid "Source code on GitHub"
 msgstr "Kodiċi tas-sors fuq GitHub"
 
@@ -1189,12 +1214,12 @@ msgstr "Hub USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Immaniġġjat mid-driver «hub» tal-kernel."
 
-#: confusb/resolver.py:206 confusb/ui.py:399
+#: confusb/resolver.py:206 confusb/ui.py:411
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interfaċċja {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:404
+#: confusb/resolver.py:207 confusb/ui.py:416
 msgid "none found"
 msgstr "ma nstab ebda wieħed"
 
@@ -1351,224 +1376,224 @@ msgstr "Żball fit-tfittxija"
 msgid "Error while querying"
 msgstr "Żball fit-talba"
 
-#: confusb/ui.py:91
+#: confusb/ui.py:94
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Id-dehra tal-applikazzjoni u x'għandu jiġri meta jiġi konness apparat"
 
-#: confusb/ui.py:92
+#: confusb/ui.py:95
 msgid "About"
 msgstr "Dwar"
 
-#: confusb/ui.py:155
+#: confusb/ui.py:158
 msgid "(no output)"
 msgstr "(ebda output)"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:175
 msgid "Connected USB devices"
 msgstr "Apparati USB konnessi"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:175
 msgid "USB devices"
 msgstr "Apparati USB"
 
-#: confusb/ui.py:178
+#: confusb/ui.py:181
 msgid "Refresh"
 msgstr "Irfreska"
 
-#: confusb/ui.py:178
+#: confusb/ui.py:181
 msgid "Read the connected devices again"
 msgstr "Aqra mill-ġdid l-apparati konnessi"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:216
 msgid "Notices"
 msgstr "Notifiki"
 
-#: confusb/ui.py:211
+#: confusb/ui.py:220
 msgid "Dismiss all"
 msgstr "Ċaħħad kollha"
 
-#: confusb/ui.py:221
+#: confusb/ui.py:230
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Imqabbad fil-{time}"
 
-#: confusb/ui.py:225
+#: confusb/ui.py:234
 msgid "Dismiss"
 msgstr "Ċaħħad"
 
-#: confusb/ui.py:243
+#: confusb/ui.py:253
 msgid "Reading devices…"
 msgstr "Qed jinqraw l-apparati…"
 
-#: confusb/ui.py:259
+#: confusb/ui.py:269
 msgid "Could not read the devices"
 msgstr "L-apparati ma setgħux jinqraw"
 
-#: confusb/ui.py:260
+#: confusb/ui.py:270
 msgid "Error reading the devices"
 msgstr "Żball fil-qari tal-apparati"
 
-#: confusb/ui.py:266
+#: confusb/ui.py:278
 msgid "No USB devices connected"
 msgstr "Ebda apparat USB konness"
 
-#: confusb/ui.py:267
+#: confusb/ui.py:279
 msgid "Connect one and it will appear here automatically."
 msgstr "Qabbad wieħed u jidher hawn awtomatikament."
 
-#: confusb/ui.py:269
+#: confusb/ui.py:281
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Apparati USB konnessi: {n}"
 
-#: confusb/ui.py:286 confusb/ui.py:340 confusb/ui.py:382
+#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
 msgid "Unknown manufacturer"
 msgstr "Manifattur mhux magħruf"
 
-#: confusb/ui.py:289
+#: confusb/ui.py:301
 msgid "Type"
 msgstr "Tip"
 
-#: confusb/ui.py:292
+#: confusb/ui.py:304
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:293
+#: confusb/ui.py:305
 msgid "Driver"
 msgstr "Driver"
 
-#: confusb/ui.py:293 confusb/ui.py:403
+#: confusb/ui.py:305 confusb/ui.py:415
 msgid "none"
 msgstr "xejn"
 
-#: confusb/ui.py:297
+#: confusb/ui.py:309
 msgid "View information →"
 msgstr "Ara l-informazzjoni →"
 
-#: confusb/ui.py:325
+#: confusb/ui.py:337
 msgid "Back"
 msgstr "Lura"
 
-#: confusb/ui.py:325
+#: confusb/ui.py:337
 msgid "Back to the list of devices"
 msgstr "Lura għal-lista tal-apparati"
 
-#: confusb/ui.py:326
+#: confusb/ui.py:338
 msgid "Copy"
 msgstr "Ikkopja"
 
-#: confusb/ui.py:326
+#: confusb/ui.py:338
 msgid "Copy all the information to the clipboard"
 msgstr "Ikkopja l-informazzjoni kollha fil-clipboard"
 
-#: confusb/ui.py:335
+#: confusb/ui.py:347
 msgid "Information"
 msgstr "Informazzjoni"
 
-#: confusb/ui.py:335
+#: confusb/ui.py:347
 msgid "Drivers and applications"
 msgstr "Drivers u applikazzjonijiet"
 
-#: confusb/ui.py:344
+#: confusb/ui.py:356
 msgid "Connected"
 msgstr "Konness"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:380
 msgid "Information copied to the clipboard"
 msgstr "L-informazzjoni ġiet ikkopjata fil-clipboard"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:409
 msgid "Interfaces"
 msgstr "Interfaċċji"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:409
 msgid "Each interface can have its own driver"
 msgstr "Kull interfaċċja jista' jkollha d-driver tagħha stess"
 
-#: confusb/ui.py:401
+#: confusb/ui.py:413
 msgid "Class"
 msgstr "Klassi"
 
-#: confusb/ui.py:402
+#: confusb/ui.py:414
 msgid "Subclass / protocol"
 msgstr "Subklassi / protokoll"
 
-#: confusb/ui.py:403
+#: confusb/ui.py:415
 msgid "Bound driver"
 msgstr "Driver marbut"
 
-#: confusb/ui.py:404
+#: confusb/ui.py:416
 msgid "Kernel modules"
 msgstr "Moduli tal-kernel"
 
-#: confusb/ui.py:411
+#: confusb/ui.py:423
 msgid "Nodes created in the system"
 msgstr "Nodi maħluqa fis-sistema"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:427
 msgid "Raw data"
 msgstr "Dejta mhux ipproċessata"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:428
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Proprjetajiet udev ({n})"
 
-#: confusb/ui.py:422
+#: confusb/ui.py:434
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Output ta' lsusb -v (deskrittori USB sħaħ)"
 
-#: confusb/ui.py:437
+#: confusb/ui.py:449
 msgid "Checking what can be configured…"
 msgstr "Qed jiġi vverifikat x'jista' jiġi kkonfigurat…"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:489
 msgid "Reading more information from the device…"
 msgstr "Qed tinqara aktar informazzjoni mill-apparat…"
 
-#: confusb/ui.py:495
+#: confusb/ui.py:507
 msgid "Tips"
 msgstr "Pariri"
 
-#: confusb/ui.py:520
+#: confusb/ui.py:532
 msgid "Looking for drivers and applications…"
 msgstr "Qed jinstabu drivers u applikazzjonijiet…"
 
-#: confusb/ui.py:573
+#: confusb/ui.py:585
 msgid "No terminal emulator found"
 msgstr "Ma nstab ebda emulatur tat-terminal"
 
-#: confusb/ui.py:575
+#: confusb/ui.py:587
 msgid "Press Enter to close…"
 msgstr "Agħfas Enter biex tagħlaq…"
 
-#: confusb/ui.py:586
+#: confusb/ui.py:598
 msgid "Working…"
 msgstr "Qed jaħdem…"
 
-#: confusb/ui.py:592
+#: confusb/ui.py:604
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Żball: {error}"
 
-#: confusb/ui.py:595
+#: confusb/ui.py:607
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(kodiċi tal-ħruġ {code})"
 
-#: confusb/ui.py:599
+#: confusb/ui.py:611
 msgid "Installation completed"
 msgstr "L-installazzjoni tlestiet"
 
-#: confusb/ui.py:603
+#: confusb/ui.py:615
 msgid "The installation failed"
 msgstr "L-installazzjoni falliet"
 
-#: confusb/ui.py:612
+#: confusb/ui.py:624
 msgid "Disconnected"
 msgstr "Skonnettjat"
 
-#: confusb/ui.py:613
+#: confusb/ui.py:625
 msgid "The device has been disconnected"
 msgstr "L-apparat ġie skonnettjat"
 

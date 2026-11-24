@@ -40,6 +40,7 @@ AL_CONECTAR = {
 ESQUEMA = 2   # 2: «al_conectar» pasa a «notificar» por defecto y se añaden «solo_nuevos» y «abrir_almacenamiento»
 DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": False, "esquinas": 12,
             "pie": True, "al_conectar": "notificar", "solo_nuevos": True, "abrir_almacenamiento": True,
+            "actividad": True,   # la tarjeta «Actividad de los dispositivos» de la ventana principal
             "fondo": "imagen", "color_fondo": "#0a1120",   # color del fondo cuando «fondo» es «color»
             "idioma": "", "esquema": ESQUEMA}   # idioma "" = el del sistema
 
@@ -85,7 +86,7 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
-        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento"):
+        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
 

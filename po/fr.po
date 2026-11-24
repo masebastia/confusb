@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-23 21:37+0100\n"
+"POT-Creation-Date: 2026-11-24 06:38+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Français\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:285 confusb/ui.py:377
+#: confusb/ui.py:291 confusb/ui.py:384
 msgid "Capacity"
 msgstr "Capacité"
 
@@ -145,240 +145,253 @@ msgstr "Paramètres du système"
 msgid "Not configurable"
 msgstr "Non configurable"
 
-#: confusb/configuracion.py:318
+#: confusb/configuracion.py:319
 #, python-brace-format
 msgid ""
 "It has a manufacturer-specific HID channel ({n} feature or output reports, "
 "up to {size} bytes). The software of gaming mice usually uses it for "
 "settings such as DPI, buttons and lighting."
-msgstr "Il possède un canal HID propre au fabricant ({n} rapports de caractéristiques ou de sortie, jusqu'à {size} octets). Le logiciel des souris de jeu l'utilise généralement pour des réglages comme les DPI, les boutons et l'éclairage."
+msgstr ""
+"Il possède un canal HID propre au fabricant ({n} rapports de "
+"caractéristiques ou de sortie, jusqu'à {size} octets). Le logiciel des "
+"souris de jeu l'utilise généralement pour des réglages comme les DPI, les "
+"boutons et l'éclairage."
 
-#: confusb/configuracion.py:322
+#: confusb/configuracion.py:323
 #, python-brace-format
 msgid "{tool} supports this model ({name})."
 msgstr "{tool} prend en charge ce modèle ({name})."
 
-#: confusb/configuracion.py:324
+#: confusb/configuracion.py:325
 msgid ""
 "The camera exposes image controls (brightness, contrast…) that can be "
 "adjusted."
-msgstr "La caméra expose des réglages d'image (luminosité, contraste…) qui peuvent être ajustés."
+msgstr ""
+"La caméra expose des réglages d'image (luminosité, contraste…) qui peuvent "
+"être ajustés."
 
-#: confusb/configuracion.py:326
+#: confusb/configuracion.py:327
 msgid "The sound card exposes volume and mute controls."
 msgstr "La carte son expose des commandes de volume et de coupure du son."
 
-#: confusb/configuracion.py:329
+#: confusb/configuracion.py:330
 #, python-brace-format
 msgid "It may be configurable with {tool}, a tool for {brand} devices."
-msgstr "Il peut se configurer avec {tool}, un outil pour les appareils {brand}."
+msgstr ""
+"Il peut se configurer avec {tool}, un outil pour les appareils {brand}."
 
-#: confusb/configuracion.py:331
+#: confusb/configuracion.py:332
 msgid "A game controller can be remapped with input-remapper."
 msgstr "Une manette de jeu peut être reconfigurée avec input-remapper."
 
-#: confusb/configuracion.py:333
+#: confusb/configuracion.py:334
 msgid ""
 "The pointer speed, acceleration and buttons are set in the system settings."
-msgstr "La vitesse du pointeur, l'accélération et les boutons se règlent dans les paramètres du système."
+msgstr ""
+"La vitesse du pointeur, l'accélération et les boutons se règlent dans les "
+"paramètres du système."
 
-#: confusb/configuracion.py:335
+#: confusb/configuracion.py:336
 msgid "The layout and key repeat are set in the system settings."
-msgstr "La disposition du clavier et la répétition des touches se règlent dans les paramètres du système."
+msgstr ""
+"La disposition du clavier et la répétition des touches se règlent dans les "
+"paramètres du système."
 
-#: confusb/configuracion.py:337
+#: confusb/configuracion.py:338
 msgid "The pen tablet is configured in the system settings."
 msgstr "La tablette graphique se configure dans les paramètres du système."
 
-#: confusb/configuracion.py:339
+#: confusb/configuracion.py:340
 msgid "Printers are configured in the system settings."
 msgstr "Les imprimantes se configurent dans les paramètres du système."
 
-#: confusb/configuracion.py:341
+#: confusb/configuracion.py:342
 msgid "Bluetooth is configured in the system settings."
 msgstr "Le Bluetooth se configure dans les paramètres du système."
 
-#: confusb/configuracion.py:343
+#: confusb/configuracion.py:344
 msgid "A storage drive can be renamed and formatted with Disks."
 msgstr "Un périphérique de stockage peut être renommé et formaté avec Disques."
 
-#: confusb/configuracion.py:345
+#: confusb/configuracion.py:346
 msgid "The network connection is configured in the system settings."
 msgstr "La connexion réseau se configure dans les paramètres du système."
 
-#: confusb/configuracion.py:347
+#: confusb/configuracion.py:348
 msgid "No configurable settings were found."
 msgstr "Aucun réglage configurable n'a été trouvé."
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Default"
 msgstr "Par défaut"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Flat"
 msgstr "Plat"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Adaptive"
 msgstr "Adaptatif"
 
-#: confusb/configuracion.py:387 confusb/resolver.py:192
+#: confusb/configuracion.py:388 confusb/resolver.py:192
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Installez d'abord «{name}»"
 
-#: confusb/configuracion.py:397
+#: confusb/configuracion.py:398
 msgid "Pointer speed"
 msgstr "Vitesse du pointeur"
 
-#: confusb/configuracion.py:399
+#: confusb/configuracion.py:400
 msgid "Acceleration profile"
 msgstr "Profil d'accélération"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Left-handed"
 msgstr "Gaucher"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Natural scrolling"
 msgstr "Défilement naturel"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "on"
 msgstr "activé"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "off"
 msgstr "désactivé"
 
-#: confusb/configuracion.py:403
+#: confusb/configuracion.py:404
 msgid "Mouse settings"
 msgstr "Paramètres de la souris"
 
-#: confusb/configuracion.py:404
+#: confusb/configuracion.py:405
 msgid "Open mouse settings"
 msgstr "Ouvrir les paramètres de la souris"
 
-#: confusb/configuracion.py:407
+#: confusb/configuracion.py:408
 msgid "Keyboard settings"
 msgstr "Paramètres du clavier"
 
-#: confusb/configuracion.py:408
+#: confusb/configuracion.py:409
 msgid "Open keyboard settings"
 msgstr "Ouvrir les paramètres du clavier"
 
-#: confusb/configuracion.py:422
+#: confusb/configuracion.py:423
 msgid "Camera controls"
 msgstr "Réglages de la caméra"
 
-#: confusb/configuracion.py:425
+#: confusb/configuracion.py:426
 msgid "Audio controls"
 msgstr "Réglages audio"
 
-#: confusb/configuracion.py:426
+#: confusb/configuracion.py:427
 msgid "Open sound settings"
 msgstr "Ouvrir les paramètres du son"
 
-#: confusb/configuracion.py:429
+#: confusb/configuracion.py:430
 msgid "Bluetooth settings"
 msgstr "Paramètres Bluetooth"
 
-#: confusb/configuracion.py:430
+#: confusb/configuracion.py:431
 msgid "Open Bluetooth settings"
 msgstr "Ouvrir les paramètres Bluetooth"
 
-#: confusb/configuracion.py:433
+#: confusb/configuracion.py:434
 msgid "Printer settings"
 msgstr "Paramètres de l'imprimante"
 
-#: confusb/configuracion.py:434
+#: confusb/configuracion.py:435
 msgid "Open printer settings"
 msgstr "Ouvrir les paramètres des imprimantes"
 
-#: confusb/configuracion.py:437
+#: confusb/configuracion.py:438
 msgid "Network settings"
 msgstr "Paramètres réseau"
 
-#: confusb/configuracion.py:438
+#: confusb/configuracion.py:439
 msgid "Open network settings"
 msgstr "Ouvrir les paramètres réseau"
 
-#: confusb/configuracion.py:440
+#: confusb/configuracion.py:441
 msgid "Current settings"
 msgstr "Paramètres actuels"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Mouse"
 msgstr "Souris"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Keyboard"
 msgstr "Clavier"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Joystick"
 msgstr "Joystick"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Game pad"
 msgstr "Manette de jeu"
 
-#: confusb/configuracion.py:444
+#: confusb/configuracion.py:445
 msgid "Consumer controls"
 msgstr "Commandes multimédia"
 
-#: confusb/configuracion.py:453
+#: confusb/configuracion.py:454
 msgid "Function"
 msgstr "Fonction"
 
-#: confusb/configuracion.py:455
+#: confusb/configuracion.py:456
 msgid "Manufacturer-defined"
 msgstr "Défini par le fabricant"
 
-#: confusb/configuracion.py:458
+#: confusb/configuracion.py:459
 msgid "Buttons"
 msgstr "Boutons"
 
-#: confusb/configuracion.py:460
+#: confusb/configuracion.py:461
 msgid "Axes"
 msgstr "Axes"
 
-#: confusb/configuracion.py:461
+#: confusb/configuracion.py:462
 msgid "Manufacturer-defined feature reports"
 msgstr "Rapports de caractéristiques définis par le fabricant"
 
-#: confusb/configuracion.py:462
+#: confusb/configuracion.py:463
 msgid "Manufacturer-defined output reports"
 msgstr "Rapports de sortie définis par le fabricant"
 
-#: confusb/configuracion.py:466
+#: confusb/configuracion.py:467
 #, python-brace-format
 msgid "HID interface {name}"
 msgstr "Interface HID {name}"
 
-#: confusb/configuracion.py:467
+#: confusb/configuracion.py:468
 msgid "HID analysis"
 msgstr "Analyse HID"
 
-#: confusb/configuracion.py:498
+#: confusb/configuracion.py:499
 #, python-brace-format
 msgid ""
 "libratbag does not list this model ({id}), so Piper cannot configure it."
-msgstr "libratbag ne répertorie pas ce modèle ({id}) : Piper ne peut donc pas le configurer."
+msgstr ""
+"libratbag ne répertorie pas ce modèle ({id}) : Piper ne peut donc pas le "
+"configurer."
 
-#: confusb/configuracion.py:501
+#: confusb/configuracion.py:502
 msgid "Ask libratbag to support it"
 msgstr "Demander à libratbag de le prendre en charge"
 
-#: confusb/configuracion.py:509
+#: confusb/configuracion.py:510
 msgid "Configuration tools"
 msgstr "Outils de configuration"
 
-#: confusb/configuracion.py:522 confusb/ui.py:289 confusb/ui.py:329
+#: confusb/configuracion.py:523 confusb/ui.py:295 confusb/ui.py:336
 msgid "Configuration"
 msgstr "Configuration"
 
-#: confusb/configuracion.py:522 confusb/ui.py:444
+#: confusb/configuracion.py:523 confusb/ui.py:451
 msgid "Can it be configured?"
 msgstr "Peut-il être configuré ?"
 
@@ -450,7 +463,7 @@ msgstr "Ne rien faire"
 msgid "USB device connected"
 msgstr "Appareil USB connecté"
 
-#: confusb/servicio.py:190 confusb/ui.py:217
+#: confusb/servicio.py:190 confusb/ui.py:223
 msgid "View information"
 msgstr "Afficher les informations"
 
@@ -690,88 +703,88 @@ msgstr "Absent des dépôts"
 msgid "Language"
 msgstr "Langue"
 
-#: confusb/componentes.py:318
+#: confusb/componentes.py:317
 msgid "Close the notice"
 msgstr "Fermer l'avis"
 
-#: confusb/componentes.py:503 confusb/ui.py:88
+#: confusb/componentes.py:502 confusb/ui.py:90
 msgid "Interface"
 msgstr "Interface"
 
-#: confusb/componentes.py:507
+#: confusb/componentes.py:506
 msgid "Cards"
 msgstr "Cartes"
 
-#: confusb/componentes.py:508
+#: confusb/componentes.py:507
 msgid "Card opacity"
 msgstr "Opacité des cartes"
 
-#: confusb/componentes.py:510
+#: confusb/componentes.py:509
 msgid "Corners"
 msgstr "Coins"
 
-#: confusb/componentes.py:513
+#: confusb/componentes.py:512
 msgid "Title color"
 msgstr "Couleur des titres"
 
-#: confusb/componentes.py:523
+#: confusb/componentes.py:522
 msgid "Frame"
 msgstr "Cadre"
 
-#: confusb/componentes.py:525
+#: confusb/componentes.py:524
 msgid "Shadow under the cards"
 msgstr "Ombre sous les cartes"
 
-#: confusb/componentes.py:528
+#: confusb/componentes.py:527
 msgid "Show «View information →» on the cards"
 msgstr "Afficher «Voir les informations →» sur les cartes"
 
-#: confusb/componentes.py:532
-msgid "Window background"
-msgstr "Arrière-plan de la fenêtre"
+#: confusb/componentes.py:531
+msgid "Main window background"
+msgstr "Arrière-plan de la fenêtre principale"
 
-#: confusb/componentes.py:535 confusb/componentes.py:537
+#: confusb/componentes.py:534 confusb/componentes.py:536
 msgid "Background color"
 msgstr "Couleur d'arrière-plan"
 
-#: confusb/componentes.py:544
+#: confusb/componentes.py:543
 msgid "When a device is connected"
 msgstr "Lorsqu'un appareil est connecté"
 
-#: confusb/componentes.py:546
+#: confusb/componentes.py:545
 msgid "Only for devices not seen before"
 msgstr "Uniquement pour les appareils jamais vus auparavant"
 
-#: confusb/componentes.py:549
+#: confusb/componentes.py:548
 msgid "Open storage drives with the default application"
 msgstr "Ouvrir les unités de stockage avec l'application par défaut"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "Forget known devices"
 msgstr "Oublier les appareils connus"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "The next time they are connected they will count as new"
 msgstr "À la prochaine connexion, ils seront considérés comme nouveaux"
 
-#: confusb/componentes.py:559
+#: confusb/componentes.py:558
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: confusb/componentes.py:559 confusb/componentes.py:631
+#: confusb/componentes.py:558 confusb/componentes.py:630
 msgid "Close"
 msgstr "Fermer"
 
-#: confusb/componentes.py:615
+#: confusb/componentes.py:614
 msgid "About confusb"
 msgstr "À propos de confusb"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:621
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Version {version}"
 
-#: confusb/componentes.py:623
+#: confusb/componentes.py:622
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -779,11 +792,11 @@ msgstr ""
 "Avertit lorsqu'un appareil USB est connecté, affiche ses informations et "
 "cherche son pilote et les applications pour l'utiliser."
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:626
 msgid "License GPL-3.0-or-later"
 msgstr "Licence GPL-3.0-or-later"
 
-#: confusb/componentes.py:628
+#: confusb/componentes.py:627
 msgid "Source code on GitHub"
 msgstr "Code source sur GitHub"
 
@@ -1062,7 +1075,9 @@ msgstr "De nombreux appareils matériels libres utilisent ce VID."
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
-msgstr "Configure les souris de jeu : DPI, boutons, macros et éclairage. Ne fonctionne qu'avec les modèles répertoriés par libratbag."
+msgstr ""
+"Configure les souris de jeu : DPI, boutons, macros et éclairage. Ne "
+"fonctionne qu'avec les modèles répertoriés par libratbag."
 
 #: confusb/kb.py:114
 msgid "Open Piper"
@@ -1072,7 +1087,9 @@ msgstr "Ouvrir Piper"
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
-msgstr "Reconfigure les boutons et les touches de toute souris, clavier ou manette et crée des macros."
+msgstr ""
+"Reconfigure les boutons et les touches de toute souris, clavier ou manette "
+"et crée des macros."
 
 #: confusb/kb.py:118
 msgid "Open input-remapper"
@@ -1086,7 +1103,9 @@ msgstr "Pilote et service pour les appareils Razer : éclairage, DPI et macros."
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
-msgstr "Pilote et outil de configuration pour les claviers et souris Corsair : éclairage, macros et DPI."
+msgstr ""
+"Pilote et outil de configuration pour les claviers et souris Corsair : "
+"éclairage, macros et DPI."
 
 #: confusb/kb.py:123
 msgid "Open ckb-next"
@@ -1176,12 +1195,12 @@ msgstr "Concentrateur USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Géré par le pilote «hub» du noyau."
 
-#: confusb/resolver.py:206 confusb/ui.py:392
+#: confusb/resolver.py:206 confusb/ui.py:399
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:397
+#: confusb/resolver.py:207 confusb/ui.py:404
 msgid "none found"
 msgstr "aucun trouvé"
 
@@ -1340,226 +1359,226 @@ msgstr "Erreur de recherche"
 msgid "Error while querying"
 msgstr "Erreur lors de la requête"
 
-#: confusb/ui.py:89
+#: confusb/ui.py:91
 msgid "Look of the application and what to do when a device is connected"
 msgstr ""
 "Apparence de l'application et action à effectuer lorsqu'un appareil est "
 "connecté"
 
-#: confusb/ui.py:90
+#: confusb/ui.py:92
 msgid "About"
 msgstr "À propos"
 
-#: confusb/ui.py:151
+#: confusb/ui.py:155
 msgid "(no output)"
 msgstr "(aucune sortie)"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "Connected USB devices"
 msgstr "Appareils USB connectés"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "USB devices"
 msgstr "Appareils USB"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Read the connected devices again"
 msgstr "Relire les appareils connectés"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:207
 msgid "Notices"
 msgstr "Avis"
 
-#: confusb/ui.py:205
+#: confusb/ui.py:211
 msgid "Dismiss all"
 msgstr "Tout ignorer"
 
-#: confusb/ui.py:215
+#: confusb/ui.py:221
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Connecté à {time}"
 
-#: confusb/ui.py:219
+#: confusb/ui.py:225
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: confusb/ui.py:237
+#: confusb/ui.py:243
 msgid "Reading devices…"
 msgstr "Lecture des appareils…"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:259
 msgid "Could not read the devices"
 msgstr "Impossible de lire les appareils"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:260
 msgid "Error reading the devices"
 msgstr "Erreur de lecture des appareils"
 
-#: confusb/ui.py:260
+#: confusb/ui.py:266
 msgid "No USB devices connected"
 msgstr "Aucun appareil USB connecté"
 
-#: confusb/ui.py:261
+#: confusb/ui.py:267
 msgid "Connect one and it will appear here automatically."
 msgstr "Branchez-en un et il apparaîtra ici automatiquement."
 
-#: confusb/ui.py:263
+#: confusb/ui.py:269
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Appareils USB connectés : {n}"
 
-#: confusb/ui.py:280 confusb/ui.py:333 confusb/ui.py:375
+#: confusb/ui.py:286 confusb/ui.py:340 confusb/ui.py:382
 msgid "Unknown manufacturer"
 msgstr "Fabricant inconnu"
 
-#: confusb/ui.py:283
+#: confusb/ui.py:289
 msgid "Type"
 msgstr "Type"
 
-#: confusb/ui.py:286
+#: confusb/ui.py:292
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:287
+#: confusb/ui.py:293
 msgid "Driver"
 msgstr "Pilote"
 
-#: confusb/ui.py:287 confusb/ui.py:396
+#: confusb/ui.py:293 confusb/ui.py:403
 msgid "none"
 msgstr "aucun"
 
-#: confusb/ui.py:291
+#: confusb/ui.py:297
 msgid "View information →"
 msgstr "Voir les informations →"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back"
 msgstr "Retour"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back to the list of devices"
 msgstr "Retour à la liste des appareils"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy"
 msgstr "Copier"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy all the information to the clipboard"
 msgstr "Copier toutes les informations dans le presse-papiers"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Information"
 msgstr "Informations"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Drivers and applications"
 msgstr "Pilotes et applications"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:344
 msgid "Connected"
 msgstr "Connecté"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:368
 msgid "Information copied to the clipboard"
 msgstr "Informations copiées dans le presse-papiers"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Each interface can have its own driver"
 msgstr "Chaque interface peut avoir son propre pilote"
 
-#: confusb/ui.py:394
+#: confusb/ui.py:401
 msgid "Class"
 msgstr "Classe"
 
-#: confusb/ui.py:395
+#: confusb/ui.py:402
 msgid "Subclass / protocol"
 msgstr "Sous-classe / protocole"
 
-#: confusb/ui.py:396
+#: confusb/ui.py:403
 msgid "Bound driver"
 msgstr "Pilote lié"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:404
 msgid "Kernel modules"
 msgstr "Modules du noyau"
 
-#: confusb/ui.py:404
+#: confusb/ui.py:411
 msgid "Nodes created in the system"
 msgstr "Nœuds créés dans le système"
 
-#: confusb/ui.py:408
+#: confusb/ui.py:415
 msgid "Raw data"
 msgstr "Données brutes"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:416
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Propriétés udev ({n})"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:422
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Sortie de lsusb -v (descripteurs USB complets)"
 
-#: confusb/ui.py:430
+#: confusb/ui.py:437
 msgid "Checking what can be configured…"
 msgstr "Vérification de ce qui peut être configuré…"
 
-#: confusb/ui.py:470
+#: confusb/ui.py:477
 msgid "Reading more information from the device…"
 msgstr "Lecture d'autres informations de l'appareil…"
 
-#: confusb/ui.py:488
+#: confusb/ui.py:495
 msgid "Tips"
 msgstr "Conseils"
 
-#: confusb/ui.py:513
+#: confusb/ui.py:520
 msgid "Looking for drivers and applications…"
 msgstr "Recherche des pilotes et des applications…"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:573
 msgid "No terminal emulator found"
 msgstr "Aucun émulateur de terminal trouvé"
 
-#: confusb/ui.py:568
+#: confusb/ui.py:575
 msgid "Press Enter to close…"
 msgstr "Appuyez sur Entrée pour fermer…"
 
-#: confusb/ui.py:579
+#: confusb/ui.py:586
 msgid "Working…"
 msgstr "En cours…"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:592
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Erreur : {error}"
 
-#: confusb/ui.py:588
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(code de sortie {code})"
 
-#: confusb/ui.py:592
+#: confusb/ui.py:599
 msgid "Installation completed"
 msgstr "Installation terminée"
 
-#: confusb/ui.py:596
+#: confusb/ui.py:603
 msgid "The installation failed"
 msgstr "L'installation a échoué"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:612
 msgid "Disconnected"
 msgstr "Déconnecté"
 
-#: confusb/ui.py:606
+#: confusb/ui.py:613
 msgid "The device has been disconnected"
 msgstr "L'appareil a été déconnecté"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-23 21:37+0100\n"
+"POT-Creation-Date: 2026-11-24 06:38+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Eesti\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:285 confusb/ui.py:377
+#: confusb/ui.py:291 confusb/ui.py:384
 msgid "Capacity"
 msgstr "Maht"
 
@@ -145,240 +145,247 @@ msgstr "Süsteemi sätted"
 msgid "Not configurable"
 msgstr "Pole seadistatav"
 
-#: confusb/configuracion.py:318
+#: confusb/configuracion.py:319
 #, python-brace-format
 msgid ""
 "It has a manufacturer-specific HID channel ({n} feature or output reports, "
 "up to {size} bytes). The software of gaming mice usually uses it for "
 "settings such as DPI, buttons and lighting."
-msgstr "Sellel on tootjaspetsiifiline HID-kanal ({n} funktsiooni- või väljundaruannet, kuni {size} baiti). Mängurihiirte tarkvara kasutab seda tavaliselt selliste sätete jaoks nagu DPI, nupud ja valgustus."
+msgstr ""
+"Sellel on tootjaspetsiifiline HID-kanal ({n} funktsiooni- või "
+"väljundaruannet, kuni {size} baiti). Mängurihiirte tarkvara kasutab seda "
+"tavaliselt selliste sätete jaoks nagu DPI, nupud ja valgustus."
 
-#: confusb/configuracion.py:322
+#: confusb/configuracion.py:323
 #, python-brace-format
 msgid "{tool} supports this model ({name})."
 msgstr "{tool} toetab seda mudelit ({name})."
 
-#: confusb/configuracion.py:324
+#: confusb/configuracion.py:325
 msgid ""
 "The camera exposes image controls (brightness, contrast…) that can be "
 "adjusted."
-msgstr "Kaamera pakub pildiregulaatoreid (heledus, kontrast…), mida saab kohandada."
+msgstr ""
+"Kaamera pakub pildiregulaatoreid (heledus, kontrast…), mida saab kohandada."
 
-#: confusb/configuracion.py:326
+#: confusb/configuracion.py:327
 msgid "The sound card exposes volume and mute controls."
 msgstr "Helikaart pakub helitugevuse ja vaigistuse regulaatoreid."
 
-#: confusb/configuracion.py:329
+#: confusb/configuracion.py:330
 #, python-brace-format
 msgid "It may be configurable with {tool}, a tool for {brand} devices."
-msgstr "Seda saab võib-olla seadistada tööriistaga {tool}, mis on mõeldud {brand}-seadmetele."
+msgstr ""
+"Seda saab võib-olla seadistada tööriistaga {tool}, mis on mõeldud {brand}-"
+"seadmetele."
 
-#: confusb/configuracion.py:331
+#: confusb/configuracion.py:332
 msgid "A game controller can be remapped with input-remapper."
 msgstr "Mängupuldi saab input-remapperiga ümber kaardistada."
 
-#: confusb/configuracion.py:333
+#: confusb/configuracion.py:334
 msgid ""
 "The pointer speed, acceleration and buttons are set in the system settings."
 msgstr "Kursori kiirus, kiirendus ja nupud määratakse süsteemi sätetes."
 
-#: confusb/configuracion.py:335
+#: confusb/configuracion.py:336
 msgid "The layout and key repeat are set in the system settings."
 msgstr "Klaviatuuripaigutus ja klahvide kordus määratakse süsteemi sätetes."
 
-#: confusb/configuracion.py:337
+#: confusb/configuracion.py:338
 msgid "The pen tablet is configured in the system settings."
 msgstr "Joonistustahvel seadistatakse süsteemi sätetes."
 
-#: confusb/configuracion.py:339
+#: confusb/configuracion.py:340
 msgid "Printers are configured in the system settings."
 msgstr "Printerid seadistatakse süsteemi sätetes."
 
-#: confusb/configuracion.py:341
+#: confusb/configuracion.py:342
 msgid "Bluetooth is configured in the system settings."
 msgstr "Bluetooth seadistatakse süsteemi sätetes."
 
-#: confusb/configuracion.py:343
+#: confusb/configuracion.py:344
 msgid "A storage drive can be renamed and formatted with Disks."
 msgstr "Salvestusseadme saab Ketaste rakendusega ümber nimetada ja vormindada."
 
-#: confusb/configuracion.py:345
+#: confusb/configuracion.py:346
 msgid "The network connection is configured in the system settings."
 msgstr "Võrguühendus seadistatakse süsteemi sätetes."
 
-#: confusb/configuracion.py:347
+#: confusb/configuracion.py:348
 msgid "No configurable settings were found."
 msgstr "Seadistatavaid sätteid ei leitud."
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Default"
 msgstr "Vaikimisi"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Flat"
 msgstr "Lame"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Adaptive"
 msgstr "Kohanduv"
 
-#: confusb/configuracion.py:387 confusb/resolver.py:192
+#: confusb/configuracion.py:388 confusb/resolver.py:192
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Installi kõigepealt «{name}»"
 
-#: confusb/configuracion.py:397
+#: confusb/configuracion.py:398
 msgid "Pointer speed"
 msgstr "Kursori kiirus"
 
-#: confusb/configuracion.py:399
+#: confusb/configuracion.py:400
 msgid "Acceleration profile"
 msgstr "Kiirenduse profiil"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Left-handed"
 msgstr "Vasakukäeline"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Natural scrolling"
 msgstr "Loomulik kerimine"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "on"
 msgstr "sees"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "off"
 msgstr "väljas"
 
-#: confusb/configuracion.py:403
+#: confusb/configuracion.py:404
 msgid "Mouse settings"
 msgstr "Hiire sätted"
 
-#: confusb/configuracion.py:404
+#: confusb/configuracion.py:405
 msgid "Open mouse settings"
 msgstr "Ava hiire sätted"
 
-#: confusb/configuracion.py:407
+#: confusb/configuracion.py:408
 msgid "Keyboard settings"
 msgstr "Klaviatuuri sätted"
 
-#: confusb/configuracion.py:408
+#: confusb/configuracion.py:409
 msgid "Open keyboard settings"
 msgstr "Ava klaviatuuri sätted"
 
-#: confusb/configuracion.py:422
+#: confusb/configuracion.py:423
 msgid "Camera controls"
 msgstr "Kaamera regulaatorid"
 
-#: confusb/configuracion.py:425
+#: confusb/configuracion.py:426
 msgid "Audio controls"
 msgstr "Heli regulaatorid"
 
-#: confusb/configuracion.py:426
+#: confusb/configuracion.py:427
 msgid "Open sound settings"
 msgstr "Ava heli sätted"
 
-#: confusb/configuracion.py:429
+#: confusb/configuracion.py:430
 msgid "Bluetooth settings"
 msgstr "Bluetoothi sätted"
 
-#: confusb/configuracion.py:430
+#: confusb/configuracion.py:431
 msgid "Open Bluetooth settings"
 msgstr "Ava Bluetoothi sätted"
 
-#: confusb/configuracion.py:433
+#: confusb/configuracion.py:434
 msgid "Printer settings"
 msgstr "Printeri sätted"
 
-#: confusb/configuracion.py:434
+#: confusb/configuracion.py:435
 msgid "Open printer settings"
 msgstr "Ava printerite sätted"
 
-#: confusb/configuracion.py:437
+#: confusb/configuracion.py:438
 msgid "Network settings"
 msgstr "Võrgu sätted"
 
-#: confusb/configuracion.py:438
+#: confusb/configuracion.py:439
 msgid "Open network settings"
 msgstr "Ava võrgu sätted"
 
-#: confusb/configuracion.py:440
+#: confusb/configuracion.py:441
 msgid "Current settings"
 msgstr "Praegused sätted"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Mouse"
 msgstr "Hiir"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Keyboard"
 msgstr "Klaviatuur"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Joystick"
 msgstr "Juhtkang"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Game pad"
 msgstr "Mängupult"
 
-#: confusb/configuracion.py:444
+#: confusb/configuracion.py:445
 msgid "Consumer controls"
 msgstr "Meediajuhtnupud"
 
-#: confusb/configuracion.py:453
+#: confusb/configuracion.py:454
 msgid "Function"
 msgstr "Funktsioon"
 
-#: confusb/configuracion.py:455
+#: confusb/configuracion.py:456
 msgid "Manufacturer-defined"
 msgstr "Tootja määratud"
 
-#: confusb/configuracion.py:458
+#: confusb/configuracion.py:459
 msgid "Buttons"
 msgstr "Nupud"
 
-#: confusb/configuracion.py:460
+#: confusb/configuracion.py:461
 msgid "Axes"
 msgstr "Teljed"
 
-#: confusb/configuracion.py:461
+#: confusb/configuracion.py:462
 msgid "Manufacturer-defined feature reports"
 msgstr "Tootja määratud funktsiooniaruanded"
 
-#: confusb/configuracion.py:462
+#: confusb/configuracion.py:463
 msgid "Manufacturer-defined output reports"
 msgstr "Tootja määratud väljundaruanded"
 
-#: confusb/configuracion.py:466
+#: confusb/configuracion.py:467
 #, python-brace-format
 msgid "HID interface {name}"
 msgstr "HID-liides {name}"
 
-#: confusb/configuracion.py:467
+#: confusb/configuracion.py:468
 msgid "HID analysis"
 msgstr "HID-analüüs"
 
-#: confusb/configuracion.py:498
+#: confusb/configuracion.py:499
 #, python-brace-format
 msgid ""
 "libratbag does not list this model ({id}), so Piper cannot configure it."
-msgstr "libratbag ei loetle seda mudelit ({id}), seega Piper ei saa seda seadistada."
+msgstr ""
+"libratbag ei loetle seda mudelit ({id}), seega Piper ei saa seda seadistada."
 
-#: confusb/configuracion.py:501
+#: confusb/configuracion.py:502
 msgid "Ask libratbag to support it"
 msgstr "Palu libratbagil seda toetada"
 
-#: confusb/configuracion.py:509
+#: confusb/configuracion.py:510
 msgid "Configuration tools"
 msgstr "Seadistustööriistad"
 
-#: confusb/configuracion.py:522 confusb/ui.py:289 confusb/ui.py:329
+#: confusb/configuracion.py:523 confusb/ui.py:295 confusb/ui.py:336
 msgid "Configuration"
 msgstr "Seadistus"
 
-#: confusb/configuracion.py:522 confusb/ui.py:444
+#: confusb/configuracion.py:523 confusb/ui.py:451
 msgid "Can it be configured?"
 msgstr "Kas seda saab seadistada?"
 
@@ -450,7 +457,7 @@ msgstr "Ära tee midagi"
 msgid "USB device connected"
 msgstr "USB-seade ühendatud"
 
-#: confusb/servicio.py:190 confusb/ui.py:217
+#: confusb/servicio.py:190 confusb/ui.py:223
 msgid "View information"
 msgstr "Näita teavet"
 
@@ -688,88 +695,88 @@ msgstr "Pole hoidlates"
 msgid "Language"
 msgstr "Keel"
 
-#: confusb/componentes.py:318
+#: confusb/componentes.py:317
 msgid "Close the notice"
 msgstr "Sulge teade"
 
-#: confusb/componentes.py:503 confusb/ui.py:88
+#: confusb/componentes.py:502 confusb/ui.py:90
 msgid "Interface"
 msgstr "Liides"
 
-#: confusb/componentes.py:507
+#: confusb/componentes.py:506
 msgid "Cards"
 msgstr "Kaardid"
 
-#: confusb/componentes.py:508
+#: confusb/componentes.py:507
 msgid "Card opacity"
 msgstr "Kaartide läbipaistmatus"
 
-#: confusb/componentes.py:510
+#: confusb/componentes.py:509
 msgid "Corners"
 msgstr "Nurgad"
 
-#: confusb/componentes.py:513
+#: confusb/componentes.py:512
 msgid "Title color"
 msgstr "Pealkirjade värv"
 
-#: confusb/componentes.py:523
+#: confusb/componentes.py:522
 msgid "Frame"
 msgstr "Raam"
 
-#: confusb/componentes.py:525
+#: confusb/componentes.py:524
 msgid "Shadow under the cards"
 msgstr "Kaartide alune vari"
 
-#: confusb/componentes.py:528
+#: confusb/componentes.py:527
 msgid "Show «View information →» on the cards"
 msgstr "Kuva kaartidel «Vaata teavet →»"
 
-#: confusb/componentes.py:532
-msgid "Window background"
-msgstr "Akna taust"
+#: confusb/componentes.py:531
+msgid "Main window background"
+msgstr "Põhiakna taust"
 
-#: confusb/componentes.py:535 confusb/componentes.py:537
+#: confusb/componentes.py:534 confusb/componentes.py:536
 msgid "Background color"
 msgstr "Taustavärv"
 
-#: confusb/componentes.py:544
+#: confusb/componentes.py:543
 msgid "When a device is connected"
 msgstr "Kui seade ühendatakse"
 
-#: confusb/componentes.py:546
+#: confusb/componentes.py:545
 msgid "Only for devices not seen before"
 msgstr "Ainult seadmetele, mida pole varem nähtud"
 
-#: confusb/componentes.py:549
+#: confusb/componentes.py:548
 msgid "Open storage drives with the default application"
 msgstr "Ava andmekandjad vaikerakendusega"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "Forget known devices"
 msgstr "Unusta teadaolevad seadmed"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "The next time they are connected they will count as new"
 msgstr "Järgmisel ühendamisel loetakse need uuteks"
 
-#: confusb/componentes.py:559
+#: confusb/componentes.py:558
 msgid "Reset"
 msgstr "Lähtesta"
 
-#: confusb/componentes.py:559 confusb/componentes.py:631
+#: confusb/componentes.py:558 confusb/componentes.py:630
 msgid "Close"
 msgstr "Sulge"
 
-#: confusb/componentes.py:615
+#: confusb/componentes.py:614
 msgid "About confusb"
 msgstr "Teave confusb kohta"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:621
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versioon {version}"
 
-#: confusb/componentes.py:623
+#: confusb/componentes.py:622
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -777,11 +784,11 @@ msgstr ""
 "Teavitab, kui USB-seade ühendatakse, näitab selle teavet ning otsib selle "
 "draiverit ja rakendusi selle kasutamiseks."
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:626
 msgid "License GPL-3.0-or-later"
 msgstr "Litsents GPL-3.0-or-later"
 
-#: confusb/componentes.py:628
+#: confusb/componentes.py:627
 msgid "Source code on GitHub"
 msgstr "Lähtekood GitHubis"
 
@@ -1057,7 +1064,9 @@ msgstr "Paljud vaba riistvara seadmed kasutavad seda VID-i."
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
-msgstr "Seadistab mängurihiiri: DPI, nupud, makrod ja valgustus. Töötab ainult libratbagi loetletud mudelitega."
+msgstr ""
+"Seadistab mängurihiiri: DPI, nupud, makrod ja valgustus. Töötab ainult "
+"libratbagi loetletud mudelitega."
 
 #: confusb/kb.py:114
 msgid "Open Piper"
@@ -1067,7 +1076,9 @@ msgstr "Ava Piper"
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
-msgstr "Kaardistab ümber mis tahes hiire, klaviatuuri või mängupuldi nupud ja klahvid ning loob makrosid."
+msgstr ""
+"Kaardistab ümber mis tahes hiire, klaviatuuri või mängupuldi nupud ja "
+"klahvid ning loob makrosid."
 
 #: confusb/kb.py:118
 msgid "Open input-remapper"
@@ -1081,7 +1092,9 @@ msgstr "Draiver ja teenus Razeri seadmetele: valgustus, DPI ja makrod."
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
-msgstr "Draiver ja seadistustööriist Corsairi klaviatuuridele ja hiirtele: valgustus, makrod ja DPI."
+msgstr ""
+"Draiver ja seadistustööriist Corsairi klaviatuuridele ja hiirtele: "
+"valgustus, makrod ja DPI."
 
 #: confusb/kb.py:123
 msgid "Open ckb-next"
@@ -1170,12 +1183,12 @@ msgstr "USB-jaotur"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Haldab tuuma «hub»-draiver."
 
-#: confusb/resolver.py:206 confusb/ui.py:392
+#: confusb/resolver.py:206 confusb/ui.py:399
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liides {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:397
+#: confusb/resolver.py:207 confusb/ui.py:404
 msgid "none found"
 msgstr "ühtegi ei leitud"
 
@@ -1331,224 +1344,224 @@ msgstr "Otsinguviga"
 msgid "Error while querying"
 msgstr "Päringu viga"
 
-#: confusb/ui.py:89
+#: confusb/ui.py:91
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Rakenduse välimus ja mida teha, kui seade ühendatakse"
 
-#: confusb/ui.py:90
+#: confusb/ui.py:92
 msgid "About"
 msgstr "Teave"
 
-#: confusb/ui.py:151
+#: confusb/ui.py:155
 msgid "(no output)"
 msgstr "(väljundit pole)"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "Connected USB devices"
 msgstr "Ühendatud USB-seadmed"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "USB devices"
 msgstr "USB-seadmed"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Refresh"
 msgstr "Värskenda"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Read the connected devices again"
 msgstr "Loe ühendatud seadmed uuesti"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:207
 msgid "Notices"
 msgstr "Teavitused"
 
-#: confusb/ui.py:205
+#: confusb/ui.py:211
 msgid "Dismiss all"
 msgstr "Loobu kõigist"
 
-#: confusb/ui.py:215
+#: confusb/ui.py:221
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Ühendatud kell {time}"
 
-#: confusb/ui.py:219
+#: confusb/ui.py:225
 msgid "Dismiss"
 msgstr "Loobu"
 
-#: confusb/ui.py:237
+#: confusb/ui.py:243
 msgid "Reading devices…"
 msgstr "Seadmete lugemine…"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:259
 msgid "Could not read the devices"
 msgstr "Seadmeid ei õnnestunud lugeda"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:260
 msgid "Error reading the devices"
 msgstr "Viga seadmete lugemisel"
 
-#: confusb/ui.py:260
+#: confusb/ui.py:266
 msgid "No USB devices connected"
 msgstr "Ühtegi USB-seadet pole ühendatud"
 
-#: confusb/ui.py:261
+#: confusb/ui.py:267
 msgid "Connect one and it will appear here automatically."
 msgstr "Ühenda üks ja see ilmub siia automaatselt."
 
-#: confusb/ui.py:263
+#: confusb/ui.py:269
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Ühendatud USB-seadmed: {n}"
 
-#: confusb/ui.py:280 confusb/ui.py:333 confusb/ui.py:375
+#: confusb/ui.py:286 confusb/ui.py:340 confusb/ui.py:382
 msgid "Unknown manufacturer"
 msgstr "Tundmatu tootja"
 
-#: confusb/ui.py:283
+#: confusb/ui.py:289
 msgid "Type"
 msgstr "Tüüp"
 
-#: confusb/ui.py:286
+#: confusb/ui.py:292
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:287
+#: confusb/ui.py:293
 msgid "Driver"
 msgstr "Draiver"
 
-#: confusb/ui.py:287 confusb/ui.py:396
+#: confusb/ui.py:293 confusb/ui.py:403
 msgid "none"
 msgstr "puudub"
 
-#: confusb/ui.py:291
+#: confusb/ui.py:297
 msgid "View information →"
 msgstr "Vaata teavet →"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back"
 msgstr "Tagasi"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back to the list of devices"
 msgstr "Tagasi seadmete loendisse"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy"
 msgstr "Kopeeri"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy all the information to the clipboard"
 msgstr "Kopeeri kogu teave lõikelauale"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Information"
 msgstr "Teave"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Drivers and applications"
 msgstr "Draiverid ja rakendused"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:344
 msgid "Connected"
 msgstr "Ühendatud"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:368
 msgid "Information copied to the clipboard"
 msgstr "Teave kopeeriti lõikelauale"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Interfaces"
 msgstr "Liidesed"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Each interface can have its own driver"
 msgstr "Igal liidesel võib olla oma draiver"
 
-#: confusb/ui.py:394
+#: confusb/ui.py:401
 msgid "Class"
 msgstr "Klass"
 
-#: confusb/ui.py:395
+#: confusb/ui.py:402
 msgid "Subclass / protocol"
 msgstr "Alamklass / protokoll"
 
-#: confusb/ui.py:396
+#: confusb/ui.py:403
 msgid "Bound driver"
 msgstr "Seotud draiver"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:404
 msgid "Kernel modules"
 msgstr "Tuumamoodulid"
 
-#: confusb/ui.py:404
+#: confusb/ui.py:411
 msgid "Nodes created in the system"
 msgstr "Süsteemis loodud sõlmed"
 
-#: confusb/ui.py:408
+#: confusb/ui.py:415
 msgid "Raw data"
 msgstr "Töötlemata andmed"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:416
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udevi atribuudid ({n})"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:422
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v väljund (täielikud USB-deskriptorid)"
 
-#: confusb/ui.py:430
+#: confusb/ui.py:437
 msgid "Checking what can be configured…"
 msgstr "Kontrollitakse, mida saab seadistada…"
 
-#: confusb/ui.py:470
+#: confusb/ui.py:477
 msgid "Reading more information from the device…"
 msgstr "Seadmelt loetakse rohkem teavet…"
 
-#: confusb/ui.py:488
+#: confusb/ui.py:495
 msgid "Tips"
 msgstr "Vihjed"
 
-#: confusb/ui.py:513
+#: confusb/ui.py:520
 msgid "Looking for drivers and applications…"
 msgstr "Draiverite ja rakenduste otsimine…"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:573
 msgid "No terminal emulator found"
 msgstr "Terminaliemulaatorit ei leitud"
 
-#: confusb/ui.py:568
+#: confusb/ui.py:575
 msgid "Press Enter to close…"
 msgstr "Sulgemiseks vajuta Enter…"
 
-#: confusb/ui.py:579
+#: confusb/ui.py:586
 msgid "Working…"
 msgstr "Töötan…"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:592
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Viga: {error}"
 
-#: confusb/ui.py:588
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(väljumiskood {code})"
 
-#: confusb/ui.py:592
+#: confusb/ui.py:599
 msgid "Installation completed"
 msgstr "Installimine lõpetatud"
 
-#: confusb/ui.py:596
+#: confusb/ui.py:603
 msgid "The installation failed"
 msgstr "Installimine ebaõnnestus"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:612
 msgid "Disconnected"
 msgstr "Lahti ühendatud"
 
-#: confusb/ui.py:606
+#: confusb/ui.py:613
 msgid "The device has been disconnected"
 msgstr "Seade on lahti ühendatud"
 

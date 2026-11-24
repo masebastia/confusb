@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-23 21:37+0100\n"
+"POT-Creation-Date: 2026-11-24 06:38+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Shqip\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:285 confusb/ui.py:377
+#: confusb/ui.py:291 confusb/ui.py:384
 msgid "Capacity"
 msgstr "Kapaciteti"
 
@@ -145,240 +145,250 @@ msgstr "Cilësimet e sistemit"
 msgid "Not configurable"
 msgstr "I pakonfigurueshëm"
 
-#: confusb/configuracion.py:318
+#: confusb/configuracion.py:319
 #, python-brace-format
 msgid ""
 "It has a manufacturer-specific HID channel ({n} feature or output reports, "
 "up to {size} bytes). The software of gaming mice usually uses it for "
 "settings such as DPI, buttons and lighting."
-msgstr "Ka një kanal HID specifik të prodhuesit ({n} raporte veçorish ose dalëse, deri në {size} bajte). Softueri i miqve të lojërave zakonisht e përdor për cilësime si DPI, butonat dhe ndriçimi."
+msgstr ""
+"Ka një kanal HID specifik të prodhuesit ({n} raporte veçorish ose dalëse, "
+"deri në {size} bajte). Softueri i miqve të lojërave zakonisht e përdor për "
+"cilësime si DPI, butonat dhe ndriçimi."
 
-#: confusb/configuracion.py:322
+#: confusb/configuracion.py:323
 #, python-brace-format
 msgid "{tool} supports this model ({name})."
 msgstr "{tool} e mbështet këtë model ({name})."
 
-#: confusb/configuracion.py:324
+#: confusb/configuracion.py:325
 msgid ""
 "The camera exposes image controls (brightness, contrast…) that can be "
 "adjusted."
-msgstr "Kamera ofron kontrolle të imazhit (shkëlqimi, kontrasti…) që mund të rregullohen."
+msgstr ""
+"Kamera ofron kontrolle të imazhit (shkëlqimi, kontrasti…) që mund të "
+"rregullohen."
 
-#: confusb/configuracion.py:326
+#: confusb/configuracion.py:327
 msgid "The sound card exposes volume and mute controls."
 msgstr "Karta e zërit ofron kontrolle për volumin dhe heshtjen."
 
-#: confusb/configuracion.py:329
+#: confusb/configuracion.py:330
 #, python-brace-format
 msgid "It may be configurable with {tool}, a tool for {brand} devices."
 msgstr "Mund të konfigurohet me {tool}, një mjet për pajisjet {brand}."
 
-#: confusb/configuracion.py:331
+#: confusb/configuracion.py:332
 msgid "A game controller can be remapped with input-remapper."
 msgstr "Një kontrollues loje mund të rimapohet me input-remapper."
 
-#: confusb/configuracion.py:333
+#: confusb/configuracion.py:334
 msgid ""
 "The pointer speed, acceleration and buttons are set in the system settings."
-msgstr "Shpejtësia e kursorit, nxitimi dhe butonat caktohen te cilësimet e sistemit."
+msgstr ""
+"Shpejtësia e kursorit, nxitimi dhe butonat caktohen te cilësimet e sistemit."
 
-#: confusb/configuracion.py:335
+#: confusb/configuracion.py:336
 msgid "The layout and key repeat are set in the system settings."
-msgstr "Paraqitja e tastierës dhe përsëritja e tasteve caktohen te cilësimet e sistemit."
+msgstr ""
+"Paraqitja e tastierës dhe përsëritja e tasteve caktohen te cilësimet e "
+"sistemit."
 
-#: confusb/configuracion.py:337
+#: confusb/configuracion.py:338
 msgid "The pen tablet is configured in the system settings."
 msgstr "Tableta grafike konfigurohet te cilësimet e sistemit."
 
-#: confusb/configuracion.py:339
+#: confusb/configuracion.py:340
 msgid "Printers are configured in the system settings."
 msgstr "Printerët konfigurohen te cilësimet e sistemit."
 
-#: confusb/configuracion.py:341
+#: confusb/configuracion.py:342
 msgid "Bluetooth is configured in the system settings."
 msgstr "Bluetooth-i konfigurohet te cilësimet e sistemit."
 
-#: confusb/configuracion.py:343
+#: confusb/configuracion.py:344
 msgid "A storage drive can be renamed and formatted with Disks."
 msgstr "Një njësi ruajtjeje mund të riemërtohet dhe formatohet me Disqet."
 
-#: confusb/configuracion.py:345
+#: confusb/configuracion.py:346
 msgid "The network connection is configured in the system settings."
 msgstr "Lidhja e rrjetit konfigurohet te cilësimet e sistemit."
 
-#: confusb/configuracion.py:347
+#: confusb/configuracion.py:348
 msgid "No configurable settings were found."
 msgstr "Nuk u gjetën cilësime të konfigurueshme."
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Default"
 msgstr "Parazgjedhja"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Flat"
 msgstr "I sheshtë"
 
-#: confusb/configuracion.py:381
+#: confusb/configuracion.py:382
 msgid "Adaptive"
 msgstr "Përshtatës"
 
-#: confusb/configuracion.py:387 confusb/resolver.py:192
+#: confusb/configuracion.py:388 confusb/resolver.py:192
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Instalo më parë «{name}»"
 
-#: confusb/configuracion.py:397
+#: confusb/configuracion.py:398
 msgid "Pointer speed"
 msgstr "Shpejtësia e kursorit"
 
-#: confusb/configuracion.py:399
+#: confusb/configuracion.py:400
 msgid "Acceleration profile"
 msgstr "Profili i nxitimit"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Left-handed"
 msgstr "Për të mëngjarashët"
 
-#: confusb/configuracion.py:400
+#: confusb/configuracion.py:401
 msgid "Natural scrolling"
 msgstr "Lëvizje natyrale"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "on"
 msgstr "aktiv"
 
-#: confusb/configuracion.py:402 confusb/configuracion.py:416
+#: confusb/configuracion.py:403 confusb/configuracion.py:417
 msgid "off"
 msgstr "joaktiv"
 
-#: confusb/configuracion.py:403
+#: confusb/configuracion.py:404
 msgid "Mouse settings"
 msgstr "Cilësimet e miut"
 
-#: confusb/configuracion.py:404
+#: confusb/configuracion.py:405
 msgid "Open mouse settings"
 msgstr "Hap cilësimet e miut"
 
-#: confusb/configuracion.py:407
+#: confusb/configuracion.py:408
 msgid "Keyboard settings"
 msgstr "Cilësimet e tastierës"
 
-#: confusb/configuracion.py:408
+#: confusb/configuracion.py:409
 msgid "Open keyboard settings"
 msgstr "Hap cilësimet e tastierës"
 
-#: confusb/configuracion.py:422
+#: confusb/configuracion.py:423
 msgid "Camera controls"
 msgstr "Kontrollet e kamerës"
 
-#: confusb/configuracion.py:425
+#: confusb/configuracion.py:426
 msgid "Audio controls"
 msgstr "Kontrollet e zërit"
 
-#: confusb/configuracion.py:426
+#: confusb/configuracion.py:427
 msgid "Open sound settings"
 msgstr "Hap cilësimet e zërit"
 
-#: confusb/configuracion.py:429
+#: confusb/configuracion.py:430
 msgid "Bluetooth settings"
 msgstr "Cilësimet e Bluetooth-it"
 
-#: confusb/configuracion.py:430
+#: confusb/configuracion.py:431
 msgid "Open Bluetooth settings"
 msgstr "Hap cilësimet e Bluetooth-it"
 
-#: confusb/configuracion.py:433
+#: confusb/configuracion.py:434
 msgid "Printer settings"
 msgstr "Cilësimet e printerit"
 
-#: confusb/configuracion.py:434
+#: confusb/configuracion.py:435
 msgid "Open printer settings"
 msgstr "Hap cilësimet e printerëve"
 
-#: confusb/configuracion.py:437
+#: confusb/configuracion.py:438
 msgid "Network settings"
 msgstr "Cilësimet e rrjetit"
 
-#: confusb/configuracion.py:438
+#: confusb/configuracion.py:439
 msgid "Open network settings"
 msgstr "Hap cilësimet e rrjetit"
 
-#: confusb/configuracion.py:440
+#: confusb/configuracion.py:441
 msgid "Current settings"
 msgstr "Cilësimet aktuale"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Mouse"
 msgstr "Miu"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Keyboard"
 msgstr "Tastiera"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Joystick"
 msgstr "Xhojstik"
 
-#: confusb/configuracion.py:443
+#: confusb/configuracion.py:444
 msgid "Game pad"
 msgstr "Kontrollues loje"
 
-#: confusb/configuracion.py:444
+#: confusb/configuracion.py:445
 msgid "Consumer controls"
 msgstr "Kontrollet e medias"
 
-#: confusb/configuracion.py:453
+#: confusb/configuracion.py:454
 msgid "Function"
 msgstr "Funksioni"
 
-#: confusb/configuracion.py:455
+#: confusb/configuracion.py:456
 msgid "Manufacturer-defined"
 msgstr "Përcaktuar nga prodhuesi"
 
-#: confusb/configuracion.py:458
+#: confusb/configuracion.py:459
 msgid "Buttons"
 msgstr "Butonat"
 
-#: confusb/configuracion.py:460
+#: confusb/configuracion.py:461
 msgid "Axes"
 msgstr "Boshtet"
 
-#: confusb/configuracion.py:461
+#: confusb/configuracion.py:462
 msgid "Manufacturer-defined feature reports"
 msgstr "Raporte veçorish të përcaktuara nga prodhuesi"
 
-#: confusb/configuracion.py:462
+#: confusb/configuracion.py:463
 msgid "Manufacturer-defined output reports"
 msgstr "Raporte dalëse të përcaktuara nga prodhuesi"
 
-#: confusb/configuracion.py:466
+#: confusb/configuracion.py:467
 #, python-brace-format
 msgid "HID interface {name}"
 msgstr "Ndërfaqja HID {name}"
 
-#: confusb/configuracion.py:467
+#: confusb/configuracion.py:468
 msgid "HID analysis"
 msgstr "Analiza HID"
 
-#: confusb/configuracion.py:498
+#: confusb/configuracion.py:499
 #, python-brace-format
 msgid ""
 "libratbag does not list this model ({id}), so Piper cannot configure it."
-msgstr "libratbag nuk e liston këtë model ({id}), prandaj Piper nuk mund ta konfigurojë."
+msgstr ""
+"libratbag nuk e liston këtë model ({id}), prandaj Piper nuk mund ta "
+"konfigurojë."
 
-#: confusb/configuracion.py:501
+#: confusb/configuracion.py:502
 msgid "Ask libratbag to support it"
 msgstr "Kërko nga libratbag ta mbështesë"
 
-#: confusb/configuracion.py:509
+#: confusb/configuracion.py:510
 msgid "Configuration tools"
 msgstr "Mjetet e konfigurimit"
 
-#: confusb/configuracion.py:522 confusb/ui.py:289 confusb/ui.py:329
+#: confusb/configuracion.py:523 confusb/ui.py:295 confusb/ui.py:336
 msgid "Configuration"
 msgstr "Konfigurimi"
 
-#: confusb/configuracion.py:522 confusb/ui.py:444
+#: confusb/configuracion.py:523 confusb/ui.py:451
 msgid "Can it be configured?"
 msgstr "A mund të konfigurohet?"
 
@@ -450,7 +460,7 @@ msgstr "Mos bëj asgjë"
 msgid "USB device connected"
 msgstr "Pajisja USB u lidh"
 
-#: confusb/servicio.py:190 confusb/ui.py:217
+#: confusb/servicio.py:190 confusb/ui.py:223
 msgid "View information"
 msgstr "Shfaq informacionin"
 
@@ -690,88 +700,88 @@ msgstr "Nuk është në depot"
 msgid "Language"
 msgstr "Gjuha"
 
-#: confusb/componentes.py:318
+#: confusb/componentes.py:317
 msgid "Close the notice"
 msgstr "Mbyll njoftimin"
 
-#: confusb/componentes.py:503 confusb/ui.py:88
+#: confusb/componentes.py:502 confusb/ui.py:90
 msgid "Interface"
 msgstr "Ndërfaqja"
 
-#: confusb/componentes.py:507
+#: confusb/componentes.py:506
 msgid "Cards"
 msgstr "Kartat"
 
-#: confusb/componentes.py:508
+#: confusb/componentes.py:507
 msgid "Card opacity"
 msgstr "Patejdukshmëria e kartave"
 
-#: confusb/componentes.py:510
+#: confusb/componentes.py:509
 msgid "Corners"
 msgstr "Këndet"
 
-#: confusb/componentes.py:513
+#: confusb/componentes.py:512
 msgid "Title color"
 msgstr "Ngjyra e titujve"
 
-#: confusb/componentes.py:523
+#: confusb/componentes.py:522
 msgid "Frame"
 msgstr "Korniza"
 
-#: confusb/componentes.py:525
+#: confusb/componentes.py:524
 msgid "Shadow under the cards"
 msgstr "Hija nën kartat"
 
-#: confusb/componentes.py:528
+#: confusb/componentes.py:527
 msgid "Show «View information →» on the cards"
 msgstr "Shfaq «Shiko informacionin →» në karta"
 
-#: confusb/componentes.py:532
-msgid "Window background"
-msgstr "Sfondi i dritares"
+#: confusb/componentes.py:531
+msgid "Main window background"
+msgstr "Sfondi i dritares kryesore"
 
-#: confusb/componentes.py:535 confusb/componentes.py:537
+#: confusb/componentes.py:534 confusb/componentes.py:536
 msgid "Background color"
 msgstr "Ngjyra e sfondit"
 
-#: confusb/componentes.py:544
+#: confusb/componentes.py:543
 msgid "When a device is connected"
 msgstr "Kur lidhet një pajisje"
 
-#: confusb/componentes.py:546
+#: confusb/componentes.py:545
 msgid "Only for devices not seen before"
 msgstr "Vetëm për pajisje që nuk janë parë më parë"
 
-#: confusb/componentes.py:549
+#: confusb/componentes.py:548
 msgid "Open storage drives with the default application"
 msgstr "Hap njësitë e ruajtjes me aplikacionin e paracaktuar"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "Forget known devices"
 msgstr "Harro pajisjet e njohura"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:553
 msgid "The next time they are connected they will count as new"
 msgstr "Herën tjetër që të lidhen, do të llogariten si të reja"
 
-#: confusb/componentes.py:559
+#: confusb/componentes.py:558
 msgid "Reset"
 msgstr "Rivendos"
 
-#: confusb/componentes.py:559 confusb/componentes.py:631
+#: confusb/componentes.py:558 confusb/componentes.py:630
 msgid "Close"
 msgstr "Mbyll"
 
-#: confusb/componentes.py:615
+#: confusb/componentes.py:614
 msgid "About confusb"
 msgstr "Rreth confusb"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:621
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versioni {version}"
 
-#: confusb/componentes.py:623
+#: confusb/componentes.py:622
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -779,11 +789,11 @@ msgstr ""
 "Njofton kur lidhet një pajisje USB, shfaq informacionin e saj dhe kërkon "
 "drajverin dhe aplikacionet për ta përdorur."
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:626
 msgid "License GPL-3.0-or-later"
 msgstr "Licenca GPL-3.0-or-later"
 
-#: confusb/componentes.py:628
+#: confusb/componentes.py:627
 msgid "Source code on GitHub"
 msgstr "Kodi burimor në GitHub"
 
@@ -1057,7 +1067,9 @@ msgstr "Shumë pajisje harduerike të lira përdorin këtë VID."
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
-msgstr "Konfiguron miqtë e lojërave: DPI, butonat, makrot dhe ndriçimin. Funksionon vetëm me modelet që libratbag i liston."
+msgstr ""
+"Konfiguron miqtë e lojërave: DPI, butonat, makrot dhe ndriçimin. Funksionon "
+"vetëm me modelet që libratbag i liston."
 
 #: confusb/kb.py:114
 msgid "Open Piper"
@@ -1067,7 +1079,9 @@ msgstr "Hap Piper"
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
-msgstr "Rimapon butonat dhe tastet e çdo miu, tastiere apo kontrolluesi dhe krijon makro."
+msgstr ""
+"Rimapon butonat dhe tastet e çdo miu, tastiere apo kontrolluesi dhe krijon "
+"makro."
 
 #: confusb/kb.py:118
 msgid "Open input-remapper"
@@ -1081,7 +1095,9 @@ msgstr "Drajver dhe shërbim për pajisjet Razer: ndriçimi, DPI dhe makrot."
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
-msgstr "Drajver dhe mjet konfigurimi për tastierat dhe miqtë Corsair: ndriçimi, makrot dhe DPI."
+msgstr ""
+"Drajver dhe mjet konfigurimi për tastierat dhe miqtë Corsair: ndriçimi, "
+"makrot dhe DPI."
 
 #: confusb/kb.py:123
 msgid "Open ckb-next"
@@ -1172,12 +1188,12 @@ msgstr "Hub USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Menaxhohet nga drajveri «hub» i kernelit."
 
-#: confusb/resolver.py:206 confusb/ui.py:392
+#: confusb/resolver.py:206 confusb/ui.py:399
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Ndërfaqja {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:397
+#: confusb/resolver.py:207 confusb/ui.py:404
 msgid "none found"
 msgstr "nuk u gjet asnjë"
 
@@ -1335,224 +1351,224 @@ msgstr "Gabim kërkimi"
 msgid "Error while querying"
 msgstr "Gabim gjatë kërkesës"
 
-#: confusb/ui.py:89
+#: confusb/ui.py:91
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Pamja e aplikacionit dhe çfarë të bëhet kur lidhet një pajisje"
 
-#: confusb/ui.py:90
+#: confusb/ui.py:92
 msgid "About"
 msgstr "Rreth"
 
-#: confusb/ui.py:151
+#: confusb/ui.py:155
 msgid "(no output)"
 msgstr "(pa dalje)"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "Connected USB devices"
 msgstr "Pajisjet USB të lidhura"
 
-#: confusb/ui.py:166
+#: confusb/ui.py:172
 msgid "USB devices"
 msgstr "Pajisjet USB"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Refresh"
 msgstr "Rifresko"
 
-#: confusb/ui.py:172
+#: confusb/ui.py:178
 msgid "Read the connected devices again"
 msgstr "Lexo sërish pajisjet e lidhura"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:207
 msgid "Notices"
 msgstr "Njoftimet"
 
-#: confusb/ui.py:205
+#: confusb/ui.py:211
 msgid "Dismiss all"
 msgstr "Hiqi të gjitha"
 
-#: confusb/ui.py:215
+#: confusb/ui.py:221
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Lidhur në {time}"
 
-#: confusb/ui.py:219
+#: confusb/ui.py:225
 msgid "Dismiss"
 msgstr "Hiq"
 
-#: confusb/ui.py:237
+#: confusb/ui.py:243
 msgid "Reading devices…"
 msgstr "Po lexohen pajisjet…"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:259
 msgid "Could not read the devices"
 msgstr "Pajisjet nuk mund të lexoheshin"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:260
 msgid "Error reading the devices"
 msgstr "Gabim gjatë leximit të pajisjeve"
 
-#: confusb/ui.py:260
+#: confusb/ui.py:266
 msgid "No USB devices connected"
 msgstr "Nuk ka pajisje USB të lidhura"
 
-#: confusb/ui.py:261
+#: confusb/ui.py:267
 msgid "Connect one and it will appear here automatically."
 msgstr "Lidh një dhe do të shfaqet këtu automatikisht."
 
-#: confusb/ui.py:263
+#: confusb/ui.py:269
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Pajisjet USB të lidhura: {n}"
 
-#: confusb/ui.py:280 confusb/ui.py:333 confusb/ui.py:375
+#: confusb/ui.py:286 confusb/ui.py:340 confusb/ui.py:382
 msgid "Unknown manufacturer"
 msgstr "Prodhues i panjohur"
 
-#: confusb/ui.py:283
+#: confusb/ui.py:289
 msgid "Type"
 msgstr "Lloji"
 
-#: confusb/ui.py:286
+#: confusb/ui.py:292
 msgid "Port"
 msgstr "Porta"
 
-#: confusb/ui.py:287
+#: confusb/ui.py:293
 msgid "Driver"
 msgstr "Drajveri"
 
-#: confusb/ui.py:287 confusb/ui.py:396
+#: confusb/ui.py:293 confusb/ui.py:403
 msgid "none"
 msgstr "asnjë"
 
-#: confusb/ui.py:291
+#: confusb/ui.py:297
 msgid "View information →"
 msgstr "Shiko informacionin →"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back"
 msgstr "Mbrapa"
 
-#: confusb/ui.py:317
+#: confusb/ui.py:325
 msgid "Back to the list of devices"
 msgstr "Kthehu te lista e pajisjeve"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy"
 msgstr "Kopjo"
 
-#: confusb/ui.py:318
+#: confusb/ui.py:326
 msgid "Copy all the information to the clipboard"
 msgstr "Kopjo të gjithë informacionin në kujtesën e fragmenteve"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Information"
 msgstr "Informacioni"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:335
 msgid "Drivers and applications"
 msgstr "Drajverat dhe aplikacionet"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:344
 msgid "Connected"
 msgstr "I lidhur"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:368
 msgid "Information copied to the clipboard"
 msgstr "Informacioni u kopjua në kujtesën e fragmenteve"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Interfaces"
 msgstr "Ndërfaqet"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:397
 msgid "Each interface can have its own driver"
 msgstr "Çdo ndërfaqe mund të ketë drajverin e vet"
 
-#: confusb/ui.py:394
+#: confusb/ui.py:401
 msgid "Class"
 msgstr "Klasa"
 
-#: confusb/ui.py:395
+#: confusb/ui.py:402
 msgid "Subclass / protocol"
 msgstr "Nënklasa / protokolli"
 
-#: confusb/ui.py:396
+#: confusb/ui.py:403
 msgid "Bound driver"
 msgstr "Drajveri i lidhur"
 
-#: confusb/ui.py:397
+#: confusb/ui.py:404
 msgid "Kernel modules"
 msgstr "Modulet e kernelit"
 
-#: confusb/ui.py:404
+#: confusb/ui.py:411
 msgid "Nodes created in the system"
 msgstr "Nyjet e krijuara në sistem"
 
-#: confusb/ui.py:408
+#: confusb/ui.py:415
 msgid "Raw data"
 msgstr "Të dhëna të papërpunuara"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:416
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Vetitë e udev ({n})"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:422
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Dalja e lsusb -v (përshkruesit e plotë USB)"
 
-#: confusb/ui.py:430
+#: confusb/ui.py:437
 msgid "Checking what can be configured…"
 msgstr "Po kontrollohet çfarë mund të konfigurohet…"
 
-#: confusb/ui.py:470
+#: confusb/ui.py:477
 msgid "Reading more information from the device…"
 msgstr "Po lexohen më shumë informacione nga pajisja…"
 
-#: confusb/ui.py:488
+#: confusb/ui.py:495
 msgid "Tips"
 msgstr "Këshilla"
 
-#: confusb/ui.py:513
+#: confusb/ui.py:520
 msgid "Looking for drivers and applications…"
 msgstr "Po kërkohen drajvera dhe aplikacione…"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:573
 msgid "No terminal emulator found"
 msgstr "Nuk u gjet asnjë emulator terminali"
 
-#: confusb/ui.py:568
+#: confusb/ui.py:575
 msgid "Press Enter to close…"
 msgstr "Shtyp Enter për të mbyllur…"
 
-#: confusb/ui.py:579
+#: confusb/ui.py:586
 msgid "Working…"
 msgstr "Po punohet…"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:592
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Gabim: {error}"
 
-#: confusb/ui.py:588
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(kodi i daljes {code})"
 
-#: confusb/ui.py:592
+#: confusb/ui.py:599
 msgid "Installation completed"
 msgstr "Instalimi përfundoi"
 
-#: confusb/ui.py:596
+#: confusb/ui.py:603
 msgid "The installation failed"
 msgstr "Instalimi dështoi"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:612
 msgid "Disconnected"
 msgstr "I shkëputur"
 
-#: confusb/ui.py:606
+#: confusb/ui.py:613
 msgid "The device has been disconnected"
 msgstr "Pajisja u shkëput"
 

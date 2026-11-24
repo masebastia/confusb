@@ -33,9 +33,9 @@ detecta y ofrece instalarlo.
   los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
 - **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, color de los títulos, marco
-  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», **fondo de la ventana** (la imagen
-  de circuitos o un color liso a tu gusto; con un color liso el tema pasa a claro u oscuro, el que mejor se lea sobre
-  él) y qué hacer al conectar un dispositivo
+  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», **fondo de la ventana
+  principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
+  color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
   (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento). Los cambios se ven al momento y se guardan en
   `~/.config/confusb/ajustes.json`.
 

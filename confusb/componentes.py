@@ -528,7 +528,7 @@ class InterfazDialogo(CristalDialogo):
         self.pie.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(pie=w.get_active()))
         c.append(self.pie)
 
-        c.append(rubrica(_("Window background")))
+        c.append(rubrica(_("Main window background")))
         self.fondos = self._radios(FONDOS, AJUSTES.fondo, self._al_elegir_fondo, c)
         fila_color = Gtk.Box(spacing=12)
         fila_color.append(label(_("Background color"), wrap=False))

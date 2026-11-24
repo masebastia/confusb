@@ -48,6 +48,8 @@ class VentanaBase(Gtk.ApplicationWindow):
     """Estructura común: barra de título del sistema y, encima del fondo, cabecera + contenido + barra
     inferior. Los diálogos de cristal («Interfaz», «Acerca de») flotan encima de todo."""
 
+    CON_FONDO = False        # solo la ventana principal lleva la imagen de fondo
+
     def __init__(self, app, titulo: str, subtitulo: str, ancho: int, alto: int):
         AJUSTES.instalar()
         super().__init__(application=app, title=titulo, default_width=ancho, default_height=alto)
@@ -107,8 +109,10 @@ class VentanaBase(Gtk.ApplicationWindow):
 
     # ---- ajustes en caliente
     def _actualizar_fondo(self):
-        # Con un color liso no hay imagen: se ve el color de la ventana (CSS «window.confusb», de la paleta)
-        self.fondo.set_paintable(None if AJUSTES.fondo == "color" else fondo.textura(AJUSTES.oscuro))
+        # La imagen de fondo es solo de la ventana principal. Sin ella (las demás ventanas, o con un color liso)
+        # se ve el color de la ventana (CSS «window.confusb», de la paleta).
+        con_imagen = self.CON_FONDO and AJUSTES.fondo != "color"
+        self.fondo.set_paintable(fondo.textura(AJUSTES.oscuro) if con_imagen else None)
 
     def _al_ajustes(self):
         self._actualizar_fondo()
@@ -161,6 +165,8 @@ class OutputWindow(Gtk.Window):
 class DevicesWindow(VentanaBase):
     """Lista de los dispositivos USB conectados (se abre maximizada). Se actualiza sola al conectar o
     desconectar; al pulsar un dispositivo se abre su detalle en otra ventana."""
+
+    CON_FONDO = True
 
     def __init__(self, app, al_abrir):
         super().__init__(app, "confusb · " + _("Connected USB devices"), _("USB devices"), 1280, 800)

@@ -83,7 +83,7 @@ class VentanaBase(Gtk.ApplicationWindow):
         self.connect("close-request", self._al_cerrar)
         self._actualizar_fondo()
 
-    # ---- botones comunes de la cabecera (a la derecha)
+    # ---- botones de ajustes globales (solo en la ventana principal)
     def botones_comunes(self):
         self.cabecera.boton("🎨  " + _("Interface"), lambda: self.alternar_dialogo(InterfazDialogo),
                             _("Look of the application and what to do when a device is connected"))
@@ -313,10 +313,10 @@ class DeviceWindow(VentanaBase):
         self.disconnected = False
         self.gen = 0
 
-        # ---- cabecera: volver a la izquierda; copiar, interfaz y acerca de a la derecha
+        # ---- cabecera: solo lo propio de esta ventana (volver y copiar). «Interfaz», «Acerca de» y el idioma son
+        # globales: están en la ventana principal, y repetirlos aquí hacía parecer esta ventana una copia de aquella.
         self.cabecera.boton("←  " + _("Back"), self.volver, _("Back to the list of devices"), izquierda=True)
         self.cabecera.boton("📋  " + _("Copy"), self.copiar, _("Copy all the information to the clipboard"))
-        self.botones_comunes()
 
         # ---- páginas, con navegación en píldoras
         self.stack = Gtk.Stack(hexpand=True, vexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)

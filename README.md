@@ -32,7 +32,7 @@ detecta y ofrece instalarlo.
   libratbag (Piper), Solaar u OpenRazer lo soportan (con sus listas incluidas: no hace falta instalarlos para saberlo) y
   los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
-- **Interfaz** (botón «🎨 Interfaz»): opacidad y esquinas de las tarjetas, color de los títulos, marco
+- **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, color de los títulos, marco
   (resaltado, atenuado o sin marco), sombra, pie «Ver información →», **fondo de la ventana** (la imagen
   de circuitos o un color liso a tu gusto; con un color liso el tema pasa a claro u oscuro, el que mejor se lea sobre
   él) y qué hacer al conectar un dispositivo
@@ -74,7 +74,7 @@ confusb habla los idiomas oficiales de los países de Europa: alemán, albanés,
 checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés,
 islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego (bokmål),
 polaco, portugués, rumano, ruso, serbio, sueco, turco y ucraniano. Se cambia con el desplegable de la esquina
-superior derecha (bandera y abreviatura, «🇪🇸 ES»); la ventana se reabre en el idioma elegido y se recuerda.
+superior derecha de la ventana principal (bandera y abreviatura, «🇪🇸 ES»); la ventana se reabre en el idioma elegido y se recuerda.
 Por defecto usa el idioma del sistema, o inglés si no lo tiene.
 
 Los textos del código están en inglés y las traducciones son los `po/<código>.po` (gettext). El español es el

@@ -71,3 +71,12 @@ def derivar(fondo: str, oscuro: bool) -> dict:
         "glass": tuple(round(v) for v in sube(0.04)),
         "glass_input": "rgba(%d, %d, %d, 0.59)" % tuple(round(v) for v in entrada),
     }
+
+
+def fondo_secundario(bg: str, bg2: str, oscuro: bool) -> str:
+    """Fondo liso de las ventanas secundarias: un poco más oscuro que el de la principal. El de la principal es un
+    degradado de «bg2» a «bg» con la imagen encima, así que se parte de su punto medio (con «bg» a secas, el
+    extremo más oscuro del degradado, quedaba casi negro) y se oscurece un poco: algo más en el tema oscuro, donde
+    se nota menos."""
+    medio = mezclar(analizar(bg2), analizar(bg), 0.5)
+    return a_hex(mezclar(medio, (0, 0, 0), 0.12 if oscuro else 0.03))

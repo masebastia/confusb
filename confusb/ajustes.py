@@ -110,6 +110,7 @@ class Ajustes(Preferencias):
         defs = f"""
 @define-color cx_bg {p["bg"]};
 @define-color cx_bg2 {p["bg2"]};
+@define-color cx_bg_sec {color.fondo_secundario(p["bg"], p["bg2"], self.oscuro)};
 @define-color cx_panel {p["panel"]};
 @define-color cx_panel_hover {p["panel_hover"]};
 @define-color cx_border {p["border"]};
@@ -134,9 +135,9 @@ class Ajustes(Preferencias):
             extra.append(".card, .modcard, .modcard:hover { border-color: transparent; }")
         if v["sombra"]:
             extra.append(".card, .modcard { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }")
-        color = COLORES[v["titulo"]][1]
-        if color:
-            extra.append(f".mod-name, .card-title, .section {{ color: {color}; }}")
+        color_titulo = COLORES[v["titulo"]][1]            # (no «color»: taparía el módulo del mismo nombre)
+        if color_titulo:
+            extra.append(f".mod-name, .card-title, .section {{ color: {color_titulo}; }}")
         with open(os.path.join(RES, "estilo.css"), encoding="utf-8") as f:
             css = f.read()
         self._proveedor.load_from_string(defs + css + "\n" + "\n".join(extra))

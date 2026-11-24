@@ -3,6 +3,8 @@
    Los botones de acción usan el color de acento del sistema (@accent_bg_color / suggested-action). */
 
 window.confusb { background-color: @cx_bg; color: @cx_text; font-size: 13px; }
+/* las ventanas secundarias, sin imagen, llevan un fondo liso un poco más oscuro que el de la principal */
+window.confusb.secundaria { background-color: @cx_bg_sec; }
 window.confusb headerbar { background: @cx_panel; color: @cx_text; border-bottom: 1px solid @cx_border; box-shadow: none; }
 window.confusb headerbar label.title { font-weight: 600; }
 

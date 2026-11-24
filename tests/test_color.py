@@ -66,6 +66,34 @@ class PruebasColor(unittest.TestCase):
         self.assertLess(color.luminancia(color.analizar(claro["panel"])), color.luminancia(color.analizar(claro["bg"])))
 
 
+class PruebasFondoSecundario(unittest.TestCase):
+    def test_es_un_poco_mas_oscuro_que_el_de_la_principal_pero_no_el_extremo_del_degradado(self):
+        from confusb.ajustes import CLARO, OSCURO
+        for p, oscuro in ((OSCURO, True), (CLARO, False)):
+            sec = color.analizar(color.fondo_secundario(p["bg"], p["bg2"], oscuro))
+            medio = color.mezclar(color.analizar(p["bg2"]), color.analizar(p["bg"]), 0.5)
+            self.assertLess(color.luminancia(sec), color.luminancia(medio))             # más oscuro que la principal
+            self.assertGreater(color.luminancia(sec), color.luminancia(color.analizar(p["bg"])) if oscuro else 0)
+        # con el tema oscuro ya no es el extremo casi negro del degradado (#0a1120)
+        self.assertNotEqual(color.fondo_secundario(OSCURO["bg"], OSCURO["bg2"], True), OSCURO["bg"])
+
+    def test_con_un_color_liso_es_algo_mas_oscuro_que_ese_color(self):
+        for fondo in ("#336699", "#f2e9d8", "#c0392b", "#0a1120"):
+            sec = color.fondo_secundario(fondo, fondo, color.es_oscuro(fondo))
+            self.assertLess(color.luminancia(color.analizar(sec)), color.luminancia(color.analizar(fondo)), fondo)
+
+    def test_el_texto_se_lee_tambien_sobre_el_fondo_secundario(self):
+        import itertools
+        peor = 99.0
+        for r, g, b in itertools.product((0, 51, 102, 153, 204, 255), repeat=3):
+            fondo = color.a_hex((r, g, b))
+            oscuro = color.es_oscuro(fondo)
+            p = color.derivar(fondo, oscuro)
+            sec = color.analizar(color.fondo_secundario(p["bg"], p["bg2"], oscuro))
+            peor = min(peor, color.contraste(color.analizar(p["text"]), sec))
+        self.assertGreaterEqual(peor, 3.8, f"contraste del texto sobre el fondo secundario: {peor:.2f}")
+
+
 class PruebasAjusteDeFondo(unittest.TestCase):
     def setUp(self):
         i18n.activar("en")

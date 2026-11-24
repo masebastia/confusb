@@ -54,6 +54,8 @@ class VentanaBase(Gtk.ApplicationWindow):
         AJUSTES.instalar()
         super().__init__(application=app, title=titulo, default_width=ancho, default_height=alto)
         self.add_css_class("confusb")
+        if not self.CON_FONDO:
+            self.add_css_class("secundaria")      # fondo liso, un poco más oscuro que el de la principal
         self.dialogo = None
         self._recaptura = 0
 

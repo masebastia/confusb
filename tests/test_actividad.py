@@ -160,6 +160,18 @@ class PruebasParticulas(unittest.TestCase):
         self.avanzar(f, 1.0)
         self.assertEqual({s for _p, s in f.mixtas}, {1, -1})
 
+    def test_todas_las_partículas_son_azules_o_verdes(self):
+        """Con bytes y sin ellos (ratones, teclados…): las que van al dispositivo, azules; las que vuelven, verdes."""
+        con_bytes = grafica.Fila("/a", "x", "🔌", Tasa(salida=1e6, entrada=1e6, con_bytes=True))
+        solo_actividad = grafica.Fila("/b", "x", "🔌", Tasa(urbs=40.0))
+        for f in (con_bytes, solo_actividad):
+            self.avanzar(f, 1.0)
+            colores = {nombre for posiciones, nombre in grafica.grupos(f) if posiciones}
+            self.assertEqual(colores, {"azul", "verde"}, f.syspath)
+        # y el total de partículas dibujadas es el de las que hay
+        self.assertEqual(sum(len(p) for p, _n in grafica.grupos(solo_actividad)), len(solo_actividad.mixtas))
+        self.assertEqual(sum(len(p) for p, _n in grafica.grupos(con_bytes)), len(con_bytes.salida) + len(con_bytes.entrada))
+
     def test_sin_actividad_no_hay_partículas_y_se_vacian(self):
         f = grafica.Fila("/a", "x", "🔌", Tasa(salida=1e6, entrada=1e6, con_bytes=True))
         self.avanzar(f, 1.0)
@@ -197,6 +209,13 @@ class PruebasTarjeta(unittest.TestCase):
         i = DeviceInfo(ruta)
         i.vid = vid
         return i
+
+    def test_la_leyenda_usa_los_colores_del_dibujo(self):
+        self.tarjeta.poner([self.dispositivo("/a")])
+        marcado = self.tarjeta.leyenda.get_label()
+        self.assertIn(grafica.azul(), marcado)
+        self.assertIn(grafica.verde(), marcado)
+        self.assertNotEqual(grafica.azul(), grafica.verde())
 
     def test_no_dibuja_los_concentradores_raiz(self):
         self.tarjeta.poner([self.dispositivo("/a"), self.dispositivo("/hub", vid="1d6b")])

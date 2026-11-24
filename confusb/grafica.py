@@ -12,13 +12,12 @@ from typing import Callable
 
 import gi
 
-gi.require_version("Adw", "1")
 gi.require_version("Gdk", "4.0")
 gi.require_version("Graphene", "1.0")
 gi.require_version("Gsk", "4.0")
 gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
-from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
+from gi.repository import Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
 from . import actividad  # noqa: E402
 from .actividad import Tasa  # noqa: E402
@@ -35,6 +34,17 @@ VELOCIDAD = 0.30          # fracción del hilo que recorre una partícula por se
 MAX_PARTICULAS = 24       # por sentido y dispositivo
 MUESTREO_MS = 500
 SUAVIZADO = 0.5           # peso de la muestra nueva: los caudales no dan saltos bruscos
+
+
+def azul() -> str:
+    """El azul de «hacia el dispositivo». Fijo (no el color de acento del sistema, que puede ser de cualquier color)
+    y más claro sobre fondos oscuros para que se lea."""
+    return "#4da3ff" if AJUSTES.oscuro else "#1c6fe0"
+
+
+def verde() -> str:
+    """El verde de «desde el dispositivo»: el «ok» de la paleta."""
+    return AJUSTES.paleta["ok"]
 
 
 def rgba(texto: str, alfa: float = 1.0) -> Gdk.RGBA:
@@ -64,6 +74,14 @@ class Fila:
     acc_mixto: float = 0.0
     mixtas: list[tuple[float, int]] = field(default_factory=list)   # (posición, sentido) cuando solo hay actividad
     alterna: int = 1
+
+
+def grupos(f: Fila) -> list[tuple[list[float], str]]:
+    """Las partículas de un hilo por color: «azul» (van al dispositivo) y «verde» (vuelven al equipo). Sin bytes
+    medidos (ratones, teclados…) solo se sabe que hay peticiones: cada una va al dispositivo (azul) y su respuesta
+    vuelve (verde), como en cualquier transferencia USB. Ninguna partícula se queda sin color."""
+    return [(f.salida, "azul"), (f.entrada, "verde"),
+            ([q for q, s in f.mixtas if s > 0], "azul"), ([q for q, s in f.mixtas if s < 0], "verde")]
 
 
 def texto_tasa(t: Tasa) -> str:
@@ -206,8 +224,8 @@ class Lienzo(Gtk.Widget):
             return
         texto, tenue = rgba(p["text"]), rgba(p["dim"])
         borde, panel = rgba(p["border"]), rgba(p["panel"])
-        a_equipo = Adw.StyleManager.get_default().get_accent_color_rgba()     # del equipo al dispositivo
-        a_disp = rgba(p["ok"])                                                # del dispositivo al equipo
+        a_equipo = rgba(azul())          # del equipo al dispositivo
+        a_disp = rgba(verde())           # del dispositivo al equipo
         hx, hy = RADIO_EQUIPO + 24, alto / 2
         dx = max(hx + 160, ancho - 300)
 
@@ -227,13 +245,13 @@ class Lienzo(Gtk.Widget):
 
         # partículas
         for f, ctrl in zip(self.filas, recorridos):
-            lotes = [(f.salida, a_equipo), (f.entrada, a_disp), ([q for q, _s in f.mixtas], con_alfa(texto, 0.9))]
-            for posiciones, color in lotes:
+            for posiciones, nombre in grupos(f):
+                color = a_equipo if nombre == "azul" else a_disp
                 for t in posiciones:
                     x, y = actividad.bezier(*ctrl, t)
                     desvanece = min(1.0, t / 0.07, (1 - t) / 0.07)
-                    self._circulo(snap, x, y, 5.0, con_alfa(color, 0.22 * desvanece))      # el halo
-                    self._circulo(snap, x, y, 2.7, con_alfa(color, desvanece))
+                    self._circulo(snap, x, y, 6.0, con_alfa(color, 0.25 * desvanece))      # el halo
+                    self._circulo(snap, x, y, 3.3, con_alfa(color, desvanece))
 
         # nodos
         self._nodo(snap, hx, hy, RADIO_EQUIPO, "🖥️", borde, panel)
@@ -272,15 +290,18 @@ class TarjetaActividad(Gtk.Box):
         self.connect("map", lambda *_: self._empezar())
         self.connect("unmap", lambda *_: self._parar())
 
+    def refrescar(self):
+        """Cambió el tema o los colores: la leyenda y el dibujo se rehacen."""
+        self._leyenda()
+        self.lienzo.queue_draw()
+
     @property
     def hay(self) -> bool:
         return bool(self.infos)
 
     def _leyenda(self):
-        p = AJUSTES.paleta
-        a = Adw.StyleManager.get_default().get_accent_color_rgba().to_string()
-        self.leyenda.set_markup(f'<span foreground="{rgba_a_hex(a)}">●</span> {GLib.markup_escape_text(_("To the device"))}'
-                                f'    <span foreground="{p["ok"]}">●</span> {GLib.markup_escape_text(_("From the device"))}')
+        self.leyenda.set_markup(f'<span foreground="{azul()}">●</span> {GLib.markup_escape_text(_("To the device"))}'
+                                f'    <span foreground="{verde()}">●</span> {GLib.markup_escape_text(_("From the device"))}')
 
     def poner(self, infos: list[DeviceInfo]):
         """Los dispositivos conectados (sin los concentradores raíz)."""
@@ -302,10 +323,3 @@ class TarjetaActividad(Gtk.Box):
         if self._temporizador:
             GLib.source_remove(self._temporizador)
             self._temporizador = 0
-
-
-def rgba_a_hex(texto: str) -> str:
-    """«rgb(53,132,228)» → «#3584e4» (para el marcado de las etiquetas)."""
-    c = Gdk.RGBA()
-    c.parse(texto)
-    return "#%02x%02x%02x" % (round(c.red * 255), round(c.green * 255), round(c.blue * 255))

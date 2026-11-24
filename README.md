@@ -15,8 +15,9 @@ detecta y ofrece instalarlo.
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
   tanto 1 KB/s como 100 MB/s). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
   dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
-  el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin dirección ni
-  bytes: las partículas van entonces en los dos sentidos y en gris. Se puede ocultar en *Interfaz*.
+  el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
+  dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
+  *Interfaz*.
 - **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.

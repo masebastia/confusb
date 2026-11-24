@@ -242,6 +242,7 @@ class DevicesWindow(VentanaBase):
         for p in self.pies:
             p.set_visible(AJUSTES.pie)
         self.actividad.set_visible(AJUSTES.actividad and self.actividad.hay)
+        self.actividad.refrescar()
 
     def refresh(self, aviso: str | None = None):
         self.gen += 1

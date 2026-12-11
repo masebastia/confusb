@@ -1,123 +1,128 @@
 # confusb
 
-Servicio de escritorio para Linux (GNOME) que **vigila las conexiones USB**. Al conectar un dispositivo
-muestra toda su información y busca su **controlador** y las **aplicaciones** con las que usarlo.
+**English** · [Español](README.es.md)
 
-Nació al comprobar que un lector de DNIe se veía en USB pero no hacía nada: faltaba `pcscd`. confusb lo
-detecta y ofrece instalarlo.
+A desktop service for Linux (GNOME) that **watches USB connections**. When a device is plugged in it shows
+everything the system knows about it and looks for its **driver** and the **applications** to use it with.
 
-## Qué hace
+It started when a Spanish national ID card reader (DNIe) showed up on USB but did nothing: `pcscd` was missing.
+confusb detects that and offers to install it.
 
-- **Ventana principal** (se abre maximizada): los dispositivos USB conectados, que se actualiza sola al
-  conectar o desconectar. Pulsa uno para ver su detalle.
-- **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
-  derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
-  dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
-  tanto 1 KB/s como 100 MB/s). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
-  dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
-  el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
-  dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
-  *Interfaz*.
-- **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
-  - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
-    del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
-  - *Controladores y aplicaciones*: estado del controlador en el kernel, paquetes recomendados por clase
-    USB y fabricante (con botón de instalar vía `pkexec apt-get`), paquetes Debian y Flatpak que coinciden
-    por nombre, soporte de fwupd y enlaces a la web del fabricante. Las aplicaciones instaladas se pueden
-    lanzar o probar desde la propia ventana (p. ej. listar lectores y certificados de un lector de DNIe).
-- **Más datos del propio aparato** («sondas»): lo que no está en sysfs ni en udev se le pregunta al dispositivo.
-  En un **teléfono Android** con la depuración USB activada y autorizada para este equipo se leen por `adb` el
-  nombre comercial, el modelo, la versión de Android y el parche de seguridad, el procesador, la RAM, la pantalla,
-  la batería (nivel, estado, salud, temperatura, tensión) y el almacenamiento interno; hace falta `adb`
-  (`sudo apt install adb`). Si el teléfono ya está montado por MTP, también su almacenamiento. Para **cualquier**
-  dispositivo se añade el árbol completo de atributos de udev. Cuando no se puede, un consejo dice qué hacer
-  («Instala adb…», «Acepta la depuración USB en el teléfono…»). confusb no monta nada, y si arranca el servidor
-  de `adb` para consultar lo vuelve a parar. `confusb --dump DEV` lo imprime todo por la terminal.
-- **Comprobación de la cámara** (arriba de *Controladores y aplicaciones*, solo en cámaras): que el kernel reconozca
-  la cámara no basta para que funcione en las aplicaciones. La Cámara de GNOME, Cheese o los navegadores no abren
-  `/dev/video0`: se la piden al sistema a través del portal de cámaras, y ese solo les enseña lo que PipeWire ofrece
-  y WirePlumber les deja ver. Si falla cualquier eslabón, el síntoma es el mismo («No se ha encontrado una cámara»), así
-  que confusb los comprueba uno a uno: que el kernel cree `/dev/videoN`, que tu usuario pueda abrirlo, que PipeWire y
-  WirePlumber estén en marcha, que PipeWire ofrezca la cámara y, por último, **lo que ve una aplicación** (se pide al portal
-  la conexión a PipeWire, igual que hace la Cámara de GNOME, y se mira qué cámaras enseña). Cada fallo trae su arreglo en
-  un botón: *Iniciar PipeWire y WirePlumber*, *Reiniciar WirePlumber* (basta casi siempre; corta el sonido un segundo
-  y vuelve solo) o *Reiniciar también PipeWire* (corta el sonido y alguna aplicación puede necesitar reiniciarse).
-  Después vuelve a comprobar y lo dice. El caso que lo motivó: la cámara funcionaba en el sistema y PipeWire la tenía,
-  pero WirePlumber no daba acceso a las aplicaciones y ninguna la veía hasta reiniciarlo. Si falta el controlador o los
-  permisos, explica qué hacer. Todo se hace sin permisos de administrador, solo con los servicios de tu sesión.
-  Opcionalmente (*Interfaz › Comprobar las cámaras y arreglarlas cuando no funcionan*, desactivado por defecto) el
-  servicio lo hace solo al iniciar la sesión y al conectar una cámara: si todo va bien no avisa; si hay que arrancar
-  los servicios o reiniciar WirePlumber lo hace y te lo cuenta en una notificación; si no puede arreglarlo, o hay
-  sonido sonando (reiniciar WirePlumber lo cortaría un segundo), te avisa y lo dejas para cuando quieras. PipeWire
-  nunca se reinicia solo.
-- **Configuración** (pestaña): ¿se puede configurar el dispositivo? Da un veredicto (*Configurable*, *Quizá
-  configurable*, *Ajustes del sistema* o *No configurable*) con sus razones, que salen de pruebas objetivas y sin tocar el
-  aparato: el descriptor HID (un canal de informes del fabricante es por donde el software de un ratón gaming guarda
-  DPI, botones e iluminación), los controles de las cámaras (V4L2) y de audio (ALSA) con sus valores actuales, si
-  libratbag (Piper), Solaar u OpenRazer lo soportan (con sus listas incluidas: no hace falta instalarlos para saberlo) y
-  los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
-  instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
-- **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, color de los títulos, marco
-  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad, **fondo de la ventana
-  principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
-  color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
-  (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento; comprobar y arreglar las cámaras). Los cambios se ven al momento y se guardan en
+## What it does
+
+- **Main window** (opens maximized): the connected USB devices, updated automatically when something is plugged
+  in or removed. Click one to see its details.
+- **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
+  them, a thread along which particles travel in the real direction of the data: blue from the computer to the
+  device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so
+  that both 1 KB/s and 100 MB/s are visible). Without special permissions it measures what the kernel lets
+  user space read: the **real bytes**, with their direction, for disks, network adapters and Bluetooth; the
+  throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
+  cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels
+  towards the device (blue) and its response comes back (green). It can be hidden in *Interface*.
+- **Device details** (a window that is not maximized, with a *Back* button):
+  - *Information*: descriptors, VID/PID, speed, power draw, interfaces and endpoints, kernel driver and modules,
+    `/dev` nodes, power state, udev properties and `lsusb -v`. Everything can be copied.
+  - *Drivers and applications*: the state of the driver in the kernel, packages recommended by USB class and
+    manufacturer (with an install button through `pkexec apt-get`), Debian and Flatpak packages that match by
+    name, fwupd support and links to the manufacturer's website. Installed applications can be launched or tried
+    from the window itself (e.g. list the readers and certificates of a DNIe reader).
+- **More data from the device itself** ("probes"): what is not in sysfs or udev is asked of the device. On an
+  **Android phone** with USB debugging enabled and authorized for this computer, `adb` is used to read the commercial
+  name, model, Android version and security patch, processor, RAM, screen, battery (level, status, health,
+  temperature, voltage) and internal storage; this needs `adb` (`sudo apt install adb`). If the phone is already
+  mounted over MTP, its storage is shown as well. For **any** device the full udev attribute tree is added. When
+  something cannot be read, a hint says what to do ("Install adb…", "Accept USB debugging on the phone…"). confusb
+  mounts nothing, and if it has to start the `adb` server to query it, it stops it again. `confusb --dump DEV`
+  prints everything in the terminal.
+- **Camera check** (at the top of *Drivers and applications*, for cameras only): the kernel recognising a camera is
+  not enough for it to work in applications. GNOME Camera, Cheese and web browsers do not open `/dev/video0`: they
+  ask the system for the camera through the camera portal, which only shows them what PipeWire offers and what
+  WirePlumber lets them see. If any link of that chain fails the symptom is the same ("No camera found"), so confusb
+  checks them one by one: the kernel creates `/dev/videoN`, your user can open it, PipeWire and WirePlumber are
+  running, PipeWire offers the camera and, finally, **what an application actually sees** (it asks the portal for the
+  PipeWire connection, as GNOME Camera does, and looks at which cameras it shows). Each failure comes with a fix
+  behind a button: *Start PipeWire and WirePlumber*, *Restart WirePlumber* (almost always enough; it interrupts the
+  sound for about a second and it resumes by itself) or *Restart PipeWire too* (it interrupts the sound and some
+  applications may need to be restarted). It then checks again and tells you the result. The case that motivated it:
+  the camera worked in the system and PipeWire had it, but WirePlumber gave the applications no access and none
+  of them could see it until it was restarted. If the driver or the permissions are missing, it explains what to
+  do. Everything is done without administrator rights, only with the services of your session.
+  Optionally (*Interface › Check cameras and fix them when they do not work*, off by default) the service does it
+  by itself when the session starts and when a camera is plugged in: if all is well it says nothing; if it has to
+  start the services or restart WirePlumber it does so and tells you in a notification; if it cannot fix the
+  problem, or sound is playing (restarting WirePlumber would cut it for a second), it only warns you and leaves it
+  to you. PipeWire is never restarted automatically.
+- **Configuration** (tab): can the device be configured? It gives a verdict (*Configurable*, *Maybe configurable*,
+  *System settings* or *Not configurable*) with its reasons, which come from objective tests that do not touch the
+  device: the HID descriptor (a manufacturer-specific report channel is where gaming-mouse software stores DPI,
+  buttons and lighting), the camera (V4L2) and audio (ALSA) controls with their current values, whether libratbag
+  (Piper), Solaar or OpenRazer support it (their lists are bundled: you do not need to install them to find out) and
+  the system settings (mouse, keyboard, printer, Bluetooth, network…). It adds the tools that help and whether
+  they are installed, and the HID analysis in case you want to see the evidence. Each card in the list shows the
+  verdict.
+- **Interface** (the "🎨 Interface" button of the main window; it applies to all windows): card opacity and
+  corners, title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
+  activity card, **main window background** (the circuit-board image or a solid colour of your choice; the other
+  windows have a plain background; with a solid colour the theme switches to light or dark, whichever reads
+  better on it) and what to do when a device is connected (notification, open a window or nothing; only new
+  devices; open storage drives; check and fix cameras). Changes show immediately and are saved in
   `~/.config/confusb/ajustes.json`.
 
-## Cuándo aparece confusb al conectar un dispositivo
+## When confusb appears on connection
 
-confusb no salta con cada conexión. Al enchufar un dispositivo comprueba, por este orden:
+confusb does not pop up on every connection. When a device is plugged in it checks, in this order:
 
-1. **Que tu sesión sea la que está delante.** Con varios usuarios conectados a la vez («cambiar de usuario»)
-   todas las sesiones reciben el mismo aviso del sistema; solo reacciona la activa.
-2. **Si el dispositivo ya se conocía y funcionaba**: entonces no aparece. Los dispositivos conocidos se apuntan
-   en `~/.local/share/confusb/dispositivos.json` (al arrancar por primera vez se apuntan los que ya están
-   conectados). Si uno conocido deja de tener controlador, sí avisa.
-3. **Si es la primera vez**: ofrece abrir la información con una notificación (botón *Ver información*), o abre
-   la ventana directamente si así se ha elegido en «Interfaz».
-4. **Si es una unidad de almacenamiento**: espera a que el sistema la monte y la abre con la aplicación
-   predeterminada para unidades (el gestor de archivos, o la de su tipo de contenido si se ha configurado en
-   GNOME). Si GNOME ya la abre por sí mismo (*Configuración › Medios extraíbles*), confusb no la abre otra vez.
+1. **That your session is the one in front.** With several users logged in at once ("switch user"), all sessions
+   receive the same system notice; only the active one reacts.
+2. **Whether the device was already known and working**: then it does not appear. Known devices are recorded in
+   `~/.local/share/confusb/dispositivos.json` (on the first start, those already connected are recorded). If a
+   known device loses its driver, it does warn you.
+3. **If it is the first time**: it offers to open the information with a notification (a *View information*
+   button), or opens the window directly if that was chosen in "Interface".
+4. **If it is a storage drive**: it waits for the system to mount it and opens it with the default application for
+   drives (the file manager, or the one for its content type if configured in GNOME). If GNOME already opens it by
+   itself (*Settings › Removable Media*), confusb does not open it again.
 
-Lo que se ha ofrecido y sigue pendiente también aparece dentro de la aplicación, en la tarjeta **Avisos** de la
-ventana principal (con *Ver información* y *Descartar*). Al abrir la ventana se retiran las notificaciones del
-sistema y con ellas el contador del icono; el aviso caduca solo si el dispositivo se desconecta.
+What has been offered and is still pending also appears inside the application, in the **Notices** card of the
+main window (with *View information* and *Dismiss*). Opening the window withdraws the system notifications, and
+with them the icon counter; a notice expires by itself if the device is disconnected.
 
-Las dos últimas reglas se pueden cambiar en «Interfaz», que además tiene un botón para olvidar los
-dispositivos conocidos. De las unidades de almacenamiento se muestra la **capacidad**, el modelo, la tabla de
-particiones y, por partición, el sistema de ficheros, la etiqueta, el espacio libre y dónde está montada.
+The last two rules can be changed in "Interface", which also has a button to forget the known devices. For storage
+drives it shows the **capacity**, the model, the partition table and, per partition, the file system, the label,
+the free space and where it is mounted.
 
-La estética es la de Contabilizando (otra aplicación del mismo autor): azul azabache con
-degradado y el logotipo de la marca (un hexágono con el símbolo USB y un pulso) como marca de agua sobre
-motivos de hardware (pistas de circuito impreso, chips y conectores), cabecera con emblema, navegación en
-píldoras, tarjetas, barra inferior con etiqueta y subventanas de cristal difuminado. Sigue el tema claro u
-oscuro del sistema, y los botones usan el color de acento del sistema.
+The look is that of Contabilizando (another application by the same author): midnight blue with a gradient and
+the brand logo (a hexagon with the USB symbol and a pulse) as a watermark over hardware motifs (printed-circuit
+tracks, chips and connectors), a header with an emblem, pill-shaped navigation, cards, a bottom bar with a label
+and frosted-glass sub-windows. It follows the system light or dark theme, and the buttons use the system accent
+colour.
 
-## Idiomas
+## Languages
 
-confusb habla los idiomas oficiales de los países de Europa: alemán, albanés, bielorruso, bosnio, búlgaro,
-checo, croata, danés, eslovaco, esloveno, español, estonio, finés, francés, griego, húngaro, inglés, irlandés,
-islandés, italiano, letón, lituano, luxemburgués, macedonio, maltés, montenegrino, neerlandés, noruego (bokmål),
-polaco, portugués, rumano, ruso, serbio, sueco, turco y ucraniano. Se cambia con el desplegable de la esquina
-superior derecha de la ventana principal (bandera y abreviatura, «🇪🇸 ES»); la ventana se reabre en el idioma elegido y se recuerda.
-Por defecto usa el idioma del sistema, o inglés si no lo tiene.
+confusb speaks the official languages of the countries of Europe: Albanian, Belarusian, Bosnian, Bulgarian, Croatian,
+Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Icelandic, Irish, Italian,
+Latvian, Lithuanian, Luxembourgish, Macedonian, Maltese, Montenegrin, Norwegian (Bokmål), Polish, Portuguese,
+Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Turkish and Ukrainian. It is changed with the
+drop-down in the top right corner of the main window (flag and abbreviation, "🇪🇸 ES"); the window reopens in the
+chosen language and the choice is remembered. By default it uses the system language, or English if there is none.
 
-Los textos del código están en inglés y las traducciones son los `po/<código>.po` (gettext). El español es el
-original del autor; **las demás traducciones las ha generado una IA y están pendientes de revisión por
-hablantes nativos**: las correcciones son bienvenidas (basta editar el `.po` y abrir un *pull request*).
-La ayuda de la línea de comandos solo está traducida al español.
+The texts in the code are in English and the translations are the `po/<code>.po` files (gettext). Spanish is the
+author's original; **all the other translations were generated by an AI and are pending review by native
+speakers**: corrections are welcome (just edit the `.po` file and open a pull request). The command-line help is
+only translated into Spanish.
 
-    tools/i18n.py extract   # regenera po/confusb.pot a partir del código
-    tools/i18n.py merge     # actualiza los .po con los textos nuevos
-    tools/i18n.py check     # valida los .po (sintaxis y {marcadores})
-    tools/i18n.py compile   # compila a locale/<idioma>/LC_MESSAGES/confusb.mo (necesita gettext)
+    tools/i18n.py extract   # regenerate po/confusb.pot from the code
+    tools/i18n.py merge     # update the .po files with the new texts
+    tools/i18n.py check     # validate the .po files (syntax and {placeholders})
+    tools/i18n.py compile   # compile to locale/<language>/LC_MESSAGES/confusb.mo (needs gettext)
 
-Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar.
+When run from the source tree the `.po` files are read directly, without compiling.
 
-## Instalación
+## Installation
 
-**Con apt (Debian 13 y derivadas; recomendado)**, desde el [repositorio APT](https://github.com/masebastia/apt) de
-masebastia, que se actualiza con `apt upgrade`:
+**With apt (Debian 13 and derivatives; recommended)**, from the author's signed
+[APT repository](https://github.com/masebastia/apt), which is updated with `apt upgrade`:
 
     sudo install -d -m 0755 /usr/share/keyrings
     sudo curl -fsSL -o /usr/share/keyrings/masebastia-archive-keyring.gpg \
@@ -126,44 +131,44 @@ masebastia, que se actualiza con `apt upgrade`:
         | sudo tee /etc/apt/sources.list.d/masebastia.list
     sudo apt update && sudo apt install confusb
 
-También se puede descargar el `.deb` suelto de la [última publicación](https://github.com/masebastia/confusb/releases/latest)
-e instalarlo con `sudo apt install ./confusb_*_all.deb`.
+You can also download the stand-alone `.deb` from the [latest release](https://github.com/masebastia/confusb/releases/latest)
+and install it with `sudo apt install ./confusb_*_all.deb`.
 
-**Desde el código fuente:**
+**From the source code:**
 
-    ./install.sh              # servicio (systemd --user) + entrada «confusb» en el menú de aplicaciones
+    ./install.sh              # service (systemd --user) + a "confusb" entry in the applications menu
     ./install.sh --uninstall
 
-Dependencias (ya presentes en Debian con GNOME): `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`,
+Dependencies (already present on Debian with GNOME): `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`,
 `gir1.2-gudev-1.0`, `usbutils`, `pkexec`.
 
-## Dos procesos: servicio y ventana
+## Two processes: service and window
 
-- El **servicio** (`confusb` sin argumentos, lo arranca systemd con la sesión gráfica) vigila los USB y decide
-  qué hacer. No carga GTK, así que ocupa poco (unos 30 MB) y sigue en marcha todo el rato.
-- La **ventana** (`confusb --devices` o `--show`, o la entrada del menú) es otro proceso: al cerrar la última
-  ventana termina y se va de la memoria. Cuando el servicio tiene que abrirla (al pulsar una notificación o con
-  el ajuste «abrir ventana») la lanza como proceso aparte. Los avisos pendientes se pasan de uno a otro en
-  `~/.local/share/confusb/avisos.json`, y la ventana le pide al servicio que retire las notificaciones.
+- The **service** (`confusb` without arguments, started by systemd with the graphical session) watches the USB
+  devices and decides what to do. It does not load GTK, so it is small (about 30 MB) and keeps running all the time.
+- The **window** (`confusb --devices` or `--show`, or the menu entry) is a separate process: when the last window
+  is closed it exits and leaves the memory. When the service has to open it (when a notification is clicked or with
+  the "open a window" setting) it launches it as a separate process. Pending notices are passed from one to the
+  other in `~/.local/share/confusb/avisos.json`, and the window asks the service to withdraw the notifications.
 
-Justo después de instalar el paquete el servicio está activado pero no arranca hasta el siguiente inicio de
-sesión: por eso, al abrir la ventana, si el servicio está activado y parado la propia ventana lo arranca (si lo
-has desactivado con `systemctl --user disable`, no lo toca).
+Right after installing the package the service is enabled but does not start until the next login: that is why,
+when the window is opened, if the service is enabled and stopped the window starts it itself (if you disabled it
+with `systemctl --user disable`, it does not touch it).
 
-Tras actualizar el paquete, reinicia el servicio para que use la versión nueva:
-`systemctl --user restart confusb.service` (o cierra la sesión y vuelve a abrirla).
+After upgrading the package, restart the service so that it uses the new version:
+`systemctl --user restart confusb.service` (or log out and in again).
 
-## Uso desde la terminal
+## Command-line use
 
-    python3 -m confusb --devices         # ventana con los dispositivos conectados
-    python3 -m confusb --show 058f:9540  # detalle de uno (1-5, VID:PID o ruta sysfs)
-    python3 -m confusb --list            # listar dispositivos
-    python3 -m confusb --dump 1-5        # volcado completo en texto
+    python3 -m confusb --devices         # window with the connected devices
+    python3 -m confusb --show 058f:9540  # details of one (1-5, VID:PID or sysfs path)
+    python3 -m confusb --list            # list devices
+    python3 -m confusb --dump 1-5        # full dump as text
 
-La base de conocimiento (qué paquetes y aplicaciones corresponden a cada clase USB o fabricante) está en
-`confusb/kb.py`; añadir un dispositivo es añadir una entrada. Las listas de dispositivos soportados por libratbag,
-Solaar y OpenRazer (`confusb/soporte.py`) se generan de los paquetes de Debian con `tools/generar_soporte.py`.
+The knowledge base (which packages and applications correspond to each USB class or manufacturer) is in
+`confusb/kb.py`; adding a device is adding an entry. The lists of devices supported by libratbag, Solaar and
+OpenRazer (`confusb/soporte.py`) are generated from the Debian packages with `tools/generar_soporte.py`.
 
-## Licencia
+## Licence
 
-GPL-3.0-or-later. Ver [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE).

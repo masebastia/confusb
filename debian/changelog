@@ -1,3 +1,33 @@
+confusb (0.2.4-1) UNRELEASED; urgency=medium
+
+  * New "Device activity" card in the main window: a live graph of the data
+    moving between the computer and each connected device (blue towards the
+    device, green from it), measured without administrator rights from sysfs,
+    the block and network statistics, the Bluetooth controller and the ALSA
+    streams. Devices whose traffic cannot be read (a keyboard, a mouse) show
+    how busy they are instead (requests per second). It can be hidden from the
+    Interface dialog.
+  * New camera check in the drivers and applications tab: when a detected
+    camera does not work in the applications (GNOME Camera says "no camera
+    found") it checks, step by step, that the kernel created the device, that
+    the user can open it, that PipeWire and WirePlumber are running, that
+    PipeWire offers the camera and what an application actually sees through
+    the camera portal, and offers a button to fix what fails: start the
+    session services, restart WirePlumber (the sound is interrupted for about
+    a second and resumes by itself) or restart PipeWire as well.
+  * Optional (Interface, off by default): the service runs that check when the
+    session starts and when a camera is connected. It says nothing if all is
+    fine; it starts the session services or restarts WirePlumber when needed
+    and says so in a notification; if it cannot fix the problem, or sound is
+    playing, it only warns. It never restarts PipeWire by itself. The tools
+    the check uses (pw-dump and GStreamer's PipeWire plugin) are suggested.
+  * Interface: the background image is only in the main window, the secondary
+    windows have a plain, slightly darker background; new header, emblem,
+    buttons and status pills.
+  * 49 new strings, translated into all the languages.
+
+ -- masebastia <msebastia@protonmail.com>  Fri, 11 Dec 2026 20:43:27 +0100
+
 confusb (0.2.3-1) UNRELEASED; urgency=medium
 
   * New "Configuration" tab: it tells whether a device can be configured

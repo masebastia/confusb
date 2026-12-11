@@ -40,6 +40,9 @@ Suggests:
  adb,
  flatpak,
  fwupd,
+ gir1.2-gstreamer-1.0,
+ gstreamer1.0-pipewire,
+ pipewire-bin,
 Description: USB device information and driver finder for the desktop
  confusb watches the USB connections. The first time a device is plugged in
  it offers (with a notification, or a window, as configured) everything the

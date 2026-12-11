@@ -48,6 +48,12 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.5" date="2026-12-11">
+      <description>
+        <p>First version prepared for the official Debian archive. Same features as 0.2.4.</p>
+        <p xml:lang="es">Primera versión preparada para el archivo oficial de Debian. Las mismas funciones que la 0.2.4.</p>
+      </description>
+    </release>
     <release version="0.2.4" date="2026-12-11">
       <description>
         <p>Live activity card for the connected devices. Camera check: it finds why a detected camera does not work in the applications and fixes it with one button; optionally the service checks and fixes the cameras by itself. The background image is only in the main window.</p>

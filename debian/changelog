@@ -1,3 +1,9 @@
+confusb (0.2.5-1) unstable; urgency=medium
+
+  * Initial release. (Closes: #1157135)
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Fri, 11 Dec 2026 22:03:04 +0100
+
 confusb (0.2.4-1) UNRELEASED; urgency=medium
 
   * New "Device activity" card in the main window: a live graph of the data

@@ -10,9 +10,9 @@ Estado del empaquetado y pasos para llevarlo al archivo oficial de Debian.
 
 Herramientas (una vez): `sudo apt install debhelper dh-python pybuild-plugin-pyproject devscripts lintian python3-all python3-setuptools gettext`
 
-    git archive --prefix=confusb-0.2.4/ -o ../confusb_0.2.4.orig.tar.gz v0.2.4   # el tarball «orig» sin debian/
-    dpkg-buildpackage -us -uc -b                                                  # genera ../confusb_0.2.4-1_all.deb
-    lintian -I --pedantic ../confusb_0.2.4-1_all.deb
+    git archive --prefix=confusb-0.2.5/ -o ../confusb_0.2.5.orig.tar.gz v0.2.5   # el tarball «orig» sin debian/
+    dpkg-buildpackage -us -uc -b                                                  # genera ../confusb_0.2.5-1_all.deb
+    lintian -I --pedantic ../confusb_0.2.5-1_all.deb
 
 `debian/` está en el mismo repositorio; `.gitattributes` lo excluye del tarball (`export-ignore`).
 
@@ -22,7 +22,7 @@ Herramientas (una vez): `sudo apt install debhelper dh-python pybuild-plugin-pyp
 - [x] El nombre «confusb» está libre en Debian (`rmadison -u debian confusb` no devuelve nada).
 - [x] `lintian -I --pedantic` sin errores sobre el `.deb` y sobre el paquete fuente.
 - [ ] Abrir el ITP (abajo) y poner su número en el changelog: `* Initial release. (Closes: #NNNNNN)`.
-- [ ] Versión para Debian: **0.2.5-1** (la 0.2.4-1 ya está en el repositorio APT con otro contenido y no se reutiliza).
+- [ ] Versión para Debian: **0.2.5-1** (la 0.2.5-1 ya está en el repositorio APT con otro contenido y no se reutiliza).
       La entrada nueva del changelog va firmada por el mantenedor (si no, lintian avisa de «NMU»).
 - [ ] Cambiar `UNRELEASED` por `unstable` en la primera línea del changelog.
 - [ ] Compilar en un entorno limpio: `sudo apt install sbuild mmdebstrap` y

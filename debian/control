@@ -1,7 +1,7 @@
 Source: confusb
 Section: utils
 Priority: optional
-Maintainer: masebastia <msebastia@protonmail.com>
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
 Build-Depends:
  debhelper-compat (= 13),
  dh-sequence-python3,

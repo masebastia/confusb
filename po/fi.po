@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:57+0100\n"
+"POT-Creation-Date: 2026-12-11 20:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Suomi\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:303 confusb/ui.py:396
+#: confusb/ui.py:304 confusb/ui.py:397
 msgid "Capacity"
 msgstr "Kapasiteetti"
 
@@ -95,6 +95,107 @@ msgstr "Irrotettu: {name}"
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Liitetty: {name}"
+
+#: confusb/camara.py:35 confusb/componentes.py:29
+msgid "OK"
+msgstr ""
+
+#: confusb/camara.py:35 confusb/componentes.py:32
+msgid "Problem"
+msgstr "Ongelma"
+
+#: confusb/camara.py:35 confusb/componentes.py:31
+msgid "Could not check"
+msgstr "Tarkistus ei onnistunut"
+
+#: confusb/camara.py:50
+msgid "Start PipeWire and WirePlumber"
+msgstr "Käynnistä PipeWire ja WirePlumber"
+
+#: confusb/camara.py:51
+msgid "Restart WirePlumber"
+msgstr "Käynnistä WirePlumber uudelleen"
+
+#: confusb/camara.py:51
+msgid "It does not interrupt the sound"
+msgstr "Ei keskeytä ääntä"
+
+#: confusb/camara.py:52
+msgid "Restart PipeWire too"
+msgstr "Käynnistä myös PipeWire uudelleen"
+
+#: confusb/camara.py:52
+msgid "Interrupts the sound for a moment"
+msgstr "Keskeyttää äänen hetkeksi"
+
+#: confusb/camara.py:252 confusb/camara.py:257
+msgid "The system has created the camera device"
+msgstr "Järjestelmä on luonut kameralaitteen"
+
+#: confusb/camara.py:253
+msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
+msgstr "Kamera ei ole luonut yhtään /dev/video-solmua: uvcvideo-ajuri puuttuu tai ei tunnista sitä. Kokeile «sudo modprobe uvcvideo» tai irrota kamera ja kytke se uudelleen."
+
+#: confusb/camara.py:258
+#, python-brace-format
+msgid "Capture node: {nodes}"
+msgstr "Kuvauksen solmu: {nodes}"
+
+#: confusb/camara.py:263 confusb/camara.py:267
+msgid "Your user can use the camera"
+msgstr "Käyttäjäsi voi käyttää kameraa"
+
+#: confusb/camara.py:264
+#, python-brace-format
+msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
+msgstr "Käyttäjäsi ei voi avata kohdetta {node}. Käyttäjän on kuuluttava ryhmään «video» (sudo adduser $USER video) ja kirjauduttava uudelleen sisään."
+
+#: confusb/camara.py:268
+#, python-brace-format
+msgid "Your user can open {node}."
+msgstr "Käyttäjäsi voi avata kohteen {node}."
+
+#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+msgid "PipeWire and WirePlumber are running"
+msgstr "PipeWire ja WirePlumber ovat käynnissä"
+
+#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+msgid "This step could not be checked on this system."
+msgstr "Tätä vaihetta ei voitu tarkistaa tässä järjestelmässä."
+
+#: confusb/camara.py:277
+#, python-brace-format
+msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgstr "Eivät ole käynnissä: {services}. Ilman niitä sovellukset eivät saa kameraa käyttöönsä."
+
+#: confusb/camara.py:282
+msgid "Both services are active in your session."
+msgstr "Molemmat palvelut ovat aktiivisia istunnossasi."
+
+#: confusb/camara.py:285
+msgid "PipeWire offers the camera"
+msgstr "PipeWire tarjoaa kameran"
+
+#: confusb/camara.py:294
+#, python-brace-format
+msgid "It is offered to the applications as «{name}»."
+msgstr "Se tarjotaan sovelluksille nimellä «{name}»."
+
+#: confusb/camara.py:297
+msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
+msgstr "Kamera toimii järjestelmässä, mutta PipeWire ei tarjoa sitä sovelluksille. WirePlumberin uudelleenkäynnistys auttaa yleensä."
+
+#: confusb/camara.py:302
+msgid "The applications can see the camera"
+msgstr "Sovellukset näkevät kameran"
+
+#: confusb/camara.py:309
+msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
+msgstr "Sovellukset, jotka pyytävät järjestelmältä kameraa (GNOME Kamera, Cheese, selaimet…), näkevät sen."
+
+#: confusb/camara.py:312
+msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
+msgstr "Sovelluksille, jotka pyytävät järjestelmältä kameraa (GNOME Kamera, selaimet…), ei tarjota yhtään: WirePlumber ei anna niille pääsyä siihen. WirePlumberin uudelleenkäynnistys auttaa yleensä."
 
 #: confusb/cli.py:26
 msgid ""
@@ -382,32 +483,32 @@ msgstr "Pyydä libratbagia tukemaan sitä"
 msgid "Configuration tools"
 msgstr "Määritystyökalut"
 
-#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
+#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
 msgid "Configuration"
 msgstr "Määritys"
 
-#: confusb/configuracion.py:523 confusb/ui.py:463
+#: confusb/configuracion.py:523 confusb/ui.py:464
 msgid "Can it be configured?"
 msgstr "Voiko sen määrittää?"
 
-#: confusb/grafica.py:74
+#: confusb/grafica.py:92
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} pyyntöä/s"
 
-#: confusb/grafica.py:240
+#: confusb/grafica.py:258
 msgid "Computer"
 msgstr "Tietokone"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:279 confusb/grafica.py:287
 msgid "Device activity"
 msgstr "Laitteiden toiminta"
 
-#: confusb/grafica.py:281
+#: confusb/grafica.py:303
 msgid "To the device"
 msgstr "Laitteeseen"
 
-#: confusb/grafica.py:282
+#: confusb/grafica.py:304
 msgid "From the device"
 msgstr "Laitteesta"
 
@@ -685,10 +786,6 @@ msgstr "Ohjain aktiivinen"
 #: confusb/componentes.py:29
 msgid "User space"
 msgstr "Käyttäjätila"
-
-#: confusb/componentes.py:29
-msgid "OK"
-msgstr ""
 
 #: confusb/componentes.py:29
 msgid "Supported"
@@ -1210,12 +1307,12 @@ msgstr "USB-keskitin"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Ytimen «hub»-ohjain hallitsee."
 
-#: confusb/resolver.py:206 confusb/ui.py:411
+#: confusb/resolver.py:206 confusb/ui.py:412
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liitäntä {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:416
+#: confusb/resolver.py:207 confusb/ui.py:417
 msgid "none found"
 msgstr "ei löytynyt yhtään"
 
@@ -1417,179 +1514,223 @@ msgstr "Kytketty klo {time}"
 msgid "Dismiss"
 msgstr "Hylkää"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:254
 msgid "Reading devices…"
 msgstr "Luetaan laitteita…"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:270
 msgid "Could not read the devices"
 msgstr "Laitteita ei voitu lukea"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:271
 msgid "Error reading the devices"
 msgstr "Virhe laitteiden lukemisessa"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:279
 msgid "No USB devices connected"
 msgstr "Ei liitettyjä USB-laitteita"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:280
 msgid "Connect one and it will appear here automatically."
 msgstr "Liitä yksi, ja se ilmestyy tähän automaattisesti."
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Liitetyt USB-laitteet: {n}"
 
-#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
+#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
 msgid "Unknown manufacturer"
 msgstr "Tuntematon valmistaja"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:302
 msgid "Type"
 msgstr "Tyyppi"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "Port"
 msgstr "Portti"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Driver"
 msgstr "Ohjain"
 
-#: confusb/ui.py:305 confusb/ui.py:415
+#: confusb/ui.py:306 confusb/ui.py:416
 msgid "none"
 msgstr "ei mitään"
 
-#: confusb/ui.py:309
+#: confusb/ui.py:310
 msgid "View information →"
 msgstr "Näytä tiedot →"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back"
 msgstr "Takaisin"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back to the list of devices"
 msgstr "Takaisin laiteluetteloon"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy"
 msgstr "Kopioi"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy all the information to the clipboard"
 msgstr "Kopioi kaikki tiedot leikepöydälle"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Information"
 msgstr "Tiedot"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Drivers and applications"
 msgstr "Ohjaimet ja sovellukset"
 
-#: confusb/ui.py:356
+#: confusb/ui.py:357
 msgid "Connected"
 msgstr "Liitetty"
 
-#: confusb/ui.py:380
+#: confusb/ui.py:381
 msgid "Information copied to the clipboard"
 msgstr "Tiedot kopioitu leikepöydälle"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Interfaces"
 msgstr "Liitännät"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Each interface can have its own driver"
 msgstr "Jokaisella liitännällä voi olla oma ohjain"
 
-#: confusb/ui.py:413
+#: confusb/ui.py:414
 msgid "Class"
 msgstr "Luokka"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:415
 msgid "Subclass / protocol"
 msgstr "Aliluokka / protokolla"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:416
 msgid "Bound driver"
 msgstr "Sidottu ohjain"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:417
 msgid "Kernel modules"
 msgstr "Ytimen moduulit"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:424
 msgid "Nodes created in the system"
 msgstr "Järjestelmään luodut solmut"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Raw data"
 msgstr "Raakadata"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:429
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-ominaisuudet ({n})"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:435
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v:n tuloste (täydelliset USB-kuvaajat)"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:450
 msgid "Checking what can be configured…"
 msgstr "Tarkistetaan, mitä voidaan määrittää…"
 
-#: confusb/ui.py:489
+#: confusb/ui.py:490
 msgid "Reading more information from the device…"
 msgstr "Luetaan lisää tietoja laitteesta…"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:508
 msgid "Tips"
 msgstr "Vinkit"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:533
 msgid "Looking for drivers and applications…"
 msgstr "Etsitään ohjaimia ja sovelluksia…"
 
+#: confusb/ui.py:556
+msgid "Checking that the camera reaches the applications…"
+msgstr "Tarkistetaan, että kamera tavoittaa sovellukset…"
+
+#: confusb/ui.py:570
+msgid "Camera check"
+msgstr "Kameran tarkistus"
+
+#: confusb/ui.py:570
+msgid "Checks, step by step, that the camera reaches the applications"
+msgstr "Tarkistaa vaihe vaiheelta, että kamera tavoittaa sovellukset"
+
+#: confusb/ui.py:571
+msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
+msgstr "Kaikki on kunnossa. Jos jo avoinna ollut sovellus ei näytä kameraa, sulje se ja avaa uudelleen."
+
+#: confusb/ui.py:573
+msgid "A problem was found. Use the button next to it to fix it."
+msgstr "Ongelma löytyi. Korjaa se vieressä olevalla painikkeella."
+
+#: confusb/ui.py:574
+msgid "No problem was found, but some steps could not be checked."
+msgstr "Ongelmia ei löytynyt, mutta joitakin vaiheita ei voitu tarkistaa."
+
+#: confusb/ui.py:582 confusb/ui.py:588
+msgid "Check again"
+msgstr "Tarkista uudelleen"
+
 #: confusb/ui.py:585
-msgid "No terminal emulator found"
-msgstr "Päätteen emulaattoria ei löytynyt"
+msgid "Still not working?"
+msgstr "Eikö vieläkään toimi?"
 
-#: confusb/ui.py:587
-msgid "Press Enter to close…"
-msgstr "Sulje painamalla Enter…"
+#: confusb/ui.py:585
+msgid "Try restarting the session services; it does not interrupt the sound."
+msgstr "Kokeile käynnistää istunnon palvelut uudelleen; se ei keskeytä ääntä."
 
-#: confusb/ui.py:598
+#: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"
 msgstr "Työskennellään…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:644 confusb/ui.py:678
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Virhe: {error}"
 
-#: confusb/ui.py:607
+#: confusb/ui.py:648
+msgid "Done. Checking the camera again…"
+msgstr "Valmis. Tarkistetaan kamera uudelleen…"
+
+#: confusb/ui.py:650
+msgid "The camera could not be fixed"
+msgstr "Kameraa ei voitu korjata"
+
+#: confusb/ui.py:659
+msgid "No terminal emulator found"
+msgstr "Päätteen emulaattoria ei löytynyt"
+
+#: confusb/ui.py:661
+msgid "Press Enter to close…"
+msgstr "Sulje painamalla Enter…"
+
+#: confusb/ui.py:681
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(paluukoodi {code})"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:685
 msgid "Installation completed"
 msgstr "Asennus valmis"
 
-#: confusb/ui.py:615
+#: confusb/ui.py:689
 msgid "The installation failed"
 msgstr "Asennus epäonnistui"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:698
 msgid "Disconnected"
 msgstr "Irrotettu"
 
-#: confusb/ui.py:625
+#: confusb/ui.py:699
 msgid "The device has been disconnected"
 msgstr "Laite on irrotettu"
 

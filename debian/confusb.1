@@ -35,6 +35,16 @@ devices, only how busy they are (requests per second). It can be hidden from the
 .B Interface
 button.
 .PP
+For cameras, the drivers and applications tab starts with a camera check: the kernel
+having created
+.I /dev/video0
+is not enough, because applications such as GNOME Camera ask the system for the camera
+through the camera portal, which only shows what PipeWire offers and WirePlumber lets them
+see. confusb checks each step (device nodes, permissions, PipeWire and WirePlumber running,
+PipeWire offering the camera and what an application actually sees through the portal) and
+offers a button to fix what fails: start the session services, restart WirePlumber or restart
+PipeWire as well. No administrator rights are needed.
+.PP
 A
 .B Configuration
 tab tells whether the device can be configured (from its HID report descriptor,

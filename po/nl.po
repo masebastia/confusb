@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:57+0100\n"
+"POT-Creation-Date: 2026-12-11 20:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Nederlands\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:303 confusb/ui.py:396
+#: confusb/ui.py:304 confusb/ui.py:397
 msgid "Capacity"
 msgstr "Capaciteit"
 
@@ -95,6 +95,107 @@ msgstr "Losgekoppeld: {name}"
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Verbonden: {name}"
+
+#: confusb/camara.py:35 confusb/componentes.py:29
+msgid "OK"
+msgstr ""
+
+#: confusb/camara.py:35 confusb/componentes.py:32
+msgid "Problem"
+msgstr "Probleem"
+
+#: confusb/camara.py:35 confusb/componentes.py:31
+msgid "Could not check"
+msgstr "Kon niet worden gecontroleerd"
+
+#: confusb/camara.py:50
+msgid "Start PipeWire and WirePlumber"
+msgstr "PipeWire en WirePlumber starten"
+
+#: confusb/camara.py:51
+msgid "Restart WirePlumber"
+msgstr "WirePlumber herstarten"
+
+#: confusb/camara.py:51
+msgid "It does not interrupt the sound"
+msgstr "Onderbreekt het geluid niet"
+
+#: confusb/camara.py:52
+msgid "Restart PipeWire too"
+msgstr "Ook PipeWire herstarten"
+
+#: confusb/camara.py:52
+msgid "Interrupts the sound for a moment"
+msgstr "Onderbreekt het geluid even"
+
+#: confusb/camara.py:252 confusb/camara.py:257
+msgid "The system has created the camera device"
+msgstr "Het systeem heeft het cameraapparaat aangemaakt"
+
+#: confusb/camara.py:253
+msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
+msgstr "De camera heeft geen /dev/video-knooppunt aangemaakt: het stuurprogramma uvcvideo ontbreekt of herkent haar niet. Probeer «sudo modprobe uvcvideo» of koppel de camera los en weer aan."
+
+#: confusb/camara.py:258
+#, python-brace-format
+msgid "Capture node: {nodes}"
+msgstr "Opnameknooppunt: {nodes}"
+
+#: confusb/camara.py:263 confusb/camara.py:267
+msgid "Your user can use the camera"
+msgstr "Je gebruiker kan de camera gebruiken"
+
+#: confusb/camara.py:264
+#, python-brace-format
+msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
+msgstr "Je gebruiker kan {node} niet openen. Die moet tot de groep «video» behoren (sudo adduser $USER video) en opnieuw inloggen."
+
+#: confusb/camara.py:268
+#, python-brace-format
+msgid "Your user can open {node}."
+msgstr "Je gebruiker kan {node} openen."
+
+#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+msgid "PipeWire and WirePlumber are running"
+msgstr "PipeWire en WirePlumber draaien"
+
+#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+msgid "This step could not be checked on this system."
+msgstr "Deze stap kon op dit systeem niet worden gecontroleerd."
+
+#: confusb/camara.py:277
+#, python-brace-format
+msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgstr "Draaien niet: {services}. Zonder die diensten kunnen toepassingen de camera niet krijgen."
+
+#: confusb/camara.py:282
+msgid "Both services are active in your session."
+msgstr "Beide diensten zijn actief in je sessie."
+
+#: confusb/camara.py:285
+msgid "PipeWire offers the camera"
+msgstr "PipeWire biedt de camera aan"
+
+#: confusb/camara.py:294
+#, python-brace-format
+msgid "It is offered to the applications as «{name}»."
+msgstr "Ze wordt aan de toepassingen aangeboden als «{name}»."
+
+#: confusb/camara.py:297
+msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
+msgstr "De camera werkt in het systeem, maar PipeWire biedt haar niet aan de toepassingen aan. WirePlumber herstarten lost dit meestal op."
+
+#: confusb/camara.py:302
+msgid "The applications can see the camera"
+msgstr "De toepassingen kunnen de camera zien"
+
+#: confusb/camara.py:309
+msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
+msgstr "Toepassingen die het systeem om een camera vragen (GNOME Camera, Cheese, browsers…) kunnen haar zien."
+
+#: confusb/camara.py:312
+msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
+msgstr "Toepassingen die het systeem om een camera vragen (GNOME Camera, browsers…) krijgen er geen aangeboden: WirePlumber geeft ze er geen toegang toe. WirePlumber herstarten lost dit meestal op."
 
 #: confusb/cli.py:26
 msgid ""
@@ -387,32 +488,32 @@ msgstr "Vraag libratbag het te ondersteunen"
 msgid "Configuration tools"
 msgstr "Configuratiehulpmiddelen"
 
-#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
+#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
 msgid "Configuration"
 msgstr "Configuratie"
 
-#: confusb/configuracion.py:523 confusb/ui.py:463
+#: confusb/configuracion.py:523 confusb/ui.py:464
 msgid "Can it be configured?"
 msgstr "Kan het worden geconfigureerd?"
 
-#: confusb/grafica.py:74
+#: confusb/grafica.py:92
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} verzoeken/s"
 
-#: confusb/grafica.py:240
+#: confusb/grafica.py:258
 msgid "Computer"
 msgstr "Computer"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:279 confusb/grafica.py:287
 msgid "Device activity"
 msgstr "Apparaatactiviteit"
 
-#: confusb/grafica.py:281
+#: confusb/grafica.py:303
 msgid "To the device"
 msgstr "Naar het apparaat"
 
-#: confusb/grafica.py:282
+#: confusb/grafica.py:304
 msgid "From the device"
 msgstr "Van het apparaat"
 
@@ -692,10 +793,6 @@ msgstr "Stuurprogramma actief"
 #: confusb/componentes.py:29
 msgid "User space"
 msgstr "Gebruikersruimte"
-
-#: confusb/componentes.py:29
-msgid "OK"
-msgstr ""
 
 #: confusb/componentes.py:29
 msgid "Supported"
@@ -1219,12 +1316,12 @@ msgstr "USB-hub"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Beheerd door het «hub»-stuurprogramma van de kernel."
 
-#: confusb/resolver.py:206 confusb/ui.py:411
+#: confusb/resolver.py:206 confusb/ui.py:412
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:416
+#: confusb/resolver.py:207 confusb/ui.py:417
 msgid "none found"
 msgstr "geen gevonden"
 
@@ -1431,179 +1528,223 @@ msgstr "Aangesloten om {time}"
 msgid "Dismiss"
 msgstr "Negeren"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:254
 msgid "Reading devices…"
 msgstr "Apparaten worden gelezen…"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:270
 msgid "Could not read the devices"
 msgstr "De apparaten konden niet worden gelezen"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:271
 msgid "Error reading the devices"
 msgstr "Fout bij het lezen van de apparaten"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:279
 msgid "No USB devices connected"
 msgstr "Geen USB-apparaten verbonden"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:280
 msgid "Connect one and it will appear here automatically."
 msgstr "Sluit er een aan en het verschijnt hier automatisch."
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Verbonden USB-apparaten: {n}"
 
-#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
+#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
 msgid "Unknown manufacturer"
 msgstr "Onbekende fabrikant"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:302
 msgid "Type"
 msgstr "Type"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "Port"
 msgstr "Poort"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Driver"
 msgstr "Stuurprogramma"
 
-#: confusb/ui.py:305 confusb/ui.py:415
+#: confusb/ui.py:306 confusb/ui.py:416
 msgid "none"
 msgstr "geen"
 
-#: confusb/ui.py:309
+#: confusb/ui.py:310
 msgid "View information →"
 msgstr "Informatie bekijken →"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back"
 msgstr "Terug"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back to the list of devices"
 msgstr "Terug naar de lijst met apparaten"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy all the information to the clipboard"
 msgstr "Alle informatie naar het klembord kopiëren"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Information"
 msgstr "Informatie"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Drivers and applications"
 msgstr "Stuurprogramma's en toepassingen"
 
-#: confusb/ui.py:356
+#: confusb/ui.py:357
 msgid "Connected"
 msgstr "Verbonden"
 
-#: confusb/ui.py:380
+#: confusb/ui.py:381
 msgid "Information copied to the clipboard"
 msgstr "Informatie naar het klembord gekopieerd"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Each interface can have its own driver"
 msgstr "Elke interface kan zijn eigen stuurprogramma hebben"
 
-#: confusb/ui.py:413
+#: confusb/ui.py:414
 msgid "Class"
 msgstr "Klasse"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:415
 msgid "Subclass / protocol"
 msgstr "Subklasse / protocol"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:416
 msgid "Bound driver"
 msgstr "Gekoppeld stuurprogramma"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:417
 msgid "Kernel modules"
 msgstr "Kernelmodules"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:424
 msgid "Nodes created in the system"
 msgstr "In het systeem aangemaakte nodes"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Raw data"
 msgstr "Ruwe gegevens"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:429
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-eigenschappen ({n})"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:435
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Uitvoer van lsusb -v (volledige USB-descriptors)"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:450
 msgid "Checking what can be configured…"
 msgstr "Controleren wat er kan worden geconfigureerd…"
 
-#: confusb/ui.py:489
+#: confusb/ui.py:490
 msgid "Reading more information from the device…"
 msgstr "Meer informatie van het apparaat lezen…"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:508
 msgid "Tips"
 msgstr "Tips"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:533
 msgid "Looking for drivers and applications…"
 msgstr "Zoeken naar stuurprogramma's en toepassingen…"
 
+#: confusb/ui.py:556
+msgid "Checking that the camera reaches the applications…"
+msgstr "Controleren of de camera de toepassingen bereikt…"
+
+#: confusb/ui.py:570
+msgid "Camera check"
+msgstr "Cameracontrole"
+
+#: confusb/ui.py:570
+msgid "Checks, step by step, that the camera reaches the applications"
+msgstr "Controleert stap voor stap of de camera de toepassingen bereikt"
+
+#: confusb/ui.py:571
+msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
+msgstr "Alles is in orde. Toont een al geopende toepassing de camera niet, sluit haar dan en open haar opnieuw."
+
+#: confusb/ui.py:573
+msgid "A problem was found. Use the button next to it to fix it."
+msgstr "Er is een probleem gevonden. Gebruik de knop ernaast om het op te lossen."
+
+#: confusb/ui.py:574
+msgid "No problem was found, but some steps could not be checked."
+msgstr "Er is geen probleem gevonden, maar sommige stappen konden niet worden gecontroleerd."
+
+#: confusb/ui.py:582 confusb/ui.py:588
+msgid "Check again"
+msgstr "Opnieuw controleren"
+
 #: confusb/ui.py:585
-msgid "No terminal emulator found"
-msgstr "Geen terminalemulator gevonden"
+msgid "Still not working?"
+msgstr "Werkt het nog steeds niet?"
 
-#: confusb/ui.py:587
-msgid "Press Enter to close…"
-msgstr "Druk op Enter om te sluiten…"
+#: confusb/ui.py:585
+msgid "Try restarting the session services; it does not interrupt the sound."
+msgstr "Probeer de sessiediensten te herstarten; dat onderbreekt het geluid niet."
 
-#: confusb/ui.py:598
+#: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"
 msgstr "Bezig…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:644 confusb/ui.py:678
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fout: {error}"
 
-#: confusb/ui.py:607
+#: confusb/ui.py:648
+msgid "Done. Checking the camera again…"
+msgstr "Klaar. De camera wordt opnieuw gecontroleerd…"
+
+#: confusb/ui.py:650
+msgid "The camera could not be fixed"
+msgstr "De camera kon niet worden hersteld"
+
+#: confusb/ui.py:659
+msgid "No terminal emulator found"
+msgstr "Geen terminalemulator gevonden"
+
+#: confusb/ui.py:661
+msgid "Press Enter to close…"
+msgstr "Druk op Enter om te sluiten…"
+
+#: confusb/ui.py:681
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(afsluitcode {code})"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:685
 msgid "Installation completed"
 msgstr "Installatie voltooid"
 
-#: confusb/ui.py:615
+#: confusb/ui.py:689
 msgid "The installation failed"
 msgstr "De installatie is mislukt"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:698
 msgid "Disconnected"
 msgstr "Losgekoppeld"
 
-#: confusb/ui.py:625
+#: confusb/ui.py:699
 msgid "The device has been disconnected"
 msgstr "Het apparaat is losgekoppeld"
 

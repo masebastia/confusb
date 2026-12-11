@@ -1,5 +1,6 @@
 confusb/almacenamiento.py
 confusb/app.py
+confusb/camara.py
 confusb/cli.py
 confusb/configuracion.py
 confusb/grafica.py

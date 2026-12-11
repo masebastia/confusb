@@ -33,6 +33,18 @@ detecta y ofrece instalarlo.
   dispositivo se añade el árbol completo de atributos de udev. Cuando no se puede, un consejo dice qué hacer
   («Instala adb…», «Acepta la depuración USB en el teléfono…»). confusb no monta nada, y si arranca el servidor
   de `adb` para consultar lo vuelve a parar. `confusb --dump DEV` lo imprime todo por la terminal.
+- **Comprobación de la cámara** (arriba de *Controladores y aplicaciones*, solo en cámaras): que el kernel reconozca
+  la cámara no basta para que funcione en las aplicaciones. La Cámara de GNOME, Cheese o los navegadores no abren
+  `/dev/video0`: se la piden al sistema a través del portal de cámaras, y ese solo les enseña lo que PipeWire ofrece
+  y WirePlumber les deja ver. Si falla cualquier eslabón, el síntoma es el mismo («No se ha encontrado una cámara»), así
+  que confusb los comprueba uno a uno: que el kernel cree `/dev/videoN`, que tu usuario pueda abrirlo, que PipeWire y
+  WirePlumber estén en marcha, que PipeWire ofrezca la cámara y, por último, **lo que ve una aplicación** (se pide al portal
+  la conexión a PipeWire, igual que hace la Cámara de GNOME, y se mira qué cámaras enseña). Cada fallo trae su arreglo en
+  un botón: *Iniciar PipeWire y WirePlumber*, *Reiniciar WirePlumber* (basta casi siempre y no corta el sonido) o
+  *Reiniciar también PipeWire* (corta el sonido un momento). Después vuelve a comprobar y lo dice. El caso que lo motivó:
+  la cámara funcionaba en el sistema y PipeWire la tenía, pero WirePlumber no daba acceso a las aplicaciones y ninguna la
+  veía hasta reiniciarlo. Si falta el controlador o los permisos, explica qué hacer. Todo se hace sin permisos de
+  administrador, solo con los servicios de tu sesión.
 - **Configuración** (pestaña): ¿se puede configurar el dispositivo? Da un veredicto (*Configurable*, *Quizá
   configurable*, *Ajustes del sistema* o *No configurable*) con sus razones, que salen de pruebas objetivas y sin tocar el
   aparato: el descriptor HID (un canal de informes del fabricante es por donde el software de un ratón gaming guarda

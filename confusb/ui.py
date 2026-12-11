@@ -17,7 +17,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import almacenamiento, configuracion, fondo, resolver, sondas, usbinfo  # noqa: E402
+from . import almacenamiento, camara, configuracion, fondo, resolver, sondas, usbinfo  # noqa: E402
 from .grafica import TarjetaActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
@@ -533,11 +533,63 @@ class DeviceWindow(VentanaBase):
         fila.append(label(_("Looking for drivers and applications…"), "dim", wrap=False))
         self.buscando.append(fila)
         self.sw_box.add(self.buscando)
+        self.tarjeta_camara = None
+        if camara.es_camara(self.info):
+            self.cargar_camara()
 
         def trabajo():
             resolver.resolve(self.info, lambda g: GLib.idle_add(self.anadir_grupo, g, gen))
 
         in_thread(trabajo, lambda _r: self.fin_busqueda(gen))
+
+    # ------------------------------------------------------ comprobar la cámara
+    def cargar_camara(self):
+        """Comprueba que la cámara llega hasta las aplicaciones (camara.py) y, si no, ofrece arreglarlo. Va arriba de
+        todo: es lo primero que hay que mirar cuando una cámara «detectada» no funciona."""
+        self.gen_cam = getattr(self, "gen_cam", 0) + 1
+        gen = self.gen_cam
+        if getattr(self, "tarjeta_camara", None) is not None:
+            self.sw_box.remove_item(self.tarjeta_camara)
+        espera = tarjeta()
+        fila = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+        fila.append(Gtk.Spinner(spinning=True))
+        fila.append(label(_("Checking that the camera reaches the applications…"), "dim", wrap=False))
+        espera.append(fila)
+        self.tarjeta_camara = espera
+        self.sw_box.insert(espera, 0)
+        in_thread(lambda: camara.diagnosticar(self.info), lambda r: self.mostrar_camara(gen, espera, r))
+
+    def mostrar_camara(self, gen: int, espera: Gtk.Widget, res):
+        if gen != self.gen_cam:
+            return False
+        self.sw_box.remove_item(espera)
+        if isinstance(res, Exception):
+            print(f"confusb: camera check: {res}", flush=True)
+            self.tarjeta_camara = None
+            return False
+        c = tarjeta(_("Camera check"), _("Checks, step by step, that the camera reaches the applications"))
+        resumen = {camara.OK: _("Everything is fine. If an application that was already open does not show the "
+                                "camera, close it and open it again."),
+                   camara.MAL: _("A problem was found. Use the button next to it to fix it."),
+                   camara.DUDA: _("No problem was found, but some steps could not be checked.")}[res.estado]
+        c.append(label(resumen, "dim"))
+        for p in res.pruebas:
+            acciones = []
+            for clave in p.arreglos:
+                a = camara.ARREGLOS[clave]
+                acciones.append(resolver.Action(_(a.etiqueta), "reparar", clave, tooltip=_(a.ayuda) if a.ayuda else ""))
+            if p.estado == camara.MAL and p.arreglos:
+                acciones.append(resolver.Action(_("Check again"), "revisar", ""))
+            c.append(self.fila_item(resolver.Item(p.titulo, p.detalle, camara.ESTADOS[p.estado], acciones)))
+        if res.estado == camara.OK:
+            volver = resolver.Item(_("Still not working?"), _("Try restarting the session services; it does not "
+                                                              "interrupt the sound."),
+                                   actions=[resolver.Action(_(camara.ARREGLOS["wireplumber"].etiqueta), "reparar", "wireplumber"),
+                                            resolver.Action(_("Check again"), "revisar", "")])
+            c.append(self.fila_item(volver))
+        self.tarjeta_camara = c
+        self.sw_box.insert(c, 0)
+        return False
 
     def fin_busqueda(self, gen: int):
         if gen == self.gen:
@@ -578,6 +630,27 @@ class DeviceWindow(VentanaBase):
         k, p = act.kind, act.payload
         if k == "url":
             Gio.AppInfo.launch_default_for_uri(p, None)
+        elif k == "revisar":
+            self.cargar_camara()
+        elif k == "reparar":
+            antes = btn.get_label()
+            btn.set_sensitive(False)
+            btn.set_label(_("Working…"))
+
+            def reparado(res):
+                btn.set_label(antes)
+                btn.set_sensitive(True)
+                if isinstance(res, Exception):
+                    self.toasts.add_toast(Adw.Toast(title=_("Error: {error}").format(error=res)))
+                else:
+                    ok, salida = res
+                    if ok:
+                        self.toasts.add_toast(Adw.Toast(title=_("Done. Checking the camera again…")))
+                    else:
+                        OutputWindow(self, _("The camera could not be fixed"), salida).present()
+                self.cargar_camara()
+
+            in_thread(lambda: camara.reparar(p, self.info), reparado)
         elif k == "launch":
             subprocess.Popen(p, start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         elif k == "terminal":

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:57+0100\n"
+"POT-Creation-Date: 2026-12-11 20:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:31+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Slovenčina\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:303 confusb/ui.py:396
+#: confusb/ui.py:304 confusb/ui.py:397
 msgid "Capacity"
 msgstr "Kapacita"
 
@@ -95,6 +95,107 @@ msgstr "Odpojené: {name}"
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Pripojené: {name}"
+
+#: confusb/camara.py:35 confusb/componentes.py:29
+msgid "OK"
+msgstr ""
+
+#: confusb/camara.py:35 confusb/componentes.py:32
+msgid "Problem"
+msgstr "Problém"
+
+#: confusb/camara.py:35 confusb/componentes.py:31
+msgid "Could not check"
+msgstr "Nepodarilo sa skontrolovať"
+
+#: confusb/camara.py:50
+msgid "Start PipeWire and WirePlumber"
+msgstr "Spustiť PipeWire a WirePlumber"
+
+#: confusb/camara.py:51
+msgid "Restart WirePlumber"
+msgstr "Reštartovať WirePlumber"
+
+#: confusb/camara.py:51
+msgid "It does not interrupt the sound"
+msgstr "Nepreruší zvuk"
+
+#: confusb/camara.py:52
+msgid "Restart PipeWire too"
+msgstr "Reštartovať aj PipeWire"
+
+#: confusb/camara.py:52
+msgid "Interrupts the sound for a moment"
+msgstr "Na chvíľu preruší zvuk"
+
+#: confusb/camara.py:252 confusb/camara.py:257
+msgid "The system has created the camera device"
+msgstr "Systém vytvoril zariadenie kamery"
+
+#: confusb/camara.py:253
+msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
+msgstr "Kamera nevytvorila žiadny uzol /dev/video: chýba ovládač uvcvideo alebo ju nerozpoznáva. Skúste «sudo modprobe uvcvideo» alebo kameru odpojte a znova pripojte."
+
+#: confusb/camara.py:258
+#, python-brace-format
+msgid "Capture node: {nodes}"
+msgstr "Uzol na snímanie: {nodes}"
+
+#: confusb/camara.py:263 confusb/camara.py:267
+msgid "Your user can use the camera"
+msgstr "Váš používateľ môže kameru používať"
+
+#: confusb/camara.py:264
+#, python-brace-format
+msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
+msgstr "Váš používateľ nemôže otvoriť {node}. Musí patriť do skupiny «video» (sudo adduser $USER video) a znova sa prihlásiť."
+
+#: confusb/camara.py:268
+#, python-brace-format
+msgid "Your user can open {node}."
+msgstr "Váš používateľ môže otvoriť {node}."
+
+#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+msgid "PipeWire and WirePlumber are running"
+msgstr "PipeWire a WirePlumber bežia"
+
+#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+msgid "This step could not be checked on this system."
+msgstr "Tento krok sa v tomto systéme nepodarilo skontrolovať."
+
+#: confusb/camara.py:277
+#, python-brace-format
+msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgstr "Nebežia: {services}. Bez nich aplikácie kameru nezískajú."
+
+#: confusb/camara.py:282
+msgid "Both services are active in your session."
+msgstr "Obe služby sú vo vašej relácii aktívne."
+
+#: confusb/camara.py:285
+msgid "PipeWire offers the camera"
+msgstr "PipeWire kameru ponúka"
+
+#: confusb/camara.py:294
+#, python-brace-format
+msgid "It is offered to the applications as «{name}»."
+msgstr "Aplikáciám sa ponúka ako «{name}»."
+
+#: confusb/camara.py:297
+msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
+msgstr "Kamera v systéme funguje, ale PipeWire ju aplikáciám neponúka. Zvyčajne pomôže reštart WirePlumber."
+
+#: confusb/camara.py:302
+msgid "The applications can see the camera"
+msgstr "Aplikácie kameru vidia"
+
+#: confusb/camara.py:309
+msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
+msgstr "Aplikácie, ktoré si o kameru pýtajú systém (Kamera GNOME, Cheese, prehliadače…), ju vidia."
+
+#: confusb/camara.py:312
+msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
+msgstr "Aplikáciám, ktoré si o kameru pýtajú systém (Kamera GNOME, prehliadače…), sa žiadna neponúka: WirePlumber im k nej nedáva prístup. Zvyčajne pomôže reštart WirePlumber."
 
 #: confusb/cli.py:26
 msgid ""
@@ -383,32 +484,32 @@ msgstr "Požiadať libratbag o podporu"
 msgid "Configuration tools"
 msgstr "Nástroje na konfiguráciu"
 
-#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
+#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
 msgid "Configuration"
 msgstr "Konfigurácia"
 
-#: confusb/configuracion.py:523 confusb/ui.py:463
+#: confusb/configuracion.py:523 confusb/ui.py:464
 msgid "Can it be configured?"
 msgstr "Dá sa konfigurovať?"
 
-#: confusb/grafica.py:74
+#: confusb/grafica.py:92
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} požiadaviek/s"
 
-#: confusb/grafica.py:240
+#: confusb/grafica.py:258
 msgid "Computer"
 msgstr "Počítač"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:279 confusb/grafica.py:287
 msgid "Device activity"
 msgstr "Aktivita zariadení"
 
-#: confusb/grafica.py:281
+#: confusb/grafica.py:303
 msgid "To the device"
 msgstr "Do zariadenia"
 
-#: confusb/grafica.py:282
+#: confusb/grafica.py:304
 msgid "From the device"
 msgstr "Zo zariadenia"
 
@@ -687,10 +788,6 @@ msgstr "Ovládač aktívny"
 #: confusb/componentes.py:29
 msgid "User space"
 msgstr "Používateľský priestor"
-
-#: confusb/componentes.py:29
-msgid "OK"
-msgstr ""
 
 #: confusb/componentes.py:29
 msgid "Supported"
@@ -1212,12 +1309,12 @@ msgstr "Rozbočovač USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Spravované ovládačom «hub» v jadre."
 
-#: confusb/resolver.py:206 confusb/ui.py:411
+#: confusb/resolver.py:206 confusb/ui.py:412
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Rozhranie {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:416
+#: confusb/resolver.py:207 confusb/ui.py:417
 msgid "none found"
 msgstr "žiadny nenájdený"
 
@@ -1419,179 +1516,223 @@ msgstr "Pripojené o {time}"
 msgid "Dismiss"
 msgstr "Zavrieť"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:254
 msgid "Reading devices…"
 msgstr "Načítavajú sa zariadenia…"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:270
 msgid "Could not read the devices"
 msgstr "Zariadenia sa nepodarilo načítať"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:271
 msgid "Error reading the devices"
 msgstr "Chyba pri načítavaní zariadení"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:279
 msgid "No USB devices connected"
 msgstr "Nie sú pripojené žiadne zariadenia USB"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:280
 msgid "Connect one and it will appear here automatically."
 msgstr "Pripojte nejaké a zobrazí sa tu automaticky."
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Pripojené zariadenia USB: {n}"
 
-#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
+#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
 msgid "Unknown manufacturer"
 msgstr "Neznámy výrobca"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:302
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Driver"
 msgstr "Ovládač"
 
-#: confusb/ui.py:305 confusb/ui.py:415
+#: confusb/ui.py:306 confusb/ui.py:416
 msgid "none"
 msgstr "žiadny"
 
-#: confusb/ui.py:309
+#: confusb/ui.py:310
 msgid "View information →"
 msgstr "Zobraziť informácie →"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back"
 msgstr "Späť"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back to the list of devices"
 msgstr "Späť na zoznam zariadení"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy"
 msgstr "Kopírovať"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy all the information to the clipboard"
 msgstr "Skopírovať všetky informácie do schránky"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Information"
 msgstr "Informácie"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Drivers and applications"
 msgstr "Ovládače a aplikácie"
 
-#: confusb/ui.py:356
+#: confusb/ui.py:357
 msgid "Connected"
 msgstr "Pripojené"
 
-#: confusb/ui.py:380
+#: confusb/ui.py:381
 msgid "Information copied to the clipboard"
 msgstr "Informácie skopírované do schránky"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Interfaces"
 msgstr "Rozhrania"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Each interface can have its own driver"
 msgstr "Každé rozhranie môže mať vlastný ovládač"
 
-#: confusb/ui.py:413
+#: confusb/ui.py:414
 msgid "Class"
 msgstr "Trieda"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:415
 msgid "Subclass / protocol"
 msgstr "Podtrieda / protokol"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:416
 msgid "Bound driver"
 msgstr "Priradený ovládač"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:417
 msgid "Kernel modules"
 msgstr "Moduly jadra"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:424
 msgid "Nodes created in the system"
 msgstr "Uzly vytvorené v systéme"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Raw data"
 msgstr "Nespracované údaje"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:429
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Vlastnosti udev ({n})"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:435
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Výstup lsusb -v (úplné deskriptory USB)"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:450
 msgid "Checking what can be configured…"
 msgstr "Zisťuje sa, čo možno konfigurovať…"
 
-#: confusb/ui.py:489
+#: confusb/ui.py:490
 msgid "Reading more information from the device…"
 msgstr "Načítavajú sa ďalšie informácie o zariadení…"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:508
 msgid "Tips"
 msgstr "Tipy"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:533
 msgid "Looking for drivers and applications…"
 msgstr "Hľadanie ovládačov a aplikácií…"
 
+#: confusb/ui.py:556
+msgid "Checking that the camera reaches the applications…"
+msgstr "Kontroluje sa, či kamera dosiahne k aplikáciám…"
+
+#: confusb/ui.py:570
+msgid "Camera check"
+msgstr "Kontrola kamery"
+
+#: confusb/ui.py:570
+msgid "Checks, step by step, that the camera reaches the applications"
+msgstr "Krok za krokom kontroluje, či kamera dosiahne k aplikáciám"
+
+#: confusb/ui.py:571
+msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
+msgstr "Všetko je v poriadku. Ak už otvorená aplikácia kameru nezobrazuje, zatvorte ju a otvorte znova."
+
+#: confusb/ui.py:573
+msgid "A problem was found. Use the button next to it to fix it."
+msgstr "Bol nájdený problém. Opravíte ho tlačidlom vedľa neho."
+
+#: confusb/ui.py:574
+msgid "No problem was found, but some steps could not be checked."
+msgstr "Nebol nájdený žiadny problém, ale niektoré kroky sa nepodarilo skontrolovať."
+
+#: confusb/ui.py:582 confusb/ui.py:588
+msgid "Check again"
+msgstr "Skontrolovať znova"
+
 #: confusb/ui.py:585
-msgid "No terminal emulator found"
-msgstr "Nenašiel sa žiadny emulátor terminálu"
+msgid "Still not working?"
+msgstr "Stále to nefunguje?"
 
-#: confusb/ui.py:587
-msgid "Press Enter to close…"
-msgstr "Zatvorte stlačením klávesu Enter…"
+#: confusb/ui.py:585
+msgid "Try restarting the session services; it does not interrupt the sound."
+msgstr "Skúste reštartovať služby relácie; zvuk to nepreruší."
 
-#: confusb/ui.py:598
+#: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"
 msgstr "Pracuje sa…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:644 confusb/ui.py:678
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Chyba: {error}"
 
-#: confusb/ui.py:607
+#: confusb/ui.py:648
+msgid "Done. Checking the camera again…"
+msgstr "Hotovo. Kamera sa kontroluje znova…"
+
+#: confusb/ui.py:650
+msgid "The camera could not be fixed"
+msgstr "Kameru sa nepodarilo opraviť"
+
+#: confusb/ui.py:659
+msgid "No terminal emulator found"
+msgstr "Nenašiel sa žiadny emulátor terminálu"
+
+#: confusb/ui.py:661
+msgid "Press Enter to close…"
+msgstr "Zatvorte stlačením klávesu Enter…"
+
+#: confusb/ui.py:681
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(návratový kód {code})"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:685
 msgid "Installation completed"
 msgstr "Inštalácia dokončená"
 
-#: confusb/ui.py:615
+#: confusb/ui.py:689
 msgid "The installation failed"
 msgstr "Inštalácia zlyhala"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:698
 msgid "Disconnected"
 msgstr "Odpojené"
 
-#: confusb/ui.py:625
+#: confusb/ui.py:699
 msgid "The device has been disconnected"
 msgstr "Zariadenie bolo odpojené"
 

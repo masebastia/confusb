@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:57+0100\n"
+"POT-Creation-Date: 2026-12-11 20:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Bosanski\n"
@@ -19,7 +19,7 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:303 confusb/ui.py:396
+#: confusb/ui.py:304 confusb/ui.py:397
 msgid "Capacity"
 msgstr "Kapacitet"
 
@@ -96,6 +96,107 @@ msgstr "Isključeno: {name}"
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Povezano: {name}"
+
+#: confusb/camara.py:35 confusb/componentes.py:29
+msgid "OK"
+msgstr ""
+
+#: confusb/camara.py:35 confusb/componentes.py:32
+msgid "Problem"
+msgstr "Problem"
+
+#: confusb/camara.py:35 confusb/componentes.py:31
+msgid "Could not check"
+msgstr "Nije bilo moguće provjeriti"
+
+#: confusb/camara.py:50
+msgid "Start PipeWire and WirePlumber"
+msgstr "Pokreni PipeWire i WirePlumber"
+
+#: confusb/camara.py:51
+msgid "Restart WirePlumber"
+msgstr "Ponovo pokreni WirePlumber"
+
+#: confusb/camara.py:51
+msgid "It does not interrupt the sound"
+msgstr "Ne prekida zvuk"
+
+#: confusb/camara.py:52
+msgid "Restart PipeWire too"
+msgstr "Ponovo pokreni i PipeWire"
+
+#: confusb/camara.py:52
+msgid "Interrupts the sound for a moment"
+msgstr "Nakratko prekida zvuk"
+
+#: confusb/camara.py:252 confusb/camara.py:257
+msgid "The system has created the camera device"
+msgstr "Sistem je kreirao uređaj kamere"
+
+#: confusb/camara.py:253
+msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
+msgstr "Kamera nije kreirala nijedan čvor /dev/video: nedostaje drajver uvcvideo ili je ne prepoznaje. Pokušajte «sudo modprobe uvcvideo» ili isključite i ponovo priključite kameru."
+
+#: confusb/camara.py:258
+#, python-brace-format
+msgid "Capture node: {nodes}"
+msgstr "Čvor za snimanje: {nodes}"
+
+#: confusb/camara.py:263 confusb/camara.py:267
+msgid "Your user can use the camera"
+msgstr "Vaš korisnik može koristiti kameru"
+
+#: confusb/camara.py:264
+#, python-brace-format
+msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
+msgstr "Vaš korisnik ne može otvoriti {node}. Mora pripadati grupi «video» (sudo adduser $USER video) i ponovo se prijaviti."
+
+#: confusb/camara.py:268
+#, python-brace-format
+msgid "Your user can open {node}."
+msgstr "Vaš korisnik može otvoriti {node}."
+
+#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+msgid "PipeWire and WirePlumber are running"
+msgstr "PipeWire i WirePlumber rade"
+
+#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+msgid "This step could not be checked on this system."
+msgstr "Ovaj korak nije bilo moguće provjeriti na ovom sistemu."
+
+#: confusb/camara.py:277
+#, python-brace-format
+msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgstr "Ne rade: {services}. Bez njih aplikacije ne mogu dobiti kameru."
+
+#: confusb/camara.py:282
+msgid "Both services are active in your session."
+msgstr "Obje usluge su aktivne u vašoj sesiji."
+
+#: confusb/camara.py:285
+msgid "PipeWire offers the camera"
+msgstr "PipeWire nudi kameru"
+
+#: confusb/camara.py:294
+#, python-brace-format
+msgid "It is offered to the applications as «{name}»."
+msgstr "Nudi se aplikacijama kao «{name}»."
+
+#: confusb/camara.py:297
+msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
+msgstr "Kamera radi u sistemu, ali je PipeWire ne nudi aplikacijama. Ponovno pokretanje WirePlumbera to obično riješi."
+
+#: confusb/camara.py:302
+msgid "The applications can see the camera"
+msgstr "Aplikacije vide kameru"
+
+#: confusb/camara.py:309
+msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
+msgstr "Aplikacije koje od sistema traže kameru (GNOME Kamera, Cheese, preglednici…) mogu je vidjeti."
+
+#: confusb/camara.py:312
+msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
+msgstr "Aplikacijama koje od sistema traže kameru (GNOME Kamera, preglednici…) ne nudi se nijedna: WirePlumber im ne daje pristup. Ponovno pokretanje WirePlumbera to obično riješi."
 
 #: confusb/cli.py:26
 msgid ""
@@ -384,32 +485,32 @@ msgstr "Zamoli libratbag za podršku"
 msgid "Configuration tools"
 msgstr "Alati za konfiguraciju"
 
-#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
+#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
 msgid "Configuration"
 msgstr "Konfiguracija"
 
-#: confusb/configuracion.py:523 confusb/ui.py:463
+#: confusb/configuracion.py:523 confusb/ui.py:464
 msgid "Can it be configured?"
 msgstr "Može li se konfigurisati?"
 
-#: confusb/grafica.py:74
+#: confusb/grafica.py:92
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} zahtjeva/s"
 
-#: confusb/grafica.py:240
+#: confusb/grafica.py:258
 msgid "Computer"
 msgstr "Računar"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:279 confusb/grafica.py:287
 msgid "Device activity"
 msgstr "Aktivnost uređaja"
 
-#: confusb/grafica.py:281
+#: confusb/grafica.py:303
 msgid "To the device"
 msgstr "Prema uređaju"
 
-#: confusb/grafica.py:282
+#: confusb/grafica.py:304
 msgid "From the device"
 msgstr "Od uređaja"
 
@@ -688,10 +789,6 @@ msgstr "Upravljački program aktivan"
 #: confusb/componentes.py:29
 msgid "User space"
 msgstr "Korisnički prostor"
-
-#: confusb/componentes.py:29
-msgid "OK"
-msgstr ""
 
 #: confusb/componentes.py:29
 msgid "Supported"
@@ -1212,12 +1309,12 @@ msgstr "USB razdjelnik"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Upravlja njime upravljački program «hub» u jezgri."
 
-#: confusb/resolver.py:206 confusb/ui.py:411
+#: confusb/resolver.py:206 confusb/ui.py:412
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Sučelje {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:416
+#: confusb/resolver.py:207 confusb/ui.py:417
 msgid "none found"
 msgstr "nijedan nije pronađen"
 
@@ -1423,179 +1520,223 @@ msgstr "Priključeno u {time}"
 msgid "Dismiss"
 msgstr "Odbaci"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:254
 msgid "Reading devices…"
 msgstr "Čitanje uređaja…"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:270
 msgid "Could not read the devices"
 msgstr "Uređaje nije bilo moguće pročitati"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:271
 msgid "Error reading the devices"
 msgstr "Greška pri čitanju uređaja"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:279
 msgid "No USB devices connected"
 msgstr "Nema povezanih USB uređaja"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:280
 msgid "Connect one and it will appear here automatically."
 msgstr "Spojite jedan i pojavit će se ovdje automatski."
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Povezani USB uređaji: {n}"
 
-#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
+#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
 msgid "Unknown manufacturer"
 msgstr "Nepoznati proizvođač"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:302
 msgid "Type"
 msgstr "Vrsta"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "Port"
 msgstr "Priključak"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Driver"
 msgstr "Upravljački program"
 
-#: confusb/ui.py:305 confusb/ui.py:415
+#: confusb/ui.py:306 confusb/ui.py:416
 msgid "none"
 msgstr "nijedan"
 
-#: confusb/ui.py:309
+#: confusb/ui.py:310
 msgid "View information →"
 msgstr "Prikaži informacije →"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back"
 msgstr "Natrag"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back to the list of devices"
 msgstr "Natrag na popis uređaja"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy all the information to the clipboard"
 msgstr "Kopiraj sve informacije u međuspremnik"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Information"
 msgstr "Informacije"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Drivers and applications"
 msgstr "Upravljački programi i aplikacije"
 
-#: confusb/ui.py:356
+#: confusb/ui.py:357
 msgid "Connected"
 msgstr "Povezano"
 
-#: confusb/ui.py:380
+#: confusb/ui.py:381
 msgid "Information copied to the clipboard"
 msgstr "Informacije kopirane u međuspremnik"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Interfaces"
 msgstr "Sučelja"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Each interface can have its own driver"
 msgstr "Svako sučelje može imati vlastiti upravljački program"
 
-#: confusb/ui.py:413
+#: confusb/ui.py:414
 msgid "Class"
 msgstr "Klasa"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:415
 msgid "Subclass / protocol"
 msgstr "Podklasa / protokol"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:416
 msgid "Bound driver"
 msgstr "Povezani upravljački program"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:417
 msgid "Kernel modules"
 msgstr "Moduli jezgre"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:424
 msgid "Nodes created in the system"
 msgstr "Čvorovi stvoreni u sustavu"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Raw data"
 msgstr "Neobrađeni podaci"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:429
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Svojstva udev ({n})"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:435
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Izlaz naredbe lsusb -v (potpuni USB deskriptori)"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:450
 msgid "Checking what can be configured…"
 msgstr "Provjera šta se može konfigurisati…"
 
-#: confusb/ui.py:489
+#: confusb/ui.py:490
 msgid "Reading more information from the device…"
 msgstr "Čitanje dodatnih informacija s uređaja…"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:508
 msgid "Tips"
 msgstr "Savjeti"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:533
 msgid "Looking for drivers and applications…"
 msgstr "Traženje upravljačkih programa i aplikacija…"
 
+#: confusb/ui.py:556
+msgid "Checking that the camera reaches the applications…"
+msgstr "Provjera dolazi li kamera do aplikacija…"
+
+#: confusb/ui.py:570
+msgid "Camera check"
+msgstr "Provjera kamere"
+
+#: confusb/ui.py:570
+msgid "Checks, step by step, that the camera reaches the applications"
+msgstr "Korak po korak provjerava dolazi li kamera do aplikacija"
+
+#: confusb/ui.py:571
+msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
+msgstr "Sve je u redu. Ako već otvorena aplikacija ne prikazuje kameru, zatvorite je i ponovo otvorite."
+
+#: confusb/ui.py:573
+msgid "A problem was found. Use the button next to it to fix it."
+msgstr "Pronađen je problem. Popravite ga dugmetom pored njega."
+
+#: confusb/ui.py:574
+msgid "No problem was found, but some steps could not be checked."
+msgstr "Nije pronađen nijedan problem, ali neke korake nije bilo moguće provjeriti."
+
+#: confusb/ui.py:582 confusb/ui.py:588
+msgid "Check again"
+msgstr "Provjeri ponovo"
+
 #: confusb/ui.py:585
-msgid "No terminal emulator found"
-msgstr "Nije pronađen nijedan emulator terminala"
+msgid "Still not working?"
+msgstr "Još uvijek ne radi?"
 
-#: confusb/ui.py:587
-msgid "Press Enter to close…"
-msgstr "Pritisnite Enter za zatvaranje…"
+#: confusb/ui.py:585
+msgid "Try restarting the session services; it does not interrupt the sound."
+msgstr "Pokušajte ponovo pokrenuti usluge sesije; to ne prekida zvuk."
 
-#: confusb/ui.py:598
+#: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"
 msgstr "Radim…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:644 confusb/ui.py:678
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Greška: {error}"
 
-#: confusb/ui.py:607
+#: confusb/ui.py:648
+msgid "Done. Checking the camera again…"
+msgstr "Gotovo. Ponovna provjera kamere…"
+
+#: confusb/ui.py:650
+msgid "The camera could not be fixed"
+msgstr "Kameru nije bilo moguće popraviti"
+
+#: confusb/ui.py:659
+msgid "No terminal emulator found"
+msgstr "Nije pronađen nijedan emulator terminala"
+
+#: confusb/ui.py:661
+msgid "Press Enter to close…"
+msgstr "Pritisnite Enter za zatvaranje…"
+
+#: confusb/ui.py:681
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(izlazni kod {code})"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:685
 msgid "Installation completed"
 msgstr "Instalacija je dovršena"
 
-#: confusb/ui.py:615
+#: confusb/ui.py:689
 msgid "The installation failed"
 msgstr "Instalacija nije uspjela"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:698
 msgid "Disconnected"
 msgstr "Isključeno"
 
-#: confusb/ui.py:625
+#: confusb/ui.py:699
 msgid "The device has been disconnected"
 msgstr "Uređaj je odpovezan"
 

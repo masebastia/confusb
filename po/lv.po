@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-11-24 06:57+0100\n"
+"POT-Creation-Date: 2026-12-11 20:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Latviešu\n"
@@ -19,7 +19,7 @@ msgstr ""
 "2);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:303 confusb/ui.py:396
+#: confusb/ui.py:304 confusb/ui.py:397
 msgid "Capacity"
 msgstr "Ietilpība"
 
@@ -96,6 +96,107 @@ msgstr "Atvienots: {name}"
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Pievienots: {name}"
+
+#: confusb/camara.py:35 confusb/componentes.py:29
+msgid "OK"
+msgstr ""
+
+#: confusb/camara.py:35 confusb/componentes.py:32
+msgid "Problem"
+msgstr "Problēma"
+
+#: confusb/camara.py:35 confusb/componentes.py:31
+msgid "Could not check"
+msgstr "Neizdevās pārbaudīt"
+
+#: confusb/camara.py:50
+msgid "Start PipeWire and WirePlumber"
+msgstr "Palaist PipeWire un WirePlumber"
+
+#: confusb/camara.py:51
+msgid "Restart WirePlumber"
+msgstr "Pārstartēt WirePlumber"
+
+#: confusb/camara.py:51
+msgid "It does not interrupt the sound"
+msgstr "Nepārtrauc skaņu"
+
+#: confusb/camara.py:52
+msgid "Restart PipeWire too"
+msgstr "Pārstartēt arī PipeWire"
+
+#: confusb/camara.py:52
+msgid "Interrupts the sound for a moment"
+msgstr "Uz brīdi pārtrauc skaņu"
+
+#: confusb/camara.py:252 confusb/camara.py:257
+msgid "The system has created the camera device"
+msgstr "Sistēma ir izveidojusi kameras ierīci"
+
+#: confusb/camara.py:253
+msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
+msgstr "Kamera nav izveidojusi nevienu /dev/video mezglu: trūkst uvcvideo draivera vai tas to neatpazīst. Izmēģiniet «sudo modprobe uvcvideo» vai atvienojiet un pievienojiet kameru vēlreiz."
+
+#: confusb/camara.py:258
+#, python-brace-format
+msgid "Capture node: {nodes}"
+msgstr "Uzņemšanas mezgls: {nodes}"
+
+#: confusb/camara.py:263 confusb/camara.py:267
+msgid "Your user can use the camera"
+msgstr "Jūsu lietotājs var izmantot kameru"
+
+#: confusb/camara.py:264
+#, python-brace-format
+msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
+msgstr "Jūsu lietotājs nevar atvērt {node}. Tam jāietilpst grupā «video» (sudo adduser $USER video) un jāpierakstās vēlreiz."
+
+#: confusb/camara.py:268
+#, python-brace-format
+msgid "Your user can open {node}."
+msgstr "Jūsu lietotājs var atvērt {node}."
+
+#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+msgid "PipeWire and WirePlumber are running"
+msgstr "PipeWire un WirePlumber darbojas"
+
+#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+msgid "This step could not be checked on this system."
+msgstr "Šo soli šajā sistēmā neizdevās pārbaudīt."
+
+#: confusb/camara.py:277
+#, python-brace-format
+msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgstr "Nedarbojas: {services}. Bez tiem lietotnes nevar piekļūt kamerai."
+
+#: confusb/camara.py:282
+msgid "Both services are active in your session."
+msgstr "Abi pakalpojumi ir aktīvi jūsu sesijā."
+
+#: confusb/camara.py:285
+msgid "PipeWire offers the camera"
+msgstr "PipeWire piedāvā kameru"
+
+#: confusb/camara.py:294
+#, python-brace-format
+msgid "It is offered to the applications as «{name}»."
+msgstr "Tā tiek piedāvāta lietotnēm kā «{name}»."
+
+#: confusb/camara.py:297
+msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
+msgstr "Kamera sistēmā darbojas, bet PipeWire to nepiedāvā lietotnēm. WirePlumber pārstartēšana parasti palīdz."
+
+#: confusb/camara.py:302
+msgid "The applications can see the camera"
+msgstr "Lietotnes redz kameru"
+
+#: confusb/camara.py:309
+msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
+msgstr "Lietotnes, kas lūdz sistēmai kameru (GNOME kamera, Cheese, pārlūki…), to var redzēt."
+
+#: confusb/camara.py:312
+msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
+msgstr "Lietotnēm, kas lūdz sistēmai kameru (GNOME kamera, pārlūki…), netiek piedāvāta neviena: WirePlumber nedod tām piekļuvi. WirePlumber pārstartēšana parasti palīdz."
 
 #: confusb/cli.py:26
 msgid ""
@@ -383,32 +484,32 @@ msgstr "Lūgt libratbag to atbalstīt"
 msgid "Configuration tools"
 msgstr "Konfigurēšanas rīki"
 
-#: confusb/configuracion.py:523 confusb/ui.py:307 confusb/ui.py:348
+#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
 msgid "Configuration"
 msgstr "Konfigurācija"
 
-#: confusb/configuracion.py:523 confusb/ui.py:463
+#: confusb/configuracion.py:523 confusb/ui.py:464
 msgid "Can it be configured?"
 msgstr "Vai to var konfigurēt?"
 
-#: confusb/grafica.py:74
+#: confusb/grafica.py:92
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} pieprasījumi/s"
 
-#: confusb/grafica.py:240
+#: confusb/grafica.py:258
 msgid "Computer"
 msgstr "Dators"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:279 confusb/grafica.py:287
 msgid "Device activity"
 msgstr "Ierīču aktivitāte"
 
-#: confusb/grafica.py:281
+#: confusb/grafica.py:303
 msgid "To the device"
 msgstr "Uz ierīci"
 
-#: confusb/grafica.py:282
+#: confusb/grafica.py:304
 msgid "From the device"
 msgstr "No ierīces"
 
@@ -686,10 +787,6 @@ msgstr "Draiveris aktīvs"
 #: confusb/componentes.py:29
 msgid "User space"
 msgstr "Lietotāja telpa"
-
-#: confusb/componentes.py:29
-msgid "OK"
-msgstr ""
 
 #: confusb/componentes.py:29
 msgid "Supported"
@@ -1210,12 +1307,12 @@ msgstr "USB centrmezgls"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Pārvalda kodola «hub» draiveris."
 
-#: confusb/resolver.py:206 confusb/ui.py:411
+#: confusb/resolver.py:206 confusb/ui.py:412
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Saskarne {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:416
+#: confusb/resolver.py:207 confusb/ui.py:417
 msgid "none found"
 msgstr "neviena nav atrasta"
 
@@ -1418,179 +1515,223 @@ msgstr "Pievienots plkst. {time}"
 msgid "Dismiss"
 msgstr "Noraidīt"
 
-#: confusb/ui.py:253
+#: confusb/ui.py:254
 msgid "Reading devices…"
 msgstr "Notiek ierīču nolasīšana…"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:270
 msgid "Could not read the devices"
 msgstr "Neizdevās nolasīt ierīces"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:271
 msgid "Error reading the devices"
 msgstr "Kļūda, nolasot ierīces"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:279
 msgid "No USB devices connected"
 msgstr "Nav pievienotu USB ierīču"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:280
 msgid "Connect one and it will appear here automatically."
 msgstr "Pievienojiet vienu, un tā automātiski parādīsies šeit."
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Pievienotās USB ierīces: {n}"
 
-#: confusb/ui.py:298 confusb/ui.py:352 confusb/ui.py:394
+#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
 msgid "Unknown manufacturer"
 msgstr "Nezināms ražotājs"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:302
 msgid "Type"
 msgstr "Veids"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "Port"
 msgstr "Ports"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Driver"
 msgstr "Draiveris"
 
-#: confusb/ui.py:305 confusb/ui.py:415
+#: confusb/ui.py:306 confusb/ui.py:416
 msgid "none"
 msgstr "nav"
 
-#: confusb/ui.py:309
+#: confusb/ui.py:310
 msgid "View information →"
 msgstr "Skatīt informāciju →"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back"
 msgstr "Atpakaļ"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:338
 msgid "Back to the list of devices"
 msgstr "Atpakaļ uz ierīču sarakstu"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy"
 msgstr "Kopēt"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Copy all the information to the clipboard"
 msgstr "Kopēt visu informāciju starpliktuvē"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Information"
 msgstr "Informācija"
 
-#: confusb/ui.py:347
+#: confusb/ui.py:348
 msgid "Drivers and applications"
 msgstr "Draiveri un lietotnes"
 
-#: confusb/ui.py:356
+#: confusb/ui.py:357
 msgid "Connected"
 msgstr "Pievienots"
 
-#: confusb/ui.py:380
+#: confusb/ui.py:381
 msgid "Information copied to the clipboard"
 msgstr "Informācija nokopēta starpliktuvē"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Interfaces"
 msgstr "Saskarnes"
 
-#: confusb/ui.py:409
+#: confusb/ui.py:410
 msgid "Each interface can have its own driver"
 msgstr "Katrai saskarnei var būt savs draiveris"
 
-#: confusb/ui.py:413
+#: confusb/ui.py:414
 msgid "Class"
 msgstr "Klase"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:415
 msgid "Subclass / protocol"
 msgstr "Apakšklase / protokols"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:416
 msgid "Bound driver"
 msgstr "Saistītais draiveris"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:417
 msgid "Kernel modules"
 msgstr "Kodola moduļi"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:424
 msgid "Nodes created in the system"
 msgstr "Sistēmā izveidotie mezgli"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Raw data"
 msgstr "Neapstrādāti dati"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:429
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev īpašības ({n})"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:435
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v izvade (pilni USB deskriptori)"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:450
 msgid "Checking what can be configured…"
 msgstr "Notiek pārbaude, ko var konfigurēt…"
 
-#: confusb/ui.py:489
+#: confusb/ui.py:490
 msgid "Reading more information from the device…"
 msgstr "Tiek nolasīta papildu informācija no ierīces…"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:508
 msgid "Tips"
 msgstr "Padomi"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:533
 msgid "Looking for drivers and applications…"
 msgstr "Notiek draiveru un lietotņu meklēšana…"
 
+#: confusb/ui.py:556
+msgid "Checking that the camera reaches the applications…"
+msgstr "Notiek pārbaude, vai kamera sasniedz lietotnes…"
+
+#: confusb/ui.py:570
+msgid "Camera check"
+msgstr "Kameras pārbaude"
+
+#: confusb/ui.py:570
+msgid "Checks, step by step, that the camera reaches the applications"
+msgstr "Soli pa solim pārbauda, vai kamera sasniedz lietotnes"
+
+#: confusb/ui.py:571
+msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
+msgstr "Viss kārtībā. Ja jau atvērta lietotne nerāda kameru, aizveriet to un atveriet vēlreiz."
+
+#: confusb/ui.py:573
+msgid "A problem was found. Use the button next to it to fix it."
+msgstr "Atrasta problēma. Labojiet to ar pogu blakus."
+
+#: confusb/ui.py:574
+msgid "No problem was found, but some steps could not be checked."
+msgstr "Problēmu neatrada, bet dažus soļus nevarēja pārbaudīt."
+
+#: confusb/ui.py:582 confusb/ui.py:588
+msgid "Check again"
+msgstr "Pārbaudīt vēlreiz"
+
 #: confusb/ui.py:585
-msgid "No terminal emulator found"
-msgstr "Termināļa emulators nav atrasts"
+msgid "Still not working?"
+msgstr "Joprojām nedarbojas?"
 
-#: confusb/ui.py:587
-msgid "Press Enter to close…"
-msgstr "Nospiediet Enter, lai aizvērtu…"
+#: confusb/ui.py:585
+msgid "Try restarting the session services; it does not interrupt the sound."
+msgstr "Mēģiniet pārstartēt sesijas pakalpojumus; tas nepārtrauc skaņu."
 
-#: confusb/ui.py:598
+#: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"
 msgstr "Darbojas…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:644 confusb/ui.py:678
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Kļūda: {error}"
 
-#: confusb/ui.py:607
+#: confusb/ui.py:648
+msgid "Done. Checking the camera again…"
+msgstr "Gatavs. Kamera tiek pārbaudīta vēlreiz…"
+
+#: confusb/ui.py:650
+msgid "The camera could not be fixed"
+msgstr "Kameru neizdevās salabot"
+
+#: confusb/ui.py:659
+msgid "No terminal emulator found"
+msgstr "Termināļa emulators nav atrasts"
+
+#: confusb/ui.py:661
+msgid "Press Enter to close…"
+msgstr "Nospiediet Enter, lai aizvērtu…"
+
+#: confusb/ui.py:681
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(izejas kods {code})"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:685
 msgid "Installation completed"
 msgstr "Instalēšana pabeigta"
 
-#: confusb/ui.py:615
+#: confusb/ui.py:689
 msgid "The installation failed"
 msgstr "Instalēšana neizdevās"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:698
 msgid "Disconnected"
 msgstr "Atvienots"
 
-#: confusb/ui.py:625
+#: confusb/ui.py:699
 msgid "The device has been disconnected"
 msgstr "Ierīce tika atvienota"
 

@@ -61,6 +61,12 @@ Description: USB device information and driver finder for the desktop
  with a smart card reader it detects that pcscd is missing and offers to
  install it.
  .
+ The window also shows the live activity of every connected device and
+ whether a device can be configured. For a camera that is detected but does
+ not work in the applications, it checks step by step (device node,
+ permissions, PipeWire, WirePlumber and the camera portal) where the chain
+ breaks and offers a button to fix it.
+ .
  The watching service is small and does not load the toolkit; the windows are
  a separate process that leaves the memory when closed. The interface follows
  the system light or dark style and is available in the official languages of

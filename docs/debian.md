@@ -18,47 +18,74 @@ Herramientas (una vez): `sudo apt install debhelper dh-python pybuild-plugin-pyp
 
 ## Antes de subirlo
 
-- [x] `Maintainer:` en `debian/control` y firma de `debian/changelog` (revisar el nombre si se quiere uno real).
+- [x] `Maintainer:` en `debian/control` y titular del copyright en `debian/copyright`: Marcos Sebastiá.
+- [x] El nombre «confusb» está libre en Debian (`rmadison -u debian confusb` no devuelve nada).
+- [x] `lintian -I --pedantic` sin errores sobre el `.deb` y sobre el paquete fuente.
 - [ ] Abrir el ITP (abajo) y poner su número en el changelog: `* Initial release. (Closes: #NNNNNN)`.
+- [ ] Versión para Debian: **0.2.5-1** (la 0.2.4-1 ya está en el repositorio APT con otro contenido y no se reutiliza).
+      La entrada nueva del changelog va firmada por el mantenedor (si no, lintian avisa de «NMU»).
 - [ ] Cambiar `UNRELEASED` por `unstable` en la primera línea del changelog.
-- [ ] Que `lintian -I --pedantic` no dé errores (solo avisos informativos).
-- [ ] Compilar en un entorno limpio (`sbuild` o `pbuilder`) para comprobar las dependencias de compilación.
+- [ ] Compilar en un entorno limpio: `sudo apt install sbuild mmdebstrap` y
+      `sbuild --chroot-mode=unshare -d unstable ../confusb_0.2.5-1.dsc` (o `--no-run-lintian` si molesta).
+- [ ] Clave GPG personal con contraseña (no la del repositorio APT, que no la tiene) y cuenta en mentors.
 
 ## 1. ITP (Intent To Package)
 
-Con `reportbug` configurado (necesita un correo real):
+Es un informe de error contra el pseudopaquete `wnpp`: avisa a Debian de que alguien va a empaquetar el programa. Se
+envía **por correo desde tu cuenta** a `submit@bugs.debian.org` (o con `reportbug --email TU_CORREO wnpp`, que necesita
+un correo configurado). El correo queda público en el sistema de seguimiento de errores.
 
-    reportbug --email TU_CORREO wnpp        # elegir «ITP»
+La respuesta del sistema trae el número del informe (`#NNNNNN`), que va en el changelog.
 
-Borrador:
-
+    To: submit@bugs.debian.org
     Subject: ITP: confusb -- USB device information and driver finder for the desktop
+
     Package: wnpp
     Severity: wishlist
+    Owner: Marcos Sebastiá <msebastia@protonmail.com>
+    X-Debbugs-CC: debian-devel@lists.debian.org
 
     * Package name    : confusb
-      Version         : 0.2.4
-      Upstream Contact: masebastia
+      Version         : 0.2.5
+      Upstream Contact: Marcos Sebastiá <msebastia@protonmail.com>
     * URL             : https://github.com/masebastia/confusb
     * License         : GPL-3+
       Programming Lang: Python
       Description     : USB device information and driver finder for the desktop
 
-    confusb watches the USB connections. When a device is plugged in it opens a window
-    with everything the system knows about it (descriptors, interfaces, kernel driver and
+    confusb watches the USB connections. When a device is plugged in it offers
+    everything the system knows about it (descriptors, interfaces, kernel driver and
     modules, device nodes, udev properties) and looks for its driver and the applications
     needed to use it, showing what is already installed. For instance, with a smart card
-    reader it detects that pcscd is missing and offers to install it. The interface is
-    available in the official languages of the European countries.
+    reader it detects that pcscd is missing and offers to install it. It also shows the
+    live activity of each device, tells whether a device can be configured and, for a
+    camera that is detected but does not work in the applications, finds where the chain
+    (PipeWire, WirePlumber, camera portal) breaks and offers to fix it. The interface is
+    available in the official languages of the European countries; the translations other
+    than Spanish were generated with an AI assistant and are pending review by native speakers.
 
-    I plan to maintain it myself and I am looking for a sponsor.
+    It is a GTK 4 / libadwaita application written in Python, with a small user service
+    that does not load the toolkit. I plan to maintain it myself and I am looking for a sponsor.
 
 ## 2. Subir a mentors.debian.net
 
-1. Crear una cuenta en <https://mentors.debian.net> y tener una clave GPG (publicada en un servidor de claves).
-2. Construir el paquete fuente firmado: `dpkg-buildpackage -S` (con la clave) y subirlo: `dput mentors ../confusb_0.2.4-1_source.changes`.
-3. Abrir un *RFS* (Request For Sponsorship) contra el pseudopaquete `sponsorship-requests` (`reportbug sponsorship-requests`),
-   con el enlace del paquete en mentors y el del ITP.
+1. Clave GPG propia, con contraseña, con tu nombre y tu correo: `gpg --full-generate-key` (Ed25519 o RSA 4096).
+   Publícala (`gpg --keyserver keys.openpgp.org --send-keys ID` y confirma el correo que te llega).
+2. Crear la cuenta en <https://mentors.debian.net/accounts/register/> y poner la clave en el panel de control.
+3. Configurar `dput` con **HTTPS** (el `/etc/dput.cf` de Debian aún trae el FTP antiguo). En `~/.dput.cf`:
+
+        [mentors]
+        fqdn = mentors.debian.net
+        incoming = /upload
+        method = https
+        allow_unsigned_uploads = 0
+        progress_indicator = 2
+        allowed_distributions = .*
+
+4. Construir el paquete fuente y firmarlo con esa clave: `dpkg-buildpackage -S` (o `debsign` sobre el `.changes`).
+5. Subirlo: `dput mentors ../confusb_0.2.5-1_source.changes`.
+6. Abrir un *RFS* (Request For Sponsorship) contra el pseudopaquete `sponsorship-requests` con la plantilla que
+   da mentors (`reportbug sponsorship-requests` o por correo), con el enlace del paquete y el del ITP.
 
 ## 3. Revisión y migración
 

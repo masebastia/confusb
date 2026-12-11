@@ -4,6 +4,12 @@
 > (GitHub Pages, firmado) y como `.deb` en cada publicación. Para publicar una versión nueva allí:
 > `./publicar.sh ruta/al/confusb_X-1_all.deb` desde la carpeta de ese repositorio.
 
+> **Estado (11-dic-2026): en pausa.** El ITP #1157135 lo cerró un desarrollador de Debian («Garbage. Closing.») y, al
+> preguntarle, dijo que no había mirado más allá del README y que le sobraban dos cosas: que no estuviera en inglés y
+> que el programa no tuviera usuarios; y pidió no presentar otro ITP («Please don't»). No se vuelve a presentar sin
+> haber cambiado esas dos cosas (README principal en inglés y usuarios reales), ni se salta con un RFS directo.
+> El paquete ya está en mentors (0.2.5-1) y en el repositorio APT.
+
 Estado del empaquetado y pasos para llevarlo al archivo oficial de Debian.
 
 ## Construir el paquete

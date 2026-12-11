@@ -77,7 +77,7 @@ class PruebasDiagnostico(unittest.TestCase):
         self.assertEqual({p.clave: p.estado for p in d.pruebas},
                          {"nodos": OK, "permisos": OK, "servicios": OK, "pipewire": OK, "portal": MAL})
         self.assertEqual(d.estado, MAL)
-        self.assertEqual(d.arreglos, ["wireplumber", "pipewire"])       # primero el que no interrumpe el sonido
+        self.assertEqual(d.arreglos, ["wireplumber", "pipewire"])       # primero el que menos molesta
 
     def test_el_portal_enseña_otra_camara_pero_no_esta(self):
         self.sistema.portal = {"presente": True, "vistos": [{"nombre": "Otra", "vid": "0x1234", "pid": "0x0001"}]}
@@ -289,6 +289,120 @@ class PruebasArreglos(unittest.TestCase):
         for clave in ("servicios", "wireplumber", "pipewire"):
             self.assertIn(clave, camara.ARREGLOS)
             self.assertIn(clave, camara.ORDENES)
+
+
+def flujo_de_audio(estado="running", clase="Stream/Output/Audio"):
+    return {"id": 70, "type": "PipeWire:Interface:Node", "info": {"state": estado, "props": {"media.class": clase}}}
+
+
+class PruebasHaySonido(unittest.TestCase):
+    def test_un_flujo_de_audio_en_marcha_es_sonido(self):
+        for clase in ("Stream/Output/Audio", "Stream/Input/Audio"):
+            self.assertTrue(camara.hay_sonido([*RUIDO, flujo_de_audio(clase=clase)]), clase)
+
+    def test_un_flujo_parado_o_en_pausa_no(self):
+        for estado in ("idle", "suspended", "paused"):
+            self.assertFalse(camara.hay_sonido([flujo_de_audio(estado)]), estado)
+
+    def test_ni_los_dispositivos_ni_el_vídeo(self):
+        for clase in ("Audio/Sink", "Audio/Source", "Video/Source", "Stream/Output/Video"):
+            self.assertFalse(camara.hay_sonido([flujo_de_audio(clase=clase)]), clase)
+
+    def test_sin_poder_mirar_no_hay_sonido(self):
+        self.assertFalse(camara.hay_sonido(None))
+        self.assertFalse(camara.hay_sonido([]))
+
+
+class PruebasComprobacionAutomatica(unittest.TestCase):
+    """«comprobar_y_arreglar»: solo toca lo inofensivo, una vez, y deja al usuario lo demás."""
+
+    def setUp(self):
+        self.sistema = SistemaFalso(self)
+        self.info = camara_usb()
+        self.reparados = []
+        self.sin_arreglo = False          # simula que el arreglo no sirve para nada
+        p = [mock.patch.object(camara, "reparar", self.reparar), mock.patch.object(camara.time, "sleep", lambda s: None)]
+        for x in p:
+            x.start()
+            self.addCleanup(x.stop)
+
+    def reparar(self, clave, info=None, espera=12.0):
+        self.reparados.append(clave)
+        if not self.sin_arreglo:                     # lo que arregla el arreglo: el portal vuelve a enseñar la cámara
+            self.sistema.parados = []
+            self.sistema.portal = {"presente": True, "vistos": [VISTO_POR_EL_PORTAL]}
+        return True, ""
+
+    def test_si_todo_va_bien_no_se_toca_nada(self):
+        r = camara.comprobar_y_arreglar(self.info)
+        self.assertEqual((r.estado, self.reparados), (camara.BIEN, []))
+
+    def test_si_no_se_ha_podido_comprobar_no_se_toca_nada(self):
+        self.sistema.portal = None
+        self.sistema.volcado = None
+        r = camara.comprobar_y_arreglar(self.info)
+        self.assertEqual((r.estado, self.reparados), (camara.BIEN, []))
+
+    def test_el_portal_no_la_ve_se_reinicia_wireplumber_y_nada_mas(self):
+        """El caso real: reinicia solo WirePlumber, nunca PipeWire."""
+        self.sistema.portal = {"presente": True, "vistos": []}
+        r = camara.comprobar_y_arreglar(self.info)
+        self.assertEqual((r.estado, r.arreglo, self.reparados), (camara.ARREGLADA, "wireplumber", ["wireplumber"]))
+        self.assertEqual(r.diagnostico.estado, OK)
+
+    def test_servicios_parados_se_arrancan(self):
+        self.sistema.parados = ["pipewire", "wireplumber"]
+        r = camara.comprobar_y_arreglar(self.info)
+        self.assertEqual((r.estado, r.arreglo, self.reparados), (camara.ARREGLADA, "servicios", ["servicios"]))
+
+    def test_arrancar_los_servicios_no_corta_nada_aunque_haya_sonido(self):
+        self.sistema.parados = ["wireplumber"]
+        self.sistema.volcado = [*RUIDO, NODO_CAMARA, flujo_de_audio()]
+        self.assertEqual(camara.comprobar_y_arreglar(self.info).estado, camara.ARREGLADA)
+
+    def test_con_sonido_sonando_no_se_reinicia_wireplumber(self):
+        self.sistema.portal = {"presente": True, "vistos": []}
+        self.sistema.volcado = [*RUIDO, NODO_CAMARA, flujo_de_audio()]
+        r = camara.comprobar_y_arreglar(self.info)
+        self.assertEqual((r.estado, r.arreglo, self.reparados), (camara.NO_SE_TOCA, "wireplumber", []))
+
+    def test_si_el_arreglo_no_sirve_se_dice_tras_reintentar_y_no_se_repite(self):
+        self.sistema.portal = {"presente": True, "vistos": []}
+        self.sin_arreglo = True
+        r = camara.comprobar_y_arreglar(self.info, intentos=3)
+        self.assertEqual((r.estado, r.arreglo), (camara.FALLO, "wireplumber"))
+        self.assertEqual(self.reparados, ["wireplumber"])             # un solo intento de arreglo
+
+    def test_el_portal_puede_tardar_un_poco_en_estar_listo_tras_reiniciar(self):
+        self.sistema.portal = {"presente": True, "vistos": []}
+        vistas = iter([False, False, True])
+
+        def reparar(clave, info=None, espera=12.0):
+            self.reparados.append(clave)
+            return True, ""
+        with mock.patch.object(camara, "reparar", reparar), mock.patch.object(
+                camara, "portal_la_ve", lambda info, vistos: bool(vistos) or next(vistas, True)):
+            r = camara.comprobar_y_arreglar(self.info, intentos=3)
+        self.assertEqual(r.estado, camara.ARREGLADA)
+
+    def test_lo_que_no_tiene_arreglo_automatico_se_avisa_sin_tocar(self):
+        for caso in ("nodos", "permisos"):
+            with self.subTest(caso):
+                self.reparados.clear()
+                if caso == "nodos":
+                    self.sistema.tipos = {}
+                    info = DeviceInfo("/sys/devices/usb5/5-1", vid="05a3", pid="9331")
+                    info.classes = {0x0E}
+                else:
+                    self.sistema.tipos = {"/dev/video0": "sin_permiso", "/dev/video1": "sin_permiso"}
+                    info = self.info
+                r = camara.comprobar_y_arreglar(info)
+                self.assertEqual((r.estado, self.reparados), (camara.FALLO, []))
+
+    def test_reiniciar_pipewire_nunca_es_automatico(self):
+        self.assertNotIn("pipewire", camara.AUTOMATICOS)
+        for clave in camara.AUTOMATICOS:
+            self.assertIn(clave, camara.ARREGLOS)
 
 
 if __name__ == "__main__":

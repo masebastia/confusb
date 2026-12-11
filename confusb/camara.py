@@ -48,8 +48,10 @@ class Arreglo:
 
 ARREGLOS = {
     "servicios": Arreglo("servicios", N_("Start PipeWire and WirePlumber")),
-    "wireplumber": Arreglo("wireplumber", N_("Restart WirePlumber"), N_("It does not interrupt the sound")),
-    "pipewire": Arreglo("pipewire", N_("Restart PipeWire too"), N_("Interrupts the sound for a moment")),
+    "wireplumber": Arreglo("wireplumber", N_("Restart WirePlumber"),
+                           N_("Interrupts the sound for about a second; it resumes by itself")),
+    "pipewire": Arreglo("pipewire", N_("Restart PipeWire too"),
+                        N_("Interrupts the sound; some applications may need to be restarted")),
 }
 
 
@@ -344,6 +346,54 @@ def reparar(clave: str, info: DeviceInfo | None = None, espera: float = 12.0) ->
         if time.monotonic() >= limite:
             return False, texto
         time.sleep(0.5)
+
+
+# ------------------------------------------------------- comprobación automática
+# La hace el servicio, si el usuario lo ha pedido (ajuste «camara_auto»), al arrancar la sesión y al conectar una
+# cámara. Solo aplica los arreglos que no hacen daño: arrancar los servicios si están parados y reiniciar
+# WirePlumber (corta el sonido un segundo y vuelve solo). Reiniciar PipeWire se deja siempre al usuario.
+BIEN, ARREGLADA, FALLO, NO_SE_TOCA = "bien", "arreglada", "fallo", "no_se_toca"
+AUTOMATICOS = ("servicios", "wireplumber")
+
+
+@dataclass
+class Resultado:
+    estado: str                        # BIEN, ARREGLADA (había un fallo y se ha arreglado), FALLO o NO_SE_TOCA
+    arreglo: str = ""                  # el arreglo aplicado (o el que habría hecho falta)
+    diagnostico: Diagnostico | None = None
+
+
+def hay_sonido(volcado: list[dict] | None) -> bool:
+    """¿Hay alguna aplicación reproduciendo o grabando sonido ahora mismo? (un flujo de audio en estado «running»)"""
+    for objeto in volcado or []:
+        if not isinstance(objeto, dict) or objeto.get("type") != "PipeWire:Interface:Node":
+            continue
+        datos = objeto.get("info") or {}
+        clase = str((datos.get("props") or {}).get("media.class", ""))
+        if clase.startswith("Stream/") and clase.endswith("/Audio") and datos.get("state") == "running":
+            return True
+    return False
+
+
+def comprobar_y_arreglar(info: DeviceInfo, intentos: int = 3, pausa: float = 4.0) -> Resultado:
+    """Comprueba la cámara y, si falla y el arreglo es de los inofensivos, lo aplica y vuelve a comprobar.
+    Si hay sonido sonando no reinicia WirePlumber (lo cortaría): lo deja para que lo decida el usuario."""
+    d = diagnosticar(info)
+    if d.estado != MAL:
+        return Resultado(BIEN, diagnostico=d)             # «no se ha podido comprobar» no es motivo para tocar nada
+    clave = next((a for a in d.arreglos if a in AUTOMATICOS), "")
+    if not clave:
+        return Resultado(FALLO, diagnostico=d)
+    if clave == "wireplumber" and hay_sonido(volcado_pipewire()):
+        return Resultado(NO_SE_TOCA, clave, d)
+    reparar(clave, info)
+    for i in range(intentos):                              # tras reiniciar, el portal tarda un poco en estar listo
+        if i:
+            time.sleep(pausa)
+        nuevo = diagnosticar(info)
+        if nuevo.estado != MAL:
+            return Resultado(ARREGLADA, clave, nuevo)
+    return Resultado(FALLO, clave, nuevo)
 
 
 if __name__ == "__main__":

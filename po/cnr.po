@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:21+0100\n"
+"POT-Creation-Date: 2026-12-11 20:39+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Crnogorski\n"
@@ -117,86 +117,111 @@ msgstr "Pokreni PipeWire i WirePlumber"
 msgid "Restart WirePlumber"
 msgstr "Ponovo pokreni WirePlumber"
 
-#: confusb/camara.py:51
-msgid "It does not interrupt the sound"
-msgstr "Ne prekida zvuk"
-
 #: confusb/camara.py:52
+msgid "Interrupts the sound for about a second; it resumes by itself"
+msgstr "Prekida zvuk otprilike sekundu; nastavlja se sam"
+
+#: confusb/camara.py:53
 msgid "Restart PipeWire too"
 msgstr "Ponovo pokreni i PipeWire"
 
-#: confusb/camara.py:52
-msgid "Interrupts the sound for a moment"
-msgstr "Nakratko prekida zvuk"
+#: confusb/camara.py:54
+msgid "Interrupts the sound; some applications may need to be restarted"
+msgstr "Prekida zvuk; neke aplikacije će možda trebati ponovo pokrenuti"
 
-#: confusb/camara.py:252 confusb/camara.py:257
+#: confusb/camara.py:254 confusb/camara.py:259
 msgid "The system has created the camera device"
 msgstr "Sistem je kreirao uređaj kamere"
 
-#: confusb/camara.py:253
-msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
-msgstr "Kamera nije kreirala nijedan čvor /dev/video: nedostaje drajver uvcvideo ili je ne prepoznaje. Pokušajte «sudo modprobe uvcvideo» ili isključite i ponovo priključite kameru."
+#: confusb/camara.py:255
+msgid ""
+"The camera has not created any /dev/video node: the uvcvideo driver is "
+"missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect "
+"and reconnect the camera."
+msgstr ""
+"Kamera nije kreirala nijedan čvor /dev/video: nedostaje drajver uvcvideo ili "
+"je ne prepoznaje. Pokušajte «sudo modprobe uvcvideo» ili isključite i ponovo "
+"priključite kameru."
 
-#: confusb/camara.py:258
+#: confusb/camara.py:260
 #, python-brace-format
 msgid "Capture node: {nodes}"
 msgstr "Čvor za snimanje: {nodes}"
 
-#: confusb/camara.py:263 confusb/camara.py:267
+#: confusb/camara.py:265 confusb/camara.py:269
 msgid "Your user can use the camera"
 msgstr "Vaš korisnik može koristiti kameru"
 
-#: confusb/camara.py:264
+#: confusb/camara.py:266
 #, python-brace-format
-msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
-msgstr "Vaš korisnik ne može otvoriti {node}. Mora pripadati grupi «video» (sudo adduser $USER video) i ponovo se prijaviti."
+msgid ""
+"Your user cannot open {node}. It must belong to the «video» group (sudo "
+"adduser $USER video) and log in again."
+msgstr ""
+"Vaš korisnik ne može otvoriti {node}. Mora pripadati grupi «video» (sudo "
+"adduser $USER video) i ponovo se prijaviti."
 
-#: confusb/camara.py:268
+#: confusb/camara.py:270
 #, python-brace-format
 msgid "Your user can open {node}."
 msgstr "Vaš korisnik može otvoriti {node}."
 
-#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+#: confusb/camara.py:275 confusb/camara.py:278 confusb/camara.py:283
 msgid "PipeWire and WirePlumber are running"
 msgstr "PipeWire i WirePlumber rade"
 
-#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+#: confusb/camara.py:276 confusb/camara.py:291 confusb/camara.py:308
 msgid "This step could not be checked on this system."
 msgstr "Ovaj korak nije bilo moguće provjeriti na ovom sistemu."
 
-#: confusb/camara.py:277
+#: confusb/camara.py:279
 #, python-brace-format
-msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgid ""
+"Not running: {services}. Without them the applications cannot get the camera."
 msgstr "Ne rade: {services}. Bez njih aplikacije ne mogu dobiti kameru."
 
-#: confusb/camara.py:282
+#: confusb/camara.py:284
 msgid "Both services are active in your session."
 msgstr "Obje usluge su aktivne u vašoj sesiji."
 
-#: confusb/camara.py:285
+#: confusb/camara.py:287
 msgid "PipeWire offers the camera"
 msgstr "PipeWire nudi kameru"
 
-#: confusb/camara.py:294
+#: confusb/camara.py:296
 #, python-brace-format
 msgid "It is offered to the applications as «{name}»."
 msgstr "Nudi se aplikacijama kao «{name}»."
 
-#: confusb/camara.py:297
-msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
-msgstr "Kamera radi u sistemu, ali je PipeWire ne nudi aplikacijama. Ponovno pokretanje WirePlumbera to obično riješi."
+#: confusb/camara.py:299
+msgid ""
+"The camera works in the system but PipeWire does not offer it to the "
+"applications. Restarting WirePlumber usually fixes it."
+msgstr ""
+"Kamera radi u sistemu, ali je PipeWire ne nudi aplikacijama. Ponovno "
+"pokretanje WirePlumbera to obično riješi."
 
-#: confusb/camara.py:302
+#: confusb/camara.py:304
 msgid "The applications can see the camera"
 msgstr "Aplikacije vide kameru"
 
-#: confusb/camara.py:309
-msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
-msgstr "Aplikacije koje od sistema traže kameru (GNOME Kamera, Cheese, pretraživači…) mogu je vidjeti."
+#: confusb/camara.py:311
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, Cheese, "
+"browsers…) can see it."
+msgstr ""
+"Aplikacije koje od sistema traže kameru (GNOME Kamera, Cheese, "
+"pretraživači…) mogu je vidjeti."
 
-#: confusb/camara.py:312
-msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
-msgstr "Aplikacijama koje od sistema traže kameru (GNOME Kamera, pretraživači…) ne nudi se nijedna: WirePlumber im ne daje pristup. Ponovno pokretanje WirePlumbera to obično riješi."
+#: confusb/camara.py:314
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, browsers…) "
+"are not offered any: WirePlumber is not giving them access to it. Restarting "
+"WirePlumber usually fixes it."
+msgstr ""
+"Aplikacijama koje od sistema traže kameru (GNOME Kamera, pretraživači…) ne "
+"nudi se nijedna: WirePlumber im ne daje pristup. Ponovno pokretanje "
+"WirePlumbera to obično riješi."
 
 #: confusb/cli.py:26
 msgid ""
@@ -578,13 +603,59 @@ msgstr "Prikaži obavijest"
 msgid "Do nothing"
 msgstr "Ne čini ništa"
 
-#: confusb/servicio.py:186
+#: confusb/servicio.py:201
 msgid "USB device connected"
 msgstr "USB uređaj spojen"
 
-#: confusb/servicio.py:190 confusb/ui.py:232
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
 msgid "View information"
 msgstr "Prikaži informacije"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Kamera popravljena"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: PipeWire i WirePlumber nijesu radili. confusb ih je pokrenuo i "
+"kamera sada radi."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: aplikacije je nijesu vidjele. confusb je ponovo pokrenuo "
+"WirePlumber i sada je vide."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Kamera ne radi"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: aplikacije je ne vide. Ponovno pokretanje WirePlumbera bi to "
+"riješilo, ali bi prekinulo zvuk koji se trenutno reprodukuje. Otvorite "
+"informacije da to uradite kada želite."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: povezana je, ali je aplikacije ne mogu koristiti. Otvorite "
+"informacije da vidite zašto i kako to riješiti."
 
 #: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
 msgid "Unknown"
@@ -879,31 +950,43 @@ msgid "Open storage drives with the default application"
 msgstr "Otvaraj uređaje za pohranu podrazumijevanom aplikacijom"
 
 #: confusb/componentes.py:556
+msgid "Check cameras and fix them when they do not work"
+msgstr "Provjeravaj kamere i popravi ih kada ne rade"
+
+#: confusb/componentes.py:558
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Pri pokretanju sesije i pri povezivanju kamere. Može ponovo pokrenuti "
+"WirePlumber, što prekida zvuk otprilike sekundu"
+
+#: confusb/componentes.py:563
 msgid "Forget known devices"
 msgstr "Zaboravi poznate uređaje"
 
-#: confusb/componentes.py:556
+#: confusb/componentes.py:563
 msgid "The next time they are connected they will count as new"
 msgstr "Sljedeći put kad se priključe, smatraće se novim"
 
-#: confusb/componentes.py:561
+#: confusb/componentes.py:568
 msgid "Reset"
 msgstr "Vrati zadano"
 
-#: confusb/componentes.py:561 confusb/componentes.py:634
+#: confusb/componentes.py:568 confusb/componentes.py:642
 msgid "Close"
 msgstr "Zatvori"
 
-#: confusb/componentes.py:618
+#: confusb/componentes.py:626
 msgid "About confusb"
 msgstr "O programu confusb"
 
-#: confusb/componentes.py:625
+#: confusb/componentes.py:633
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Verzija {version}"
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:634
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -911,11 +994,11 @@ msgstr ""
 "Obavještava kad se spoji USB uređaj, prikazuje njegove informacije te traži "
 "njegov upravljački program i aplikacije za njegovo korištenje."
 
-#: confusb/componentes.py:630
+#: confusb/componentes.py:638
 msgid "License GPL-3.0-or-later"
 msgstr "Licencija GPL-3.0-or-later"
 
-#: confusb/componentes.py:631
+#: confusb/componentes.py:639
 msgid "Source code on GitHub"
 msgstr "Izvorni kod na GitHubu"
 
@@ -1671,8 +1754,12 @@ msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Korak po korak provjerava dolazi li kamera do aplikacija"
 
 #: confusb/ui.py:571
-msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
-msgstr "Sve je u redu. Ako već otvorena aplikacija ne prikazuje kameru, zatvorite je i ponovo otvorite."
+msgid ""
+"Everything is fine. If an application that was already open does not show "
+"the camera, close it and open it again."
+msgstr ""
+"Sve je u redu. Ako već otvorena aplikacija ne prikazuje kameru, zatvorite je "
+"i ponovo otvorite."
 
 #: confusb/ui.py:573
 msgid "A problem was found. Use the button next to it to fix it."
@@ -1680,7 +1767,8 @@ msgstr "Pronađen je problem. Popravite ga dugmetom pored njega."
 
 #: confusb/ui.py:574
 msgid "No problem was found, but some steps could not be checked."
-msgstr "Nije pronađen nijedan problem, ali neke korake nije bilo moguće provjeriti."
+msgstr ""
+"Nije pronađen nijedan problem, ali neke korake nije bilo moguće provjeriti."
 
 #: confusb/ui.py:582 confusb/ui.py:588
 msgid "Check again"
@@ -1691,8 +1779,10 @@ msgid "Still not working?"
 msgstr "Još uvijek ne radi?"
 
 #: confusb/ui.py:585
-msgid "Try restarting the session services; it does not interrupt the sound."
-msgstr "Pokušajte ponovo pokrenuti usluge sesije; to ne prekida zvuk."
+msgid ""
+"Try restarting WirePlumber. The sound is interrupted for about a second."
+msgstr ""
+"Pokušajte ponovo pokrenuti WirePlumber. Zvuk se prekida otprilike sekundu."
 
 #: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"

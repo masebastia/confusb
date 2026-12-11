@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:21+0100\n"
+"POT-Creation-Date: 2026-12-11 20:39+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Gaeilge\n"
@@ -117,86 +117,117 @@ msgstr "Tosaigh PipeWire agus WirePlumber"
 msgid "Restart WirePlumber"
 msgstr "Atosaigh WirePlumber"
 
-#: confusb/camara.py:51
-msgid "It does not interrupt the sound"
-msgstr "Ní chuireann sé isteach ar an bhfuaim"
-
 #: confusb/camara.py:52
+msgid "Interrupts the sound for about a second; it resumes by itself"
+msgstr ""
+"Cuireann sé isteach ar an bhfuaim ar feadh thart ar shoicind; atosaíonn sé "
+"leis féin"
+
+#: confusb/camara.py:53
 msgid "Restart PipeWire too"
 msgstr "Atosaigh PipeWire freisin"
 
-#: confusb/camara.py:52
-msgid "Interrupts the sound for a moment"
-msgstr "Cuireann sé isteach ar an bhfuaim ar feadh nóiméid"
+#: confusb/camara.py:54
+msgid "Interrupts the sound; some applications may need to be restarted"
+msgstr ""
+"Cuireann sé isteach ar an bhfuaim; b'fhéidir go mbeadh ar roinnt feidhmchlár "
+"atosú"
 
-#: confusb/camara.py:252 confusb/camara.py:257
+#: confusb/camara.py:254 confusb/camara.py:259
 msgid "The system has created the camera device"
 msgstr "Chruthaigh an córas gléas an cheamara"
 
-#: confusb/camara.py:253
-msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
-msgstr "Níor chruthaigh an ceamara aon nód /dev/video: tá tiomántán uvcvideo ar iarraidh nó ní aithníonn sé é. Bain triail as «sudo modprobe uvcvideo» nó dícheangail agus athcheangail an ceamara."
+#: confusb/camara.py:255
+msgid ""
+"The camera has not created any /dev/video node: the uvcvideo driver is "
+"missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect "
+"and reconnect the camera."
+msgstr ""
+"Níor chruthaigh an ceamara aon nód /dev/video: tá tiomántán uvcvideo ar "
+"iarraidh nó ní aithníonn sé é. Bain triail as «sudo modprobe uvcvideo» nó "
+"dícheangail agus athcheangail an ceamara."
 
-#: confusb/camara.py:258
+#: confusb/camara.py:260
 #, python-brace-format
 msgid "Capture node: {nodes}"
 msgstr "Nód gabhála: {nodes}"
 
-#: confusb/camara.py:263 confusb/camara.py:267
+#: confusb/camara.py:265 confusb/camara.py:269
 msgid "Your user can use the camera"
 msgstr "Is féidir le d'úsáideoir an ceamara a úsáid"
 
-#: confusb/camara.py:264
+#: confusb/camara.py:266
 #, python-brace-format
-msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
-msgstr "Ní féidir le d'úsáideoir {node} a oscailt. Caithfidh sé a bheith sa ghrúpa «video» (sudo adduser $USER video) agus logáil isteach arís."
+msgid ""
+"Your user cannot open {node}. It must belong to the «video» group (sudo "
+"adduser $USER video) and log in again."
+msgstr ""
+"Ní féidir le d'úsáideoir {node} a oscailt. Caithfidh sé a bheith sa ghrúpa "
+"«video» (sudo adduser $USER video) agus logáil isteach arís."
 
-#: confusb/camara.py:268
+#: confusb/camara.py:270
 #, python-brace-format
 msgid "Your user can open {node}."
 msgstr "Is féidir le d'úsáideoir {node} a oscailt."
 
-#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+#: confusb/camara.py:275 confusb/camara.py:278 confusb/camara.py:283
 msgid "PipeWire and WirePlumber are running"
 msgstr "Tá PipeWire agus WirePlumber ag rith"
 
-#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+#: confusb/camara.py:276 confusb/camara.py:291 confusb/camara.py:308
 msgid "This step could not be checked on this system."
 msgstr "Níorbh fhéidir an chéim seo a sheiceáil ar an gcóras seo."
 
-#: confusb/camara.py:277
+#: confusb/camara.py:279
 #, python-brace-format
-msgid "Not running: {services}. Without them the applications cannot get the camera."
-msgstr "Níl siad ag rith: {services}. Gan iad, ní féidir leis na feidhmchláir an ceamara a fháil."
+msgid ""
+"Not running: {services}. Without them the applications cannot get the camera."
+msgstr ""
+"Níl siad ag rith: {services}. Gan iad, ní féidir leis na feidhmchláir an "
+"ceamara a fháil."
 
-#: confusb/camara.py:282
+#: confusb/camara.py:284
 msgid "Both services are active in your session."
 msgstr "Tá an dá sheirbhís gníomhach i do seisiún."
 
-#: confusb/camara.py:285
+#: confusb/camara.py:287
 msgid "PipeWire offers the camera"
 msgstr "Tairgeann PipeWire an ceamara"
 
-#: confusb/camara.py:294
+#: confusb/camara.py:296
 #, python-brace-format
 msgid "It is offered to the applications as «{name}»."
 msgstr "Tairgtear do na feidhmchláir é mar «{name}»."
 
-#: confusb/camara.py:297
-msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
-msgstr "Oibríonn an ceamara sa chóras, ach ní thairgeann PipeWire do na feidhmchláir é. De ghnáth réitíonn WirePlumber a atosú é."
+#: confusb/camara.py:299
+msgid ""
+"The camera works in the system but PipeWire does not offer it to the "
+"applications. Restarting WirePlumber usually fixes it."
+msgstr ""
+"Oibríonn an ceamara sa chóras, ach ní thairgeann PipeWire do na feidhmchláir "
+"é. De ghnáth réitíonn WirePlumber a atosú é."
 
-#: confusb/camara.py:302
+#: confusb/camara.py:304
 msgid "The applications can see the camera"
 msgstr "Is féidir leis na feidhmchláir an ceamara a fheiceáil"
 
-#: confusb/camara.py:309
-msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
-msgstr "Is féidir leis na feidhmchláir a iarrann ceamara ón gcóras (Ceamara GNOME, Cheese, brabhsálaithe…) é a fheiceáil."
+#: confusb/camara.py:311
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, Cheese, "
+"browsers…) can see it."
+msgstr ""
+"Is féidir leis na feidhmchláir a iarrann ceamara ón gcóras (Ceamara GNOME, "
+"Cheese, brabhsálaithe…) é a fheiceáil."
 
-#: confusb/camara.py:312
-msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
-msgstr "Ní thairgtear aon cheamara do na feidhmchláir a iarrann ceamara ón gcóras (Ceamara GNOME, brabhsálaithe…): ní thugann WirePlumber rochtain dóibh air. De ghnáth réitíonn WirePlumber a atosú é."
+#: confusb/camara.py:314
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, browsers…) "
+"are not offered any: WirePlumber is not giving them access to it. Restarting "
+"WirePlumber usually fixes it."
+msgstr ""
+"Ní thairgtear aon cheamara do na feidhmchláir a iarrann ceamara ón gcóras "
+"(Ceamara GNOME, brabhsálaithe…): ní thugann WirePlumber rochtain dóibh air. "
+"De ghnáth réitíonn WirePlumber a atosú é."
 
 #: confusb/cli.py:26
 msgid ""
@@ -580,13 +611,59 @@ msgstr "Taispeáin fógra"
 msgid "Do nothing"
 msgstr "Ná déan faic"
 
-#: confusb/servicio.py:186
+#: confusb/servicio.py:201
 msgid "USB device connected"
 msgstr "Gléas USB ceangailte"
 
-#: confusb/servicio.py:190 confusb/ui.py:232
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
 msgid "View information"
 msgstr "Taispeáin faisnéis"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Ceamara réitithe"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: Ní raibh PipeWire ná WirePlumber ag rith. Thosaigh confusb iad "
+"agus anois oibríonn an ceamara."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: Ní raibh na feidhmchláir in ann é a fheiceáil. D'atosaigh confusb "
+"WirePlumber agus anois feiceann siad é."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Ní oibríonn an ceamara"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: Ní fheiceann na feidhmchláir é. Réiteodh atosú WirePlumber é, ach "
+"chuirfeadh sé isteach ar an bhfuaim atá á seinm anois. Oscail an fhaisnéis "
+"chun é a dhéanamh nuair is mian leat."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: Tá sé ceangailte, ach ní féidir leis na feidhmchláir é a úsáid. "
+"Oscail an fhaisnéis chun a fheiceáil cén fáth agus conas é a réiteach."
 
 #: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
 msgid "Unknown"
@@ -880,31 +957,44 @@ msgid "Open storage drives with the default application"
 msgstr "Oscail tiomántáin stórála leis an bhfeidhmchlár réamhshocraithe"
 
 #: confusb/componentes.py:556
+msgid "Check cameras and fix them when they do not work"
+msgstr "Seiceáil ceamaraí agus réitigh iad nuair nach n-oibríonn siad"
+
+#: confusb/componentes.py:558
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Nuair a thosaíonn an seisiún agus nuair a cheanglaítear ceamara. D'fhéadfadh "
+"sé WirePlumber a atosú, rud a chuireann isteach ar an bhfuaim ar feadh thart "
+"ar shoicind"
+
+#: confusb/componentes.py:563
 msgid "Forget known devices"
 msgstr "Déan dearmad ar ghléasanna aitheanta"
 
-#: confusb/componentes.py:556
+#: confusb/componentes.py:563
 msgid "The next time they are connected they will count as new"
 msgstr "An chéad uair eile a nascfar iad, áireofar mar nua iad"
 
-#: confusb/componentes.py:561
+#: confusb/componentes.py:568
 msgid "Reset"
 msgstr "Athshocraigh"
 
-#: confusb/componentes.py:561 confusb/componentes.py:634
+#: confusb/componentes.py:568 confusb/componentes.py:642
 msgid "Close"
 msgstr "Dún"
 
-#: confusb/componentes.py:618
+#: confusb/componentes.py:626
 msgid "About confusb"
 msgstr "Maidir le confusb"
 
-#: confusb/componentes.py:625
+#: confusb/componentes.py:633
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Leagan {version}"
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:634
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -912,11 +1002,11 @@ msgstr ""
 "Cuireann sé fógra nuair a cheanglaítear gléas USB, taispeánann sé a eolas "
 "agus lorgaíonn sé a thiománaí agus na feidhmchláir lena úsáid."
 
-#: confusb/componentes.py:630
+#: confusb/componentes.py:638
 msgid "License GPL-3.0-or-later"
 msgstr "Ceadúnas GPL-3.0-or-later"
 
-#: confusb/componentes.py:631
+#: confusb/componentes.py:639
 msgid "Source code on GitHub"
 msgstr "Cód foinseach ar GitHub"
 
@@ -1675,8 +1765,12 @@ msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Seiceálann sé céim ar chéim an sroicheann an ceamara na feidhmchláir"
 
 #: confusb/ui.py:571
-msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
-msgstr "Tá gach rud ceart go leor. Mura dtaispeánann feidhmchlár a bhí oscailte cheana an ceamara, dún é agus oscail arís é."
+msgid ""
+"Everything is fine. If an application that was already open does not show "
+"the camera, close it and open it again."
+msgstr ""
+"Tá gach rud ceart go leor. Mura dtaispeánann feidhmchlár a bhí oscailte "
+"cheana an ceamara, dún é agus oscail arís é."
 
 #: confusb/ui.py:573
 msgid "A problem was found. Use the button next to it to fix it."
@@ -1684,7 +1778,8 @@ msgstr "Fuarthas fadhb. Úsáid an cnaipe in aice léi chun í a shocrú."
 
 #: confusb/ui.py:574
 msgid "No problem was found, but some steps could not be checked."
-msgstr "Ní bhfuarthas aon fhadhb, ach níorbh fhéidir roinnt céimeanna a sheiceáil."
+msgstr ""
+"Ní bhfuarthas aon fhadhb, ach níorbh fhéidir roinnt céimeanna a sheiceáil."
 
 #: confusb/ui.py:582 confusb/ui.py:588
 msgid "Check again"
@@ -1695,8 +1790,11 @@ msgid "Still not working?"
 msgstr "Fós gan oibriú?"
 
 #: confusb/ui.py:585
-msgid "Try restarting the session services; it does not interrupt the sound."
-msgstr "Bain triail as seirbhísí an tseisiúin a atosú; ní chuireann sé isteach ar an bhfuaim."
+msgid ""
+"Try restarting WirePlumber. The sound is interrupted for about a second."
+msgstr ""
+"Triail WirePlumber a atosú. Cuirtear isteach ar an bhfuaim ar feadh thart ar "
+"shoicind."
 
 #: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"

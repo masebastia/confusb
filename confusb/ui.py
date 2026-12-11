@@ -582,8 +582,8 @@ class DeviceWindow(VentanaBase):
                 acciones.append(resolver.Action(_("Check again"), "revisar", ""))
             c.append(self.fila_item(resolver.Item(p.titulo, p.detalle, camara.ESTADOS[p.estado], acciones)))
         if res.estado == camara.OK:
-            volver = resolver.Item(_("Still not working?"), _("Try restarting the session services; it does not "
-                                                              "interrupt the sound."),
+            volver = resolver.Item(_("Still not working?"), _("Try restarting WirePlumber. The sound is "
+                                                              "interrupted for about a second."),
                                    actions=[resolver.Action(_(camara.ARREGLOS["wireplumber"].etiqueta), "reparar", "wireplumber"),
                                             resolver.Action(_("Check again"), "revisar", "")])
             c.append(self.fila_item(volver))

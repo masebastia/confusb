@@ -25,7 +25,7 @@ import gi
 gi.require_version("GUdev", "1.0")
 from gi.repository import Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, almacenamiento, avisos, conexion, usbinfo  # noqa: E402
+from . import APP_ID, almacenamiento, avisos, camara, conexion, usbinfo  # noqa: E402
 from .i18n import _  # noqa: E402
 from .preferencias import Preferencias  # noqa: E402
 
@@ -33,9 +33,16 @@ SERVICE_ID = APP_ID + ".servicio"
 RUTA_OBJETO = "/" + SERVICE_ID.replace(".", "/")
 SETTLE_MS = 1500          # esperar a que el kernel enlace drivers e interfaces
 IGNORED_VIDS = {"1d6b"}   # root hubs de Linux Foundation
+CAMARA_AL_ARRANCAR_S = 25   # tras arrancar la sesión: que PipeWire, WirePlumber y el portal de cámaras estén listos
+CAMARA_AL_CONECTAR_S = 8    # tras conectar una cámara: lo mismo para que el kernel y WirePlumber la den de alta
 
 
 UNIDAD = "confusb.service"
+
+
+def _id_camara(ruta: str) -> str:
+    """El identificador de la notificación sobre la cámara de esa ruta (otra por cámara)."""
+    return "camara-" + ruta
 
 
 def esta_en_marcha() -> bool:
@@ -94,6 +101,8 @@ class ServicioApp(Gio.Application):
         self.avisos = almacen or avisos.Almacen()
         self.client: GUdev.Client | None = None
         self._token: str | None = None       # permiso para que la ventana que se abra tome el foco
+        self._comprobando: set[str] = set()  # cámaras que se están comprobando (ajuste «camara_auto»)
+        self._avisos_camara: set[str] = set()   # notificaciones sobre cámaras enviadas y aún sin retirar
         for nombre, tipo, fn in (("detalle", "s", self._al_detalle), ("retirar", "as", self._al_retirar),
                                  ("probar", None, self._al_probar)):
             accion = Gio.SimpleAction.new(nombre, GLib.VariantType.new(tipo) if tipo else None)
@@ -109,6 +118,7 @@ class ServicioApp(Gio.Application):
         if not self.registro.existe:         # primer arranque: lo que ya está conectado cuenta como conocido
             self.registro.sembrar(usbinfo.list_usb_devices())
         self.avisos.podar()                  # fuera los avisos de dispositivos que ya no están
+        GLib.timeout_add_seconds(CAMARA_AL_ARRANCAR_S, self.revisar_camaras)
         print("confusb: watching USB connections…", flush=True)
 
     def do_activate(self):
@@ -139,6 +149,9 @@ class ServicioApp(Gio.Application):
         aviso = self.avisos.quitar(path)
         if aviso:
             self.withdraw_notification(aviso.notificacion)
+        if path in self._avisos_camara:
+            self._avisos_camara.discard(path)
+            self.withdraw_notification(_id_camara(path))
 
     def conectado(self, path: str):
         """Un dispositivo nuevo, con el kernel ya asentado: decidir qué hacer."""
@@ -172,6 +185,8 @@ class ServicioApp(Gio.Application):
                 self.notificar(info, path)
             elif dec.accion == "almacenamiento":
                 self.abrir_almacenamiento(info, path, nuevo=previo is None)
+            if activa and camara.es_camara(info) and self.prefs.camara_auto:
+                GLib.timeout_add_seconds(CAMARA_AL_CONECTAR_S, lambda: self.vigilar_camara(path) or False)
             return False
 
         threading.Thread(target=trabajo, daemon=True).start()
@@ -189,6 +204,84 @@ class ServicioApp(Gio.Application):
         n.set_default_action_and_target("app.detalle", destino)
         n.add_button_with_target(_("View information"), "app.detalle", destino)
         self.send_notification(aviso.notificacion, n)
+
+    # ----------------------------------------------------- cámaras (opcional)
+    def revisar_camaras(self):
+        """Al arrancar la sesión: las cámaras que ya están conectadas (si el usuario ha activado «camara_auto»)."""
+        self.prefs.recargar()
+        if not self.prefs.camara_auto:
+            return False
+
+        def trabajo():
+            try:
+                infos = [usbinfo.collect(ruta, with_lsusb=False) for ruta in usbinfo.list_usb_devices()]
+            except Exception as e:  # noqa: BLE001
+                print(f"confusb: error listing the cameras: {e}", flush=True)
+                infos = []
+            GLib.idle_add(hecho, infos)
+
+        def hecho(infos):
+            for info in infos:
+                if info.vid not in IGNORED_VIDS and camara.es_camara(info):
+                    self.vigilar_camara(info.syspath, info)
+            return False
+
+        threading.Thread(target=trabajo, daemon=True).start()
+        return False
+
+    def vigilar_camara(self, path: str, info: usbinfo.DeviceInfo | None = None):
+        """Comprueba que la cámara llega a las aplicaciones y, si no, aplica el arreglo inofensivo («camara.py»).
+        Solo avisa si ha tenido que arreglar algo o no ha podido: si todo va bien no se entera nadie."""
+        self.prefs.recargar()
+        if not self.prefs.camara_auto or path in self._comprobando or not os.path.exists(path):
+            return
+        self._comprobando.add(path)
+
+        def trabajo():
+            try:
+                actual = usbinfo.collect(path, with_lsusb=False) if info is None else info
+                res = (actual, camara.comprobar_y_arreglar(actual))
+            except Exception as e:  # noqa: BLE001
+                res = e
+            GLib.idle_add(hecho, res)
+
+        def hecho(res):
+            self._comprobando.discard(path)
+            if isinstance(res, Exception):
+                print(f"confusb: error checking the camera {path}: {res}", flush=True)
+            elif os.path.exists(path):
+                self.avisar_camara(res[0], path, res[1])
+            return False
+
+        threading.Thread(target=trabajo, daemon=True).start()
+
+    def avisar_camara(self, info: usbinfo.DeviceInfo, path: str, res: camara.Resultado):
+        print(f"confusb: camera {info.usb_id} {info.title}: {res.estado}"
+              + (f" ({res.arreglo})" if res.arreglo else ""), flush=True)
+        if res.estado == camara.BIEN:
+            return
+        if res.estado == camara.ARREGLADA:
+            titulo = _("Camera fixed")
+            cuerpo = (_("{camera}: PipeWire and WirePlumber were not running. confusb started them and now the "
+                        "camera works.") if res.arreglo == "servicios" else
+                      _("{camera}: the applications could not see it. confusb restarted WirePlumber and now they "
+                        "can."))
+        elif res.estado == camara.NO_SE_TOCA:
+            titulo = _("The camera does not work")
+            cuerpo = _("{camera}: the applications cannot see it. Restarting WirePlumber would fix it, but it would "
+                       "interrupt the sound that is playing. Open the information to do it when you want.")
+        else:
+            titulo = _("The camera does not work")
+            cuerpo = _("{camera}: it is connected but the applications cannot use it. Open the information to see "
+                       "why and how to fix it.")
+        destino = GLib.Variant.new_string(path)
+        n = Gio.Notification.new(titulo)
+        n.set_body(cuerpo.format(camera=info.title))
+        n.set_icon(Gio.ThemedIcon.new(APP_ID))
+        n.set_default_action_and_target("app.detalle", destino)
+        n.add_button_with_target(_("View information"), "app.detalle", destino)
+        self._avisos_camara.add(path)
+        self.send_notification(_id_camara(path), n)
 
     def abrir_almacenamiento(self, info: usbinfo.DeviceInfo, path: str, nuevo: bool):
         """Espera a que se monte la unidad y la abre con la aplicación predeterminada. Si no se monta (sin

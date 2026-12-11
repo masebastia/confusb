@@ -40,11 +40,16 @@ detecta y ofrece instalarlo.
   que confusb los comprueba uno a uno: que el kernel cree `/dev/videoN`, que tu usuario pueda abrirlo, que PipeWire y
   WirePlumber estén en marcha, que PipeWire ofrezca la cámara y, por último, **lo que ve una aplicación** (se pide al portal
   la conexión a PipeWire, igual que hace la Cámara de GNOME, y se mira qué cámaras enseña). Cada fallo trae su arreglo en
-  un botón: *Iniciar PipeWire y WirePlumber*, *Reiniciar WirePlumber* (basta casi siempre y no corta el sonido) o
-  *Reiniciar también PipeWire* (corta el sonido un momento). Después vuelve a comprobar y lo dice. El caso que lo motivó:
-  la cámara funcionaba en el sistema y PipeWire la tenía, pero WirePlumber no daba acceso a las aplicaciones y ninguna la
-  veía hasta reiniciarlo. Si falta el controlador o los permisos, explica qué hacer. Todo se hace sin permisos de
-  administrador, solo con los servicios de tu sesión.
+  un botón: *Iniciar PipeWire y WirePlumber*, *Reiniciar WirePlumber* (basta casi siempre; corta el sonido un segundo
+  y vuelve solo) o *Reiniciar también PipeWire* (corta el sonido y alguna aplicación puede necesitar reiniciarse).
+  Después vuelve a comprobar y lo dice. El caso que lo motivó: la cámara funcionaba en el sistema y PipeWire la tenía,
+  pero WirePlumber no daba acceso a las aplicaciones y ninguna la veía hasta reiniciarlo. Si falta el controlador o los
+  permisos, explica qué hacer. Todo se hace sin permisos de administrador, solo con los servicios de tu sesión.
+  Opcionalmente (*Interfaz › Comprobar las cámaras y arreglarlas cuando no funcionan*, desactivado por defecto) el
+  servicio lo hace solo al iniciar la sesión y al conectar una cámara: si todo va bien no avisa; si hay que arrancar
+  los servicios o reiniciar WirePlumber lo hace y te lo cuenta en una notificación; si no puede arreglarlo, o hay
+  sonido sonando (reiniciar WirePlumber lo cortaría un segundo), te avisa y lo dejas para cuando quieras. PipeWire
+  nunca se reinicia solo.
 - **Configuración** (pestaña): ¿se puede configurar el dispositivo? Da un veredicto (*Configurable*, *Quizá
   configurable*, *Ajustes del sistema* o *No configurable*) con sus razones, que salen de pruebas objetivas y sin tocar el
   aparato: el descriptor HID (un canal de informes del fabricante es por donde el software de un ratón gaming guarda
@@ -56,7 +61,7 @@ detecta y ofrece instalarlo.
   (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad, **fondo de la ventana
   principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
   color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
-  (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento). Los cambios se ven al momento y se guardan en
+  (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento; comprobar y arreglar las cámaras). Los cambios se ven al momento y se guardan en
   `~/.config/confusb/ajustes.json`.
 
 ## Cuándo aparece confusb al conectar un dispositivo

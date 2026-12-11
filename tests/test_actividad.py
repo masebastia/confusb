@@ -245,7 +245,7 @@ class PruebasTarjeta(unittest.TestCase):
         self.assertEqual(lienzo.filas[0].tasa.entrada, 0.0)               # ya no queda rastro
 
 
-class PruebasAjusteActividad(unittest.TestCase):
+class BaseAjustes(unittest.TestCase):
     def setUp(self):
         i18n.activar("en")
         self.tmp = tempfile.TemporaryDirectory()
@@ -259,6 +259,8 @@ class PruebasAjusteActividad(unittest.TestCase):
         with open(os.path.join(self.tmp.name, "confusb", "ajustes.json"), "w") as f:
             json.dump(datos, f)
 
+
+class PruebasAjusteActividad(BaseAjustes):
     def test_por_defecto_se_muestra(self):
         self.assertTrue(preferencias.Preferencias().actividad)
 
@@ -275,6 +277,30 @@ class PruebasAjusteActividad(unittest.TestCase):
         p.cambiar(actividad=False)
         p.restablecer()
         self.assertTrue(p.actividad)
+
+
+class PruebasAjusteCamaraAuto(BaseAjustes):
+    """«camara_auto»: la comprobación automática de cámaras es opcional y está desactivada por defecto."""
+
+    def test_por_defecto_no_se_toca_la_camara(self):
+        self.assertFalse(preferencias.Preferencias().camara_auto)
+
+    def test_se_activa_y_se_recuerda_y_otro_proceso_lo_ve_al_recargar(self):
+        servicio = preferencias.Preferencias()
+        preferencias.Preferencias().cambiar(camara_auto=True)      # la ventana (otro proceso) lo activa
+        self.assertFalse(servicio.camara_auto)
+        servicio.recargar()
+        self.assertTrue(servicio.camara_auto)
+
+    def test_un_valor_que_no_es_booleano_se_ignora(self):
+        self.escribir({"camara_auto": "si", "esquema": 2})
+        self.assertFalse(preferencias.Preferencias().camara_auto)
+
+    def test_restablecer_la_desactiva(self):
+        p = preferencias.Preferencias()
+        p.cambiar(camara_auto=True)
+        p.restablecer()
+        self.assertFalse(p.camara_auto)
 
 
 if __name__ == "__main__":

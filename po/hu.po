@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:21+0100\n"
+"POT-Creation-Date: 2026-12-11 20:39+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Magyar\n"
@@ -116,86 +116,111 @@ msgstr "A PipeWire és a WirePlumber indítása"
 msgid "Restart WirePlumber"
 msgstr "A WirePlumber újraindítása"
 
-#: confusb/camara.py:51
-msgid "It does not interrupt the sound"
-msgstr "Nem szakítja meg a hangot"
-
 #: confusb/camara.py:52
+msgid "Interrupts the sound for about a second; it resumes by itself"
+msgstr "Nagyjából egy másodpercre megszakítja a hangot; magától folytatódik"
+
+#: confusb/camara.py:53
 msgid "Restart PipeWire too"
 msgstr "A PipeWire újraindítása is"
 
-#: confusb/camara.py:52
-msgid "Interrupts the sound for a moment"
-msgstr "Rövid időre megszakítja a hangot"
+#: confusb/camara.py:54
+msgid "Interrupts the sound; some applications may need to be restarted"
+msgstr "Megszakítja a hangot; egyes alkalmazásokat esetleg újra kell indítani"
 
-#: confusb/camara.py:252 confusb/camara.py:257
+#: confusb/camara.py:254 confusb/camara.py:259
 msgid "The system has created the camera device"
 msgstr "A rendszer létrehozta a kameraeszközt"
 
-#: confusb/camara.py:253
-msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
-msgstr "A kamera nem hozott létre /dev/video csomópontot: hiányzik az uvcvideo illesztőprogram, vagy nem ismeri fel. Próbálja a «sudo modprobe uvcvideo» parancsot, vagy húzza ki, majd csatlakoztassa újra a kamerát."
+#: confusb/camara.py:255
+msgid ""
+"The camera has not created any /dev/video node: the uvcvideo driver is "
+"missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect "
+"and reconnect the camera."
+msgstr ""
+"A kamera nem hozott létre /dev/video csomópontot: hiányzik az uvcvideo "
+"illesztőprogram, vagy nem ismeri fel. Próbálja a «sudo modprobe uvcvideo» "
+"parancsot, vagy húzza ki, majd csatlakoztassa újra a kamerát."
 
-#: confusb/camara.py:258
+#: confusb/camara.py:260
 #, python-brace-format
 msgid "Capture node: {nodes}"
 msgstr "Rögzítési csomópont: {nodes}"
 
-#: confusb/camara.py:263 confusb/camara.py:267
+#: confusb/camara.py:265 confusb/camara.py:269
 msgid "Your user can use the camera"
 msgstr "A felhasználója használhatja a kamerát"
 
-#: confusb/camara.py:264
+#: confusb/camara.py:266
 #, python-brace-format
-msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
-msgstr "A felhasználója nem tudja megnyitni ezt: {node}. A «video» csoport tagjának kell lennie (sudo adduser $USER video), és újra be kell jelentkeznie."
+msgid ""
+"Your user cannot open {node}. It must belong to the «video» group (sudo "
+"adduser $USER video) and log in again."
+msgstr ""
+"A felhasználója nem tudja megnyitni ezt: {node}. A «video» csoport tagjának "
+"kell lennie (sudo adduser $USER video), és újra be kell jelentkeznie."
 
-#: confusb/camara.py:268
+#: confusb/camara.py:270
 #, python-brace-format
 msgid "Your user can open {node}."
 msgstr "A felhasználója megnyithatja ezt: {node}."
 
-#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+#: confusb/camara.py:275 confusb/camara.py:278 confusb/camara.py:283
 msgid "PipeWire and WirePlumber are running"
 msgstr "A PipeWire és a WirePlumber fut"
 
-#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+#: confusb/camara.py:276 confusb/camara.py:291 confusb/camara.py:308
 msgid "This step could not be checked on this system."
 msgstr "Ezt a lépést nem sikerült ellenőrizni ezen a rendszeren."
 
-#: confusb/camara.py:277
+#: confusb/camara.py:279
 #, python-brace-format
-msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgid ""
+"Not running: {services}. Without them the applications cannot get the camera."
 msgstr "Nem fut: {services}. Nélkülük az alkalmazások nem érik el a kamerát."
 
-#: confusb/camara.py:282
+#: confusb/camara.py:284
 msgid "Both services are active in your session."
 msgstr "Mindkét szolgáltatás aktív a munkamenetében."
 
-#: confusb/camara.py:285
+#: confusb/camara.py:287
 msgid "PipeWire offers the camera"
 msgstr "A PipeWire felkínálja a kamerát"
 
-#: confusb/camara.py:294
+#: confusb/camara.py:296
 #, python-brace-format
 msgid "It is offered to the applications as «{name}»."
 msgstr "Az alkalmazásoknak «{name}» néven kínálja fel."
 
-#: confusb/camara.py:297
-msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
-msgstr "A kamera működik a rendszerben, de a PipeWire nem kínálja fel az alkalmazásoknak. A WirePlumber újraindítása általában megoldja."
+#: confusb/camara.py:299
+msgid ""
+"The camera works in the system but PipeWire does not offer it to the "
+"applications. Restarting WirePlumber usually fixes it."
+msgstr ""
+"A kamera működik a rendszerben, de a PipeWire nem kínálja fel az "
+"alkalmazásoknak. A WirePlumber újraindítása általában megoldja."
 
-#: confusb/camara.py:302
+#: confusb/camara.py:304
 msgid "The applications can see the camera"
 msgstr "Az alkalmazások látják a kamerát"
 
-#: confusb/camara.py:309
-msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
-msgstr "A kamerát a rendszertől kérő alkalmazások (GNOME Kamera, Cheese, böngészők…) látják azt."
+#: confusb/camara.py:311
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, Cheese, "
+"browsers…) can see it."
+msgstr ""
+"A kamerát a rendszertől kérő alkalmazások (GNOME Kamera, Cheese, böngészők…) "
+"látják azt."
 
-#: confusb/camara.py:312
-msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
-msgstr "A kamerát a rendszertől kérő alkalmazásoknak (GNOME Kamera, böngészők…) nem kínálnak fel egyet sem: a WirePlumber nem ad nekik hozzáférést. A WirePlumber újraindítása általában megoldja."
+#: confusb/camara.py:314
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, browsers…) "
+"are not offered any: WirePlumber is not giving them access to it. Restarting "
+"WirePlumber usually fixes it."
+msgstr ""
+"A kamerát a rendszertől kérő alkalmazásoknak (GNOME Kamera, böngészők…) nem "
+"kínálnak fel egyet sem: a WirePlumber nem ad nekik hozzáférést. A "
+"WirePlumber újraindítása általában megoldja."
 
 #: confusb/cli.py:26
 msgid ""
@@ -580,13 +605,59 @@ msgstr "Értesítés megjelenítése"
 msgid "Do nothing"
 msgstr "Semmi"
 
-#: confusb/servicio.py:186
+#: confusb/servicio.py:201
 msgid "USB device connected"
 msgstr "USB-eszköz csatlakoztatva"
 
-#: confusb/servicio.py:190 confusb/ui.py:232
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
 msgid "View information"
 msgstr "Információk megjelenítése"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "A kamera megjavítva"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: A PipeWire és a WirePlumber nem futott. A confusb elindította "
+"őket, és most a kamera működik."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: Az alkalmazások nem látták. A confusb újraindította a "
+"WirePlumbert, és most már látják."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "A kamera nem működik"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: Az alkalmazások nem látják. A WirePlumber újraindítása megoldaná, "
+"de megszakítaná a most játszódó hangot. Nyissa meg az adatokat, hogy akkor "
+"tegye meg, amikor akarja."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: Csatlakoztatva van, de az alkalmazások nem tudják használni. "
+"Nyissa meg az adatokat, hogy lássa, miért, és hogyan javítható."
 
 #: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
 msgid "Unknown"
@@ -881,31 +952,43 @@ msgid "Open storage drives with the default application"
 msgstr "A tárolóeszközök megnyitása az alapértelmezett alkalmazással"
 
 #: confusb/componentes.py:556
+msgid "Check cameras and fix them when they do not work"
+msgstr "A kamerák ellenőrzése és javítása, ha nem működnek"
+
+#: confusb/componentes.py:558
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"A munkamenet indításakor és kamera csatlakoztatásakor. Újraindíthatja a "
+"WirePlumbert, ami nagyjából egy másodpercre megszakítja a hangot"
+
+#: confusb/componentes.py:563
 msgid "Forget known devices"
 msgstr "Ismert eszközök elfelejtése"
 
-#: confusb/componentes.py:556
+#: confusb/componentes.py:563
 msgid "The next time they are connected they will count as new"
 msgstr "Legközelebbi csatlakoztatáskor újnak számítanak"
 
-#: confusb/componentes.py:561
+#: confusb/componentes.py:568
 msgid "Reset"
 msgstr "Alaphelyzet"
 
-#: confusb/componentes.py:561 confusb/componentes.py:634
+#: confusb/componentes.py:568 confusb/componentes.py:642
 msgid "Close"
 msgstr "Bezárás"
 
-#: confusb/componentes.py:618
+#: confusb/componentes.py:626
 msgid "About confusb"
 msgstr "A confusb névjegye"
 
-#: confusb/componentes.py:625
+#: confusb/componentes.py:633
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Verzió: {version}"
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:634
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -914,11 +997,11 @@ msgstr ""
 "keresi hozzá az illesztőprogramot és a használatához szükséges "
 "alkalmazásokat."
 
-#: confusb/componentes.py:630
+#: confusb/componentes.py:638
 msgid "License GPL-3.0-or-later"
 msgstr "Licenc: GPL-3.0-or-later"
 
-#: confusb/componentes.py:631
+#: confusb/componentes.py:639
 msgid "Source code on GitHub"
 msgstr "Forráskód a GitHubon"
 
@@ -1677,8 +1760,12 @@ msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Lépésről lépésre ellenőrzi, hogy a kamera eléri-e az alkalmazásokat"
 
 #: confusb/ui.py:571
-msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
-msgstr "Minden rendben. Ha egy már megnyitott alkalmazás nem mutatja a kamerát, zárja be, és nyissa meg újra."
+msgid ""
+"Everything is fine. If an application that was already open does not show "
+"the camera, close it and open it again."
+msgstr ""
+"Minden rendben. Ha egy már megnyitott alkalmazás nem mutatja a kamerát, "
+"zárja be, és nyissa meg újra."
 
 #: confusb/ui.py:573
 msgid "A problem was found. Use the button next to it to fix it."
@@ -1697,8 +1784,11 @@ msgid "Still not working?"
 msgstr "Még mindig nem működik?"
 
 #: confusb/ui.py:585
-msgid "Try restarting the session services; it does not interrupt the sound."
-msgstr "Próbálja újraindítani a munkamenet szolgáltatásait; ez nem szakítja meg a hangot."
+msgid ""
+"Try restarting WirePlumber. The sound is interrupted for about a second."
+msgstr ""
+"Próbálja meg újraindítani a WirePlumbert. A hang nagyjából egy másodpercre "
+"megszakad."
 
 #: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"

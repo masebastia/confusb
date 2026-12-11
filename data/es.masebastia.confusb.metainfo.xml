@@ -48,6 +48,12 @@
   </provides>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.2.4" date="2026-12-11">
+      <description>
+        <p>Live activity card for the connected devices. Camera check: it finds why a detected camera does not work in the applications and fixes it with one button; optionally the service checks and fixes the cameras by itself. The background image is only in the main window.</p>
+        <p xml:lang="es">Tarjeta con la actividad en vivo de los dispositivos conectados. Comprobación de la cámara: encuentra por qué una cámara detectada no funciona en las aplicaciones y lo arregla con un botón; opcionalmente, el servicio comprueba y arregla las cámaras por sí solo. La imagen de fondo es solo de la ventana principal.</p>
+      </description>
+    </release>
     <release version="0.2.3" date="2026-11-23">
       <description>
         <p>New Configuration tab: it tells whether a device can be configured and why (manufacturer HID channel, camera and audio controls, libratbag, Solaar and OpenRazer support, system settings) and lists the tools that help.</p>

@@ -43,7 +43,14 @@ through the camera portal, which only shows what PipeWire offers and WirePlumber
 see. confusb checks each step (device nodes, permissions, PipeWire and WirePlumber running,
 PipeWire offering the camera and what an application actually sees through the portal) and
 offers a button to fix what fails: start the session services, restart WirePlumber or restart
-PipeWire as well. No administrator rights are needed.
+PipeWire as well. Restarting WirePlumber interrupts the sound for about a second; it
+resumes by itself. No administrator rights are needed.
+.PP
+Optionally (\fBInterface\fR, "Check cameras and fix them when they do not work", off by
+default) the service does the same check when the session starts and when a camera is
+connected. If everything is fine it says nothing; if it had to start the session services
+or restart WirePlumber it says so in a notification; if it cannot fix the problem, or sound
+is playing at that moment, it only warns you. It never restarts PipeWire by itself.
 .PP
 A
 .B Configuration

@@ -553,6 +553,13 @@ class InterfazDialogo(CristalDialogo):
         self.almacenamiento.connect("toggled", lambda w: not self._ignorar and
                                     AJUSTES.cambiar(abrir_almacenamiento=w.get_active()))
         c.append(self.almacenamiento)
+        self.camara_auto = Gtk.CheckButton(label=_("Check cameras and fix them when they do not work"),
+                                           active=AJUSTES.camara_auto,
+                                           tooltip_text=_("When the session starts and when a camera is connected. "
+                                                          "It may restart WirePlumber, which interrupts the sound "
+                                                          "for about a second"))
+        self.camara_auto.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(camara_auto=w.get_active()))
+        c.append(self.camara_auto)
         olvidar = boton(_("Forget known devices"), tip=_("The next time they are connected they will count as new"))
         olvidar.set_halign(Gtk.Align.START)
         olvidar.connect("clicked", self._olvidar)
@@ -601,6 +608,7 @@ class InterfazDialogo(CristalDialogo):
         self._ignorar = True
         self.solo_nuevos.set_active(DEFECTOS["solo_nuevos"])
         self.almacenamiento.set_active(DEFECTOS["abrir_almacenamiento"])
+        self.camara_auto.set_active(DEFECTOS["camara_auto"])
         self.colores.set_selected(list(COLORES).index(DEFECTOS["titulo"]))
         self.sombra.set_active(DEFECTOS["sombra"])
         self.pie.set_active(DEFECTOS["pie"])

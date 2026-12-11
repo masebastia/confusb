@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 import confusb
-from confusb import avisos, i18n, usbinfo
+from confusb import avisos, camara, i18n, usbinfo
 
 confusb.APP_ID = "es.masebastia.prueba"
 from gi.repository import GLib  # noqa: E402
@@ -85,7 +85,7 @@ class PruebasAlmacen(Base):
 
 
 class FalsasPreferencias:
-    al_conectar, solo_nuevos, abrir_almacenamiento = "notificar", True, True
+    al_conectar, solo_nuevos, abrir_almacenamiento, camara_auto = "notificar", True, True, False
 
     def recargar(self):
         pass
@@ -152,6 +152,141 @@ class PruebasServicio(Base):
 
     def test_si_el_servicio_no_esta_en_marcha_llamar_devuelve_falso(self):
         self.assertFalse(servicio.llamar("retirar", GLib.Variant("as", ["usb-1:1"])))
+
+
+class PruebasCamaraAutomatica(Base):
+    """El ajuste «camara_auto»: el servicio comprueba las cámaras y avisa solo si arregla algo o no puede."""
+
+    def setUp(self):
+        super().setUp()
+        self.prefs = FalsasPreferencias()
+        self.srv = servicio.ServicioApp(self.prefs, mock.Mock(), self.almacen)
+        self.enviadas, self.retiradas = [], []
+        self.srv.send_notification = lambda id_, n: self.enviadas.append((id_, n))
+        self.srv.withdraw_notification = lambda id_: self.retiradas.append(id_)
+        self.cam = self.dispositivo("05a3", "9331", "HD Web Camera")
+        self.cam.classes = {0x0E}
+        # Gio.Notification no tiene métodos de lectura: se guarda lo que el servicio le pone
+        self.notificaciones = []
+
+        def nueva(titulo):
+            n = mock.MagicMock()
+            n.titulo = titulo
+            n.cuerpo = lambda: n.set_body.call_args.args[0]
+            self.notificaciones.append(n)
+            return n
+        p = mock.patch.object(servicio.Gio.Notification, "new", nueva)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def en_el_acto(self):
+        """Los hilos del servicio se ejecutan al momento y sus resultados se entregan al bucle principal."""
+        class Hilo:
+            def __init__(self, target=None, **kw):
+                self.target = target
+
+            def start(self):
+                self.target()
+        return mock.patch.object(servicio.threading, "Thread", Hilo)
+
+    def entregar(self):
+        contexto = GLib.MainContext.default()
+        while contexto.iteration(False):
+            pass
+
+    def vigilar(self, resultado):
+        with self.en_el_acto(), mock.patch.object(camara, "comprobar_y_arreglar", return_value=resultado) as c, \
+                mock.patch.object(usbinfo, "collect", return_value=self.cam):
+            self.srv.vigilar_camara(self.cam.syspath)
+            self.entregar()
+        return c
+
+    def test_por_defecto_no_se_toca_nada(self):
+        self.assertFalse(camara_auto_por_defecto())
+        c = self.vigilar(camara.Resultado(camara.ARREGLADA, "wireplumber"))
+        c.assert_not_called()
+        self.assertEqual(self.enviadas, [])
+
+    def test_si_todo_va_bien_no_se_entera_nadie(self):
+        self.prefs.camara_auto = True
+        c = self.vigilar(camara.Resultado(camara.BIEN))
+        c.assert_called_once()
+        self.assertEqual(self.enviadas, [])
+
+    def test_arreglada_avisa_y_dice_que_se_ha_hecho(self):
+        self.prefs.camara_auto = True
+        self.vigilar(camara.Resultado(camara.ARREGLADA, "wireplumber"))
+        (id_, _n), = self.enviadas
+        n, = self.notificaciones
+        self.assertEqual(id_, "camara-" + self.cam.syspath)
+        self.assertEqual(n.titulo, "Camera fixed")
+        self.assertIn("restarted WirePlumber", n.cuerpo())
+        self.assertIn("HD Web Camera", n.cuerpo())
+
+    def test_servicios_arrancados(self):
+        self.prefs.camara_auto = True
+        self.vigilar(camara.Resultado(camara.ARREGLADA, "servicios"))
+        self.assertIn("were not running", self.notificaciones[0].cuerpo())
+
+    def test_si_no_se_ha_podido_arreglar_o_no_se_ha_tocado_se_avisa_y_se_abre_la_informacion(self):
+        self.prefs.camara_auto = True
+        for estado, trozo in ((camara.FALLO, "cannot use it"), (camara.NO_SE_TOCA, "interrupt the sound")):
+            with self.subTest(estado):
+                self.enviadas.clear()
+                self.notificaciones.clear()
+                self.vigilar(camara.Resultado(estado, "wireplumber"))
+                n = self.notificaciones[0]
+                self.assertEqual(n.titulo, "The camera does not work")
+                self.assertIn(trozo, n.cuerpo())
+                n.set_default_action_and_target.assert_called_once()      # pulsarla abre la información
+                self.assertEqual(n.set_default_action_and_target.call_args.args[0], "app.detalle")
+
+    def test_al_desconectar_se_retira_su_notificacion(self):
+        self.prefs.camara_auto = True
+        self.vigilar(camara.Resultado(camara.FALLO))
+        self.srv.desconectado(self.cam.syspath)
+        self.assertEqual(self.retiradas, ["camara-" + self.cam.syspath])
+        self.srv.desconectado(self.cam.syspath)                       # ya no hay nada que retirar
+        self.assertEqual(len(self.retiradas), 1)
+
+    def test_no_se_comprueba_dos_veces_a_la_vez_ni_si_ya_no_esta(self):
+        self.prefs.camara_auto = True
+        self.srv._comprobando.add(self.cam.syspath)
+        c = self.vigilar(camara.Resultado(camara.BIEN))
+        c.assert_not_called()
+        self.srv._comprobando.clear()
+        self.assertEqual(self.vigilar(camara.Resultado(camara.BIEN)).call_count, 1)
+        self.assertEqual(self.srv._comprobando, set())                # y al acabar queda libre
+        with mock.patch.object(camara, "comprobar_y_arreglar") as c, self.en_el_acto():
+            self.srv.vigilar_camara("/sys/devices/ya/no/esta")
+        c.assert_not_called()
+
+    def test_un_error_al_comprobar_no_rompe_el_servicio(self):
+        self.prefs.camara_auto = True
+        with self.en_el_acto(), mock.patch.object(camara, "comprobar_y_arreglar", side_effect=OSError("x")), \
+                mock.patch.object(usbinfo, "collect", return_value=self.cam):
+            self.srv.vigilar_camara(self.cam.syspath)
+            self.entregar()
+        self.assertEqual((self.enviadas, self.srv._comprobando), ([], set()))
+
+    def test_al_arrancar_se_comprueban_solo_las_camaras(self):
+        teclado = self.dispositivo("046d", "c31c", "Teclado")
+        infos = {self.cam.syspath: self.cam, teclado.syspath: teclado}
+        vistas = []
+        self.srv.vigilar_camara = lambda ruta, info=None: vistas.append(ruta)
+        for activo, esperado in ((False, []), (True, [self.cam.syspath])):
+            vistas.clear()
+            self.prefs.camara_auto = activo
+            with self.en_el_acto(), mock.patch.object(usbinfo, "list_usb_devices", return_value=list(infos)), \
+                    mock.patch.object(usbinfo, "collect", side_effect=lambda ruta, **kw: infos[ruta]):
+                self.srv.revisar_camaras()
+                self.entregar()
+            self.assertEqual(vistas, esperado, activo)
+
+
+def camara_auto_por_defecto() -> bool:
+    from confusb import preferencias
+    return preferencias.DEFECTOS["camara_auto"]
 
 
 class PruebasArranqueDelServicio(unittest.TestCase):

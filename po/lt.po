@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:21+0100\n"
+"POT-Creation-Date: 2026-12-11 20:39+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Lietuvių\n"
@@ -117,86 +117,111 @@ msgstr "Paleisti PipeWire ir WirePlumber"
 msgid "Restart WirePlumber"
 msgstr "Paleisti WirePlumber iš naujo"
 
-#: confusb/camara.py:51
-msgid "It does not interrupt the sound"
-msgstr "Nenutraukia garso"
-
 #: confusb/camara.py:52
+msgid "Interrupts the sound for about a second; it resumes by itself"
+msgstr "Nutraukia garsą maždaug sekundei; jis atsinaujina pats"
+
+#: confusb/camara.py:53
 msgid "Restart PipeWire too"
 msgstr "Paleisti iš naujo ir PipeWire"
 
-#: confusb/camara.py:52
-msgid "Interrupts the sound for a moment"
-msgstr "Trumpam nutraukia garsą"
+#: confusb/camara.py:54
+msgid "Interrupts the sound; some applications may need to be restarted"
+msgstr "Nutraukia garsą; kai kurias programas gali tekti paleisti iš naujo"
 
-#: confusb/camara.py:252 confusb/camara.py:257
+#: confusb/camara.py:254 confusb/camara.py:259
 msgid "The system has created the camera device"
 msgstr "Sistema sukūrė kameros įrenginį"
 
-#: confusb/camara.py:253
-msgid "The camera has not created any /dev/video node: the uvcvideo driver is missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect and reconnect the camera."
-msgstr "Kamera nesukūrė jokio /dev/video mazgo: trūksta uvcvideo tvarkyklės arba ji kameros neatpažįsta. Išbandykite «sudo modprobe uvcvideo» arba atjunkite ir vėl prijunkite kamerą."
+#: confusb/camara.py:255
+msgid ""
+"The camera has not created any /dev/video node: the uvcvideo driver is "
+"missing or does not recognise it. Try «sudo modprobe uvcvideo» or disconnect "
+"and reconnect the camera."
+msgstr ""
+"Kamera nesukūrė jokio /dev/video mazgo: trūksta uvcvideo tvarkyklės arba ji "
+"kameros neatpažįsta. Išbandykite «sudo modprobe uvcvideo» arba atjunkite ir "
+"vėl prijunkite kamerą."
 
-#: confusb/camara.py:258
+#: confusb/camara.py:260
 #, python-brace-format
 msgid "Capture node: {nodes}"
 msgstr "Vaizdo gavimo mazgas: {nodes}"
 
-#: confusb/camara.py:263 confusb/camara.py:267
+#: confusb/camara.py:265 confusb/camara.py:269
 msgid "Your user can use the camera"
 msgstr "Jūsų naudotojas gali naudoti kamerą"
 
-#: confusb/camara.py:264
+#: confusb/camara.py:266
 #, python-brace-format
-msgid "Your user cannot open {node}. It must belong to the «video» group (sudo adduser $USER video) and log in again."
-msgstr "Jūsų naudotojas negali atidaryti {node}. Jis turi priklausyti grupei «video» (sudo adduser $USER video) ir prisijungti iš naujo."
+msgid ""
+"Your user cannot open {node}. It must belong to the «video» group (sudo "
+"adduser $USER video) and log in again."
+msgstr ""
+"Jūsų naudotojas negali atidaryti {node}. Jis turi priklausyti grupei «video» "
+"(sudo adduser $USER video) ir prisijungti iš naujo."
 
-#: confusb/camara.py:268
+#: confusb/camara.py:270
 #, python-brace-format
 msgid "Your user can open {node}."
 msgstr "Jūsų naudotojas gali atidaryti {node}."
 
-#: confusb/camara.py:273 confusb/camara.py:276 confusb/camara.py:281
+#: confusb/camara.py:275 confusb/camara.py:278 confusb/camara.py:283
 msgid "PipeWire and WirePlumber are running"
 msgstr "PipeWire ir WirePlumber veikia"
 
-#: confusb/camara.py:274 confusb/camara.py:289 confusb/camara.py:306
+#: confusb/camara.py:276 confusb/camara.py:291 confusb/camara.py:308
 msgid "This step could not be checked on this system."
 msgstr "Šio žingsnio šioje sistemoje nepavyko patikrinti."
 
-#: confusb/camara.py:277
+#: confusb/camara.py:279
 #, python-brace-format
-msgid "Not running: {services}. Without them the applications cannot get the camera."
+msgid ""
+"Not running: {services}. Without them the applications cannot get the camera."
 msgstr "Neveikia: {services}. Be jų programos negali gauti kameros."
 
-#: confusb/camara.py:282
+#: confusb/camara.py:284
 msgid "Both services are active in your session."
 msgstr "Abi tarnybos aktyvios jūsų seanse."
 
-#: confusb/camara.py:285
+#: confusb/camara.py:287
 msgid "PipeWire offers the camera"
 msgstr "PipeWire siūlo kamerą"
 
-#: confusb/camara.py:294
+#: confusb/camara.py:296
 #, python-brace-format
 msgid "It is offered to the applications as «{name}»."
 msgstr "Programoms ji siūloma kaip «{name}»."
 
-#: confusb/camara.py:297
-msgid "The camera works in the system but PipeWire does not offer it to the applications. Restarting WirePlumber usually fixes it."
-msgstr "Kamera sistemoje veikia, bet PipeWire jos programoms nesiūlo. WirePlumber paleidimas iš naujo paprastai tai išsprendžia."
+#: confusb/camara.py:299
+msgid ""
+"The camera works in the system but PipeWire does not offer it to the "
+"applications. Restarting WirePlumber usually fixes it."
+msgstr ""
+"Kamera sistemoje veikia, bet PipeWire jos programoms nesiūlo. WirePlumber "
+"paleidimas iš naujo paprastai tai išsprendžia."
 
-#: confusb/camara.py:302
+#: confusb/camara.py:304
 msgid "The applications can see the camera"
 msgstr "Programos mato kamerą"
 
-#: confusb/camara.py:309
-msgid "The applications that ask the system for a camera (GNOME Camera, Cheese, browsers…) can see it."
-msgstr "Programos, kurios prašo sistemos kameros (GNOME kamera, Cheese, naršyklės…), ją mato."
+#: confusb/camara.py:311
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, Cheese, "
+"browsers…) can see it."
+msgstr ""
+"Programos, kurios prašo sistemos kameros (GNOME kamera, Cheese, naršyklės…), "
+"ją mato."
 
-#: confusb/camara.py:312
-msgid "The applications that ask the system for a camera (GNOME Camera, browsers…) are not offered any: WirePlumber is not giving them access to it. Restarting WirePlumber usually fixes it."
-msgstr "Programoms, kurios prašo sistemos kameros (GNOME kamera, naršyklės…), nesiūloma jokia: WirePlumber nesuteikia joms prieigos. WirePlumber paleidimas iš naujo paprastai tai išsprendžia."
+#: confusb/camara.py:314
+msgid ""
+"The applications that ask the system for a camera (GNOME Camera, browsers…) "
+"are not offered any: WirePlumber is not giving them access to it. Restarting "
+"WirePlumber usually fixes it."
+msgstr ""
+"Programoms, kurios prašo sistemos kameros (GNOME kamera, naršyklės…), "
+"nesiūloma jokia: WirePlumber nesuteikia joms prieigos. WirePlumber "
+"paleidimas iš naujo paprastai tai išsprendžia."
 
 #: confusb/cli.py:26
 msgid ""
@@ -577,13 +602,59 @@ msgstr "Rodyti pranešimą"
 msgid "Do nothing"
 msgstr "Nieko nedaryti"
 
-#: confusb/servicio.py:186
+#: confusb/servicio.py:201
 msgid "USB device connected"
 msgstr "USB įrenginys prijungtas"
 
-#: confusb/servicio.py:190 confusb/ui.py:232
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
 msgid "View information"
 msgstr "Rodyti informaciją"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Kamera sutaisyta"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: „PipeWire“ ir „WirePlumber“ neveikė. „confusb“ juos paleido, ir "
+"dabar kamera veikia."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: programos jos nematė. „confusb“ iš naujo paleido „WirePlumber“, ir "
+"dabar jos ją mato."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Kamera neveikia"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: programos jos nemato. Iš naujo paleidus „WirePlumber“ tai būtų "
+"ištaisyta, bet būtų nutrauktas šiuo metu grojamas garsas. Atidarykite "
+"informaciją, kad tai padarytumėte, kai norėsite."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: ji prijungta, bet programos negali jos naudoti. Atidarykite "
+"informaciją, kad pamatytumėte, kodėl ir kaip tai ištaisyti."
 
 #: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
 msgid "Unknown"
@@ -878,31 +949,43 @@ msgid "Open storage drives with the default application"
 msgstr "Atverti duomenų saugojimo diskus numatytąja programa"
 
 #: confusb/componentes.py:556
+msgid "Check cameras and fix them when they do not work"
+msgstr "Tikrinti kameras ir taisyti jas, kai neveikia"
+
+#: confusb/componentes.py:558
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Pradedant seansą ir prijungus kamerą. Gali iš naujo paleisti „WirePlumber“, "
+"o tai nutraukia garsą maždaug sekundei"
+
+#: confusb/componentes.py:563
 msgid "Forget known devices"
 msgstr "Pamiršti žinomus įrenginius"
 
-#: confusb/componentes.py:556
+#: confusb/componentes.py:563
 msgid "The next time they are connected they will count as new"
 msgstr "Kitą kartą prijungus jie bus laikomi naujais"
 
-#: confusb/componentes.py:561
+#: confusb/componentes.py:568
 msgid "Reset"
 msgstr "Atstatyti"
 
-#: confusb/componentes.py:561 confusb/componentes.py:634
+#: confusb/componentes.py:568 confusb/componentes.py:642
 msgid "Close"
 msgstr "Uždaryti"
 
-#: confusb/componentes.py:618
+#: confusb/componentes.py:626
 msgid "About confusb"
 msgstr "Apie confusb"
 
-#: confusb/componentes.py:625
+#: confusb/componentes.py:633
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versija {version}"
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:634
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -910,11 +993,11 @@ msgstr ""
 "Praneša, kai prijungiamas USB įrenginys, parodo jo informaciją ir ieško jo "
 "tvarkyklės bei programų jam naudoti."
 
-#: confusb/componentes.py:630
+#: confusb/componentes.py:638
 msgid "License GPL-3.0-or-later"
 msgstr "Licencija GPL-3.0-or-later"
 
-#: confusb/componentes.py:631
+#: confusb/componentes.py:639
 msgid "Source code on GitHub"
 msgstr "Šaltinio kodas GitHub"
 
@@ -1669,8 +1752,12 @@ msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Žingsnis po žingsnio tikrina, ar kamera pasiekia programas"
 
 #: confusb/ui.py:571
-msgid "Everything is fine. If an application that was already open does not show the camera, close it and open it again."
-msgstr "Viskas gerai. Jei jau atidaryta programa kameros nerodo, uždarykite ją ir atidarykite iš naujo."
+msgid ""
+"Everything is fine. If an application that was already open does not show "
+"the camera, close it and open it again."
+msgstr ""
+"Viskas gerai. Jei jau atidaryta programa kameros nerodo, uždarykite ją ir "
+"atidarykite iš naujo."
 
 #: confusb/ui.py:573
 msgid "A problem was found. Use the button next to it to fix it."
@@ -1689,8 +1776,11 @@ msgid "Still not working?"
 msgstr "Vis dar neveikia?"
 
 #: confusb/ui.py:585
-msgid "Try restarting the session services; it does not interrupt the sound."
-msgstr "Pabandykite iš naujo paleisti seanso tarnybas; tai nenutraukia garso."
+msgid ""
+"Try restarting WirePlumber. The sound is interrupted for about a second."
+msgstr ""
+"Pabandykite iš naujo paleisti „WirePlumber“. Garsas bus nutrauktas maždaug "
+"sekundei."
 
 #: confusb/ui.py:638 confusb/ui.py:672
 msgid "Working…"

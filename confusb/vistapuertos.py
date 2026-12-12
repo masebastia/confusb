@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Las tarjetas de la ventana principal sobre los puertos USB: «Puertos USB» (libres y ocupados, y de qué tipo) y
+«Podrían ir mejor conectados». Lo que se calcula está en «puertos.py»."""
+from __future__ import annotations
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk  # noqa: E402
+
+from . import puertos as pt  # noqa: E402
+from .componentes import icono, label, pila, tarjeta  # noqa: E402
+from .i18n import _  # noqa: E402
+
+
+def _casilla(p: pt.Puerto, titulos: dict[str, str]) -> Gtk.Widget:
+    """Un puerto: su tipo, si está libre o qué hay enchufado y dónde está."""
+    c = pila(2)
+    c.add_css_class("puerto")
+    c.add_css_class("libre" if p.libre else "ocupado")
+    c.add_css_class("usb3" if p.es_usb3 else "usb2")
+    cab = Gtk.Box(spacing=8)
+    cab.append(label(p.tipo, "puerto-tipo", wrap=False))
+    velocidad = label(p.velocidad_texto, "dim", wrap=False, xalign=1.0)
+    velocidad.set_hexpand(True)
+    cab.append(velocidad)
+    c.append(cab)
+    if p.libre:
+        c.append(label(_("Free"), "puerto-libre", wrap=False))
+    else:
+        c.append(label(titulos.get(p.ocupante) or p.producto or p.ocupante, "mod-name"))
+        if p.velocidad:
+            c.append(label(_("Running at {speed}").format(speed=pt.nombre_velocidad(p.velocidad)), "dim"))
+    c.append(label(p.nombre_completo, "dim"))
+    return c
+
+
+def _lista(ps: list[pt.Puerto], titulos: dict[str, str]) -> Gtk.FlowBox:
+    flujo = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, column_spacing=8, row_spacing=8,
+                        min_children_per_line=2, max_children_per_line=8, valign=Gtk.Align.START)
+    for p in ps:
+        flujo.append(_casilla(p, titulos))
+    for hijo in _hijos(flujo):                 # que la casilla no se pueda enfocar ni elegir: es solo información
+        hijo.set_focusable(False)
+    return flujo
+
+
+def _hijos(flujo: Gtk.FlowBox):
+    h = flujo.get_first_child()
+    while h is not None:
+        yield h
+        h = h.get_next_sibling()
+
+
+def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str]) -> Gtk.Widget:
+    """«Puertos USB»: cuántos hay libres y, de cada uno, su tipo y lo que tiene enchufado. Los del equipo van juntos; los
+    de cada hub externo, aparte. Los cableados por dentro (una cámara integrada…) no se enseñan: no se pueden usar."""
+    usables = [p for p in puertos if not p.interno]
+    r = pt.resumir(puertos)
+    c = tarjeta()
+    cab = Gtk.Box(spacing=10)
+    titulo = label(_("USB ports"), "section")
+    titulo.set_hexpand(True)
+    cab.append(titulo)
+    cuenta = _("{free} free of {total}").format(free=r.libres, total=r.total)
+    if r.total_usb3:
+        cuenta += " · " + _("USB 3: {free} free of {total}").format(free=r.libres_usb3, total=r.total_usb3)
+    cab.append(label(cuenta, "dim", wrap=False))
+    c.append(cab)
+
+    propios = [p for p in usables if not p.externo]
+    if propios:
+        c.append(_lista(propios, titulos))
+    hubs: dict[str, list[pt.Puerto]] = {}
+    for p in usables:
+        if p.externo:
+            hubs.setdefault(p.hub, []).append(p)
+    for ps in hubs.values():
+        c.append(label(_("On the hub «{name}»").format(name=ps[0].nombre_hub or ps[0].hub), "section"))
+        c.append(_lista(ps, titulos))
+    c.append(label(_("The type is the speed the port supports. The computer does not report whether the connector "
+                     "is A or C."), "dim"))
+    return c
+
+
+def tarjeta_mejoras(mejoras: list[pt.Mejora]) -> Gtk.Widget:
+    """«Podrían ir mejor conectados»: los dispositivos que funcionan por debajo de lo que podrían, y qué probar."""
+    c = tarjeta(_("Could be better connected"),
+                _("These devices may work faster or more reliably with another port or another cable."))
+    for m in mejoras:
+        fila = Gtk.Box(spacing=10)
+        fila.append(icono("💡"))
+        txt = pila(2)
+        txt.set_hexpand(True)
+        txt.append(label(m.titulo, "mod-name"))
+        txt.append(label(m.texto))
+        fila.append(txt)
+        c.append(fila)
+    return c

@@ -17,7 +17,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import almacenamiento, camara, configuracion, fondo, resolver, sondas, usbinfo  # noqa: E402
+from . import almacenamiento, camara, configuracion, fondo, puertos, resolver, sondas, usbinfo, vistapuertos  # noqa: E402
 from .grafica import TarjetaActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
@@ -124,6 +124,21 @@ class VentanaBase(Gtk.ApplicationWindow):
         if self.dialogo is not None and not self._recaptura:   # el cristal vuelve a desenfocar lo de detrás
             self._recaptura = GLib.timeout_add(150, self._recapturar)
 
+    def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
+        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído."""
+        for caja in (self.caja_mejoras, self.caja_puertos):
+            while (hijo := caja.get_first_child()) is not None:
+                caja.remove(hijo)
+        mejoras = puertos.mejoras(lista, lista_puertos)
+        if mejoras:
+            self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
+        self.caja_mejoras.set_visible(bool(mejoras))
+        self.hay_puertos = any(not p.interno for p in lista_puertos)
+        if self.hay_puertos:
+            titulos = {os.path.basename(i.syspath): i.title for i in lista}
+            self.caja_puertos.append(vistapuertos.tarjeta_puertos(lista_puertos, titulos))
+        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
+
     def al_cambiar_ajustes(self):
         """Las ventanas lo redefinen (p. ej. mostrar u ocultar el pie de las tarjetas)."""
 
@@ -195,10 +210,21 @@ class DevicesWindow(VentanaBase):
         self.actividad.set_margin_end(20)
         self.actividad.set_margin_top(8)
         self.actividad.set_visible(False)
+        self.caja_mejoras = pila(0)         # tarjeta «Podrían ir mejor conectados» (solo si hay algo que decir)
+        self.caja_puertos = pila(0)         # tarjeta «Puertos USB»
+        for caja in (self.caja_mejoras, self.caja_puertos):
+            caja.set_margin_start(20)
+            caja.set_margin_end(20)
+            caja.set_margin_top(8)
+            caja.set_visible(False)
+        self.caja_puertos.set_margin_bottom(16)
+        self.hay_puertos = False
         contenido = pila(0)
         contenido.append(self.caja_avisos)
         contenido.append(self.actividad)
+        contenido.append(self.caja_mejoras)
         contenido.append(self.grid)
+        contenido.append(self.caja_puertos)
         self.cuerpo.append(desplazable(contenido))
         self.pintar_avisos()
         self.refresh()
@@ -243,6 +269,7 @@ class DevicesWindow(VentanaBase):
             p.set_visible(AJUSTES.pie)
         self.actividad.set_visible(AJUSTES.actividad and self.actividad.hay)
         self.actividad.refrescar()
+        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
 
     def refresh(self, aviso: str | None = None):
         self.gen += 1
@@ -259,7 +286,11 @@ class DevicesWindow(VentanaBase):
             infos = [usbinfo.collect(p, with_lsusb=False) for p in usbinfo.list_usb_devices()]
             for i in infos:
                 i.nivel_config = configuracion.nivel_rapido(i)
-            return infos
+            try:
+                lista_puertos = puertos.leer_puertos()
+            except Exception:                      # los puertos son un añadido: si algo falla, la lista sigue
+                lista_puertos = []
+            return infos, lista_puertos
 
         def hecho(res):
             if gen != self.gen:
@@ -270,6 +301,7 @@ class DevicesWindow(VentanaBase):
                 self.grid.add(tarjeta(_("Could not read the devices"), str(res)))
                 self.barra.poner(_("Error reading the devices"))
                 return
+            res, lista_puertos = res
             lista = [i for i in res if i.vid != "1d6b"]  # sin los root hubs del kernel
             self.actividad.poner(lista)
             self.actividad.set_visible(AJUSTES.actividad and bool(lista))
@@ -278,6 +310,7 @@ class DevicesWindow(VentanaBase):
             if not lista:
                 self.grid.add(tarjeta(_("No USB devices connected"),
                                       _("Connect one and it will appear here automatically.")))
+            self.pintar_puertos(lista, lista_puertos)
             n = len(lista)
             self.barra.poner(_("Connected USB devices: {n}").format(n=n))
             if aviso:

@@ -29,6 +29,13 @@ window.confusb headerbar label.title { font-weight: 600; }
 .datos-valor { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-size: 12px; font-feature-settings: "tnum"; }
 .caja { border-radius: 8px; padding: 8px 10px; background-color: alpha(@cx_text, 0.06); }
 
+/* ---- Puertos USB: una casilla por conector; verde si está libre ---- */
+.puerto { border: 1px solid @cx_border; border-radius: 10px; padding: 8px 10px; background-color: alpha(@cx_text, 0.05); }
+.puerto.libre { border-color: alpha(@cx_ok, 0.65); background-color: alpha(@cx_ok, 0.10); }
+.puerto-tipo { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-weight: 700; font-size: 13px; }
+.puerto.usb3 .puerto-tipo { color: @accent_color; }
+.puerto-libre { color: @cx_ok; font-weight: 700; }
+
 /* ---- Navegación en botones: el elegido lleva el color de acento; los demás son botones normales ---- */
 .pastillas { padding: 0 20px; }
 .pastilla {

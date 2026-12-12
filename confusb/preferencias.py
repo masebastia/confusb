@@ -41,6 +41,7 @@ ESQUEMA = 2   # 2: «al_conectar» pasa a «notificar» por defecto y se añaden
 DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": False, "esquinas": 12,
             "pie": True, "al_conectar": "notificar", "solo_nuevos": True, "abrir_almacenamiento": True,
             "actividad": True,   # la tarjeta «Actividad de los dispositivos» de la ventana principal
+            "puertos": True,     # la tarjeta «Puertos USB» (libres, ocupados y de qué tipo)
             "camara_auto": False,   # el servicio comprueba las cámaras y arregla lo que pueda (ver camara.py)
             "fondo": "imagen", "color_fondo": "#0a1120",   # color del fondo cuando «fondo» es «color»
             "idioma": "", "esquema": ESQUEMA}   # idioma "" = el del sistema
@@ -87,7 +88,7 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
-        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "camara_auto"):
+        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "puertos", "camara_auto"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
 

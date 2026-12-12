@@ -132,6 +132,8 @@ class DeviceInfo:
     vendor: str = ""          # nombre de fabricante (usb.ids o descriptor)
     product: str = ""         # nombre de producto (usb.ids o descriptor)
     serial: str = ""
+    velocidad: float = 0.0    # Mb/s a los que funciona el enlace (1.5, 12, 480, 5000, 10000…); 0 si no se sabe
+    usb_version: str = ""     # versión USB que declara el descriptor («2.00», «2.10», «3.20»…)
     dev_class: int | None = None
     classes: set[int] = field(default_factory=set)       # clases de dispositivo + interfaces
     sections: list[tuple[str, list[tuple[str, str]]]] = field(default_factory=list)
@@ -271,6 +273,11 @@ def collect(syspath: str, with_lsusb: bool = True) -> DeviceInfo:
     info.vid = (read(f"{syspath}/idVendor") or "").lower()
     info.pid = (read(f"{syspath}/idProduct") or "").lower()
     info.serial = read(f"{syspath}/serial") or ""
+    try:
+        info.velocidad = float(read(f"{syspath}/speed") or 0)
+    except ValueError:
+        pass
+    info.usb_version = read(f"{syspath}/version") or ""
 
     # --- udev ---
     for line in run(["udevadm", "info", "-q", "property", "-p", syspath]).splitlines():

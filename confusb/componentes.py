@@ -535,6 +535,9 @@ class InterfazDialogo(CristalDialogo):
         self.actividad = Gtk.CheckButton(label=_("Show the device activity graph"), active=AJUSTES.actividad)
         self.actividad.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(actividad=w.get_active()))
         c.append(self.actividad)
+        self.puertos = Gtk.CheckButton(label=_("Show the USB ports"), active=AJUSTES.puertos)
+        self.puertos.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(puertos=w.get_active()))
+        c.append(self.puertos)
 
         c.append(rubrica(_("Main window background")))
         self.fondos = self._radios(FONDOS, AJUSTES.fondo, self._al_elegir_fondo, c)
@@ -618,6 +621,7 @@ class InterfazDialogo(CristalDialogo):
         self.sombra.set_active(DEFECTOS["sombra"])
         self.pie.set_active(DEFECTOS["pie"])
         self.actividad.set_active(DEFECTOS["actividad"])
+        self.puertos.set_active(DEFECTOS["puertos"])
         self.marcos[DEFECTOS["marco"]].set_active(True)
         self.fondos[DEFECTOS["fondo"]].set_active(True)
         self._poner_color(DEFECTOS["color_fondo"])

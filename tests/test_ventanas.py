@@ -35,5 +35,6 @@ class PruebasTema(unittest.TestCase):
                 a.valores.update(fondo=fondo, color_fondo=hexa, titulo="azul")
                 a._regenerar()
                 self.assertIn("@define-color cx_bg_sec #", cargado["css"])
+                self.assertIn("@define-color cx_icono ", cargado["css"])        # la insignia bajo los iconos
                 self.assertIn("window.confusb.secundaria", cargado["css"])
                 self.assertIn("color: #4fa3ff", cargado["css"])        # el color de los títulos sigue funcionando

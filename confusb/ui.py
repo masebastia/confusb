@@ -22,9 +22,9 @@ from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
-from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InterfazDialogo, Masonry, SelectorIdioma,  # noqa: E402
-                          boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas, pila, rubrica,
-                          run_capture, tarjeta)
+from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSistema, InterfazDialogo, Masonry,  # noqa: E402
+                          SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
+                          pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
 
 
@@ -184,6 +184,7 @@ class DevicesWindow(VentanaBase):
 
         self.cabecera.boton("🔄  " + _("Refresh"), self.refresh, _("Read the connected devices again"))
         self.botones_comunes()
+        self.cabecera.poner_info(InfoSistema())      # junto al emblema: administrador, procesador y RAM
 
         self.grid = Masonry(min_col=340)
         self.grid.set_margin_start(20)

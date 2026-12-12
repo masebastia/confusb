@@ -16,7 +16,7 @@ gi.require_version("Graphene", "1.0")
 gi.require_version("Gsk", "4.0")
 from gi.repository import Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
-from . import __version__, conexion, fondo  # noqa: E402
+from . import __version__, conexion, fondo, sistema  # noqa: E402
 from .ajustes import AJUSTES, AL_CONECTAR, COLORES, DEFECTOS, FONDOS, MARCOS  # noqa: E402
 from .cristal import Tarjeta  # noqa: E402
 from .i18n import IDIOMAS, N_, _, etiqueta, mayusculas  # noqa: E402
@@ -267,6 +267,7 @@ class Cabecera(Gtk.Box):
         txt.append(label("CONFUSB", "marca", wrap=False))
         self.sub = label(subtitulo, "marca-sub", wrap=False)
         txt.append(self.sub)
+        self.texto = txt
         self.append(txt)
         self.append(Gtk.Box(hexpand=True))
         self.derecha = Gtk.Box(spacing=8, valign=Gtk.Align.CENTER)
@@ -284,6 +285,63 @@ class Cabecera(Gtk.Box):
         b.connect("clicked", lambda *_: al_pulsar())
         self.derecha.append(b)
         return b
+
+    def poner_info(self, widget: Gtk.Widget):
+        """Algo a la derecha del emblema y la marca (el aviso de administrador y los datos del equipo)."""
+        widget.set_margin_start(26)
+        self.insert_child_after(widget, self.texto)
+
+
+class InfoSistema(Gtk.Box):
+    """Junto al emblema: si no se ejecuta como administrador (y que conviene), el procesador y la RAM usada/total.
+    La RAM se pone al día mientras la ventana se ve; lo demás se lee una vez."""
+
+    def __init__(self):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=1, valign=Gtk.Align.CENTER)
+        self.aviso = None
+        if not sistema.es_administrador():
+            self.aviso = Gtk.Box(spacing=10)
+            insignia = label("⚠  " + _("Not running as administrator"), "aviso-admin", wrap=False)
+            insignia.set_ellipsize(Pango.EllipsizeMode.END)      # en una ventana estrecha se acorta, no la ensancha
+            self.aviso.append(insignia)
+            self.aviso.append(label(_("It is advisable to run it as administrator: more data can be read."),
+                                    "marca-sub"))
+            self.aviso.set_tooltip_text(_("Without administrator rights some data cannot be read, such as the full "
+                                          "output of lsusb -v (all the USB descriptors of each device). To read it, "
+                                          "start confusb as administrator (for example with sudo from a terminal)."))
+            self.append(self.aviso)
+        self.procesador = label(sistema.procesador(), "marca-sub", wrap=False)
+        self.procesador.set_ellipsize(Pango.EllipsizeMode.END)
+        self.procesador.set_visible(bool(self.procesador.get_text()))
+        self.append(self.procesador)
+        self.ram = label("", "marca-sub", wrap=False)
+        self.append(self.ram)
+        self._temporizador = 0
+        self.actualizar()
+        self.connect("map", lambda *_: self._empezar())
+        self.connect("unmap", lambda *_: self._parar())
+
+    def actualizar(self) -> bool:
+        usada, total = sistema.memoria()
+        self.ram.set_visible(total > 0)
+        if total > 0:
+            self.ram.set_text(f"RAM {_tam(usada)} / {_tam(total)}")
+        return True
+
+    def _empezar(self):
+        if not self._temporizador:
+            self.actualizar()
+            self._temporizador = GLib.timeout_add_seconds(2, self.actualizar)
+
+    def _parar(self):
+        if self._temporizador:
+            GLib.source_remove(self._temporizador)
+            self._temporizador = 0
+
+
+def _tam(n: int) -> str:
+    """«6.8 GiB»: bytes en unidades binarias, como las enseña la RAM el resto del sistema."""
+    return GLib.format_size_full(n, GLib.FormatSizeFlags.IEC_UNITS)
 
 
 def pastillas(opciones: list[tuple[str, str]], al_elegir: Callable[[str], None]) -> Gtk.Box:

@@ -12,6 +12,7 @@ window.confusb headerbar label.title { font-weight: 600; }
 .marca { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
          font-size: 17px; font-weight: 700; letter-spacing: 2px; }
 .marca-sub { color: @cx_dim; font-size: 11px; }
+.aviso-admin { color: @cx_warn; font-size: 12px; font-weight: 700; }
 
 /* ---- Tarjetas ---- */
 .card, .modcard { background-color: @cx_card_bg; border: 1px solid @cx_border; border-radius: 12px; padding: 14px 16px; }

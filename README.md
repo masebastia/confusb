@@ -23,7 +23,10 @@ confusb detects that and offers to install it.
 ## What it does
 
 - **Main window** (opens maximized): the connected USB devices, updated automatically when something is plugged
-  in or removed. Click one to see its details.
+  in or removed. Click one to see its details. Next to the logo, at the top, it shows the computer's **processor**
+  and the **RAM** in use out of the total (updated live) and, when confusb is not running as administrator, a
+  notice saying that it is advisable to do so: without those rights some data cannot be read, such as the full
+  output of `lsusb -v` (all the USB descriptors of each device).
 - **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
   them, a thread along which particles travel in the real direction of the data: blue from the computer to the
   device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so

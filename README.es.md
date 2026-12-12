@@ -24,7 +24,10 @@ interfaz en inglés.*
 ## Qué hace
 
 - **Ventana principal** (se abre maximizada): los dispositivos USB conectados, que se actualiza sola al
-  conectar o desconectar. Pulsa uno para ver su detalle.
+  conectar o desconectar. Pulsa uno para ver su detalle. Junto al logo, arriba, se ve el **procesador** del equipo y la
+  **RAM** usada sobre el total (se actualiza en vivo) y, si confusb no se ejecuta como administrador, un aviso de que
+  es aconsejable hacerlo: sin esos permisos no se pueden leer algunos datos, como la salida completa de `lsusb -v`
+  (todos los descriptores USB de cada dispositivo).
 - **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
   derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea

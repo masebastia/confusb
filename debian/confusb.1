@@ -20,6 +20,13 @@ do not show anything, and neither does a session that is not in the foreground
 when several users are logged in. Storage drives are opened with the default
 application for them (the file manager) once the system has mounted them.
 .PP
+Next to the logo, at the top of the main window, it shows the processor of the computer and the RAM in use out of
+the total. When it is not run as administrator it also says so: it works without those rights, but some data
+cannot be read without them, such as the full output of
+.BR lsusb (8)
+.B \-v
+(all the USB descriptors of each device).
+.PP
 It also asks the device itself for what sysfs and udev do not have: for an
 Android phone with USB debugging enabled and authorized it reads, through
 .BR adb (1),

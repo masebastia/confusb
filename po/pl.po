@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:49+0100\n"
+"POT-Creation-Date: 2026-12-12 07:58+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Polski\n"
@@ -19,7 +19,7 @@ msgstr ""
 "|| n%100>=20) ? 1 : 2);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:330 confusb/ui.py:423
+#: confusb/ui.py:331 confusb/ui.py:424
 msgid "Capacity"
 msgstr "Pojemność"
 
@@ -307,83 +307,104 @@ msgstr "Brak w repozytoriach"
 msgid "Language"
 msgstr "Język"
 
-#: confusb/componentes.py:323
+#: confusb/componentes.py:304
+msgid "Not running as administrator"
+msgstr "Nie działa jako administrator"
+
+#: confusb/componentes.py:305
+msgid "It is advisable to run it as administrator: more data can be read."
+msgstr ""
+"Zaleca się uruchomienie go jako administrator: można wtedy odczytać "
+"więcej danych."
+
+#: confusb/componentes.py:307
+msgid ""
+"Without administrator rights some data cannot be read, such as the full "
+"output of lsusb -v (all the USB descriptors of each device). To read it, "
+"start confusb as administrator (for example with sudo from a terminal)."
+msgstr ""
+"Bez uprawnień administratora nie można odczytać niektórych danych, na "
+"przykład pełnego wyniku polecenia lsusb -v (wszystkich deskryptorów USB "
+"każdego urządzenia). Aby je odczytać, uruchom confusb jako administrator "
+"(na przykład przez sudo w terminalu)."
+
+#: confusb/componentes.py:379
 msgid "Close the notice"
 msgstr "Zamknij komunikat"
 
-#: confusb/componentes.py:508 confusb/ui.py:95
+#: confusb/componentes.py:564 confusb/ui.py:95
 msgid "Interface"
 msgstr "Interfejs"
 
-#: confusb/componentes.py:512
+#: confusb/componentes.py:568
 msgid "Cards"
 msgstr "Karty"
 
-#: confusb/componentes.py:513
+#: confusb/componentes.py:569
 msgid "Card opacity"
 msgstr "Nieprzezroczystość kart"
 
-#: confusb/componentes.py:516
+#: confusb/componentes.py:572
 msgid "Corners"
 msgstr "Rogi"
 
-#: confusb/componentes.py:519
+#: confusb/componentes.py:575
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Efekt szkła (karty pokazują rozmyte tło)"
 
-#: confusb/componentes.py:523
+#: confusb/componentes.py:579
 msgid "Blur"
 msgstr "Rozmycie"
 
-#: confusb/componentes.py:529
+#: confusb/componentes.py:585
 msgid "Title color"
 msgstr "Kolor tytułów"
 
-#: confusb/componentes.py:539
+#: confusb/componentes.py:595
 msgid "Frame"
 msgstr "Ramka"
 
-#: confusb/componentes.py:541
+#: confusb/componentes.py:597
 msgid "Shadow under the cards"
 msgstr "Cień pod kartami"
 
-#: confusb/componentes.py:544
+#: confusb/componentes.py:600
 msgid "Show «View information →» on the cards"
 msgstr "Pokazuj «Zobacz informacje →» na kartach"
 
-#: confusb/componentes.py:547
+#: confusb/componentes.py:603
 msgid "Show the device activity graph"
 msgstr "Pokaż wykres aktywności urządzeń"
 
-#: confusb/componentes.py:550 confusb/panelinferior.py:29
+#: confusb/componentes.py:606 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Pokaż porty USB"
 
-#: confusb/componentes.py:554
+#: confusb/componentes.py:610
 msgid "Main window background"
 msgstr "Tło okna głównego"
 
-#: confusb/componentes.py:557 confusb/componentes.py:559
+#: confusb/componentes.py:613 confusb/componentes.py:615
 msgid "Background color"
 msgstr "Kolor tła"
 
-#: confusb/componentes.py:566
+#: confusb/componentes.py:622
 msgid "When a device is connected"
 msgstr "Po podłączeniu urządzenia"
 
-#: confusb/componentes.py:568
+#: confusb/componentes.py:624
 msgid "Only for devices not seen before"
 msgstr "Tylko dla urządzeń, których wcześniej nie widziano"
 
-#: confusb/componentes.py:571
+#: confusb/componentes.py:627
 msgid "Open storage drives with the default application"
 msgstr "Otwieraj dyski w domyślnej aplikacji"
 
-#: confusb/componentes.py:576
+#: confusb/componentes.py:632
 msgid "Check cameras and fix them when they do not work"
 msgstr "Sprawdzaj kamery i naprawiaj je, gdy nie działają"
 
-#: confusb/componentes.py:578
+#: confusb/componentes.py:634
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -391,32 +412,32 @@ msgstr ""
 "Przy uruchamianiu sesji i po podłączeniu kamery. Może ponownie uruchomić "
 "WirePlumber, co przerywa dźwięk na około sekundę"
 
-#: confusb/componentes.py:583
+#: confusb/componentes.py:639
 msgid "Forget known devices"
 msgstr "Zapomnij znane urządzenia"
 
-#: confusb/componentes.py:583
+#: confusb/componentes.py:639
 msgid "The next time they are connected they will count as new"
 msgstr "Przy następnym podłączeniu będą traktowane jak nowe"
 
-#: confusb/componentes.py:588
+#: confusb/componentes.py:644
 msgid "Reset"
 msgstr "Przywróć domyślne"
 
-#: confusb/componentes.py:588 confusb/componentes.py:674
+#: confusb/componentes.py:644 confusb/componentes.py:730
 msgid "Close"
 msgstr "Zamknij"
 
-#: confusb/componentes.py:658
+#: confusb/componentes.py:714
 msgid "About confusb"
 msgstr "O programie confusb"
 
-#: confusb/componentes.py:665
+#: confusb/componentes.py:721
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Wersja {version}"
 
-#: confusb/componentes.py:666
+#: confusb/componentes.py:722
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -424,11 +445,11 @@ msgstr ""
 "Powiadamia o podłączeniu urządzenia USB, pokazuje jego informacje oraz szuka "
 "jego sterownika i aplikacji do jego obsługi."
 
-#: confusb/componentes.py:670
+#: confusb/componentes.py:726
 msgid "License GPL-3.0-or-later"
 msgstr "Licencja GPL-3.0-or-later"
 
-#: confusb/componentes.py:671
+#: confusb/componentes.py:727
 msgid "Source code on GitHub"
 msgstr "Kod źródłowy na GitHubie"
 
@@ -681,11 +702,11 @@ msgstr "Poproś libratbag o obsługę"
 msgid "Configuration tools"
 msgstr "Narzędzia konfiguracji"
 
-#: confusb/configuracion.py:523 confusb/ui.py:334 confusb/ui.py:375
+#: confusb/configuracion.py:523 confusb/ui.py:335 confusb/ui.py:376
 msgid "Configuration"
 msgstr "Konfiguracja"
 
-#: confusb/configuracion.py:523 confusb/ui.py:490
+#: confusb/configuracion.py:523 confusb/ui.py:491
 msgid "Can it be configured?"
 msgstr "Czy można to skonfigurować?"
 
@@ -1261,12 +1282,12 @@ msgstr "Koncentrator USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Zarządzany przez sterownik «hub» jądra."
 
-#: confusb/resolver.py:206 confusb/ui.py:438
+#: confusb/resolver.py:206 confusb/ui.py:439
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interfejs {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:443
+#: confusb/resolver.py:207 confusb/ui.py:444
 msgid "none found"
 msgstr "nie znaleziono żadnego"
 
@@ -1430,7 +1451,7 @@ msgstr "Błąd podczas zapytania"
 msgid "USB device connected"
 msgstr "Podłączono urządzenie USB"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:240
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:241
 msgid "View information"
 msgstr "Pokaż informacje"
 
@@ -1698,174 +1719,174 @@ msgstr "Odśwież"
 msgid "Read the connected devices again"
 msgstr "Odczytaj ponownie podłączone urządzenia"
 
-#: confusb/ui.py:224
+#: confusb/ui.py:225
 msgid "Notices"
 msgstr "Powiadomienia"
 
-#: confusb/ui.py:228
+#: confusb/ui.py:229
 msgid "Dismiss all"
 msgstr "Odrzuć wszystkie"
 
-#: confusb/ui.py:238
+#: confusb/ui.py:239
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Podłączono o {time}"
 
-#: confusb/ui.py:242
+#: confusb/ui.py:243
 msgid "Dismiss"
 msgstr "Odrzuć"
 
-#: confusb/ui.py:275
+#: confusb/ui.py:276
 msgid "Reading devices…"
 msgstr "Odczytywanie urządzeń…"
 
-#: confusb/ui.py:295
+#: confusb/ui.py:296
 msgid "Could not read the devices"
 msgstr "Nie udało się odczytać urządzeń"
 
-#: confusb/ui.py:296
+#: confusb/ui.py:297
 msgid "Error reading the devices"
 msgstr "Błąd odczytu urządzeń"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:305
 msgid "No USB devices connected"
 msgstr "Brak podłączonych urządzeń USB"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:306
 msgid "Connect one and it will appear here automatically."
 msgstr "Podłącz jedno, a pojawi się tutaj automatycznie."
 
-#: confusb/ui.py:308
+#: confusb/ui.py:309
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Podłączone urządzenia USB: {n}"
 
-#: confusb/ui.py:325 confusb/ui.py:379 confusb/ui.py:421
+#: confusb/ui.py:326 confusb/ui.py:380 confusb/ui.py:422
 msgid "Unknown manufacturer"
 msgstr "Nieznany producent"
 
-#: confusb/ui.py:328
+#: confusb/ui.py:329
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:331
+#: confusb/ui.py:332
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:332
+#: confusb/ui.py:333
 msgid "Driver"
 msgstr "Sterownik"
 
-#: confusb/ui.py:332 confusb/ui.py:442
+#: confusb/ui.py:333 confusb/ui.py:443
 msgid "none"
 msgstr "brak"
 
-#: confusb/ui.py:336
+#: confusb/ui.py:337
 msgid "View information →"
 msgstr "Zobacz informacje →"
 
-#: confusb/ui.py:364
+#: confusb/ui.py:365
 msgid "Back"
 msgstr "Wstecz"
 
-#: confusb/ui.py:364
+#: confusb/ui.py:365
 msgid "Back to the list of devices"
 msgstr "Powrót do listy urządzeń"
 
-#: confusb/ui.py:365
+#: confusb/ui.py:366
 msgid "Copy"
 msgstr "Kopiuj"
 
-#: confusb/ui.py:365
+#: confusb/ui.py:366
 msgid "Copy all the information to the clipboard"
 msgstr "Skopiuj wszystkie informacje do schowka"
 
-#: confusb/ui.py:374
+#: confusb/ui.py:375
 msgid "Information"
 msgstr "Informacje"
 
-#: confusb/ui.py:374
+#: confusb/ui.py:375
 msgid "Drivers and applications"
 msgstr "Sterowniki i aplikacje"
 
-#: confusb/ui.py:383
+#: confusb/ui.py:384
 msgid "Connected"
 msgstr "Podłączono"
 
-#: confusb/ui.py:407
+#: confusb/ui.py:408
 msgid "Information copied to the clipboard"
 msgstr "Informacje skopiowano do schowka"
 
-#: confusb/ui.py:436
+#: confusb/ui.py:437
 msgid "Interfaces"
 msgstr "Interfejsy"
 
-#: confusb/ui.py:436
+#: confusb/ui.py:437
 msgid "Each interface can have its own driver"
 msgstr "Każdy interfejs może mieć własny sterownik"
 
-#: confusb/ui.py:440
+#: confusb/ui.py:441
 msgid "Class"
 msgstr "Klasa"
 
-#: confusb/ui.py:441
+#: confusb/ui.py:442
 msgid "Subclass / protocol"
 msgstr "Podklasa / protokół"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:443
 msgid "Bound driver"
 msgstr "Powiązany sterownik"
 
-#: confusb/ui.py:443
+#: confusb/ui.py:444
 msgid "Kernel modules"
 msgstr "Moduły jądra"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:451
 msgid "Nodes created in the system"
 msgstr "Węzły utworzone w systemie"
 
-#: confusb/ui.py:454
+#: confusb/ui.py:455
 msgid "Raw data"
 msgstr "Dane surowe"
 
-#: confusb/ui.py:455
+#: confusb/ui.py:456
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Właściwości udev ({n})"
 
-#: confusb/ui.py:461
+#: confusb/ui.py:462
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Wynik lsusb -v (pełne deskryptory USB)"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:477
 msgid "Checking what can be configured…"
 msgstr "Sprawdzanie, co można skonfigurować…"
 
-#: confusb/ui.py:516
+#: confusb/ui.py:517
 msgid "Reading more information from the device…"
 msgstr "Odczytywanie dodatkowych informacji z urządzenia…"
 
-#: confusb/ui.py:534
+#: confusb/ui.py:535
 msgid "Tips"
 msgstr "Wskazówki"
 
-#: confusb/ui.py:559
+#: confusb/ui.py:560
 msgid "Looking for drivers and applications…"
 msgstr "Szukanie sterowników i aplikacji…"
 
-#: confusb/ui.py:582
+#: confusb/ui.py:583
 msgid "Checking that the camera reaches the applications…"
 msgstr "Sprawdzanie, czy kamera dociera do aplikacji…"
 
-#: confusb/ui.py:596
+#: confusb/ui.py:597
 msgid "Camera check"
 msgstr "Sprawdzenie kamery"
 
-#: confusb/ui.py:596
+#: confusb/ui.py:597
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Sprawdza krok po kroku, czy kamera dociera do aplikacji"
 
-#: confusb/ui.py:597
+#: confusb/ui.py:598
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1873,73 +1894,73 @@ msgstr ""
 "Wszystko w porządku. Jeśli otwarta wcześniej aplikacja nie pokazuje kamery, "
 "zamknij ją i otwórz ponownie."
 
-#: confusb/ui.py:599
+#: confusb/ui.py:600
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Znaleziono problem. Użyj przycisku obok, aby go naprawić."
 
-#: confusb/ui.py:600
+#: confusb/ui.py:601
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Nie znaleziono problemów, ale niektórych kroków nie udało się sprawdzić."
 
-#: confusb/ui.py:608 confusb/ui.py:614
+#: confusb/ui.py:609 confusb/ui.py:615
 msgid "Check again"
 msgstr "Sprawdź ponownie"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:612
 msgid "Still not working?"
 msgstr "Nadal nie działa?"
 
-#: confusb/ui.py:611
+#: confusb/ui.py:612
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Spróbuj ponownie uruchomić WirePlumber. Dźwięk zostanie przerwany na około "
 "sekundę."
 
-#: confusb/ui.py:664 confusb/ui.py:698
+#: confusb/ui.py:665 confusb/ui.py:699
 msgid "Working…"
 msgstr "Trwa praca…"
 
-#: confusb/ui.py:670 confusb/ui.py:704
+#: confusb/ui.py:671 confusb/ui.py:705
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Błąd: {error}"
 
-#: confusb/ui.py:674
+#: confusb/ui.py:675
 msgid "Done. Checking the camera again…"
 msgstr "Gotowe. Ponowne sprawdzanie kamery…"
 
-#: confusb/ui.py:676
+#: confusb/ui.py:677
 msgid "The camera could not be fixed"
 msgstr "Nie udało się naprawić kamery"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:686
 msgid "No terminal emulator found"
 msgstr "Nie znaleziono emulatora terminala"
 
-#: confusb/ui.py:687
+#: confusb/ui.py:688
 msgid "Press Enter to close…"
 msgstr "Naciśnij Enter, aby zamknąć…"
 
-#: confusb/ui.py:707
+#: confusb/ui.py:708
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(kod wyjścia {code})"
 
-#: confusb/ui.py:711
+#: confusb/ui.py:712
 msgid "Installation completed"
 msgstr "Instalacja zakończona"
 
-#: confusb/ui.py:715
+#: confusb/ui.py:716
 msgid "The installation failed"
 msgstr "Instalacja nie powiodła się"
 
-#: confusb/ui.py:724
+#: confusb/ui.py:725
 msgid "Disconnected"
 msgstr "Odłączono"
 
-#: confusb/ui.py:725
+#: confusb/ui.py:726
 msgid "The device has been disconnected"
 msgstr "Urządzenie zostało odłączone"
 

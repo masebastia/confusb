@@ -21,6 +21,20 @@ class PruebasPo(unittest.TestCase):
         codigos = {os.path.basename(p)[:-3] for p in POS}
         self.assertEqual(codigos, set(i18n.IDIOMAS) - {i18n.FUENTE})
 
+    def test_los_modulos_con_textos_estan_en_potfiles(self):
+        """po/POTFILES.in es a mano: un módulo con textos traducibles que falte no tendría nada extraído ni traducido."""
+        codigo = os.path.join(PO_DIR, os.pardir, "confusb")
+        with open(os.path.join(PO_DIR, "POTFILES.in"), encoding="utf-8") as f:
+            listados = {l.strip() for l in f if l.strip()}
+        for nombre in sorted(os.listdir(codigo)):
+            if not nombre.endswith(".py") or nombre == "i18n.py":
+                continue
+            with open(os.path.join(codigo, nombre), encoding="utf-8") as f:
+                usa = re.search(r'(?<![\w.])N?_\(\s*["\']', f.read())
+            with self.subTest(modulo=nombre):
+                self.assertFalse(usa and f"confusb/{nombre}" not in listados,
+                                 f"{nombre} tiene textos para traducir y no está en po/POTFILES.in")
+
     def test_marcadores_conservados(self):
         for po in POS:
             for msgid, msgstr in i18n.leer_po(po).items():

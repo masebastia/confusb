@@ -64,6 +64,14 @@ plugged into it): which ones are free, what is plugged into the others and at wh
 and their type (USB 2.0, USB 3.0, USB 3.1 or USB 3.2) from the speed they support. When a device
 could be better connected (a drive that looks like USB 3 working at USB 2.0 speed, or a drive
 or camera working at USB 1.1 speed) another card says so and suggests a port or a cable.
+.PP
+A hub shows, as a tree inside its card, everything plugged into it (a USB 3 hub, which the system sees as two
+hubs, is shown as one). Its details list what it carries inside: Ethernet (link, speed, MAC address and driver),
+video outputs (HDMI, DisplayPort, VGA or DVI, with the monitor connected and its resolution), audio and storage; a dock
+whose video needs DisplayLink's driver says so and offers it. The outputs of a USB-C dock that work over
+DisplayPort, and those that DisplayLink's driver creates, are not linked to the USB device by the kernel and may not
+show up there.
+.PP
 The
 .B Settings
 button also has a glass effect for the cards (they show the blurred background behind them).
@@ -118,7 +126,7 @@ pair such as
 or a sysfs path.
 .TP
 .B \-\-list
-List the USB devices and exit.
+List the USB devices and exit. What is plugged into a hub hangs from it as a tree.
 .TP
 .BI \-\-dump " DEV"
 Print all the information of a device as text and exit.

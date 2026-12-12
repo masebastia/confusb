@@ -56,6 +56,17 @@ interfaz en inglés.*
   cautela («puede ser»): una unidad que parece USB 3 funcionando a velocidad USB 2.0 en un puerto que solo admite USB 2.0
   (y qué puertos USB 3 están libres), o en un puerto USB 3 (entonces suele ser el cable), y unidades o cámaras que
   funcionan a velocidad USB 1.1. Los ratones y teclados nunca reciben consejos: no necesitan la velocidad.
+- **Hubs y bases de conexión**: la tarjeta de un hub enseña, en **árbol**, todo lo que hay enchufado en él (y en los hubs
+  enchufados en él), con cuántos de sus puertos están en uso; un hub USB 3, que el sistema ve como dos hubs, se enseña
+  como uno. En su detalle, *Qué ofrece este hub* lista lo que lleva dentro (esos dispositivos los marca como integrados
+  el propio hub): **Ethernet** (enlace, velocidad, dirección MAC, controlador), **salidas de vídeo** (HDMI, DisplayPort,
+  VGA, DVI… con el monitor conectado y su resolución, leídos de su EDID), **audio** y **almacenamiento**; y la pestaña
+  *Controladores y aplicaciones* también los cubre: una base con vídeo DisplayLink, que el kernel no puede manejar por sí
+  solo, avisa de que necesita evdi y el software de DisplayLink, y ofrece las dos cosas. Los nombres salen del
+  descriptor del propio aparato cuando usb.ids solo conoce el nombre genérico de su chip («USB2.0 Hub»). Lo que USB no
+  puede decir se dice, no se adivina: las salidas de una base USB-C que usan DisplayPort por el propio cable son de la
+  tarjeta gráfica, y las que crea DisplayLink son de su propio controlador, así que pueden no aparecer en el detalle del
+  hub. `confusb --list` imprime el árbol.
 - **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.

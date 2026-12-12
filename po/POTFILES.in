@@ -4,6 +4,7 @@ confusb/camara.py
 confusb/cli.py
 confusb/componentes.py
 confusb/configuracion.py
+confusb/funciones.py
 confusb/grafica.py
 confusb/kb.py
 confusb/panelinferior.py
@@ -14,6 +15,7 @@ confusb/servicio.py
 confusb/sondas.py
 confusb/ui.py
 confusb/usbinfo.py
+confusb/vistaarbol.py
 confusb/vistapuertos.py
 confusb/web.py
 confusb/webconf.py

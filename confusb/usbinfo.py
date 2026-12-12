@@ -103,6 +103,33 @@ def run(cmd: list[str], timeout: float = 10.0) -> str:
         return f"({e})"
 
 
+# Palabras de un nombre que no dice qué aparato es: «USB2.0 Hub», «Generic USB Device», «4-Port USB 3.0 Hub»…
+_PALABRAS_GENERICAS = {"usb", "hub", "generic", "device", "composite", "port", "ports", "high", "full", "low", "speed",
+                       "super", "hi", "root", "controller", "storage", "mass", "gen", "bus", "host", "xhci", "ehci", "ohci",
+                       "uhci"}
+
+
+def nombre_generico(nombre: str) -> bool:
+    """¿Es un nombre que no dice qué aparato es («USB2.0 Hub», «Generic USB Device»)? usb.ids da a veces el nombre del
+    chip genérico de un hub y el aparato dice en su descriptor cómo se llama de verdad."""
+    palabras = re.findall(r"[a-z]+", nombre.lower())
+    return not palabras or all(p in _PALABRAS_GENERICAS for p in palabras)
+
+
+def nombre_mas_concreto(usb_ids: str, descriptor: str) -> str:
+    """El nombre que mejor dice qué es el aparato: el de usb.ids, salvo que sea genérico («USB2.0 Hub») o una sola palabra
+    («Camera») que el descriptor del propio aparato concreta («Dell Universal Dock D6000», «HD Web Camera»)."""
+    if not descriptor or descriptor == usb_ids:
+        return usb_ids
+    palabras = lambda t: re.findall(r"[a-z]+", t.lower())
+    if nombre_generico(usb_ids):
+        return usb_ids if nombre_generico(descriptor) else descriptor
+    solo = palabras(usb_ids)
+    if len(solo) == 1 and solo[0] in palabras(descriptor) and len(palabras(descriptor)) > 1:
+        return descriptor
+    return usb_ids
+
+
 def class_name(code: int | None) -> str:
     if code is None:
         return "?"
@@ -150,6 +177,11 @@ class DeviceInfo:
     crudos: list[tuple[str, str]] = field(default_factory=list)          # textos largos (título, contenido)
     consejos: list[str] = field(default_factory=list)                    # qué hacer para ver más datos
     nivel_config: str = ""                                               # ver configuracion.py (para las tarjetas)
+    removable: str = ""                                                  # «removable», «fixed» (va dentro del hub) o «unknown»
+    n_puertos: int = 0                                                   # de un hub: cuántos puertos tiene (maxchild)
+    descendientes: list["DeviceInfo"] = field(default_factory=list)      # de un hub: todo lo que cuelga de él (jerarquia.py)
+    gemelo: "DeviceInfo | None" = None                                   # de un hub USB 3: la otra mitad (el del otro bus)
+    funciones: list = field(default_factory=list)                        # lo que ofrece (funciones.py): red, vídeo, audio…
 
     @property
     def title(self) -> str:
@@ -185,6 +217,19 @@ class DeviceInfo:
             out.append(_("driver={driver} modules={modules}").format(
                 driver=i.driver or _("(none)"), modules=", ".join(i.modules) or "-"))
             out += [f"  Endpoint {e}" for e in i.endpoints]
+            out.append("")
+        if self.funciones:
+            out.append("== " + (_("What this hub offers") if self.is_hub else _("What it offers")) + " ==")
+            for f in self.funciones:
+                out.append(f"{f.titulo}: {f.resumen}")
+                out += [f"  {k}: {v}" for k, v in f.filas]
+            out.append("")
+        if self.descendientes:
+            out.append("== " + _("Connected to this hub") + " ==")
+            base = os.path.basename(self.syspath).count(".")       # «1-2.3.1» está tres puertos por debajo de «1-2»
+            for d in self.descendientes:
+                nombre = os.path.basename(d.syspath)
+                out.append(f"{'  ' * (nombre.count('.') - base)}{nombre}  {d.usb_id}  {d.title}")
             out.append("")
         for title, rows in self.extra:
             out.append(f"== {title} ==")
@@ -295,6 +340,11 @@ def collect(syspath: str, with_lsusb: bool = True) -> DeviceInfo:
         or (read(f"{syspath}/product") or "")
         or p.get("ID_MODEL", "").replace("_", " ")
     )
+    # Un aparato de calidad dice en su descriptor cómo se llama; usb.ids a veces solo conoce el nombre genérico del chip
+    info.product = nombre_mas_concreto(info.product, read(f"{syspath}/product") or "")
+    info.removable = read(f"{syspath}/removable") or ""
+    maxchild = read(f"{syspath}/maxchild") or ""
+    info.n_puertos = int(maxchild) if maxchild.isdigit() else 0
     info.dev_class = hexint(read(f"{syspath}/bDeviceClass"))
     if info.dev_class is not None:
         info.classes.add(info.dev_class)

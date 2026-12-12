@@ -105,8 +105,20 @@ VENDOR_KB: dict[str, list[dict]] = {
     "1a86": [{"title": N_("WCH CH340 (USB serial)"), "desc": N_("Supported by the kernel ({module})."), "desc_args": {"module": "ch341"}, "packages": ["picocom"]}],
     "0403": [{"title": N_("FTDI (USB serial)"), "desc": N_("Supported by the kernel ({module})."), "desc_args": {"module": "ftdi_sio"}, "packages": ["picocom"]}],
     "10c4": [{"title": "Silicon Labs (CP210x)", "desc": N_("Supported by the kernel ({module})."), "desc_args": {"module": "cp210x"}, "packages": ["picocom"]}],
+    "17e9": [{"title": N_("DisplayLink (docking stations and video adapters)"),
+              "desc": N_("The video outputs of DisplayLink docks and adapters need two things: evdi, a kernel module "
+                         "that Debian provides, and DisplayLink's own software, which is not in the repositories and "
+                         "is downloaded from the manufacturer's website. The older models work with the kernel's udl "
+                         "driver."),
+              "packages": ["evdi-dkms"],
+              "externa": {"nombre": "DisplayLink USB Graphics Software", "paquetes": ["displaylink-driver"],
+                          "comandos": ["DisplayLinkManager"],
+                          "url": "https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu"}}],
     "1d50": [{"title": N_("OpenMoko / free projects"), "desc": N_("Many free hardware devices use this VID."), "packages": ["dfu-util"]}],
 }
+
+# Fabricantes cuyos aparatos (bases de conexión y adaptadores de vídeo) necesitan un controlador que el kernel no trae
+CONTROLADOR_ESPECIAL = {"17e9": N_("Video outputs (DisplayLink)")}
 
 # Herramientas de configuración de periféricos (las usa configuracion.py)
 PIPER = {"title": "Piper (libratbag)",

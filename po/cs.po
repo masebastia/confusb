@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 21:30+0100\n"
+"POT-Creation-Date: 2026-12-12 22:00+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Čeština\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:356 confusb/ui.py:449
+#: confusb/funciones.py:175 confusb/ui.py:386 confusb/ui.py:483
 msgid "Capacity"
 msgstr "Kapacita"
 
-#: confusb/almacenamiento.py:155
+#: confusb/almacenamiento.py:155 confusb/funciones.py:173
 msgid "No media inserted"
 msgstr "Není vloženo médium"
 
-#: confusb/almacenamiento.py:158
+#: confusb/almacenamiento.py:158 confusb/funciones.py:175
 msgid "Drive model"
 msgstr "Model jednotky"
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:74
+#: confusb/app.py:58 confusb/cli.py:82
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "Zařízení «{name}» nebylo nalezeno"
@@ -91,7 +91,7 @@ msgstr "zařízení USB"
 msgid "Disconnected: {name}"
 msgstr "Odpojeno: {name}"
 
-#: confusb/app.py:187
+#: confusb/app.py:188
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Připojeno: {name}"
@@ -279,6 +279,10 @@ msgstr "s «--web enable»: jazyk webové stránky (cs, en…)"
 msgid "show the version and exit"
 msgstr ""
 
+#: confusb/cli.py:76
+msgid "(built into the hub)"
+msgstr "(zabudováno v rozbočovači)"
+
 #: confusb/componentes.py:146
 msgid "Language"
 msgstr "Jazyk"
@@ -321,7 +325,7 @@ msgstr ""
 msgid "Close the notice"
 msgstr "Zavřít oznámení"
 
-#: confusb/componentes.py:581 confusb/ui.py:101
+#: confusb/componentes.py:581 confusb/ui.py:111
 msgid "Settings"
 msgstr "Nastavení"
 
@@ -458,13 +462,13 @@ msgstr "Webový přístup je zapnutý: {url}"
 msgid "Web access is off."
 msgstr "Webový přístup je vypnutý."
 
-#: confusb/componentes.py:712 confusb/ui.py:690 confusb/ui.py:724
+#: confusb/componentes.py:712 confusb/ui.py:775 confusb/ui.py:809
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Pracuje se…"
 
-#: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:696
-#: confusb/ui.py:730 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:781
+#: confusb/ui.py:815 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Chyba: {error}"
@@ -758,13 +762,72 @@ msgstr "Požádat libratbag o podporu"
 msgid "Configuration tools"
 msgstr "Nástroje pro konfiguraci"
 
-#: confusb/configuracion.py:523 confusb/ui.py:360 confusb/ui.py:401
+#: confusb/configuracion.py:523 confusb/ui.py:392 confusb/ui.py:435
 msgid "Configuration"
 msgstr "Konfigurace"
 
-#: confusb/configuracion.py:523 confusb/ui.py:516
+#: confusb/configuracion.py:523 confusb/ui.py:601
 msgid "Can it be configured?"
 msgstr "Lze jej konfigurovat?"
+
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:443
+#: confusb/web.py:64
+msgid "Connected"
+msgstr "Připojeno"
+
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:835
+#: confusb/web.py:65
+msgid "Disconnected"
+msgstr "Odpojeno"
+
+#: confusb/funciones.py:83
+msgid "Interface"
+msgstr "Rozhraní"
+
+#: confusb/funciones.py:85
+msgid "MAC address"
+msgstr "Adresa MAC"
+
+#: confusb/funciones.py:87
+msgid "Speed"
+msgstr "Rychlost"
+
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:390
+msgid "Driver"
+msgstr "Ovladač"
+
+#: confusb/funciones.py:135
+msgid "Connector"
+msgstr "Konektor"
+
+#: confusb/funciones.py:137
+msgid "Monitor"
+msgstr "Monitor"
+
+#: confusb/funciones.py:139
+msgid "Resolution"
+msgstr "Rozlišení"
+
+#: confusb/funciones.py:162 confusb/usbinfo.py:18
+msgid "Audio"
+msgstr ""
+
+#: confusb/funciones.py:174 confusb/usbinfo.py:448
+msgid "Storage"
+msgstr "Úložiště"
+
+#: confusb/funciones.py:188 confusb/resolver.py:223
+#, python-brace-format
+msgid "Driver: {driver}"
+msgstr "Ovladač: {driver}"
+
+#: confusb/funciones.py:188
+msgid "Needs the DisplayLink driver"
+msgstr "Potřebuje ovladač DisplayLink"
+
+#: confusb/funciones.py:191
+msgid "Needs a driver that the kernel does not include"
+msgstr "Potřebuje ovladač, který jádro neobsahuje"
 
 #: confusb/grafica.py:96
 #, python-brace-format
@@ -1047,14 +1110,34 @@ msgid "FTDI (USB serial)"
 msgstr "FTDI (sériový USB)"
 
 #: confusb/kb.py:108
+msgid "DisplayLink (docking stations and video adapters)"
+msgstr "DisplayLink (dokovací stanice a video adaptéry)"
+
+#: confusb/kb.py:109
+msgid ""
+"The video outputs of DisplayLink docks and adapters need two things: evdi, a "
+"kernel module that Debian provides, and DisplayLink's own software, which is "
+"not in the repositories and is downloaded from the manufacturer's website. "
+"The older models work with the kernel's udl driver."
+msgstr ""
+"Video výstupy dokovacích stanic a adaptérů DisplayLink potřebují dvě věci: "
+"evdi, modul jádra, který poskytuje Debian, a vlastní software DisplayLink, "
+"který není v repozitářích a stahuje se z webu výrobce. Starší modely fungují "
+"s ovladačem udl v jádře."
+
+#: confusb/kb.py:117
 msgid "OpenMoko / free projects"
 msgstr "OpenMoko / svobodné projekty"
 
-#: confusb/kb.py:108
+#: confusb/kb.py:117
 msgid "Many free hardware devices use this VID."
 msgstr "Mnoho svobodných hardwarových zařízení používá toto VID."
 
-#: confusb/kb.py:113
+#: confusb/kb.py:121
+msgid "Video outputs (DisplayLink)"
+msgstr "Video výstupy (DisplayLink)"
+
+#: confusb/kb.py:125
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
@@ -1062,11 +1145,11 @@ msgstr ""
 "Konfiguruje herní myši: DPI, tlačítka, makra a podsvícení. Funguje jen s "
 "modely, které libratbag uvádí."
 
-#: confusb/kb.py:114
+#: confusb/kb.py:126
 msgid "Open Piper"
 msgstr "Otevřít Piper"
 
-#: confusb/kb.py:116
+#: confusb/kb.py:128
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
@@ -1074,15 +1157,15 @@ msgstr ""
 "Přemapuje tlačítka a klávesy jakékoli myši, klávesnice nebo ovladače a "
 "vytváří makra."
 
-#: confusb/kb.py:118
+#: confusb/kb.py:130
 msgid "Open input-remapper"
 msgstr "Otevřít input-remapper"
 
-#: confusb/kb.py:120
+#: confusb/kb.py:132
 msgid "Driver and daemon for Razer devices: lighting, DPI and macros."
 msgstr "Ovladač a služba pro zařízení Razer: podsvícení, DPI a makra."
 
-#: confusb/kb.py:122
+#: confusb/kb.py:134
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
@@ -1090,15 +1173,15 @@ msgstr ""
 "Ovladač a konfigurační nástroj pro klávesnice a myši Corsair: podsvícení, "
 "makra a DPI."
 
-#: confusb/kb.py:123
+#: confusb/kb.py:135
 msgid "Open ckb-next"
 msgstr "Otevřít ckb-next"
 
-#: confusb/kb.py:124
+#: confusb/kb.py:136
 msgid "Shows the camera and adjusts its image controls."
 msgstr "Zobrazí kameru a upraví její ovládání obrazu."
 
-#: confusb/kb.py:125
+#: confusb/kb.py:137
 msgid "Open guvcview"
 msgstr "Otevřít guvcview"
 
@@ -1373,19 +1456,14 @@ msgstr "Rozbočovač USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Spravováno ovladačem «hub» v jádře."
 
-#: confusb/resolver.py:220 confusb/ui.py:464
+#: confusb/resolver.py:220 confusb/ui.py:502
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Rozhraní {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:469
+#: confusb/resolver.py:221 confusb/ui.py:507
 msgid "none found"
 msgstr "žádný nenalezen"
-
-#: confusb/resolver.py:223
-#, python-brace-format
-msgid "Driver: {driver}"
-msgstr "Ovladač: {driver}"
 
 #: confusb/resolver.py:224
 #, python-brace-format
@@ -1455,7 +1533,7 @@ msgstr "Balíčky Debianu s odpovídajícím názvem"
 msgid "Searched for: {terms}"
 msgstr "Hledáno: {terms}"
 
-#: confusb/resolver.py:304 confusb/resolver.py:338 confusb/resolver.py:340
+#: confusb/resolver.py:304 confusb/resolver.py:340 confusb/resolver.py:342
 msgid "Open"
 msgstr "Otevřít"
 
@@ -1463,74 +1541,79 @@ msgstr "Otevřít"
 msgid "Related Flatpak applications"
 msgstr "Související aplikace Flatpak"
 
-#: confusb/resolver.py:319
+#: confusb/resolver.py:321
 msgid "fwupd recognizes this device"
 msgstr "fwupd toto zařízení rozpoznává"
 
-#: confusb/resolver.py:320
+#: confusb/resolver.py:322
 msgid ""
 "Official firmware updates from the manufacturer (LVFS) can be checked and "
 "applied."
 msgstr "Lze zjistit a použít oficiální aktualizace firmwaru od výrobce (LVFS)."
 
-#: confusb/resolver.py:322
+#: confusb/resolver.py:324
 msgid "Check for updates"
 msgstr "Hledat aktualizace"
 
-#: confusb/resolver.py:331
+#: confusb/resolver.py:333
 msgid "Manufacturer website and databases"
 msgstr "Web výrobce a databáze"
 
-#: confusb/resolver.py:332
+#: confusb/resolver.py:334
 msgid "Search for the manufacturer's official driver"
 msgstr "Vyhledat oficiální ovladač výrobce"
 
-#: confusb/resolver.py:332 confusb/resolver.py:334
+#: confusb/resolver.py:334 confusb/resolver.py:336
 #, python-brace-format
 msgid "Search: «{query}»"
 msgstr "Hledání: «{query}»"
 
-#: confusb/resolver.py:333 confusb/resolver.py:335
+#: confusb/resolver.py:335 confusb/resolver.py:337
 msgid "Open search"
 msgstr "Otevřít hledání"
 
-#: confusb/resolver.py:334
+#: confusb/resolver.py:336
 msgid "Official site / support"
 msgstr "Oficiální stránky / podpora"
 
-#: confusb/resolver.py:337
+#: confusb/resolver.py:339
 msgid "Probes from other users with this same device and the driver they used."
 msgstr ""
 "Měření od jiných uživatelů se stejným zařízením a ovladač, který použili."
 
-#: confusb/resolver.py:339
+#: confusb/resolver.py:341
 msgid "USB ID database"
 msgstr "Databáze USB ID"
 
-#: confusb/resolver.py:339
+#: confusb/resolver.py:341
 #, python-brace-format
 msgid "Page for ID {id}."
 msgstr "Karta ID {id}."
 
-#: confusb/resolver.py:348
+#: confusb/resolver.py:350
 msgid "DNIe: official portal"
 msgstr "DNIe: oficiální portál"
 
-#: confusb/resolver.py:348
+#: confusb/resolver.py:350
 msgid "Drivers, PKCS#11 module and guides for the Spanish electronic ID card."
 msgstr ""
 "Ovladače, modul PKCS#11 a návody k španělskému elektronickému občanskému "
 "průkazu."
 
-#: confusb/resolver.py:349
+#: confusb/resolver.py:351
 msgid "Open the DNIe portal"
 msgstr "Otevřít portál DNIe"
 
-#: confusb/resolver.py:365 confusb/web.py:332
+#: confusb/resolver.py:364
+#, python-brace-format
+msgid "Built into the hub: {name}"
+msgstr "Zabudováno v rozbočovači: {name}"
+
+#: confusb/resolver.py:379 confusb/web.py:332
 msgid "Search error"
 msgstr "Chyba hledání"
 
-#: confusb/resolver.py:365 confusb/web.py:332
+#: confusb/resolver.py:379 confusb/web.py:332
 msgid "Error while querying"
 msgstr "Chyba při dotazu"
 
@@ -1538,7 +1621,7 @@ msgstr "Chyba při dotazu"
 msgid "USB device connected"
 msgstr "Zařízení USB připojeno"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:266
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:276
 msgid "View information"
 msgstr "Zobrazit informace"
 
@@ -1588,7 +1671,7 @@ msgstr ""
 "{camera}: je připojená, ale aplikace ji nemohou používat. Otevřete "
 "informace, abyste zjistili proč a jak to opravit."
 
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:137
 msgid "Unknown"
 msgstr "Neznámá"
 
@@ -1780,39 +1863,51 @@ msgstr "Úložiště (MTP)"
 msgid "udev attributes (udevadm info -a)"
 msgstr "Atributy udev (udevadm info -a)"
 
-#: confusb/ui.py:102
+#: confusb/ui.py:33
+msgid ""
+"The video outputs of a dock (HDMI, DisplayPort, VGA…) may not show up here: "
+"when they work through the USB-C cable the graphics card handles them, and "
+"the DisplayLink ones are created by their own driver. Look for them in "
+"Settings → Displays."
+msgstr ""
+"Video výstupy dokovací stanice (HDMI, DisplayPort, VGA…) se tu nemusí "
+"zobrazit: když fungují přes kabel USB-C, spravuje je grafická karta a "
+"výstupy DisplayLink vytváří jejich vlastní ovladač. Hledejte je v Nastavení "
+"→ Displeje."
+
+#: confusb/ui.py:112
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Vzhled aplikace a co udělat při připojení zařízení"
 
-#: confusb/ui.py:103
+#: confusb/ui.py:113
 msgid "About"
 msgstr "O aplikaci"
 
-#: confusb/ui.py:168
+#: confusb/ui.py:178
 msgid "(no output)"
 msgstr "(žádný výstup)"
 
-#: confusb/ui.py:185 confusb/web.py:60
+#: confusb/ui.py:195 confusb/web.py:60
 msgid "Connected USB devices"
 msgstr "Připojená zařízení USB"
 
-#: confusb/ui.py:185
+#: confusb/ui.py:195
 msgid "USB devices"
 msgstr "Zařízení USB"
 
-#: confusb/ui.py:191
+#: confusb/ui.py:201
 msgid "Refresh"
 msgstr "Obnovit"
 
-#: confusb/ui.py:191
+#: confusb/ui.py:201
 msgid "Read the connected devices again"
 msgstr "Znovu načíst připojená zařízení"
 
-#: confusb/ui.py:232
+#: confusb/ui.py:242
 msgid "Could not reopen as administrator."
 msgstr "Nepodařilo se znovu otevřít jako správce."
 
-#: confusb/ui.py:237
+#: confusb/ui.py:247
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1820,174 +1915,183 @@ msgstr ""
 "pkexec není nainstalován, a proto odsud nelze požádat o oprávnění správce. "
 "Spusťte confusb pomocí sudo v terminálu."
 
-#: confusb/ui.py:250
+#: confusb/ui.py:260
 msgid "Notices"
 msgstr "Oznámení"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:264
 msgid "Dismiss all"
 msgstr "Zavřít vše"
 
-#: confusb/ui.py:264
+#: confusb/ui.py:274
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Připojeno v {time}"
 
-#: confusb/ui.py:268
+#: confusb/ui.py:278
 msgid "Dismiss"
 msgstr "Zavřít"
 
-#: confusb/ui.py:301
+#: confusb/ui.py:311
 msgid "Reading devices…"
 msgstr "Načítání zařízení…"
 
-#: confusb/ui.py:321
+#: confusb/ui.py:332
 msgid "Could not read the devices"
 msgstr "Zařízení se nepodařilo načíst"
 
-#: confusb/ui.py:322
+#: confusb/ui.py:333
 msgid "Error reading the devices"
 msgstr "Chyba při načítání zařízení"
 
-#: confusb/ui.py:330 confusb/web.py:64
+#: confusb/ui.py:342 confusb/web.py:64
 msgid "No USB devices connected"
 msgstr "Nejsou připojena žádná zařízení USB"
 
-#: confusb/ui.py:331
+#: confusb/ui.py:343
 msgid "Connect one and it will appear here automatically."
 msgstr "Připojte některé a zobrazí se zde automaticky."
 
-#: confusb/ui.py:334
+#: confusb/ui.py:346
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Připojená zařízení USB: {n}"
 
-#: confusb/ui.py:351 confusb/ui.py:405 confusb/ui.py:447
+#: confusb/ui.py:354 confusb/ui.py:547 confusb/usbinfo.py:228
+msgid "Connected to this hub"
+msgstr "Připojeno k tomuto rozbočovači"
+
+#: confusb/ui.py:366 confusb/ui.py:553
+msgid "Nothing is connected to this hub."
+msgstr "K tomuto rozbočovači nic není připojeno."
+
+#: confusb/ui.py:381 confusb/ui.py:439 confusb/ui.py:481
+#: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Neznámý výrobce"
 
-#: confusb/ui.py:354
+#: confusb/ui.py:384
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:390
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:358
-msgid "Driver"
-msgstr "Ovladač"
-
-#: confusb/ui.py:358 confusb/ui.py:468
+#: confusb/ui.py:390 confusb/ui.py:506
 msgid "none"
 msgstr "žádný"
 
-#: confusb/ui.py:362
+#: confusb/ui.py:396
 msgid "View information →"
 msgstr "Zobrazit informace →"
 
-#: confusb/ui.py:390 confusb/web.py:61
+#: confusb/ui.py:424 confusb/web.py:61
 msgid "Back"
 msgstr "Zpět"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:424
 msgid "Back to the list of devices"
 msgstr "Zpět na seznam zařízení"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:425
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:425
 msgid "Copy all the information to the clipboard"
 msgstr "Zkopírovat všechny informace do schránky"
 
-#: confusb/ui.py:400
+#: confusb/ui.py:434
 msgid "Information"
 msgstr "Informace"
 
-#: confusb/ui.py:400 confusb/web.py:61
+#: confusb/ui.py:434 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Ovladače a aplikace"
 
-#: confusb/ui.py:409 confusb/web.py:64
-msgid "Connected"
-msgstr "Připojeno"
-
-#: confusb/ui.py:433
+#: confusb/ui.py:467
 msgid "Information copied to the clipboard"
 msgstr "Informace zkopírovány do schránky"
 
-#: confusb/ui.py:462 confusb/web.py:71
+#: confusb/ui.py:500 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Rozhraní"
 
-#: confusb/ui.py:462
+#: confusb/ui.py:500
 msgid "Each interface can have its own driver"
 msgstr "Každé rozhraní může mít vlastní ovladač"
 
-#: confusb/ui.py:466
+#: confusb/ui.py:504
 msgid "Class"
 msgstr "Třída"
 
-#: confusb/ui.py:467
+#: confusb/ui.py:505
 msgid "Subclass / protocol"
 msgstr "Podtřída / protokol"
 
-#: confusb/ui.py:468
+#: confusb/ui.py:506
 msgid "Bound driver"
 msgstr "Propojený ovladač"
 
-#: confusb/ui.py:469
+#: confusb/ui.py:507
 msgid "Kernel modules"
 msgstr "Moduly jádra"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:514
 msgid "Nodes created in the system"
 msgstr "Uzly vytvořené v systému"
 
-#: confusb/ui.py:480
+#: confusb/ui.py:518
 msgid "Raw data"
 msgstr "Nezpracovaná data"
 
-#: confusb/ui.py:481
+#: confusb/ui.py:519
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Vlastnosti udev ({n})"
 
-#: confusb/ui.py:487 confusb/web.py:70
+#: confusb/ui.py:525 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Výstup lsusb -v (úplné deskriptory USB)"
 
-#: confusb/ui.py:502
+#: confusb/ui.py:540 confusb/usbinfo.py:222
+msgid "What this hub offers"
+msgstr "Co tento rozbočovač nabízí"
+
+#: confusb/ui.py:540 confusb/usbinfo.py:222
+msgid "What it offers"
+msgstr "Co nabízí"
+
+#: confusb/ui.py:587
 msgid "Checking what can be configured…"
 msgstr "Zjišťuje se, co lze konfigurovat…"
 
-#: confusb/ui.py:542
+#: confusb/ui.py:627
 msgid "Reading more information from the device…"
 msgstr "Načítání dalších informací o zařízení…"
 
-#: confusb/ui.py:560
+#: confusb/ui.py:645
 msgid "Tips"
 msgstr "Tipy"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:670
 msgid "Looking for drivers and applications…"
 msgstr "Hledání ovladačů a aplikací…"
 
-#: confusb/ui.py:608
+#: confusb/ui.py:693
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kontroluje se, zda kamera dosáhne k aplikacím…"
 
-#: confusb/ui.py:622
+#: confusb/ui.py:707
 msgid "Camera check"
 msgstr "Kontrola kamery"
 
-#: confusb/ui.py:622
+#: confusb/ui.py:707
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Krok za krokem kontroluje, zda kamera dosáhne k aplikacím"
 
-#: confusb/ui.py:623
+#: confusb/ui.py:708
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1995,72 +2099,64 @@ msgstr ""
 "Vše je v pořádku. Pokud již otevřená aplikace kameru nezobrazuje, zavřete ji "
 "a otevřete znovu."
 
-#: confusb/ui.py:625
+#: confusb/ui.py:710
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Byl nalezen problém. Opravíte ho tlačítkem vedle něj."
 
-#: confusb/ui.py:626
+#: confusb/ui.py:711
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Žádný problém nebyl nalezen, ale některé kroky se nepodařilo zkontrolovat."
 
-#: confusb/ui.py:634 confusb/ui.py:640
+#: confusb/ui.py:719 confusb/ui.py:725
 msgid "Check again"
 msgstr "Zkontrolovat znovu"
 
-#: confusb/ui.py:637
+#: confusb/ui.py:722
 msgid "Still not working?"
 msgstr "Stále to nefunguje?"
 
-#: confusb/ui.py:637
+#: confusb/ui.py:722
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr "Zkuste restartovat WirePlumber. Zvuk se přeruší asi na vteřinu."
 
-#: confusb/ui.py:700
+#: confusb/ui.py:785
 msgid "Done. Checking the camera again…"
 msgstr "Hotovo. Kamera se kontroluje znovu…"
 
-#: confusb/ui.py:702
+#: confusb/ui.py:787
 msgid "The camera could not be fixed"
 msgstr "Kameru se nepodařilo opravit"
 
-#: confusb/ui.py:711
+#: confusb/ui.py:796
 msgid "No terminal emulator found"
 msgstr "Nebyl nalezen žádný emulátor terminálu"
 
-#: confusb/ui.py:713
+#: confusb/ui.py:798
 msgid "Press Enter to close…"
 msgstr "Zavřete stisknutím klávesy Enter…"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:818
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(návratový kód {code})"
 
-#: confusb/ui.py:737 confusb/web.py:71
+#: confusb/ui.py:822 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Instalace dokončena"
 
-#: confusb/ui.py:741 confusb/web.py:71
+#: confusb/ui.py:826 confusb/web.py:71
 msgid "The installation failed"
 msgstr "Instalace selhala"
 
-#: confusb/ui.py:750 confusb/web.py:65
-msgid "Disconnected"
-msgstr "Odpojeno"
-
-#: confusb/ui.py:751 confusb/web.py:70
+#: confusb/ui.py:836 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Zařízení bylo odpojeno"
 
 #: confusb/usbinfo.py:17
 msgid "Defined at interface level"
 msgstr "Definováno na úrovni rozhraní"
-
-#: confusb/usbinfo.py:18
-msgid "Audio"
-msgstr ""
 
 #: confusb/usbinfo.py:19
 msgid "Communications (CDC)"
@@ -2226,143 +2322,148 @@ msgstr "Název konfigurace"
 msgid "Kernel quirks"
 msgstr "Zvláštnosti jádra"
 
-#: confusb/usbinfo.py:182
+#: confusb/usbinfo.py:214
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:215
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:185
+#: confusb/usbinfo.py:217
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:186
+#: confusb/usbinfo.py:218
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:197
+#: confusb/usbinfo.py:242
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:231
+#: confusb/usbinfo.py:276
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:264
+#: confusb/usbinfo.py:309
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "síťové rozhraní {name}"
 
-#: confusb/usbinfo.py:316
+#: confusb/usbinfo.py:366
 msgid "Manufacturer (usb.ids)"
 msgstr "Výrobce (usb.ids)"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:367
 msgid "Product (usb.ids)"
 msgstr "Produkt (usb.ids)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:368
 msgid "sysfs path"
 msgstr "cesta sysfs"
 
-#: confusb/usbinfo.py:319
+#: confusb/usbinfo.py:369
 msgid "/dev node"
 msgstr "uzel /dev"
 
-#: confusb/usbinfo.py:320
+#: confusb/usbinfo.py:370
 msgid "Subsystem / type"
 msgstr "Subsystém / typ"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:371
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:372
 msgid "Device driver"
 msgstr "Ovladač zařízení"
 
-#: confusb/usbinfo.py:324
+#: confusb/usbinfo.py:374
 msgid "Persistent paths (ID_PATH)"
 msgstr "Trvalé cesty (ID_PATH)"
 
-#: confusb/usbinfo.py:325
+#: confusb/usbinfo.py:375
 msgid "udev tags (TAGS)"
 msgstr "Štítky udev (TAGS)"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:378
 msgid "Identification"
 msgstr "Identifikace"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:379
 msgid "Descriptors and configuration"
 msgstr "Deskriptory a konfigurace"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:380
 msgid "System"
 msgstr "Systém"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:384
 msgid "Power control"
 msgstr "Řízení napájení"
 
-#: confusb/usbinfo.py:335
+#: confusb/usbinfo.py:385
 msgid "Power state"
 msgstr "Stav napájení"
 
-#: confusb/usbinfo.py:336
+#: confusb/usbinfo.py:386
 msgid "Autosuspend delay (ms)"
 msgstr "Zpoždění automatického uspání (ms)"
 
-#: confusb/usbinfo.py:337
+#: confusb/usbinfo.py:387
 msgid "Persistence"
 msgstr "Perzistence"
 
-#: confusb/usbinfo.py:338
+#: confusb/usbinfo.py:388
 msgid "System wake-up"
 msgstr "Probuzení systému"
 
-#: confusb/usbinfo.py:339
+#: confusb/usbinfo.py:389
 msgid "Active time (ms)"
 msgstr "Doba aktivity (ms)"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:390
 msgid "Connected time (ms)"
 msgstr "Doba připojení (ms)"
 
-#: confusb/usbinfo.py:341
+#: confusb/usbinfo.py:391
 msgid "URBs processed"
 msgstr "Zpracované URB"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:397
 msgid "Power and statistics"
 msgstr "Napájení a statistiky"
 
-#: confusb/usbinfo.py:353
+#: confusb/usbinfo.py:403
 msgid "Topology"
 msgstr "Topologie"
 
-#: confusb/usbinfo.py:354
+#: confusb/usbinfo.py:404
 msgid "Connected to"
 msgstr "Připojeno k"
 
-#: confusb/usbinfo.py:355
+#: confusb/usbinfo.py:405
 msgid "Parent path"
 msgstr "Cesta nadřazeného"
 
-#: confusb/usbinfo.py:382
+#: confusb/usbinfo.py:432
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (načten)"
 
-#: confusb/usbinfo.py:398
-msgid "Storage"
-msgstr "Úložiště"
+#: confusb/vistaarbol.py:19
+msgid "Built into the hub"
+msgstr "Zabudováno v rozbočovači"
+
+#: confusb/vistaarbol.py:72
+#, python-brace-format
+msgid "{used} of {total} ports in use"
+msgstr "Používané porty: {used} z {total}"
 
 #: confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"

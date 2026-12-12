@@ -17,7 +17,7 @@ gi.require_version("Adw", "1")
 gi.require_version("GUdev", "1.0")
 from gi.repository import Adw, Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, avisos, elevar, servicio, usbinfo  # noqa: E402
+from . import APP_ID, avisos, elevar, jerarquia, puertos, servicio, usbinfo  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .ui import DeviceWindow, DevicesWindow  # noqa: E402
@@ -169,6 +169,7 @@ class ConfusbApp(Adw.Application):
                 self.windows[path].mark_disconnected()
             if self.devices_win:
                 self.devices_win.refresh(aviso=_("Disconnected: {name}").format(name=nombre))
+            self.recargar_hubs()
 
     def conectado(self, path: str):
         """Un dispositivo nuevo: se actualiza la lista (la decisión de ofrecerlo es del servicio)."""
@@ -185,10 +186,16 @@ class ConfusbApp(Adw.Application):
         def hecho(info):
             if not isinstance(info, Exception) and self.devices_win:
                 self.devices_win.refresh(aviso=_("Connected: {name}").format(name=info.title))
+            self.recargar_hubs()
             return False
 
         threading.Thread(target=trabajo, daemon=True).start()
         return False
+
+    def recargar_hubs(self):
+        """Los detalles abiertos de un hub enseñan lo que hay enchufado en él: se actualizan al conectar o desconectar."""
+        for w in list(self.windows.values()):
+            w.recargar_arbol()
 
     def open_device(self, path: str):
         win = self.windows.get(path)
@@ -224,7 +231,7 @@ class ConfusbApp(Adw.Application):
 
         def runner():
             try:
-                res = usbinfo.collect(path)
+                res = jerarquia.completar(usbinfo.collect(path), puertos.leer_puertos())   # un hub: y lo que hay en él
             except Exception as e:  # noqa: BLE001
                 res = e
             GLib.idle_add(done, res)

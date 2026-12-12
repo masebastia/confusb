@@ -8,7 +8,9 @@ usr/lib/python3*/dist-packages/confusb/cli.py
 usr/lib/python3*/dist-packages/confusb/color.py
 usr/lib/python3*/dist-packages/confusb/conexion.py
 usr/lib/python3*/dist-packages/confusb/configuracion.py
+usr/lib/python3*/dist-packages/confusb/funciones.py
 usr/lib/python3*/dist-packages/confusb/i18n.py
+usr/lib/python3*/dist-packages/confusb/jerarquia.py
 usr/lib/python3*/dist-packages/confusb/kb.py
 usr/lib/python3*/dist-packages/confusb/preferencias.py
 usr/lib/python3*/dist-packages/confusb/puertos.py

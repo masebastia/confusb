@@ -17,16 +17,22 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, puertos, resolver,  # noqa: E402
-               sondas, usbinfo, vistapuertos)
+from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, funciones, jerarquia,  # noqa: E402
+               kb, puertos, resolver, sondas, usbinfo, vistaarbol, vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
-from .i18n import _  # noqa: E402
+from .i18n import N_, _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSistema, InterfazDialogo, Masonry,  # noqa: E402
                           SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
                           pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
+
+
+# Lo que no se puede ver desde USB (ver funciones.py): se dice en la tarjeta de un hub que lleva cosas dentro
+NOTA_VIDEO = N_("The video outputs of a dock (HDMI, DisplayPort, VGA…) may not show up here: when they work through "
+                "the USB-C cable the graphics card handles them, and the DisplayLink ones are created by their own "
+                "driver. Look for them in Settings → Displays.")
 
 
 def titulo_ventana(texto: str) -> str:
@@ -47,6 +53,10 @@ def emoji_de(info: DeviceInfo) -> str:
                      (0x09, "🔀"), (0x03, "🕹️")):
         if clase in c:
             return e
+    if info.vid in kb.CONTROLADOR_ESPECIAL or any(f.clave == "video" for f in info.funciones):
+        return "🖥️"
+    if any(f.clave == "red" for f in info.funciones):
+        return "🌐"
     return "🔌"
 
 
@@ -306,6 +316,7 @@ class DevicesWindow(VentanaBase):
             infos = [usbinfo.collect(p, with_lsusb=False) for p in usbinfo.list_usb_devices()]
             for i in infos:
                 i.nivel_config = configuracion.nivel_rapido(i)
+                i.funciones = funciones.funciones_de(i)
             try:
                 lista_puertos = puertos.leer_puertos()
             except Exception:                      # los puertos son un añadido: si algo falla, la lista sigue
@@ -324,8 +335,9 @@ class DevicesWindow(VentanaBase):
             res, lista_puertos = res
             lista = [i for i in res if i.vid != "1d6b"]  # sin los root hubs del kernel
             self.panel.poner(lista)
-            for info in lista:
-                self.grid.add(self.tarjeta_dispositivo(info))
+            # lo que cuelga de un hub va dentro de la tarjeta del hub, no en tarjetas aparte
+            for nodo in jerarquia.construir(lista, jerarquia.gemelos(lista_puertos)):
+                self.grid.add(self.tarjeta_dispositivo(nodo))
             if not lista:
                 self.grid.add(tarjeta(_("No USB devices connected"),
                                       _("Connect one and it will appear here automatically.")))
@@ -337,8 +349,26 @@ class DevicesWindow(VentanaBase):
 
         in_thread(trabajo, hecho)
 
-    def tarjeta_dispositivo(self, info: DeviceInfo) -> Gtk.Widget:
-        """Tarjeta de módulo: icono, nombre, VID:PID grande y «Ver información →». Toda ella es pulsable."""
+    def arbol_en_tarjeta(self, c: Gtk.Box, nodo: jerarquia.Nodo):
+        """Debajo de los datos de un hub: cuántos puertos usa y lo que hay enchufado, en árbol."""
+        c.append(label(_("Connected to this hub"), "section"))
+        if nodo.hijos:
+            c.append(label(vistaarbol.cuenta(nodo, nodo.info.n_puertos), "dim"))
+            def abrir_hijo(ruta: str):
+                # el clic en una fila no es también un clic en la tarjeta del hub (que abriría el hub): la tarjeta
+                # mira esta marca, que se quita en cuanto acaba de repartirse el evento
+                c.hijo_pulsado = True
+                GLib.idle_add(lambda: setattr(c, "hijo_pulsado", False) or False)
+                self.al_abrir(ruta)
+
+            c.append(vistaarbol.arbol(nodo, emoji_de, abrir_hijo))
+        else:
+            c.append(label(_("Nothing is connected to this hub."), "dim"))
+
+    def tarjeta_dispositivo(self, nodo: jerarquia.Nodo) -> Gtk.Widget:
+        """Tarjeta de módulo: icono, nombre, VID:PID grande y «Ver información →». Toda ella es pulsable. La de un hub
+        lleva dentro, en árbol, lo que hay enchufado en él."""
+        info = nodo.info
         c = tarjeta(clase="modcard")
         cab = Gtk.Box(spacing=10)
         cab.append(icono(emoji_de(info)))
@@ -354,11 +384,15 @@ class DevicesWindow(VentanaBase):
         filas = [(_("Type"), tipos)]
         if info.capacidad:
             filas.append((_("Capacity"), almacenamiento.formatear(info.capacidad)))
-        filas += [(_("Port"), os.path.basename(info.syspath)),
-                  (_("Driver"), ", ".join(info.drivers) or _("none"))]
+        puerto = os.path.basename(info.syspath)
+        if nodo.gemelo:                                     # un hub USB 3 son dos hubs para el sistema: uno por bus
+            puerto += " · " + os.path.basename(nodo.gemelo.syspath)
+        filas += [(_("Port"), puerto), (_("Driver"), ", ".join(info.drivers) or _("none"))]
         if info.nivel_config:
             filas.append((_("Configuration"), _(configuracion.NIVELES[info.nivel_config])))
         c.append(datos(filas))
+        if info.is_hub:
+            self.arbol_en_tarjeta(c, nodo)
         pie = label(_("View information →"), "mod-pie", wrap=False)
         pie.set_margin_top(4)
         pie.set_visible(AJUSTES.pie)
@@ -366,7 +400,7 @@ class DevicesWindow(VentanaBase):
         c.append(pie)
 
         clic = Gtk.GestureClick()
-        clic.connect("released", lambda *_: self.al_abrir(info.syspath))
+        clic.connect("released", lambda *_: None if getattr(c, "hijo_pulsado", False) else self.al_abrir(info.syspath))
         c.add_controller(clic)
         c.set_cursor_from_name("pointer")
         return c
@@ -453,6 +487,10 @@ class DeviceWindow(VentanaBase):
         pagina.append(cab)
         pagina.append(cols)
 
+        self.tarjetas_hub: list[Gtk.Widget] = []
+        self.cols = cols
+        self.pintar_funciones()
+
         for titulo, filas in info.sections:
             c = tarjeta(titulo)
             c.append(datos(filas))
@@ -489,6 +527,53 @@ class DeviceWindow(VentanaBase):
             c.append(ex2)
         cols.add(c)
         return pagina
+
+    # ------------------------------------------------------------------ hub
+    def pintar_funciones(self):
+        """Las tarjetas del principio: lo que ofrece el dispositivo (Ethernet, vídeo, audio…) y, si es un hub, lo que hay
+        enchufado en él."""
+        for t in self.tarjetas_hub:
+            self.cols.remove_item(t)
+        self.tarjetas_hub = []
+        info = self.info
+        if info.funciones:
+            c = tarjeta(_("What this hub offers") if info.is_hub else _("What it offers"))
+            # lo que una base USB-C o DisplayLink saca por vídeo no siempre se ve desde USB (ver funciones.py)
+            sin_video = info.is_hub and not any(f.clave == "video" for f in info.funciones)
+            c.append(vistaarbol.funciones(info.funciones, _(NOTA_VIDEO) if sin_video else ""))
+            self.tarjetas_hub.append(c)
+        if info.is_hub:
+            nodo = jerarquia.arbol_de(info)
+            c = tarjeta(_("Connected to this hub"))
+            if nodo.hijos:
+                c.append(label(vistaarbol.cuenta(nodo, info.n_puertos), "dim"))
+                c.append(vistaarbol.arbol(nodo, emoji_de, self.get_application().open_device,
+                                          con_funciones=not info.funciones))   # si hay tarjeta de funciones, ahí están
+            else:
+                c.append(label(_("Nothing is connected to this hub."), "dim"))
+            self.tarjetas_hub.append(c)
+        for n, t in enumerate(self.tarjetas_hub):
+            self.cols.insert(t, n)
+
+    def recargar_arbol(self):
+        """Se ha conectado o desconectado algo: se vuelve a leer lo que cuelga del hub y se pintan de nuevo sus tarjetas."""
+        if self.disconnected or not self.info.is_hub:
+            return
+        self.gen_hub = getattr(self, "gen_hub", 0) + 1
+        gen = self.gen_hub
+
+        def trabajo():
+            info = usbinfo.collect(self.info.syspath, with_lsusb=False)
+            return jerarquia.completar(info, puertos.leer_puertos())
+
+        def hecho(res):
+            if gen != self.gen_hub or isinstance(res, Exception) or self.disconnected:
+                return False
+            self.info.descendientes, self.info.gemelo, self.info.funciones = res.descendientes, res.gemelo, res.funciones
+            self.pintar_funciones()
+            return False
+
+        in_thread(trabajo, hecho)
 
     # ------------------------------------------------------- configuración
     def cargar_configuracion(self):

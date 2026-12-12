@@ -64,16 +64,25 @@ def main(argv: list[str]) -> int:
     if args.list or args.dump:
         from . import configuracion, sondas, usbinfo
     if args.list:
-        for p in usbinfo.list_usb_devices():
-            i = usbinfo.collect(p, with_lsusb=False)
-            print(f"{os.path.basename(p):8} {i.usb_id}  {i.vendor} — {i.product}")
+        from . import jerarquia, puertos
+        infos = [usbinfo.collect(p, with_lsusb=False) for p in usbinfo.list_usb_devices()]
+        try:
+            pares = jerarquia.gemelos(puertos.leer_puertos())
+        except OSError:
+            pares = {}
+        for raiz in jerarquia.construir(infos, pares):       # cada hub con lo que hay enchufado en él
+            for nodo, rama in [(raiz, ""), *jerarquia.ramas(raiz)]:
+                i = nodo.info
+                marca = "  " + _("(built into the hub)") if nodo.integrado else ""
+                print(f"{rama + os.path.basename(i.syspath):<16} {i.usb_id}  {i.vendor} — {i.product}{marca}")
         return 0
     if args.dump:
         p = usbinfo.resolve_target(args.dump)
         if not p:
             print(_("Device «{name}» not found").format(name=args.dump))
             return 1
-        info = sondas.completar(usbinfo.collect(p))
+        from . import jerarquia, puertos
+        info = sondas.completar(jerarquia.completar(usbinfo.collect(p), puertos.leer_puertos()))
         print(info.as_text() + "\n\n" + "\n".join(configuracion.texto(info)))
         return 0
     if args.devices or args.show:   # la ventana: estas dos las trata GApplication (y las reenvía si ya hay una abierta)

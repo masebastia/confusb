@@ -21,7 +21,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import kb
+from . import jerarquia, kb
 from .i18n import N_, _
 from .usbinfo import CLASS_NAMES, ENV, DeviceInfo, run
 
@@ -211,7 +211,7 @@ def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | 
 
 # -------------------------------------------------------------------- grupos
 
-def kernel_group(info: DeviceInfo) -> Group:
+def kernel_group(info: DeviceInfo, subtitulo: str = "") -> Group:
     items: list[Item] = []
     if info.is_hub:
         items.append(Item(_("USB hub"), _("Managed by the kernel's «hub» driver."), "OK"))
@@ -233,7 +233,7 @@ def kernel_group(info: DeviceInfo) -> Group:
                               + _("It probably needs user-space software (see below) or an external driver."), "No driver"))
     if not items:
         items.append(Item(_("No interfaces"), _("The device's interfaces could not be read.")))
-    return Group(_("Kernel driver status"), items)
+    return Group(_("Kernel driver status"), items, subtitle=subtitulo)
 
 
 def kb_groups(info: DeviceInfo) -> list[Group]:
@@ -310,10 +310,12 @@ def flatpak_group(info: DeviceInfo) -> Group | None:
 
 
 def fwupd_group(info: DeviceInfo) -> Group | None:
+    """Si fwupd conoce el dispositivo (o, en un hub, algo de lo que lleva dentro: las bases de conexión se actualizan así)."""
     if not shutil.which("fwupdmgr") or not info.vid:
         return None
-    out = run(["fwupdmgr", "get-devices", "--json"], timeout=25)
-    if f"VID_{info.vid.upper()}&PID_{info.pid.upper()}" not in out.upper():
+    candidatos = [info, *jerarquia.integrados(info)] if info.is_hub else [info]
+    out = run(["fwupdmgr", "get-devices", "--json"], timeout=25).upper()
+    if not any(f"VID_{c.vid.upper()}&PID_{c.pid.upper()}" in out for c in candidatos if c.vid):
         return None
     return Group("Firmware (fwupd)", [Item(
         _("fwupd recognizes this device"),
@@ -354,10 +356,22 @@ def _class_links(info: DeviceInfo) -> list[Item]:
 # ----------------------------------------------------------------------- API
 
 def resolve(info: DeviceInfo, emit: Callable[[Group], None]) -> None:
-    """Calcula los grupos y llama a emit(group) a medida que están listos (hilo de trabajo)."""
+    """Calcula los grupos y llama a emit(group) a medida que están listos (hilo de trabajo). En un hub se añaden los de
+    lo que lleva dentro (una base de conexión): su Ethernet, su adaptador de vídeo… son los que necesitan controlador."""
+    integrados = jerarquia.integrados(info) if info.is_hub else []
+
+    def de_hijo(g: Group, hijo: DeviceInfo) -> Group:
+        g.subtitle = _("Built into the hub: {name}").format(name=hijo.title)
+        return g
+
     emit(kernel_group(info))
+    for hijo in integrados:
+        emit(de_hijo(kernel_group(hijo), hijo))
     for g in kb_groups(info):
         emit(g)
+    for hijo in integrados:
+        for g in kb_groups(hijo):
+            emit(de_hijo(g, hijo))
     for fn in (apt_group, flatpak_group, fwupd_group):
         try:
             g = fn(info)

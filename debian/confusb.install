@@ -10,6 +10,7 @@ usr/lib/python3*/dist-packages/confusb/grafica.py
 usr/lib/python3*/dist-packages/confusb/panelinferior.py
 usr/lib/python3*/dist-packages/confusb/servicio.py
 usr/lib/python3*/dist-packages/confusb/ui.py
+usr/lib/python3*/dist-packages/confusb/vistaarbol.py
 usr/lib/python3*/dist-packages/confusb/vistapuertos.py
 usr/lib/python3*/dist-packages/confusb/recursos/estilo.css
 data/es.masebastia.confusb.desktop usr/share/applications/

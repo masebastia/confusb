@@ -99,3 +99,10 @@ scale trough highlight { background-color: @accent_bg_color; }
 dropdown.idioma > button { background-image: none; background-color: @accent_bg_color; color: @accent_fg_color;
   border-radius: 7px; padding: 6px 10px; box-shadow: none; }
 dropdown.idioma > button label { font-weight: 600; }
+
+/* ---- Árbol de un hub: lo que hay enchufado en él, con sus ramas ---- */
+.arbol-fila { border-radius: 8px; padding: 4px 6px; }
+.arbol-fila:hover { background-color: alpha(@cx_text, 0.08); }
+.arbol-hijos { margin-left: 14px; padding-left: 8px; border-left: 1px solid alpha(@cx_text, 0.25); }
+.arbol-icono { font-size: 16px; }
+.arbol-nombre { font-size: 13px; font-weight: 700; }

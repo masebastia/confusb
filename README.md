@@ -55,6 +55,16 @@ confusb detects that and offers to install it.
   looks like USB 3 working at USB 2.0 speed in a port that only supports USB 2.0 (and which USB 3 ports are free), or
   in a USB 3 port (then the cable is the usual culprit), and drives or cameras working at USB 1.1 speed. Mice and
   keyboards never get advice: they do not need the speed.
+- **Hubs and docking stations**: the card of a hub shows, as a **tree**, everything plugged into it (and into the hubs
+  plugged into it), with how many of its ports are in use; a USB 3 hub, which the system sees as two hubs, is shown
+  as one. In its details, *What this hub offers* lists what it carries inside (those devices are marked by the hub
+  itself as built in): **Ethernet** (link, speed, MAC address, driver), **video outputs** (HDMI, DisplayPort, VGA, DVI…
+  with the monitor connected and its resolution, read from its EDID), **audio** and **storage**, and the *Drivers and
+  applications* tab covers them too: a dock with DisplayLink video, which the kernel cannot drive by itself, says
+  that it needs evdi and DisplayLink's software and offers both. Names come from the device's own descriptor when
+  usb.ids only knows the generic name of its chip («USB2.0 Hub»). What USB cannot tell is said instead of guessed:
+  the outputs of a USB-C dock that use DisplayPort over the cable belong to the graphics card, and the ones DisplayLink
+  creates belong to its own driver, so they may not show up in the hub's details. `confusb --list` prints the tree.
 - **Device details** (a window that is not maximized, with a *Back* button):
   - *Information*: descriptors, VID/PID, speed, power draw, interfaces and endpoints, kernel driver and modules,
     `/dev` nodes, power state, udev properties and `lsusb -v`. Everything can be copied.

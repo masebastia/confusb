@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.10" date="2026-12-12">
+      <description>
+        <p>The notice that confusb is not running as administrator now has a "Reopen as administrator" button, which opens confusb again with those rights (with sudo if it does not need a password, otherwise with pkexec). Smart card readers (CCID) now show "Has driver" when pcscd and libccid are installed.</p>
+        <p xml:lang="es">El aviso de que confusb no se ejecuta como administrador lleva ahora un botón «Reabrir como administrador», que abre confusb de nuevo con esos permisos (con sudo si no pide contraseña y, si no, con pkexec). Los lectores de tarjetas inteligentes (CCID) muestran ahora «Con controlador» cuando están instalados pcscd y libccid.</p>
+      </description>
+    </release>
     <release version="0.2.9" date="2026-12-12">
       <description>
         <p>The top of the main window, next to the logo, now shows the processor and the RAM in use out of the total, and a notice when confusb is not running as administrator (it is advisable to run it as one: more data can be read, such as the full output of lsusb -v).</p>

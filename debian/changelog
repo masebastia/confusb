@@ -1,3 +1,19 @@
+confusb (0.2.10-1) unstable; urgency=medium
+
+  * The notice that confusb is not running as administrator now has a "Reopen
+    as administrator" button. It opens confusb again with those rights (with
+    "sudo -n" when it does not need a password, otherwise with pkexec) and
+    closes the first window once the new one is open; if the user cancels the
+    authorization nothing changes. The administrator copy starts from a copy
+    of the user's settings and keeps its own, so it leaves no files owned by
+    root in the user's home folder, and it does not touch the user's service.
+    When running as administrator the header says so.
+  * Smart card readers (CCID) have no kernel module, so their card never said
+    "Has driver". It does now when pcscd and libccid are installed.
+  * Translation of the new texts in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 08:17:01 +0100
+
 confusb (0.2.9-1) unstable; urgency=medium
 
   * The top of the main window, next to the logo, shows the processor of the

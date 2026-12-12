@@ -24,6 +24,7 @@ from .i18n import N_, _  # noqa: E402
 from .usbinfo import DeviceInfo  # noqa: E402
 
 MARGEN = 20
+ALTO_DIBUJO_CON_PUERTOS = 160   # lo que pide el dibujo de actividad si hay puertos: la altura la marca la tarjeta de puertos
 FRACCION_PANEL = 0.4  # lo máximo de la altura que puede ocupar el panel de abajo: el resto es para las tarjetas
 SOMBRA = 18          # sitio que se deja por encima y a los lados de la tarjeta para que no se corte su sombra
 
@@ -43,13 +44,16 @@ class PanelInferior(Gtk.Box):
 
         # La sombra de una tarjeta se pinta fuera de ella, y el revelador y el desplazamiento recortan lo que se sale
         # de su sitio: por eso las tarjetas llevan su margen por dentro (como las de la zona de arriba) y no por fuera.
-        self.pila = Gtk.Stack(vhomogeneous=False, hhomogeneous=False)
+        # Las dos tarjetas miden lo mismo (la más alta de las dos): la de puertos marca la altura y el dibujo de
+        # actividad se adapta (ver refrescar y TarjetaActividad.tope_natural).
+        self.pila = Gtk.Stack(vhomogeneous=True, hhomogeneous=False)
         for margen in ("start", "end"):
             getattr(self.actividad, f"set_margin_{margen}")(MARGEN)
             getattr(self.caja_puertos, f"set_margin_{margen}")(MARGEN)
         self.actividad.set_margin_top(SOMBRA)
         self.caja_puertos.set_margin_top(SOMBRA)
-        self.caja_puertos.set_margin_bottom(4)
+        for tarjeta in (self.actividad, self.caja_puertos):
+            tarjeta.set_margin_bottom(4)          # los mismos márgenes: las dos tarjetas miden exactamente lo mismo
         desplazable = Gtk.ScrolledWindow(child=self.caja_puertos, hscrollbar_policy=Gtk.PolicyType.NEVER,
                                          propagate_natural_height=True, max_content_height=ALTO_MAX + 40 + SOMBRA)
         self.pila.add_named(self.actividad, "actividad")
@@ -106,6 +110,7 @@ class PanelInferior(Gtk.Box):
     def refrescar(self):
         """Cambió un ajuste, los dispositivos o los puertos: se ponen al día las lengüetas y qué se ve."""
         self.actividad.refrescar()
+        self.actividad.tope_natural(ALTO_DIBUJO_CON_PUERTOS if self._disponible("puertos") else ALTO_MAX)
         visibles = [k for k, *_r in PAGINAS if self._disponible(k)]
         elegida = self.elegida
         for clave, titulo, ocultar, mostrar in PAGINAS:

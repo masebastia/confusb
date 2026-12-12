@@ -8,6 +8,10 @@ confusb (0.2.13-1) UNRELEASED; urgency=medium
     panel never takes more than 40% of the height and its card scrolls inside
     when it does not fit. The cards above keep scrolling, and the header stays
     where it is.
+  * The two cards of the bottom panel (device activity and USB ports) are now
+    the same size, the one of the USB ports card. The activity graph adapts:
+    with many devices the rows get closer (name and traffic on one line) and
+    it only scrolls when even that does not fit.
   * The "Interface" button and dialog are now called "Settings" (in Spanish,
     "Configuración"), translated in all the languages.
 

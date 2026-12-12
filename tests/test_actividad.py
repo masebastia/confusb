@@ -364,6 +364,41 @@ class PruebasPanel(unittest.TestCase):
         arriba, caja = self.reparto(panel)
         self.assertEqual(self.alturas(arriba, caja, panel, 500), (500, panel.get_height()))
 
+    def test_las_dos_tarjetas_miden_lo_mismo_y_la_de_puertos_marca_la_altura(self):
+        """Las tarjetas que se despliegan son todas del mismo tamaño: el de la de puertos, y el dibujo de actividad
+        se adapta (con puertos pide poco por sí solo; sin ellos, su alto de siempre)."""
+        from gi.repository import Gtk
+
+        from confusb.grafica import ALTO_MAX
+        from confusb.panelinferior import ALTO_DIBUJO_CON_PUERTOS
+        panel = self.panel(con_puertos=False)
+        self.assertEqual(panel.actividad.desplazable.get_max_content_height(), ALTO_MAX)
+        alta = Gtk.Box()
+        alta.set_size_request(-1, 300)
+        panel.poner_puertos(alta)
+        self.assertEqual(panel.actividad.desplazable.get_max_content_height(), ALTO_DIBUJO_CON_PUERTOS)
+        self.assertTrue(panel.pila.get_vhomogeneous())
+        pagina_puertos = alta.get_ancestor(Gtk.ScrolledWindow)
+        self.assertEqual(panel.pila.measure(Gtk.Orientation.VERTICAL, 1000)[1],
+                         pagina_puertos.measure(Gtk.Orientation.VERTICAL, 1000)[1])
+        # y con exactamente los mismos márgenes: la tarjeta de actividad ocupa lo mismo que la de puertos
+        self.assertEqual(panel.actividad.get_margin_bottom(), panel.caja_puertos.get_margin_bottom())
+        self.assertEqual(panel.actividad.get_margin_top(), panel.caja_puertos.get_margin_top())
+
+    def test_el_dibujo_de_actividad_comprime_las_filas_hasta_un_minimo(self):
+        from gi.repository import Gtk
+
+        from confusb import grafica
+        lienzo = grafica.Lienzo()
+        lienzo.filas = [grafica.Fila(str(i), "n", "e") for i in range(7)]
+        minimo, natural, _a, _b = lienzo.measure(Gtk.Orientation.VERTICAL, 800)
+        self.assertEqual(minimo, 2 * grafica.RELLENO + 7 * grafica.FILA_MIN)
+        self.assertEqual(natural, 2 * grafica.RELLENO + 7 * grafica.FILA)
+        self.assertEqual(lienzo._fila(natural), grafica.FILA)                 # con sitio, la fila cómoda
+        self.assertEqual(lienzo._fila(100000), grafica.FILA)                  # y no más
+        self.assertEqual(lienzo._fila(2 * grafica.RELLENO + 7 * 34), 34)      # con menos, la que cabe
+        self.assertEqual(lienzo._fila(0), grafica.FILA_MIN)                   # hasta un mínimo: luego se desplaza
+
     def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
         panel = self.panel()
         self.assertTrue(panel.get_visible())

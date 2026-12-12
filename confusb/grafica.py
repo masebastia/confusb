@@ -27,13 +27,15 @@ from .cristal import Tarjeta  # noqa: E402
 from .i18n import _  # noqa: E402
 from .usbinfo import DeviceInfo  # noqa: E402
 
-FILA = 46                 # alto de la fila de cada dispositivo
-RELLENO = 12
+FILA = 46                 # alto de la fila de cada dispositivo cuando hay sitio de sobra
+FILA_COMPACTA = 38        # por debajo de este alto, el nombre y el caudal van en una sola línea
+FILA_MIN = 26             # lo más que se comprime la fila (con nodos más pequeños) antes de desplazar el dibujo
+RELLENO = 6
 RADIO_NODO = 15
 RADIO_EQUIPO = 22
 VELOCIDAD = 0.30          # fracción del hilo que recorre una partícula por segundo
 MAX_PARTICULAS = 24       # por sentido y dispositivo
-ALTO_MAX = 280            # alto máximo del dibujo: con más dispositivos se desplaza
+ALTO_MAX = 280            # alto máximo del dibujo: con más dispositivos se comprime y, si ni así caben, se desplaza
 MUESTREO_MS = 500
 SUAVIZADO = 0.5           # peso de la muestra nueva: los caudales no dan saltos bruscos
 
@@ -184,8 +186,12 @@ class Lienzo(Gtk.Widget):
     def do_measure(self, orientation, _for_size):
         if orientation == Gtk.Orientation.HORIZONTAL:
             return 360, 720, -1, -1
-        alto = 2 * RELLENO + max(1, len(self.filas)) * FILA
-        return alto, alto, -1, -1
+        n = max(1, len(self.filas))
+        return 2 * RELLENO + n * FILA_MIN, 2 * RELLENO + n * FILA, -1, -1
+
+    def _fila(self, alto: float) -> float:
+        """El alto de cada fila: el que cabe (entre FILA_MIN y FILA) para que se vean todos los dispositivos."""
+        return max(FILA_MIN, min(FILA, (alto - 2 * RELLENO) / max(1, len(self.filas))))
 
     # ------------------------------------------------------------- dibujo
     def _texto(self, snap, texto, x, y, color, escala=1.0, negrita=False, ancho=-1, centrado=False):
@@ -214,10 +220,10 @@ class Lienzo(Gtk.Widget):
         snap.append_color(color, caja)
         snap.pop()
 
-    def _nodo(self, snap, cx, cy, r, emoji, borde, fondo):
+    def _nodo(self, snap, cx, cy, r, emoji, borde, fondo, escala=1.0):
         self._circulo(snap, cx, cy, r, borde)
         self._circulo(snap, cx, cy, r - 1.6, fondo)
-        self._texto(snap, emoji, cx, cy, rgba("#ffffff"), escala=1.25 if r > 18 else 1.0, centrado=True)
+        self._texto(snap, emoji, cx, cy, rgba("#ffffff"), escala=1.25 if r > 18 else escala, centrado=True)
 
     def do_snapshot(self, snap):
         p = AJUSTES.paleta
@@ -231,12 +237,15 @@ class Lienzo(Gtk.Widget):
         a_disp = rgba(verde())           # del dispositivo al equipo
         hx, hy = RADIO_EQUIPO + 24, alto / 2
         dx = max(hx + 160, ancho - 300)
+        fila = self._fila(alto)
+        k = max(0.75, min(1.0, fila / FILA))                # con las filas comprimidas, los nodos son algo más pequeños
+        y0 = (alto - len(self.filas) * fila) / 2            # el bloque, centrado si sobra altura
 
         # hilos (debajo de todo)
         recorridos = []
         for i, f in enumerate(self.filas):
-            ry = RELLENO + FILA * i + FILA / 2
-            x0, x1 = hx + RADIO_EQUIPO, dx - RADIO_NODO
+            ry = y0 + fila * i + fila / 2
+            x0, x1 = hx + RADIO_EQUIPO, dx - RADIO_NODO * k
             medio = (x0 + x1) / 2
             ctrl = ((x0, hy), (medio, hy), (medio, ry), (x1, ry))
             recorridos.append(ctrl)
@@ -259,12 +268,19 @@ class Lienzo(Gtk.Widget):
         # nodos
         self._nodo(snap, hx, hy, RADIO_EQUIPO, "🖥️", borde, icono)
         self._texto(snap, _("Computer"), hx, hy + RADIO_EQUIPO + 11, tenue, escala=0.8, centrado=True)
+        radio, desfase = RADIO_NODO * k, fila * 0.2
+        compacta = fila < FILA_COMPACTA
         for i, f in enumerate(self.filas):
-            ry = RELLENO + FILA * i + FILA / 2
-            self._nodo(snap, dx, ry, RADIO_NODO, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, icono)
-            ancho_txt = max(40, int(ancho - dx - RADIO_NODO - 16))
-            self._texto(snap, f.nombre, dx + RADIO_NODO + 12, ry - 9, texto, negrita=True, ancho=ancho_txt)
-            self._texto(snap, texto_tasa(f.tasa), dx + RADIO_NODO + 12, ry + 9, tenue, escala=0.85, ancho=ancho_txt)
+            ry = y0 + fila * i + fila / 2
+            self._nodo(snap, dx, ry, radio, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, icono, escala=k)
+            x = dx + radio + 12
+            ancho_txt = max(40, int(ancho - x - 4))
+            if compacta:        # una línea: el nombre y, a continuación, el caudal
+                w, _h = self._texto(snap, f.nombre, x, ry, texto, escala=0.95, negrita=True, ancho=int(ancho_txt * 0.62))
+                self._texto(snap, texto_tasa(f.tasa), x + w + 10, ry, tenue, escala=0.85, ancho=max(30, ancho_txt - w - 10))
+            else:
+                self._texto(snap, f.nombre, x, ry - desfase, texto, negrita=True, ancho=ancho_txt)
+                self._texto(snap, texto_tasa(f.tasa), x, ry + desfase, tenue, escala=0.85, ancho=ancho_txt)
 
 
 class TarjetaActividad(Tarjeta):
@@ -288,11 +304,18 @@ class TarjetaActividad(Tarjeta):
         self.append(cab)
         self.lienzo = Lienzo()
         self.lienzo.update_property([Gtk.AccessibleProperty.LABEL], [_("Device activity")])
-        self.append(Gtk.ScrolledWindow(child=self.lienzo, hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                       propagate_natural_height=True, max_content_height=ALTO_MAX))
+        # El dibujo ocupa el alto que le dé la tarjeta (se comprime hasta FILA_MIN por dispositivo y, si ni así cabe,
+        # se desplaza). Lo que la tarjeta pide por sí sola lo limita tope_natural().
+        self.desplazable = Gtk.ScrolledWindow(child=self.lienzo, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
+                                              propagate_natural_height=True, max_content_height=ALTO_MAX)
+        self.append(self.desplazable)
         self._leyenda()
         self.connect("map", lambda *_: self._empezar())
         self.connect("unmap", lambda *_: self._parar())
+
+    def tope_natural(self, alto: int):
+        """Lo más alto que pide el dibujo por sí solo (si la tarjeta es más alta, se estira; si más baja, se comprime)."""
+        self.desplazable.set_max_content_height(alto)
 
     def refrescar(self):
         """Cambió el tema o los colores: la leyenda y el dibujo se rehacen."""

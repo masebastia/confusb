@@ -1,3 +1,15 @@
+confusb (0.2.7-1) unstable; urgency=medium
+
+  * The "USB ports" card moves to the bottom panel, next to "Device activity".
+    Each card has its own tab; the tabs sit side by side, like the dividers of
+    a notebook, and only one card is open at a time (pressing the open one
+    folds the panel away). The choice is remembered.
+  * The setting that remembered the folded activity card of 0.2.6 is replaced
+    by one that remembers which card is open; the old value is migrated.
+  * Translation of the new text in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 07:38:53 +0100
+
 confusb (0.2.6-1) unstable; urgency=medium
 
   * New "USB ports" card in the main window: every port of the computer and of

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 08:01+0100\n"
+"POT-Creation-Date: 2026-12-12 08:10+0100\n"
 "PO-Revision-Date: 2026-11-22 13:31+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Slovenščina\n"
@@ -19,7 +19,7 @@ msgstr ""
 "n%100==4 ? 2 : 3);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:331 confusb/ui.py:424
+#: confusb/ui.py:352 confusb/ui.py:445
 msgid "Capacity"
 msgstr "Zmogljivost"
 
@@ -83,16 +83,16 @@ msgstr ""
 msgid "Device «{name}» not found"
 msgstr "Naprava «{name}» ni bila najdena"
 
-#: confusb/app.py:166
+#: confusb/app.py:167
 msgid "USB device"
 msgstr "naprava USB"
 
-#: confusb/app.py:170
+#: confusb/app.py:171
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Odklopljeno: {name}"
 
-#: confusb/app.py:186
+#: confusb/app.py:187
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Priklopljeno: {name}"
@@ -305,17 +305,33 @@ msgstr "Ni v repozitorijih"
 msgid "Language"
 msgstr "Jezik"
 
-#: confusb/componentes.py:304
+#: confusb/componentes.py:305
+msgid "Running as administrator"
+msgstr "Teče kot skrbnik"
+
+#: confusb/componentes.py:309
 msgid "Not running as administrator"
 msgstr "Ne teče kot skrbnik"
 
-#: confusb/componentes.py:307
+#: confusb/componentes.py:313
+msgid "Reopen as administrator"
+msgstr "Znova odpri kot skrbnik"
+
+#: confusb/componentes.py:316
+msgid ""
+"Closes this window and opens confusb again with administrator rights. You "
+"may be asked for your password."
+msgstr ""
+"Zapre to okno in znova odpre confusb s skrbniškimi pravicami. Morda boste "
+"morali vnesti geslo."
+
+#: confusb/componentes.py:321
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Priporočljivo ga je zagnati kot skrbnik: tako je mogoče prebrati več "
 "podatkov."
 
-#: confusb/componentes.py:309
+#: confusb/componentes.py:323
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -326,83 +342,83 @@ msgstr ""
 "želite prebrati, zaženite confusb kot skrbnik (na primer z ukazom sudo v "
 "terminalu)."
 
-#: confusb/componentes.py:381
+#: confusb/componentes.py:404
 msgid "Close the notice"
 msgstr "Zapri obvestilo"
 
-#: confusb/componentes.py:566 confusb/ui.py:95
+#: confusb/componentes.py:589 confusb/ui.py:96
 msgid "Interface"
 msgstr "Vmesnik"
 
-#: confusb/componentes.py:570
+#: confusb/componentes.py:593
 msgid "Cards"
 msgstr "Kartice"
 
-#: confusb/componentes.py:571
+#: confusb/componentes.py:594
 msgid "Card opacity"
 msgstr "Neprosojnost kartic"
 
-#: confusb/componentes.py:574
+#: confusb/componentes.py:597
 msgid "Corners"
 msgstr "Vogali"
 
-#: confusb/componentes.py:577
+#: confusb/componentes.py:600
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Učinek stekla (kartice prikazujejo zamegljeno ozadje)"
 
-#: confusb/componentes.py:581
+#: confusb/componentes.py:604
 msgid "Blur"
 msgstr "Zameglitev"
 
-#: confusb/componentes.py:587
+#: confusb/componentes.py:610
 msgid "Title color"
 msgstr "Barva naslovov"
 
-#: confusb/componentes.py:597
+#: confusb/componentes.py:620
 msgid "Frame"
 msgstr "Okvir"
 
-#: confusb/componentes.py:599
+#: confusb/componentes.py:622
 msgid "Shadow under the cards"
 msgstr "Senca pod karticami"
 
-#: confusb/componentes.py:602
+#: confusb/componentes.py:625
 msgid "Show «View information →» on the cards"
 msgstr "Prikaži «Prikaži informacije →» na karticah"
 
-#: confusb/componentes.py:605
+#: confusb/componentes.py:628
 msgid "Show the device activity graph"
 msgstr "Pokaži graf dejavnosti naprav"
 
-#: confusb/componentes.py:608 confusb/panelinferior.py:29
+#: confusb/componentes.py:631 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Pokaži vrata USB"
 
-#: confusb/componentes.py:612
+#: confusb/componentes.py:635
 msgid "Main window background"
 msgstr "Ozadje glavnega okna"
 
-#: confusb/componentes.py:615 confusb/componentes.py:617
+#: confusb/componentes.py:638 confusb/componentes.py:640
 msgid "Background color"
 msgstr "Barva ozadja"
 
-#: confusb/componentes.py:624
+#: confusb/componentes.py:647
 msgid "When a device is connected"
 msgstr "Ko se priklopi naprava"
 
-#: confusb/componentes.py:626
+#: confusb/componentes.py:649
 msgid "Only for devices not seen before"
 msgstr "Samo za naprave, ki še niso bile videne"
 
-#: confusb/componentes.py:629
+#: confusb/componentes.py:652
 msgid "Open storage drives with the default application"
 msgstr "Odpri pomnilniške pogone s privzetim programom"
 
-#: confusb/componentes.py:634
+#: confusb/componentes.py:657
 msgid "Check cameras and fix them when they do not work"
 msgstr "Preverjaj kamere in jih popravi, kadar ne delujejo"
 
-#: confusb/componentes.py:636
+#: confusb/componentes.py:659
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -410,32 +426,32 @@ msgstr ""
 "Ob zagonu seje in ob priklopu kamere. Lahko znova zažene WirePlumber, kar "
 "prekine zvok za približno sekundo"
 
-#: confusb/componentes.py:641
+#: confusb/componentes.py:664
 msgid "Forget known devices"
 msgstr "Pozabi znane naprave"
 
-#: confusb/componentes.py:641
+#: confusb/componentes.py:664
 msgid "The next time they are connected they will count as new"
 msgstr "Ob naslednjem priklopu bodo štete za nove"
 
-#: confusb/componentes.py:646
+#: confusb/componentes.py:669
 msgid "Reset"
 msgstr "Ponastavi"
 
-#: confusb/componentes.py:646 confusb/componentes.py:732
+#: confusb/componentes.py:669 confusb/componentes.py:755
 msgid "Close"
 msgstr "Zapri"
 
-#: confusb/componentes.py:716
+#: confusb/componentes.py:739
 msgid "About confusb"
 msgstr "O programu confusb"
 
-#: confusb/componentes.py:723
+#: confusb/componentes.py:746
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Različica {version}"
 
-#: confusb/componentes.py:724
+#: confusb/componentes.py:747
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -443,11 +459,11 @@ msgstr ""
 "Obvesti, ko se priklopi naprava USB, prikaže njene informacije ter poišče "
 "njen gonilnik in programe za njeno uporabo."
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:751
 msgid "License GPL-3.0-or-later"
 msgstr "Licenca GPL-3.0-or-later"
 
-#: confusb/componentes.py:729
+#: confusb/componentes.py:752
 msgid "Source code on GitHub"
 msgstr "Izvorna koda na GitHubu"
 
@@ -699,11 +715,11 @@ msgstr "Prosi libratbag za podporo"
 msgid "Configuration tools"
 msgstr "Orodja za nastavitev"
 
-#: confusb/configuracion.py:523 confusb/ui.py:335 confusb/ui.py:376
+#: confusb/configuracion.py:523 confusb/ui.py:356 confusb/ui.py:397
 msgid "Configuration"
 msgstr "Nastavitve"
 
-#: confusb/configuracion.py:523 confusb/ui.py:491
+#: confusb/configuracion.py:523 confusb/ui.py:512
 msgid "Can it be configured?"
 msgstr "Ali ga je mogoče nastaviti?"
 
@@ -1277,12 +1293,12 @@ msgstr "Zvezdišče USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Upravlja ga gonilnik «hub» v jedru."
 
-#: confusb/resolver.py:206 confusb/ui.py:439
+#: confusb/resolver.py:206 confusb/ui.py:460
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Vmesnik {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:444
+#: confusb/resolver.py:207 confusb/ui.py:465
 msgid "none found"
 msgstr "nobenega ni bilo najdenega"
 
@@ -1444,7 +1460,7 @@ msgstr "Napaka pri poizvedbi"
 msgid "USB device connected"
 msgstr "Naprava USB priklopljena"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:241
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:262
 msgid "View information"
 msgstr "Pokaži podatke"
 
@@ -1685,202 +1701,214 @@ msgstr "Shramba (MTP)"
 msgid "udev attributes (udevadm info -a)"
 msgstr "Atributi udev (udevadm info -a)"
 
-#: confusb/ui.py:96
+#: confusb/ui.py:97
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Videz programa in kaj naj se zgodi, ko se priklopi naprava"
 
-#: confusb/ui.py:97
+#: confusb/ui.py:98
 msgid "About"
 msgstr "O programu"
 
-#: confusb/ui.py:162
+#: confusb/ui.py:163
 msgid "(no output)"
 msgstr "(brez izpisa)"
 
-#: confusb/ui.py:179
+#: confusb/ui.py:180
 msgid "Connected USB devices"
 msgstr "Priklopljene naprave USB"
 
-#: confusb/ui.py:179
+#: confusb/ui.py:180
 msgid "USB devices"
 msgstr "Naprave USB"
 
-#: confusb/ui.py:185
+#: confusb/ui.py:186
 msgid "Refresh"
 msgstr "Osveži"
 
-#: confusb/ui.py:185
+#: confusb/ui.py:186
 msgid "Read the connected devices again"
 msgstr "Znova preberi priklopljene naprave"
 
-#: confusb/ui.py:225
+#: confusb/ui.py:228
+msgid "Could not reopen as administrator."
+msgstr "Ponovno odpiranje kot skrbnik ni uspelo."
+
+#: confusb/ui.py:233
+msgid ""
+"pkexec is not installed, so administrator rights cannot be requested from "
+"here. Start confusb with sudo from a terminal."
+msgstr ""
+"pkexec ni nameščen, zato od tod ni mogoče zahtevati skrbniških pravic. "
+"Zaženite confusb z ukazom sudo v terminalu."
+
+#: confusb/ui.py:246
 msgid "Notices"
 msgstr "Obvestila"
 
-#: confusb/ui.py:229
+#: confusb/ui.py:250
 msgid "Dismiss all"
 msgstr "Opusti vse"
 
-#: confusb/ui.py:239
+#: confusb/ui.py:260
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Priključeno ob {time}"
 
-#: confusb/ui.py:243
+#: confusb/ui.py:264
 msgid "Dismiss"
 msgstr "Opusti"
 
-#: confusb/ui.py:276
+#: confusb/ui.py:297
 msgid "Reading devices…"
 msgstr "Branje naprav …"
 
-#: confusb/ui.py:296
+#: confusb/ui.py:317
 msgid "Could not read the devices"
 msgstr "Naprav ni bilo mogoče prebrati"
 
-#: confusb/ui.py:297
+#: confusb/ui.py:318
 msgid "Error reading the devices"
 msgstr "Napaka pri branju naprav"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:326
 msgid "No USB devices connected"
 msgstr "Ni priklopljenih naprav USB"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:327
 msgid "Connect one and it will appear here automatically."
 msgstr "Priklopite eno in prikazala se bo tukaj samodejno."
 
-#: confusb/ui.py:309
+#: confusb/ui.py:330
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Priklopljene naprave USB: {n}"
 
-#: confusb/ui.py:326 confusb/ui.py:380 confusb/ui.py:422
+#: confusb/ui.py:347 confusb/ui.py:401 confusb/ui.py:443
 msgid "Unknown manufacturer"
 msgstr "Neznan proizvajalec"
 
-#: confusb/ui.py:329
+#: confusb/ui.py:350
 msgid "Type"
 msgstr "Vrsta"
 
-#: confusb/ui.py:332
+#: confusb/ui.py:353
 msgid "Port"
 msgstr "Vrata"
 
-#: confusb/ui.py:333
+#: confusb/ui.py:354
 msgid "Driver"
 msgstr "Gonilnik"
 
-#: confusb/ui.py:333 confusb/ui.py:443
+#: confusb/ui.py:354 confusb/ui.py:464
 msgid "none"
 msgstr "noben"
 
-#: confusb/ui.py:337
+#: confusb/ui.py:358
 msgid "View information →"
 msgstr "Prikaži informacije →"
 
-#: confusb/ui.py:365
+#: confusb/ui.py:386
 msgid "Back"
 msgstr "Nazaj"
 
-#: confusb/ui.py:365
+#: confusb/ui.py:386
 msgid "Back to the list of devices"
 msgstr "Nazaj na seznam naprav"
 
-#: confusb/ui.py:366
+#: confusb/ui.py:387
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: confusb/ui.py:366
+#: confusb/ui.py:387
 msgid "Copy all the information to the clipboard"
 msgstr "Kopiraj vse informacije v odložišče"
 
-#: confusb/ui.py:375
+#: confusb/ui.py:396
 msgid "Information"
 msgstr "Informacije"
 
-#: confusb/ui.py:375
+#: confusb/ui.py:396
 msgid "Drivers and applications"
 msgstr "Gonilniki in programi"
 
-#: confusb/ui.py:384
+#: confusb/ui.py:405
 msgid "Connected"
 msgstr "Priklopljeno"
 
-#: confusb/ui.py:408
+#: confusb/ui.py:429
 msgid "Information copied to the clipboard"
 msgstr "Informacije so kopirane v odložišče"
 
-#: confusb/ui.py:437
+#: confusb/ui.py:458
 msgid "Interfaces"
 msgstr "Vmesniki"
 
-#: confusb/ui.py:437
+#: confusb/ui.py:458
 msgid "Each interface can have its own driver"
 msgstr "Vsak vmesnik ima lahko svoj gonilnik"
 
-#: confusb/ui.py:441
+#: confusb/ui.py:462
 msgid "Class"
 msgstr "Razred"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:463
 msgid "Subclass / protocol"
 msgstr "Podrazred / protokol"
 
-#: confusb/ui.py:443
+#: confusb/ui.py:464
 msgid "Bound driver"
 msgstr "Povezan gonilnik"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:465
 msgid "Kernel modules"
 msgstr "Moduli jedra"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:472
 msgid "Nodes created in the system"
 msgstr "Vozlišča, ustvarjena v sistemu"
 
-#: confusb/ui.py:455
+#: confusb/ui.py:476
 msgid "Raw data"
 msgstr "Surovi podatki"
 
-#: confusb/ui.py:456
+#: confusb/ui.py:477
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Lastnosti udev ({n})"
 
-#: confusb/ui.py:462
+#: confusb/ui.py:483
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Izpis lsusb -v (popolni deskriptorji USB)"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:498
 msgid "Checking what can be configured…"
 msgstr "Preverjanje, kaj je mogoče nastaviti…"
 
-#: confusb/ui.py:517
+#: confusb/ui.py:538
 msgid "Reading more information from the device…"
 msgstr "Branje dodatnih podatkov iz naprave…"
 
-#: confusb/ui.py:535
+#: confusb/ui.py:556
 msgid "Tips"
 msgstr "Namigi"
 
-#: confusb/ui.py:560
+#: confusb/ui.py:581
 msgid "Looking for drivers and applications…"
 msgstr "Iskanje gonilnikov in programov …"
 
-#: confusb/ui.py:583
+#: confusb/ui.py:604
 msgid "Checking that the camera reaches the applications…"
 msgstr "Preverjanje, ali kamera doseže aplikacije …"
 
-#: confusb/ui.py:597
+#: confusb/ui.py:618
 msgid "Camera check"
 msgstr "Preverjanje kamere"
 
-#: confusb/ui.py:597
+#: confusb/ui.py:618
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Korak za korakom preveri, ali kamera doseže aplikacije"
 
-#: confusb/ui.py:598
+#: confusb/ui.py:619
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1888,71 +1916,71 @@ msgstr ""
 "Vse je v redu. Če že odprta aplikacija ne prikazuje kamere, jo zaprite in "
 "znova odprite."
 
-#: confusb/ui.py:600
+#: confusb/ui.py:621
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Najdena je bila težava. Odpravite jo z gumbom ob njej."
 
-#: confusb/ui.py:601
+#: confusb/ui.py:622
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Težav ni bilo najdenih, nekaterih korakov pa ni bilo mogoče preveriti."
 
-#: confusb/ui.py:609 confusb/ui.py:615
+#: confusb/ui.py:630 confusb/ui.py:636
 msgid "Check again"
 msgstr "Preveri znova"
 
-#: confusb/ui.py:612
+#: confusb/ui.py:633
 msgid "Still not working?"
 msgstr "Še vedno ne deluje?"
 
-#: confusb/ui.py:612
+#: confusb/ui.py:633
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Poskusite znova zagnati WirePlumber. Zvok se prekine za približno sekundo."
 
-#: confusb/ui.py:665 confusb/ui.py:699
+#: confusb/ui.py:686 confusb/ui.py:720
 msgid "Working…"
 msgstr "Delo poteka …"
 
-#: confusb/ui.py:671 confusb/ui.py:705
+#: confusb/ui.py:692 confusb/ui.py:726
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Napaka: {error}"
 
-#: confusb/ui.py:675
+#: confusb/ui.py:696
 msgid "Done. Checking the camera again…"
 msgstr "Končano. Ponovno preverjanje kamere …"
 
-#: confusb/ui.py:677
+#: confusb/ui.py:698
 msgid "The camera could not be fixed"
 msgstr "Kamere ni bilo mogoče popraviti"
 
-#: confusb/ui.py:686
+#: confusb/ui.py:707
 msgid "No terminal emulator found"
 msgstr "Ni najden noben emulator terminala"
 
-#: confusb/ui.py:688
+#: confusb/ui.py:709
 msgid "Press Enter to close…"
 msgstr "Pritisnite Enter za zaprtje …"
 
-#: confusb/ui.py:708
+#: confusb/ui.py:729
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(izhodna koda {code})"
 
-#: confusb/ui.py:712
+#: confusb/ui.py:733
 msgid "Installation completed"
 msgstr "Namestitev je končana"
 
-#: confusb/ui.py:716
+#: confusb/ui.py:737
 msgid "The installation failed"
 msgstr "Namestitev ni uspela"
 
-#: confusb/ui.py:725
+#: confusb/ui.py:746
 msgid "Disconnected"
 msgstr "Odklopljeno"
 
-#: confusb/ui.py:726
+#: confusb/ui.py:747
 msgid "The device has been disconnected"
 msgstr "Naprava je bila odklopljena"
 

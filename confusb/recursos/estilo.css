@@ -13,6 +13,10 @@ window.confusb headerbar label.title { font-weight: 600; }
          font-size: 17px; font-weight: 700; letter-spacing: 2px; }
 .marca-sub { color: @cx_dim; font-size: 11px; }
 .aviso-admin { color: @cx_warn; font-size: 12px; font-weight: 700; }
+.admin-ok { color: @cx_ok; font-size: 12px; font-weight: 700; }
+button.boton-admin { background-image: none; background-color: transparent; color: @cx_warn; box-shadow: none; min-height: 0;
+  border: 1px solid @cx_warn; border-radius: 9px; padding: 0 10px; font-size: 11px; font-weight: 600; }
+button.boton-admin:hover { background-color: alpha(@cx_warn, 0.18); }
 
 /* ---- Tarjetas ---- */
 .card, .modcard { background-color: @cx_card_bg; border: 1px solid @cx_border; border-radius: 12px; padding: 14px 16px; }

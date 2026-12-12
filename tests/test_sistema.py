@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Los datos del equipo de la cabecera: administrador, procesador y RAM."""
+import io
 import os
+import sys
 import tempfile
 import unittest
 from unittest import mock
 
-from confusb import i18n, sistema
+from confusb import elevar, i18n, preferencias, sistema, usbinfo
 
 CPUINFO_X86 = """processor\t: 0
 vendor_id\t: AuthenticAMD
@@ -85,24 +87,176 @@ class PruebasAdministrador(unittest.TestCase):
             self.assertFalse(sistema.es_administrador())
 
 
+class PruebasPcsc(Base):
+    def raiz(self, *archivos):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        for a in archivos:
+            ruta = os.path.join(d.name, a.lstrip("/"))
+            os.makedirs(os.path.dirname(ruta), exist_ok=True)
+            open(ruta, "w").close()
+        return d.name
+
+    def test_hace_falta_el_demonio_y_el_controlador(self):
+        self.assertTrue(sistema.pcsc_instalado(self.raiz("/usr/sbin/pcscd", "/usr/lib/pcsc/drivers/ifd-ccid.bundle/x")))
+        self.assertFalse(sistema.pcsc_instalado(self.raiz("/usr/sbin/pcscd")))
+        self.assertFalse(sistema.pcsc_instalado(self.raiz("/usr/lib/pcsc/drivers/ifd-ccid.bundle/x")))
+        self.assertFalse(sistema.pcsc_instalado(self.raiz()))
+
+    def test_el_controlador_tambien_puede_estar_en_la_carpeta_multiarquitectura(self):
+        raiz = self.raiz("/usr/bin/pcscd", "/usr/lib/x86_64-linux-gnu/pcsc/drivers/ifd-ccid.bundle/x")
+        self.assertTrue(sistema.pcsc_instalado(raiz))
+
+
+class PruebasTieneControlador(unittest.TestCase):
+    def info(self, drivers, clases):
+        i = usbinfo.DeviceInfo("/x")
+        i.drivers, i.classes = drivers, set(clases)
+        return i
+
+    def test_con_modulo_del_kernel(self):
+        self.assertTrue(usbinfo.tiene_controlador(self.info(["usbhid"], {3})))
+
+    def test_sin_nada_no_tiene(self):
+        self.assertFalse(usbinfo.tiene_controlador(self.info([], {255})))
+        self.assertFalse(usbinfo.tiene_controlador(self.info(["usbfs"], {255})))
+
+    def test_un_lector_de_tarjetas_lo_lleva_pcscd_con_libccid(self):
+        lector = self.info(["usbfs"], {0, 0x0B})
+        with mock.patch.object(sistema, "pcsc_instalado", return_value=True):
+            self.assertTrue(usbinfo.tiene_controlador(lector))
+        with mock.patch.object(sistema, "pcsc_instalado", return_value=False):
+            self.assertFalse(usbinfo.tiene_controlador(lector))      # el caso por el que nació confusb: falta pcscd
+
+    def test_pcscd_no_vale_para_otros_dispositivos(self):
+        with mock.patch.object(sistema, "pcsc_instalado", return_value=True):
+            self.assertFalse(usbinfo.tiene_controlador(self.info(["usbfs"], {255})))
+
+
+class PruebasElevar(Base):
+    ENTORNO = {"DISPLAY": ":0", "WAYLAND_DISPLAY": "wayland-0", "XDG_RUNTIME_DIR": "/run/user/1000", "LANG": "es_ES.UTF-8",
+               "LC_NUMERIC": "es_ES.UTF-8", "XDG_CONFIG_HOME": "/home/u/.config", "SECRETO": "no"}
+
+    def test_el_comando_lleva_lo_necesario_y_no_las_carpetas_del_usuario(self):
+        cmd = elevar.orden(["pkexec"], "/home/u/.config/confusb/ajustes.json", self.ENTORNO)
+        self.assertEqual(cmd[0], "pkexec")
+        self.assertTrue(cmd[1].endswith("env"))
+        resto = cmd[2:]
+        for nombre in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"):
+            i = resto.index(nombre)
+            self.assertEqual(resto[i - 1], "-u")
+        for esperado in ("WAYLAND_DISPLAY=wayland-0", "XDG_RUNTIME_DIR=/run/user/1000", "LANG=es_ES.UTF-8",
+                         "LC_NUMERIC=es_ES.UTF-8", "CONFUSB_AVISAR_LISTO=1", "PYTHONDONTWRITEBYTECODE=1",
+                         "CONFUSB_AJUSTES_ORIGEN=/home/u/.config/confusb/ajustes.json"):
+            self.assertIn(esperado, resto)
+        self.assertFalse([x for x in resto if x.startswith(("SECRETO", "XDG_CONFIG_HOME="))])   # solo lo necesario
+        self.assertTrue([x for x in resto if x.startswith("HOME=/")])                           # el de root, no el del usuario
+        self.assertNotIn("HOME=/home/u", resto)
+
+    def test_abre_la_ventana_y_no_el_servicio(self):
+        cmd = elevar.orden(["pkexec"], "/x", self.ENTORNO)
+        self.assertEqual(cmd[-1], "--devices")          # sin argumentos, confusb arranca el servicio, no la ventana
+
+    def test_primero_sudo_sin_contrasena_y_si_no_pkexec(self):
+        quien = {"sudo": "/usr/bin/sudo", "pkexec": "/usr/bin/pkexec"}
+        with mock.patch.object(elevar.shutil, "which", side_effect=quien.get), \
+                mock.patch.object(elevar, "_sudo_sin_clave", return_value=True):
+            self.assertEqual(elevar.metodo(), ["sudo", "-n"])
+        with mock.patch.object(elevar.shutil, "which", side_effect=quien.get), \
+                mock.patch.object(elevar, "_sudo_sin_clave", return_value=False):
+            self.assertEqual(elevar.metodo(), ["pkexec"])
+        with mock.patch.object(elevar.shutil, "which", side_effect={"sudo": "/usr/bin/sudo"}.get), \
+                mock.patch.object(elevar, "_sudo_sin_clave", return_value=False):
+            self.assertIsNone(elevar.metodo())
+
+    def esperar(self, cmd, plazo=10):
+        import threading
+        sucesos, fin = [], threading.Event()
+        elevar.lanzar(lambda: (sucesos.append(("listo",)), fin.set()),
+                      lambda c, t: (sucesos.append(("fallo", c, t)), fin.set()), cmd=cmd)
+        self.assertTrue(fin.wait(plazo))
+        return sucesos
+
+    def test_cuando_el_proceso_avisa_se_llama_a_al_listo(self):
+        cmd = [sys.executable, "-c", f"print({elevar.MARCA!r}, flush=True); import time; time.sleep(0.3)"]
+        self.assertEqual(self.esperar(cmd), [("listo",)])
+
+    def test_si_termina_sin_avisar_se_llama_a_al_fallar_con_su_error(self):
+        cmd = [sys.executable, "-c", "import sys; sys.stderr.write('Not authorized'); sys.exit(126)"]
+        self.assertEqual(self.esperar(cmd), [("fallo", 126, "Not authorized")])
+
+    def test_sin_manera_de_pedir_permisos_devuelve_false(self):
+        with mock.patch.object(elevar, "metodo", return_value=None):
+            self.assertFalse(elevar.lanzar(lambda: None, lambda c, t: None))
+
+    def test_avisar_listo_escribe_la_marca_una_sola_vez_y_solo_si_se_pide(self):
+        antes = sys.stdout
+        try:
+            with mock.patch.dict(os.environ, {}, clear=False):
+                os.environ.pop(elevar.AVISAR, None)
+                sys.stdout = io.StringIO()
+                elevar.avisar_listo()
+                self.assertEqual(sys.stdout.getvalue(), "")          # nadie lo pidió
+                os.environ[elevar.AVISAR] = "1"
+                salida = sys.stdout = io.StringIO()
+                elevar.avisar_listo()
+                self.assertEqual(salida.getvalue().strip(), elevar.MARCA)
+                self.assertNotIn(elevar.AVISAR, os.environ)
+        finally:
+            actual, sys.stdout = sys.stdout, antes
+            actual.close()
+
+
+class PruebasAjustesComoAdministrador(Base):
+    def setUp(self):
+        self.addCleanup(i18n.activar, "en")          # crear Preferencias activa el idioma de los ajustes (global)
+
+    def test_parte_de_una_copia_de_los_ajustes_del_usuario_sin_tocarlos(self):
+        origen = self.archivo('{"idioma": "de", "cristal": true}')
+        carpeta = tempfile.TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        from gi.repository import GLib
+        with mock.patch.object(GLib, "get_user_config_dir", return_value=carpeta.name), \
+                mock.patch.dict(os.environ, {elevar.ORIGEN: origen}):
+            p = preferencias.Preferencias()
+        self.assertEqual(p.valores["idioma"], "de")
+        self.assertTrue(p.valores["cristal"])
+        self.assertTrue(os.path.exists(os.path.join(carpeta.name, "confusb", "ajustes.json")))   # la copia, en su sitio
+        with open(origen) as f:
+            self.assertIn('"idioma": "de"', f.read())                                            # el original, intacto
+
+    def test_sin_la_variable_no_se_copia_nada(self):
+        carpeta = tempfile.TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        from gi.repository import GLib
+        with mock.patch.object(GLib, "get_user_config_dir", return_value=carpeta.name), \
+                mock.patch.dict(os.environ, {}):
+            os.environ.pop(elevar.ORIGEN, None)
+            preferencias.Preferencias()
+        self.assertFalse(os.path.exists(os.path.join(carpeta.name, "confusb", "ajustes.json")))
+
+
 @unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"), "necesita una pantalla")
 class PruebasInfoSistema(unittest.TestCase):
     def setUp(self):
+        from confusb import componentes  # noqa: F401  (al importarlo se crean los ajustes, que activan el idioma del sistema)
         i18n.activar("en")
         from gi.repository import Gtk
         Gtk.init()
 
-    def info(self, uid):
+    def info(self, uid, al_reabrir=lambda: None):
         from confusb.componentes import InfoSistema
         with mock.patch.object(sistema.os, "geteuid", return_value=uid), \
                 mock.patch.object(sistema, "procesador", return_value="Procesador de prueba"), \
                 mock.patch.object(sistema, "memoria", return_value=(2 * 1024 ** 3, 8 * 1024 ** 3)):
-            return InfoSistema()
+            return InfoSistema(al_reabrir)
 
     def textos(self, w):
         out = []
         if hasattr(w, "get_text"):
             out.append(w.get_text())
+        elif hasattr(w, "get_label") and w.get_label():
+            out.append(w.get_label())
         h = w.get_first_child()
         while h is not None:
             out += self.textos(h)
@@ -116,10 +270,24 @@ class PruebasInfoSistema(unittest.TestCase):
         self.assertIn("Not running as administrator", textos)
         self.assertIn("advisable", textos)
 
-    def test_siendo_administrador_no_hay_aviso(self):
+    def test_siendo_administrador_no_hay_aviso_ni_boton_y_lo_dice(self):
         info = self.info(0)
         self.assertIsNone(info.aviso)
-        self.assertNotIn("administrator", " | ".join(self.textos(info)).replace("Procesador", ""))
+        self.assertIsNone(info.boton)
+        textos = " | ".join(self.textos(info))
+        self.assertIn("Running as administrator", textos)
+        self.assertNotIn("Not running", textos)
+
+    def test_el_boton_de_reabrir_llama_a_quien_lo_pidio_y_se_puede_bloquear(self):
+        llamadas = []
+        info = self.info(1000, lambda: llamadas.append(1))
+        self.assertIn("Reopen as administrator", " | ".join(self.textos(info)))
+        info.boton.emit("clicked")
+        self.assertEqual(llamadas, [1])
+        info.esperando(True)
+        self.assertFalse(info.boton.get_sensitive())
+        info.esperando(False)
+        self.assertTrue(info.boton.get_sensitive())
 
     def test_enseña_el_procesador_y_la_ram_usada_y_total(self):
         info = self.info(1000)

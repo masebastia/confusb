@@ -26,7 +26,12 @@ confusb detects that and offers to install it.
   in or removed. Click one to see its details. Next to the logo, at the top, it shows the computer's **processor**
   and the **RAM** in use out of the total (updated live) and, when confusb is not running as administrator, a
   notice saying that it is advisable to do so: without those rights some data cannot be read, such as the full
-  output of `lsusb -v` (all the USB descriptors of each device).
+  output of `lsusb -v` (all the USB descriptors of each device). The notice has a **Reopen as administrator**
+  button: it opens confusb again with those rights (with `sudo` if it does not need a password, otherwise with
+  `pkexec`, which asks for it) and closes the first window; if you cancel, nothing changes. The administrator copy
+  starts from a copy of your settings and keeps its own, so it never leaves files owned by root in your home folder.
+  The cards show **Has driver** for a device with a kernel driver and also for a smart card reader (CCID), which uses
+  no kernel module, as long as `pcscd` and `libccid` are installed.
 - **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
   them, a thread along which particles travel in the real direction of the data: blue from the computer to the
   device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so

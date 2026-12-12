@@ -17,7 +17,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import almacenamiento, camara, configuracion, fondo, puertos, resolver, sondas, usbinfo, vistapuertos  # noqa: E402
+from . import (almacenamiento, camara, configuracion, elevar, fondo, puertos, resolver, sondas, usbinfo,  # noqa: E402
+               vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
@@ -184,7 +185,8 @@ class DevicesWindow(VentanaBase):
 
         self.cabecera.boton("🔄  " + _("Refresh"), self.refresh, _("Read the connected devices again"))
         self.botones_comunes()
-        self.cabecera.poner_info(InfoSistema())      # junto al emblema: administrador, procesador y RAM
+        self.info_sistema = InfoSistema(self.reabrir_como_administrador)   # junto al emblema: administrador, CPU, RAM
+        self.cabecera.poner_info(self.info_sistema)
 
         self.grid = Masonry(min_col=340)
         self.grid.set_margin_start(20)
@@ -211,6 +213,25 @@ class DevicesWindow(VentanaBase):
         self.cuerpo.append(self.panel)
         self.pintar_avisos()
         self.refresh()
+
+    def reabrir_como_administrador(self):
+        """Abre otro confusb con permisos de administrador y, cuando ya tiene ventana, cierra este. Si el usuario no
+        autoriza (o falla), este sigue abierto y se avisa."""
+        app = self.get_application()
+        ajustes = os.path.join(GLib.get_user_config_dir(), "confusb", "ajustes.json")
+        self.info_sistema.esperando(True)
+
+        def no_se_pudo(codigo, texto):
+            if texto:
+                print(f"confusb: could not reopen as administrator (code {codigo}): {texto}", flush=True)
+            self.info_sistema.esperando(False)
+            self.toasts.add_toast(Adw.Toast(title=_("Could not reopen as administrator.")))
+            return False
+
+        if not elevar.lanzar(lambda: GLib.idle_add(app.quit), lambda c, t: GLib.idle_add(no_se_pudo, c, t), ajustes):
+            self.info_sistema.esperando(False)
+            self.toasts.add_toast(Adw.Toast(title=_("pkexec is not installed, so administrator rights cannot be "
+                                                    "requested from here. Start confusb with sudo from a terminal.")))
 
     def pintar_avisos(self):
         app = self.get_application()
@@ -320,7 +341,7 @@ class DevicesWindow(VentanaBase):
         nombre = label(info.title, "mod-name")
         nombre.set_hexpand(True)
         cab.append(nombre)
-        if info.drivers and info.drivers != ["usbfs"]:
+        if usbinfo.tiene_controlador(info):
             cab.append(estado("Has driver"))
         c.append(cab)
         c.append(label(info.vendor or _("Unknown manufacturer"), "dim"))

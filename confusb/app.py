@@ -17,7 +17,7 @@ gi.require_version("Adw", "1")
 gi.require_version("GUdev", "1.0")
 from gi.repository import Adw, Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, avisos, servicio, usbinfo  # noqa: E402
+from . import APP_ID, avisos, elevar, servicio, usbinfo  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .ui import DeviceWindow, DevicesWindow  # noqa: E402
@@ -84,6 +84,7 @@ class ConfusbApp(Adw.Application):
         if self.devices_win is None:
             self.devices_win = DevicesWindow(self, self.open_device)
             self.devices_win.connect("close-request", lambda *_: setattr(self, "devices_win", None) or False)
+            self.devices_win.connect("map", lambda *_: elevar.avisar_listo())   # si nos reabrió la ventana de un usuario
         self.devices_win.present()
         self.marcar_leidos()
 

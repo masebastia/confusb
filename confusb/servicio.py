@@ -75,8 +75,8 @@ def arrancar_si_hace_falta() -> bool:
     """Arranca el servicio si está activado en systemd pero no en marcha. Es lo que pasa justo tras instalar el
     paquete: se activa, pero no arranca hasta el siguiente inicio de sesión, y sin él no hay notificaciones.
     Si el usuario lo ha desactivado (o no está instalado como unidad) no se toca. True si ha pedido el arranque."""
-    if os.environ.get("CONFUSB_APP_ID"):      # una copia de pruebas no debe tocar el servicio instalado
-        return False
+    if os.environ.get("CONFUSB_APP_ID") or os.geteuid() == 0:   # ni una copia de pruebas ni root (reabierto como
+        return False                                            # administrador) deben tocar el servicio del usuario
     if esta_en_marcha():
         return False
     try:

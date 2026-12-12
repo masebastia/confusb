@@ -293,29 +293,46 @@ class Cabecera(Gtk.Box):
 
 
 class InfoSistema(Gtk.Box):
-    """Junto al emblema: si no se ejecuta como administrador (y que conviene), el procesador y la RAM usada/total.
-    La RAM se pone al día mientras la ventana se ve; lo demás se lee una vez."""
+    """Junto al emblema, en tres líneas: si se ejecuta como administrador (y, si no, que conviene y un botón para
+    reabrirlo como tal), el procesador y la RAM usada/total. La RAM se pone al día mientras la ventana se ve; lo
+    demás se lee una vez."""
 
-    def __init__(self):
+    def __init__(self, al_reabrir: Callable[[], None] | None = None):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=1, valign=Gtk.Align.CENTER)
         self.aviso = None
-        if not sistema.es_administrador():
-            self.aviso = Gtk.Box(spacing=10)
+        self.boton = None
+        if sistema.es_administrador():
+            self.append(label("✔  " + _("Running as administrator"), "admin-ok", wrap=False))
+        else:
+            self.aviso = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
+            fila = Gtk.Box(spacing=10)
             insignia = label("⚠  " + _("Not running as administrator"), "aviso-admin", wrap=False)
             insignia.set_ellipsize(Pango.EllipsizeMode.END)      # en una ventana estrecha se acorta, no la ensancha
-            self.aviso.append(insignia)
+            fila.append(insignia)
+            if al_reabrir is not None:
+                self.boton = Gtk.Button(label=_("Reopen as administrator"), valign=Gtk.Align.CENTER,
+                                        css_classes=["boton-admin"], has_frame=False)
+                self.boton.set_cursor_from_name("pointer")
+                self.boton.set_tooltip_text(_("Closes this window and opens confusb again with administrator rights. "
+                                              "You may be asked for your password."))
+                self.boton.connect("clicked", lambda *_: al_reabrir())
+                fila.append(self.boton)
+            self.aviso.append(fila)
             self.aviso.append(label(_("It is advisable to run it as administrator: more data can be read."),
                                     "marca-sub"))
             self.aviso.set_tooltip_text(_("Without administrator rights some data cannot be read, such as the full "
                                           "output of lsusb -v (all the USB descriptors of each device). To read it, "
                                           "start confusb as administrator (for example with sudo from a terminal)."))
             self.append(self.aviso)
+        equipo = Gtk.Box(spacing=6)
         self.procesador = label(sistema.procesador(), "marca-sub", wrap=False)
         self.procesador.set_ellipsize(Pango.EllipsizeMode.END)
         self.procesador.set_visible(bool(self.procesador.get_text()))
-        self.append(self.procesador)
+        self.punto = label("·", "marca-sub", wrap=False)
         self.ram = label("", "marca-sub", wrap=False)
-        self.append(self.ram)
+        for w in (self.procesador, self.punto, self.ram):
+            equipo.append(w)
+        self.append(equipo)
         self._temporizador = 0
         self.actualizar()
         self.connect("map", lambda *_: self._empezar())
@@ -326,7 +343,13 @@ class InfoSistema(Gtk.Box):
         self.ram.set_visible(total > 0)
         if total > 0:
             self.ram.set_text(f"RAM {_tam(usada)} / {_tam(total)}")
+        self.punto.set_visible(self.ram.get_visible() and self.procesador.get_visible())
         return True
+
+    def esperando(self, si: bool):
+        """Mientras se espera a que el usuario autorice (o no) la reapertura, el botón no se puede volver a pulsar."""
+        if self.boton is not None:
+            self.boton.set_sensitive(not si)
 
     def _empezar(self):
         if not self._temporizador:

@@ -55,6 +55,7 @@ DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": 
 class Preferencias:
     def __init__(self):
         self.ruta = os.path.join(GLib.get_user_config_dir(), "confusb", "ajustes.json")
+        self._sembrar()
         self.valores = dict(DEFECTOS)
         self._cargar()
         i18n.activar(self.idioma_efectivo)
@@ -66,6 +67,21 @@ class Preferencias:
         i18n.activar(self.idioma_efectivo)
 
     # ---------------------------------------------------------- persistencia
+    def _sembrar(self):
+        """Un confusb reabierto como administrador tiene su propia carpeta de ajustes (la de root: así no deja en la del
+        usuario archivos que este luego no pueda escribir) y parte de una copia de los del usuario."""
+        origen = os.environ.get("CONFUSB_AJUSTES_ORIGEN")
+        if not origen or os.path.abspath(origen) == os.path.abspath(self.ruta):
+            return
+        try:
+            with open(origen, "rb") as f:
+                datos = f.read()
+            os.makedirs(os.path.dirname(self.ruta), exist_ok=True)
+            with open(self.ruta, "wb") as f:
+                f.write(datos)
+        except OSError:
+            pass
+
     def _cargar(self):
         try:
             with open(self.ruta, encoding="utf-8") as f:

@@ -27,7 +27,12 @@ interfaz en inglés.*
   conectar o desconectar. Pulsa uno para ver su detalle. Junto al logo, arriba, se ve el **procesador** del equipo y la
   **RAM** usada sobre el total (se actualiza en vivo) y, si confusb no se ejecuta como administrador, un aviso de que
   es aconsejable hacerlo: sin esos permisos no se pueden leer algunos datos, como la salida completa de `lsusb -v`
-  (todos los descriptores USB de cada dispositivo).
+  (todos los descriptores USB de cada dispositivo). El aviso lleva un botón **Reabrir como administrador**: abre
+  confusb de nuevo con esos permisos (con `sudo` si no pide contraseña y, si no, con `pkexec`, que la pide) y cierra la
+  primera ventana; si cancelas, no cambia nada. La copia de administrador parte de una copia de tus ajustes y guarda
+  los suyos, así que nunca deja en tu carpeta personal archivos de root. Las tarjetas muestran **Con controlador**
+  en un dispositivo con controlador del kernel y también en un lector de tarjetas inteligentes (CCID), que no usa
+  ningún módulo del kernel, si están instalados `pcscd` y `libccid`.
 - **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
   derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea

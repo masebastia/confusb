@@ -5,6 +5,7 @@ Todo se lee de /proc (y, si hace falta, de lscpu), sin permisos especiales. Las 
 para poder probarlas con datos de ejemplo."""
 from __future__ import annotations
 
+import glob
 import os
 import platform
 import re
@@ -21,6 +22,18 @@ _CLAVES_CPU = ("model name", "cpu model", "Model Name", "Processor", "Hardware",
 def es_administrador() -> bool:
     """¿Se ejecuta con permisos de administrador (root)?"""
     return os.geteuid() == 0
+
+
+def pcsc_instalado(raiz: str = "/") -> bool:
+    """¿Está la pila de lectores de tarjetas inteligentes (el demonio pcscd y el controlador libccid)? Es lo que hace
+    de «controlador» de un lector CCID, que no usa ningún módulo del kernel."""
+    def hay(*rutas: str) -> bool:
+        return any(glob.glob(os.path.join(raiz, r.lstrip("/"))) for r in rutas)
+
+    demonio = hay("/usr/sbin/pcscd", "/usr/bin/pcscd", "/sbin/pcscd", "/usr/local/sbin/pcscd")
+    controlador = hay("/usr/lib/pcsc/drivers/ifd-ccid.bundle", "/usr/lib*/pcsc/drivers/ifd-ccid.bundle",
+                      "/usr/lib/*/pcsc/drivers/ifd-ccid.bundle")
+    return demonio and controlador
 
 
 def _limpiar(nombre: str) -> str:

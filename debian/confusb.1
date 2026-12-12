@@ -26,6 +26,13 @@ cannot be read without them, such as the full output of
 .BR lsusb (8)
 .B \-v
 (all the USB descriptors of each device).
+The notice has a button that opens
+.B confusb
+again as administrator (with
+.BR sudo (8)
+if it does not ask for a password and with
+.BR pkexec (1)
+otherwise) and closes the first window; the administrator copy keeps its own settings, starting from a copy of the user's.
 .PP
 It also asks the device itself for what sysfs and udev do not have: for an
 Android phone with USB debugging enabled and authorized it reads, through

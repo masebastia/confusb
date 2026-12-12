@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from dataclasses import dataclass, field
 
-from . import almacenamiento
+from . import almacenamiento, sistema
 from .i18n import N_, _
 
 ENV = {**os.environ, "LC_ALL": "C"}
@@ -402,6 +402,14 @@ def collect(syspath: str, with_lsusb: bool = True) -> DeviceInfo:
         if bus and dev:
             info.lsusb = run(["lsusb", "-v", "-s", f"{int(bus)}:{int(dev)}"], timeout=15).strip()
     return info
+
+
+def tiene_controlador(info: DeviceInfo) -> bool:
+    """¿Tiene el dispositivo algo que haga de controlador? Un módulo del kernel enlazado o, en un lector de tarjetas
+    inteligentes (clase 0x0B, que no usa módulo), el demonio pcscd con libccid instalados."""
+    if info.drivers and info.drivers != ["usbfs"]:
+        return True
+    return 0x0B in info.classes and sistema.pcsc_instalado()
 
 
 def list_usb_devices() -> list[str]:

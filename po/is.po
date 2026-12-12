@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 19:58+0100\n"
+"POT-Creation-Date: 2026-12-12 20:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Íslenska\n"
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:66
+#: confusb/app.py:58 confusb/cli.py:74
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "Tækið «{name}» fannst ekki"
@@ -225,57 +225,61 @@ msgstr ""
 "boðin: WirePlumber veitir þeim ekki aðgang að henni. Endurræsing WirePlumber "
 "lagar þetta yfirleitt."
 
-#: confusb/cli.py:31
+#: confusb/cli.py:40
 msgid ""
 "Shows the information of a USB device when it is connected and looks for its "
 "driver and the applications to use it."
 msgstr ""
 
-#: confusb/cli.py:33
+#: confusb/cli.py:42
 msgid ""
 "Without arguments it runs as a service that watches the USB connections "
 "according to the settings."
 msgstr ""
 
-#: confusb/cli.py:34
+#: confusb/cli.py:43
 msgid "show the window with the connected devices"
 msgstr ""
 
-#: confusb/cli.py:35
+#: confusb/cli.py:44
 msgid "open the details of a device (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:36
+#: confusb/cli.py:45
 msgid "list the USB devices and exit"
 msgstr ""
 
-#: confusb/cli.py:38
+#: confusb/cli.py:47
 msgid ""
 "print all the information of a device and exit (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:40
+#: confusb/cli.py:49
 #, python-brace-format
 msgid ""
 "web access for servers: without an action it runs the service; the actions "
 "are {actions}"
-msgstr "vefaðgangur fyrir netþjóna: án aðgerðar keyrir þjónustuna; aðgerðirnar eru {actions}"
+msgstr ""
+"vefaðgangur fyrir netþjóna: án aðgerðar keyrir þjónustuna; aðgerðirnar eru "
+"{actions}"
 
-#: confusb/cli.py:42
+#: confusb/cli.py:51
 msgid ""
 "with «--web enable»: the IP address to listen on (default 127.0.0.1, only "
 "this computer)"
-msgstr "með «--web enable»: IP-talan sem hlustað er á (sjálfgefið 127.0.0.1, aðeins þessi tölva)"
+msgstr ""
+"með «--web enable»: IP-talan sem hlustað er á (sjálfgefið 127.0.0.1, aðeins "
+"þessi tölva)"
 
-#: confusb/cli.py:44
+#: confusb/cli.py:53
 msgid "with «--web enable»: the port (default 8420)"
 msgstr "með «--web enable»: gáttin (sjálfgefið 8420)"
 
-#: confusb/cli.py:45
+#: confusb/cli.py:54
 msgid "with «--web enable»: the language of the web page (es, en…)"
 msgstr "með «--web enable»: tungumál vefsíðunnar (is, en…)"
 
-#: confusb/cli.py:46
+#: confusb/cli.py:55
 msgid "show the version and exit"
 msgstr ""
 
@@ -430,7 +434,9 @@ msgstr "Leyfa aðgang úr vafra"
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
-msgstr "Krefst stjórnandaréttinda. Vafrinn biður alltaf um lykilorð sem aðeins stjórnandi getur lesið."
+msgstr ""
+"Krefst stjórnandaréttinda. Vafrinn biður alltaf um lykilorð sem aðeins "
+"stjórnandi getur lesið."
 
 #: confusb/componentes.py:676
 msgid "Let the browser install what confusb suggests"
@@ -444,7 +450,7 @@ msgstr "Afrita aðgangstengil"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Afritar vistfangið ásamt lykilorðinu. Krefst stjórnandaréttinda."
 
-#: confusb/componentes.py:702
+#: confusb/componentes.py:702 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "Þjónustan confusb-web er ekki uppsett."
 
@@ -463,7 +469,7 @@ msgid "Working…"
 msgstr "Er að vinna…"
 
 #: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:255
+#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Villa: {error}"
@@ -472,7 +478,9 @@ msgstr "Villa: {error}"
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
-msgstr "Ekki er hægt að biðja um stjórnandaréttindi héðan: keyrðu «sudo confusb --web enable» í skel."
+msgstr ""
+"Ekki er hægt að biðja um stjórnandaréttindi héðan: keyrðu «sudo confusb --"
+"web enable» í skel."
 
 #: confusb/componentes.py:740
 msgid "Access link copied."
@@ -2459,85 +2467,90 @@ msgstr "Þessi netþjónn leyfir ekki aðgerðir: tillögurnar eru skrifvarðar.
 msgid "Connection with the server lost"
 msgstr "Tengingin við netþjóninn rofnaði"
 
-#: confusb/webconf.py:196
+#: confusb/webconf.py:197
+#, python-brace-format
+msgid "This needs the package {package}, which is not installed."
+msgstr "Þetta krefst pakkans {package}, sem er ekki uppsettur."
+
+#: confusb/webconf.py:203
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Þetta krefst stjórnandaréttinda: keyrðu það með sudo."
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Vefaðgangur: {state}"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "enabled"
 msgstr "virkur"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "disabled"
 msgstr "óvirkur"
 
-#: confusb/webconf.py:207
+#: confusb/webconf.py:214
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Vistfang: {url}"
 
-#: confusb/webconf.py:209
+#: confusb/webconf.py:216
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Hún hlustar á netinu: {how}."
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "encrypted (HTTPS)"
 msgstr "dulkóðað (HTTPS)"
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "ódulkóðað (HTTP): notaðu SSH-göng eða skilríki"
 
-#: confusb/webconf.py:212
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Aðgerðir (setja upp það sem confusb stingur upp á): {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "allowed"
 msgstr "leyfðar"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "not allowed"
 msgstr "ekki leyfðar"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:226
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Þjónusta {unit}: {state}"
 
-#: confusb/webconf.py:223
+#: confusb/webconf.py:235
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» er ekki IP-tala."
 
-#: confusb/webconf.py:228
+#: confusb/webconf.py:240
 msgid "The port must be between 1 and 65535."
 msgstr "Gáttin verður að vera á milli 1 og 65535."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access enabled."
 msgstr "Vefaðgangur virkjaður."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access disabled."
 msgstr "Vefaðgangur afvirkjaður."
 
-#: confusb/webconf.py:239
+#: confusb/webconf.py:251
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Opnaðu {url} og notaðu lykilorðið úr «confusb --web token»."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions allowed."
 msgstr "Aðgerðir leyfðar."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions not allowed: read only."
 msgstr "Aðgerðir ekki leyfðar: skrifvarið."

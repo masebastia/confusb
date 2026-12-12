@@ -178,10 +178,14 @@ masebastia, que se actualiza con `apt upgrade`:
         https://masebastia.github.io/apt/masebastia-archive-keyring.gpg
     echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https://masebastia.github.io/apt stable main" \
         | sudo tee /etc/apt/sources.list.d/masebastia.list
-    sudo apt update && sudo apt install confusb
+    sudo apt update && sudo apt install confusb          # un escritorio: la aplicación con sus ventanas
+    sudo apt update && sudo apt install confusb-web      # un servidor sin pantalla: el acceso web (ver más abajo)
 
-También se puede descargar el `.deb` suelto de la [última publicación](https://github.com/masebastia/confusb/releases/latest)
-e instalarlo con `sudo apt install ./confusb_*_all.deb`.
+`confusb-web` no instala el entorno gráfico: solo necesita `confusb-common`, que trae la línea de órdenes y el
+conocimiento de los dispositivos (la aplicación de escritorio también depende de él).
+
+También se pueden descargar los `.deb` sueltos de la [última publicación](https://github.com/masebastia/confusb/releases/latest)
+e instalarlos con `sudo apt install ./confusb*_all.deb`.
 
 **Desde el código fuente:**
 
@@ -209,7 +213,8 @@ Tras actualizar el paquete, reinicia el servicio para que use la versión nueva:
 
 ## Acceso web para servidores
 
-En un servidor sin pantalla, confusb se puede usar desde un navegador. El paquete instala y activa un servicio **de
+En un servidor sin pantalla, confusb se puede usar desde un navegador. Es un paquete aparte, `confusb-web`
+(`sudo apt install confusb-web`), así que un escritorio no lo recibe. El paquete instala y activa un servicio **de
 sistema**, `confusb-web.service` (distinto del del escritorio, `confusb.service`, que es de usuario), pero **no abre
 ningún puerto hasta que habilitas el acceso web**. Mientras está apagado solo vigila `/etc/confusb/web.json` y ocupa
 unos 20 MB.

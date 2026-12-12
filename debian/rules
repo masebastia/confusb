@@ -1,6 +1,7 @@
 #!/usr/bin/make -f
 
-export PYBUILD_NAME=confusb
+# Sin PYBUILD_NAME pybuild instala en debian/tmp (con él, en debian/python3-confusb) y dh_install reparte los archivos
+# entre los paquetes: confusb-common, confusb y confusb-web
 
 %:
 	dh $@ --buildsystem=pybuild
@@ -19,13 +20,12 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	PYTHONPATH=$(CURDIR) python3 -m unittest discover -s tests -v
 endif
 
-# La unidad de sistema del acceso web (debian/confusb.confusb-web.service): se instala, se activa y se arranca con el
-# paquete, pero no abre ningún puerto hasta que se habilita el acceso web (ver confusb --web)
-override_dh_installsystemd:
-	dh_installsystemd --name=confusb-web
-
-# El icono se instala en el tema hicolor con el nombre de la aplicación
+# El icono se instala en el tema hicolor con el nombre de la aplicación (lo reparte confusb.install)
 override_dh_auto_install:
 	dh_auto_install
 	install -D -m 0644 confusb/recursos/icono.svg \
-	  debian/confusb/usr/share/icons/hicolor/scalable/apps/es.masebastia.confusb.svg
+	  debian/tmp/usr/share/icons/hicolor/scalable/apps/es.masebastia.confusb.svg
+
+# Tres paquetes (confusb-common, confusb y confusb-web): que no quede ningún archivo sin repartir
+override_dh_missing:
+	dh_missing --fail-missing

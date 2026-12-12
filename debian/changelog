@@ -1,3 +1,21 @@
+confusb (0.2.12-1) UNRELEASED; urgency=medium
+
+  * The web access is now a package of its own, confusb-web, to be installed
+    on servers: a desktop does not need a system service that nobody will
+    connect to. Installing confusb on a desktop no longer installs, enables or
+    starts confusb-web.service; installing confusb-web does (it still opens no
+    port until the web access is enabled).
+  * The files that do not need a graphical toolkit (the command line, the
+    knowledge about the devices, the translations and the manual page) are in
+    a new package, confusb-common, so that a server does not install GTK.
+    confusb-web depends on it, and confusb (the desktop application) too.
+  * Upgrading from 0.2.11 on a computer without confusb-web stops and forgets
+    the old confusb-web.service, and says so if the web access was on.
+  * Running "confusb --web" or the window without the package that has that
+    part says which package is missing.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 20:44:00 +0100
+
 confusb (0.2.11-1) unstable; urgency=medium
 
   * Web access for servers. The package now installs and starts a system

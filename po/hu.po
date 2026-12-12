@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 19:58+0100\n"
+"POT-Creation-Date: 2026-12-12 20:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Magyar\n"
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:66
+#: confusb/app.py:58 confusb/cli.py:74
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "A(z) «{name}» eszköz nem található"
@@ -222,57 +222,61 @@ msgstr ""
 "kínálnak fel egyet sem: a WirePlumber nem ad nekik hozzáférést. A "
 "WirePlumber újraindítása általában megoldja."
 
-#: confusb/cli.py:31
+#: confusb/cli.py:40
 msgid ""
 "Shows the information of a USB device when it is connected and looks for its "
 "driver and the applications to use it."
 msgstr ""
 
-#: confusb/cli.py:33
+#: confusb/cli.py:42
 msgid ""
 "Without arguments it runs as a service that watches the USB connections "
 "according to the settings."
 msgstr ""
 
-#: confusb/cli.py:34
+#: confusb/cli.py:43
 msgid "show the window with the connected devices"
 msgstr ""
 
-#: confusb/cli.py:35
+#: confusb/cli.py:44
 msgid "open the details of a device (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:36
+#: confusb/cli.py:45
 msgid "list the USB devices and exit"
 msgstr ""
 
-#: confusb/cli.py:38
+#: confusb/cli.py:47
 msgid ""
 "print all the information of a device and exit (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:40
+#: confusb/cli.py:49
 #, python-brace-format
 msgid ""
 "web access for servers: without an action it runs the service; the actions "
 "are {actions}"
-msgstr "webes hozzáférés szerverekhez: művelet nélkül a szolgáltatást futtatja; a műveletek: {actions}"
+msgstr ""
+"webes hozzáférés szerverekhez: művelet nélkül a szolgáltatást futtatja; a "
+"műveletek: {actions}"
 
-#: confusb/cli.py:42
+#: confusb/cli.py:51
 msgid ""
 "with «--web enable»: the IP address to listen on (default 127.0.0.1, only "
 "this computer)"
-msgstr "a «--web enable» kapcsolóval: a figyelt IP-cím (alapértelmezés 127.0.0.1, csak ez a számítógép)"
+msgstr ""
+"a «--web enable» kapcsolóval: a figyelt IP-cím (alapértelmezés 127.0.0.1, "
+"csak ez a számítógép)"
 
-#: confusb/cli.py:44
+#: confusb/cli.py:53
 msgid "with «--web enable»: the port (default 8420)"
 msgstr "a «--web enable» kapcsolóval: a port (alapértelmezés 8420)"
 
-#: confusb/cli.py:45
+#: confusb/cli.py:54
 msgid "with «--web enable»: the language of the web page (es, en…)"
 msgstr "a «--web enable» kapcsolóval: a weboldal nyelve (hu, en…)"
 
-#: confusb/cli.py:46
+#: confusb/cli.py:55
 msgid "show the version and exit"
 msgstr ""
 
@@ -426,7 +430,9 @@ msgstr "Hozzáférés engedélyezése webböngészőből"
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
-msgstr "Rendszergazdai jogosultság szükséges. A böngésző mindig jelszót kér, amelyet csak rendszergazda olvashat el."
+msgstr ""
+"Rendszergazdai jogosultság szükséges. A böngésző mindig jelszót kér, amelyet "
+"csak rendszergazda olvashat el."
 
 #: confusb/componentes.py:676
 msgid "Let the browser install what confusb suggests"
@@ -438,9 +444,10 @@ msgstr "Hozzáférési hivatkozás másolása"
 
 #: confusb/componentes.py:681
 msgid "Copies the address with the password. It asks for administrator rights."
-msgstr "Átmásolja a címet a jelszóval együtt. Rendszergazdai jogosultságot kér."
+msgstr ""
+"Átmásolja a címet a jelszóval együtt. Rendszergazdai jogosultságot kér."
 
-#: confusb/componentes.py:702
+#: confusb/componentes.py:702 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "A confusb-web szolgáltatás nincs telepítve."
 
@@ -459,7 +466,7 @@ msgid "Working…"
 msgstr "Folyamatban…"
 
 #: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:255
+#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Hiba: {error}"
@@ -468,7 +475,9 @@ msgstr "Hiba: {error}"
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
-msgstr "Innen nem kérhető rendszergazdai jogosultság: futtassa a «sudo confusb --web enable» parancsot egy terminálban."
+msgstr ""
+"Innen nem kérhető rendszergazdai jogosultság: futtassa a «sudo confusb --web "
+"enable» parancsot egy terminálban."
 
 #: confusb/componentes.py:740
 msgid "Access link copied."
@@ -2472,85 +2481,91 @@ msgstr "Ez a szerver nem engedélyez műveleteket: a javaslatok csak olvashatók
 msgid "Connection with the server lost"
 msgstr "Megszakadt a kapcsolat a szerverrel"
 
-#: confusb/webconf.py:196
+#: confusb/webconf.py:197
+#, python-brace-format
+msgid "This needs the package {package}, which is not installed."
+msgstr "Ehhez a(z) {package} csomag szükséges, amely nincs telepítve."
+
+#: confusb/webconf.py:203
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Ehhez rendszergazdai jogosultság kell: futtassa sudo-val."
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webes hozzáférés: {state}"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "enabled"
 msgstr "bekapcsolva"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "disabled"
 msgstr "kikapcsolva"
 
-#: confusb/webconf.py:207
+#: confusb/webconf.py:214
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Cím: {url}"
 
-#: confusb/webconf.py:209
+#: confusb/webconf.py:216
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "A hálózaton figyel: {how}."
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "encrypted (HTTPS)"
 msgstr "titkosított (HTTPS)"
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "titkosítatlan (HTTP): használjon SSH-alagutat vagy tanúsítványt"
 
-#: confusb/webconf.py:212
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Műveletek (a confusb által javasoltak telepítése): {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "allowed"
 msgstr "engedélyezve"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "not allowed"
 msgstr "nem engedélyezve"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:226
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Szolgáltatás {unit}: {state}"
 
-#: confusb/webconf.py:223
+#: confusb/webconf.py:235
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "A(z) «{value}» nem IP-cím."
 
-#: confusb/webconf.py:228
+#: confusb/webconf.py:240
 msgid "The port must be between 1 and 65535."
 msgstr "A portnak 1 és 65535 között kell lennie."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access enabled."
 msgstr "Webes hozzáférés bekapcsolva."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access disabled."
 msgstr "Webes hozzáférés kikapcsolva."
 
-#: confusb/webconf.py:239
+#: confusb/webconf.py:251
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
-msgstr "Nyissa meg a(z) {url} címet, és használja a «confusb --web token» jelszavát."
+msgstr ""
+"Nyissa meg a(z) {url} címet, és használja a «confusb --web token» jelszavát."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions allowed."
 msgstr "A műveletek engedélyezve."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions not allowed: read only."
 msgstr "A műveletek nem engedélyezettek: csak olvasás."

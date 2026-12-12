@@ -192,6 +192,13 @@ def servicio_activo() -> str:
         return ""
 
 
+def falta_paquete(paquete: str) -> int:
+    """Una parte de confusb vive en otro paquete (confusb, confusb-common y confusb-web) que no está instalado."""
+    print("confusb: " + _("This needs the package {package}, which is not installed.").format(package=paquete),
+          file=sys.stderr)
+    return 1
+
+
 def _hace_falta_root() -> int:
     print(_("This needs administrator rights: run it with sudo."), file=sys.stderr)
     return 1
@@ -211,12 +218,17 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
                                                             "certificate")))
         print(_("Actions (install what confusb suggests): {state}").format(
             state=_("allowed") if v["acciones"] else _("not allowed")))
-        estado = servicio_activo()
-        if estado:
-            print(_("Service {unit}: {state}").format(unit=UNIDAD, state=estado))
+        if not servicio_instalado():
+            print(_("The confusb-web service is not installed."))
+        else:
+            estado = servicio_activo()
+            if estado:
+                print(_("Service {unit}: {state}").format(unit=UNIDAD, state=estado))
         return 0
     if os.geteuid() != 0:
         return _hace_falta_root()
+    if accion == "enable" and not servicio_instalado():       # habilitarlo sin el servicio no serviría de nada
+        return falta_paquete("confusb-web")
     cambios: dict = {}
     if direccion is not None:
         if not es_direccion(direccion):

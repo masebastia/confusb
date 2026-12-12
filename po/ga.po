@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 19:58+0100\n"
+"POT-Creation-Date: 2026-12-12 20:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Gaeilge\n"
@@ -78,7 +78,7 @@ msgstr ""
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:66
+#: confusb/app.py:58 confusb/cli.py:74
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "Níor aimsíodh an gléas «{name}»"
@@ -229,57 +229,61 @@ msgstr ""
 "(Ceamara GNOME, brabhsálaithe…): ní thugann WirePlumber rochtain dóibh air. "
 "De ghnáth réitíonn WirePlumber a atosú é."
 
-#: confusb/cli.py:31
+#: confusb/cli.py:40
 msgid ""
 "Shows the information of a USB device when it is connected and looks for its "
 "driver and the applications to use it."
 msgstr ""
 
-#: confusb/cli.py:33
+#: confusb/cli.py:42
 msgid ""
 "Without arguments it runs as a service that watches the USB connections "
 "according to the settings."
 msgstr ""
 
-#: confusb/cli.py:34
+#: confusb/cli.py:43
 msgid "show the window with the connected devices"
 msgstr ""
 
-#: confusb/cli.py:35
+#: confusb/cli.py:44
 msgid "open the details of a device (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:36
+#: confusb/cli.py:45
 msgid "list the USB devices and exit"
 msgstr ""
 
-#: confusb/cli.py:38
+#: confusb/cli.py:47
 msgid ""
 "print all the information of a device and exit (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:40
+#: confusb/cli.py:49
 #, python-brace-format
 msgid ""
 "web access for servers: without an action it runs the service; the actions "
 "are {actions}"
-msgstr "rochtain ghréasáin do fhreastalaithe: gan gníomh, ritheann sé an tseirbhís; is iad na gníomhartha {actions}"
+msgstr ""
+"rochtain ghréasáin do fhreastalaithe: gan gníomh, ritheann sé an tseirbhís; "
+"is iad na gníomhartha {actions}"
 
-#: confusb/cli.py:42
+#: confusb/cli.py:51
 msgid ""
 "with «--web enable»: the IP address to listen on (default 127.0.0.1, only "
 "this computer)"
-msgstr "le «--web enable»: an seoladh IP ar a n-éistfear (réamhshocrú 127.0.0.1, an ríomhaire seo amháin)"
+msgstr ""
+"le «--web enable»: an seoladh IP ar a n-éistfear (réamhshocrú 127.0.0.1, an "
+"ríomhaire seo amháin)"
 
-#: confusb/cli.py:44
+#: confusb/cli.py:53
 msgid "with «--web enable»: the port (default 8420)"
 msgstr "le «--web enable»: an port (réamhshocrú 8420)"
 
-#: confusb/cli.py:45
+#: confusb/cli.py:54
 msgid "with «--web enable»: the language of the web page (es, en…)"
 msgstr "le «--web enable»: teanga an leathanaigh ghréasáin (ga, en…)"
 
-#: confusb/cli.py:46
+#: confusb/cli.py:55
 msgid "show the version and exit"
 msgstr ""
 
@@ -434,7 +438,9 @@ msgstr "Ceadaigh rochtain ó bhrabhsálaí gréasáin"
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
-msgstr "Teastaíonn cearta riarthóra. Iarrann an brabhsálaí pasfhocal i gcónaí nach féidir ach le riarthóir a léamh."
+msgstr ""
+"Teastaíonn cearta riarthóra. Iarrann an brabhsálaí pasfhocal i gcónaí nach "
+"féidir ach le riarthóir a léamh."
 
 #: confusb/componentes.py:676
 msgid "Let the browser install what confusb suggests"
@@ -446,9 +452,10 @@ msgstr "Cóipeáil an nasc rochtana"
 
 #: confusb/componentes.py:681
 msgid "Copies the address with the password. It asks for administrator rights."
-msgstr "Cóipeálann sé an seoladh agus an pasfhocal. Iarrann sé cearta riarthóra."
+msgstr ""
+"Cóipeálann sé an seoladh agus an pasfhocal. Iarrann sé cearta riarthóra."
 
-#: confusb/componentes.py:702
+#: confusb/componentes.py:702 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "Níl an tseirbhís confusb-web suiteáilte."
 
@@ -467,7 +474,7 @@ msgid "Working…"
 msgstr "Ag obair…"
 
 #: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:255
+#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Earráid: {error}"
@@ -476,7 +483,9 @@ msgstr "Earráid: {error}"
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
-msgstr "Ní féidir cearta riarthóra a iarraidh as seo: rith «sudo confusb --web enable» i dteirminéal."
+msgstr ""
+"Ní féidir cearta riarthóra a iarraidh as seo: rith «sudo confusb --web "
+"enable» i dteirminéal."
 
 #: confusb/componentes.py:740
 msgid "Access link copied."
@@ -2473,91 +2482,97 @@ msgstr "Aschur na horduithe"
 
 #: confusb/web.py:68
 msgid "This server does not allow actions: the suggestions are read only."
-msgstr "Ní cheadaíonn an freastalaí seo gníomhartha: tá na moltaí inléite amháin."
+msgstr ""
+"Ní cheadaíonn an freastalaí seo gníomhartha: tá na moltaí inléite amháin."
 
 #: confusb/web.py:69
 msgid "Connection with the server lost"
 msgstr "Cailleadh an nasc leis an bhfreastalaí"
 
-#: confusb/webconf.py:196
+#: confusb/webconf.py:197
+#, python-brace-format
+msgid "This needs the package {package}, which is not installed."
+msgstr "Teastaíonn an pacáiste {package} chuige seo, ach níl sé suiteáilte."
+
+#: confusb/webconf.py:203
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Teastaíonn cearta riarthóra uaidh seo: rith é le sudo."
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Rochtain ghréasáin: {state}"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "enabled"
 msgstr "ar siúl"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "disabled"
 msgstr "as"
 
-#: confusb/webconf.py:207
+#: confusb/webconf.py:214
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Seoladh: {url}"
 
-#: confusb/webconf.py:209
+#: confusb/webconf.py:216
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Éisteann sé ar an líonra: {how}."
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "encrypted (HTTPS)"
 msgstr "criptithe (HTTPS)"
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "neamhchriptithe (HTTP): úsáid tollán SSH nó teastas"
 
-#: confusb/webconf.py:212
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Gníomhartha (an méid a mholann confusb a shuiteáil): {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "allowed"
 msgstr "ceadaithe"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "not allowed"
 msgstr "gan cead"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:226
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Seirbhís {unit}: {state}"
 
-#: confusb/webconf.py:223
+#: confusb/webconf.py:235
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "Ní seoladh IP é «{value}»."
 
-#: confusb/webconf.py:228
+#: confusb/webconf.py:240
 msgid "The port must be between 1 and 65535."
 msgstr "Caithfidh an port a bheith idir 1 agus 65535."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access enabled."
 msgstr "Cuireadh an rochtain ghréasáin ar siúl."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access disabled."
 msgstr "Cuireadh an rochtain ghréasáin as."
 
-#: confusb/webconf.py:239
+#: confusb/webconf.py:251
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Oscail {url} agus úsáid an pasfhocal ó «confusb --web token»."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions allowed."
 msgstr "Gníomhartha ceadaithe."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions not allowed: read only."
 msgstr "Gníomhartha gan cead: inléite amháin."

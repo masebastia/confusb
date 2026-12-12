@@ -179,10 +179,14 @@ When run from the source tree the `.po` files are read directly, without compili
         https://masebastia.github.io/apt/masebastia-archive-keyring.gpg
     echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https://masebastia.github.io/apt stable main" \
         | sudo tee /etc/apt/sources.list.d/masebastia.list
-    sudo apt update && sudo apt install confusb
+    sudo apt update && sudo apt install confusb          # a desktop: the application with its windows
+    sudo apt update && sudo apt install confusb-web      # a server without a screen: the web access (see below)
 
-You can also download the stand-alone `.deb` from the [latest release](https://github.com/masebastia/confusb/releases/latest)
-and install it with `sudo apt install ./confusb_*_all.deb`.
+`confusb-web` does not install the graphical toolkit: it only needs `confusb-common`, which has the command line and
+the knowledge about the devices (the desktop application depends on it too).
+
+You can also download the stand-alone `.deb` files from the [latest release](https://github.com/masebastia/confusb/releases/latest)
+and install them with `sudo apt install ./confusb*_all.deb`.
 
 **From the source code:**
 
@@ -210,7 +214,8 @@ After upgrading the package, restart the service so that it uses the new version
 
 ## Web access for servers
 
-On a server without a screen, confusb can be used from a web browser. The package installs and enables a **system**
+On a server without a screen, confusb can be used from a web browser. It is a package of its own, `confusb-web`
+(`sudo apt install confusb-web`), so a desktop does not get it. The package installs and enables a **system**
 service, `confusb-web.service` (different from the desktop one, `confusb.service`, which is a user service), but it
 does **not open any port until you enable the web access**. While it is off it only watches
 `/etc/confusb/web.json` and uses about 20 MB.

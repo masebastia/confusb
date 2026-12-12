@@ -20,10 +20,19 @@ from . import __version__, webconf
 from .i18n import _
 
 
+def _servir_web() -> int:
+    try:
+        from .webservicio import servir
+    except ModuleNotFoundError as e:
+        if e.name in ("confusb.webservicio", "confusb.web"):
+            return webconf.falta_paquete("confusb-web")
+        raise
+    return servir()
+
+
 def main(argv: list[str]) -> int:
     if argv[1:] == ["--web"]:       # el servicio de sistema (confusb-web.service): en reposo no necesita nada más
-        from . import webservicio
-        return webservicio.servir()
+        return _servir_web()
     from .preferencias import Preferencias      # trae GLib: el servicio de sistema en reposo no lo carga
     Preferencias()      # fija el idioma (el elegido o el del sistema) antes de generar la ayuda
     ap = argparse.ArgumentParser(
@@ -50,8 +59,7 @@ def main(argv: list[str]) -> int:
         return 0
     if args.web:
         if args.web == "serve":
-            from . import webservicio
-            return webservicio.servir()
+            return _servir_web()
         return webconf.orden(args.web, args.listen, args.port, args.lang)
     if args.list or args.dump:
         from . import configuracion, sondas, usbinfo
@@ -69,13 +77,23 @@ def main(argv: list[str]) -> int:
         print(info.as_text() + "\n\n" + "\n".join(configuracion.texto(info)))
         return 0
     if args.devices or args.show:   # la ventana: estas dos las trata GApplication (y las reenvía si ya hay una abierta)
-        from .app import ConfusbApp
+        try:
+            from .app import ConfusbApp
+        except ModuleNotFoundError as e:
+            if e.name == "confusb.app":
+                return webconf.falta_paquete("confusb")
+            raise
         if args.devices:
             rest = ["--devices", *rest]
         if args.show:
             rest = ["--show", args.show, *rest]
         return ConfusbApp().run([argv[0], *rest])
-    from .servicio import ServicioApp
+    try:
+        from .servicio import ServicioApp
+    except ModuleNotFoundError as e:
+        if e.name == "confusb.servicio":
+            return webconf.falta_paquete("confusb")
+        raise
     return ServicioApp().run([argv[0], *rest])
 
 

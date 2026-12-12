@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 19:58+0100\n"
+"POT-Creation-Date: 2026-12-12 20:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Nederlands\n"
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:66
+#: confusb/app.py:58 confusb/cli.py:74
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "Apparaat «{name}» niet gevonden"
@@ -226,57 +226,61 @@ msgstr ""
 "krijgen er geen aangeboden: WirePlumber geeft ze er geen toegang toe. "
 "WirePlumber herstarten lost dit meestal op."
 
-#: confusb/cli.py:31
+#: confusb/cli.py:40
 msgid ""
 "Shows the information of a USB device when it is connected and looks for its "
 "driver and the applications to use it."
 msgstr ""
 
-#: confusb/cli.py:33
+#: confusb/cli.py:42
 msgid ""
 "Without arguments it runs as a service that watches the USB connections "
 "according to the settings."
 msgstr ""
 
-#: confusb/cli.py:34
+#: confusb/cli.py:43
 msgid "show the window with the connected devices"
 msgstr ""
 
-#: confusb/cli.py:35
+#: confusb/cli.py:44
 msgid "open the details of a device (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:36
+#: confusb/cli.py:45
 msgid "list the USB devices and exit"
 msgstr ""
 
-#: confusb/cli.py:38
+#: confusb/cli.py:47
 msgid ""
 "print all the information of a device and exit (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/cli.py:40
+#: confusb/cli.py:49
 #, python-brace-format
 msgid ""
 "web access for servers: without an action it runs the service; the actions "
 "are {actions}"
-msgstr "webtoegang voor servers: zonder actie draait de service; de acties zijn {actions}"
+msgstr ""
+"webtoegang voor servers: zonder actie draait de service; de acties zijn "
+"{actions}"
 
-#: confusb/cli.py:42
+#: confusb/cli.py:51
 msgid ""
 "with «--web enable»: the IP address to listen on (default 127.0.0.1, only "
 "this computer)"
-msgstr "met «--web enable»: het IP-adres om op te luisteren (standaard 127.0.0.1, alleen deze computer)"
+msgstr ""
+"met «--web enable»: het IP-adres om op te luisteren (standaard 127.0.0.1, "
+"alleen deze computer)"
 
-#: confusb/cli.py:44
+#: confusb/cli.py:53
 msgid "with «--web enable»: the port (default 8420)"
 msgstr "met «--web enable»: de poort (standaard 8420)"
 
-#: confusb/cli.py:45
+#: confusb/cli.py:54
 msgid "with «--web enable»: the language of the web page (es, en…)"
 msgstr "met «--web enable»: de taal van de webpagina (nl, en…)"
 
-#: confusb/cli.py:46
+#: confusb/cli.py:55
 msgid "show the version and exit"
 msgstr ""
 
@@ -434,7 +438,9 @@ msgstr "Toegang via een webbrowser toestaan"
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
-msgstr "Vereist beheerdersrechten. De browser vraagt altijd om een wachtwoord dat alleen een beheerder kan lezen."
+msgstr ""
+"Vereist beheerdersrechten. De browser vraagt altijd om een wachtwoord dat "
+"alleen een beheerder kan lezen."
 
 #: confusb/componentes.py:676
 msgid "Let the browser install what confusb suggests"
@@ -448,7 +454,7 @@ msgstr "Toegangslink kopiëren"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopieert het adres met het wachtwoord. Vraagt om beheerdersrechten."
 
-#: confusb/componentes.py:702
+#: confusb/componentes.py:702 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "De service confusb-web is niet geïnstalleerd."
 
@@ -467,7 +473,7 @@ msgid "Working…"
 msgstr "Bezig…"
 
 #: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:255
+#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fout: {error}"
@@ -476,7 +482,9 @@ msgstr "Fout: {error}"
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
-msgstr "Beheerdersrechten kunnen hier niet worden aangevraagd: voer «sudo confusb --web enable» uit in een terminal."
+msgstr ""
+"Beheerdersrechten kunnen hier niet worden aangevraagd: voer «sudo confusb --"
+"web enable» uit in een terminal."
 
 #: confusb/componentes.py:740
 msgid "Access link copied."
@@ -2486,85 +2494,90 @@ msgstr "Deze server staat geen acties toe: de suggesties zijn alleen-lezen."
 msgid "Connection with the server lost"
 msgstr "Verbinding met de server verbroken"
 
-#: confusb/webconf.py:196
+#: confusb/webconf.py:197
+#, python-brace-format
+msgid "This needs the package {package}, which is not installed."
+msgstr "Hiervoor is het pakket {package} nodig, dat niet is geïnstalleerd."
+
+#: confusb/webconf.py:203
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Dit vereist beheerdersrechten: voer het uit met sudo."
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webtoegang: {state}"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "enabled"
 msgstr "ingeschakeld"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "disabled"
 msgstr "uitgeschakeld"
 
-#: confusb/webconf.py:207
+#: confusb/webconf.py:214
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adres: {url}"
 
-#: confusb/webconf.py:209
+#: confusb/webconf.py:216
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Luistert op het netwerk: {how}."
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "encrypted (HTTPS)"
 msgstr "versleuteld (HTTPS)"
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "niet versleuteld (HTTP): gebruik een SSH-tunnel of een certificaat"
 
-#: confusb/webconf.py:212
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Acties (installeren wat confusb voorstelt): {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "allowed"
 msgstr "toegestaan"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "not allowed"
 msgstr "niet toegestaan"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:226
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Service {unit}: {state}"
 
-#: confusb/webconf.py:223
+#: confusb/webconf.py:235
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» is geen IP-adres."
 
-#: confusb/webconf.py:228
+#: confusb/webconf.py:240
 msgid "The port must be between 1 and 65535."
 msgstr "De poort moet tussen 1 en 65535 liggen."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access enabled."
 msgstr "Webtoegang ingeschakeld."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access disabled."
 msgstr "Webtoegang uitgeschakeld."
 
-#: confusb/webconf.py:239
+#: confusb/webconf.py:251
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Open {url} en gebruik het wachtwoord van «confusb --web token»."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions allowed."
 msgstr "Acties toegestaan."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions not allowed: read only."
 msgstr "Acties niet toegestaan: alleen-lezen."

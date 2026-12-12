@@ -195,7 +195,9 @@ The access password, readable only by root. The browser always asks for it, also
 .I /var/lib/confusb/
 State of the web service: devices already seen and the log of connections.
 .SH WEB ACCESS
-The package installs and enables the system service
+The package
+.B confusb\-web
+(for servers; a desktop does not need it) installs and enables the system service
 .BR confusb\-web.service ,
 which does not open any port until the web access is enabled with
 .B confusb \-\-web enable

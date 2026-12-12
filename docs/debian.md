@@ -2,7 +2,8 @@
 
 > Mientras tanto, el paquete ya se distribuye por el [repositorio APT de masebastia](https://github.com/masebastia/apt)
 > (GitHub Pages, firmado) y como `.deb` en cada publicación. Para publicar una versión nueva allí:
-> `./publicar.sh ruta/al/confusb_X-1_all.deb` desde la carpeta de ese repositorio.
+> `./publicar.sh ruta/al/confusb_X-1_all.deb ruta/al/confusb-common_X-1_all.deb ruta/al/confusb-web_X-1_all.deb`
+> desde la carpeta de ese repositorio (desde la 0.2.12 el paquete fuente genera esos tres paquetes binarios).
 
 > **Estado (11-dic-2026): en pausa.** El ITP #1157135 lo cerró un desarrollador de Debian («Garbage. Closing.») y, al
 > preguntarle, dijo que no había mirado más allá del README y que le sobraban dos cosas: que no estuviera en inglés y
@@ -11,6 +12,13 @@
 > El paquete ya está en mentors (0.2.5-1) y en el repositorio APT.
 
 Estado del empaquetado y pasos para llevarlo al archivo oficial de Debian.
+
+Desde la 0.2.12 el paquete fuente genera tres paquetes binarios (todos `Architecture: all`): **`confusb-common`** (la
+línea de órdenes, el conocimiento de los dispositivos, las traducciones y la página de manual; sin GTK), **`confusb`**
+(la aplicación de escritorio: ventanas, servicio de usuario, iconos y metadatos) y **`confusb-web`** (el acceso web,
+con la unidad de sistema `confusb-web.service`, para servidores). `confusb` y `confusb-web` dependen de
+`confusb-common (= ${binary:Version})`. Qué módulo va a cada uno lo dicen `debian/*.install` y lo vigila
+`tests/test_empaquetado.py`.
 
 ## Construir el paquete
 

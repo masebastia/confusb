@@ -1,0 +1,23 @@
+usr/bin/confusb
+usr/lib/python3*/dist-packages/confusb-*.dist-info
+usr/lib/python3*/dist-packages/confusb/__init__.py
+usr/lib/python3*/dist-packages/confusb/__main__.py
+usr/lib/python3*/dist-packages/confusb/actividad.py
+usr/lib/python3*/dist-packages/confusb/almacenamiento.py
+usr/lib/python3*/dist-packages/confusb/cli.py
+usr/lib/python3*/dist-packages/confusb/color.py
+usr/lib/python3*/dist-packages/confusb/conexion.py
+usr/lib/python3*/dist-packages/confusb/configuracion.py
+usr/lib/python3*/dist-packages/confusb/i18n.py
+usr/lib/python3*/dist-packages/confusb/kb.py
+usr/lib/python3*/dist-packages/confusb/preferencias.py
+usr/lib/python3*/dist-packages/confusb/puertos.py
+usr/lib/python3*/dist-packages/confusb/resolver.py
+usr/lib/python3*/dist-packages/confusb/sistema.py
+usr/lib/python3*/dist-packages/confusb/sondas.py
+usr/lib/python3*/dist-packages/confusb/soporte.py
+usr/lib/python3*/dist-packages/confusb/usbinfo.py
+usr/lib/python3*/dist-packages/confusb/webconf.py
+usr/lib/python3*/dist-packages/confusb/recursos/icono.svg
+usr/lib/python3*/dist-packages/confusb/recursos/logo.svg
+.pybuild/locale/* usr/share/locale/

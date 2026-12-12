@@ -21,25 +21,46 @@ Homepage: https://github.com/masebastia/confusb
 Vcs-Git: https://github.com/masebastia/confusb.git
 Vcs-Browser: https://github.com/masebastia/confusb
 
-Package: confusb
+Package: confusb-common
 Architecture: all
 Depends:
- gir1.2-adw-1,
- gir1.2-graphene-1.0,
- gir1.2-gtk-4.0,
- gir1.2-gudev-1.0,
  kmod,
  python3-gi,
  udev,
  usbutils,
  ${misc:Depends},
  ${python3:Depends},
-Recommends:
- pkexec,
+Breaks:
+ confusb (<< 0.2.12-1),
+Replaces:
+ confusb (<< 0.2.12-1),
 Suggests:
  adb,
  flatpak,
  fwupd,
+Description: USB device information and driver finder (common files)
+ The part of confusb that does not need a graphical toolkit: the command
+ line (confusb --list, --dump, --version), the knowledge about USB devices,
+ the search for drivers and applications, the translations and the manual
+ page.
+ .
+ Install confusb for the desktop application, or confusb-web to see the
+ devices from a web browser on a server.
+
+Package: confusb
+Architecture: all
+Depends:
+ confusb-common (= ${binary:Version}),
+ gir1.2-adw-1,
+ gir1.2-graphene-1.0,
+ gir1.2-gtk-4.0,
+ gir1.2-gudev-1.0,
+ python3-gi,
+ ${misc:Depends},
+ ${python3:Depends},
+Recommends:
+ pkexec,
+Suggests:
  gir1.2-gstreamer-1.0,
  gstreamer1.0-pipewire,
  pipewire-bin,
@@ -71,3 +92,27 @@ Description: USB device information and driver finder for the desktop
  a separate process that leaves the memory when closed. The interface follows
  the system light or dark style and is available in the official languages of
  the European countries.
+
+Package: confusb-web
+Architecture: all
+Depends:
+ confusb-common (= ${binary:Version}),
+ ${misc:Depends},
+ ${python3:Depends},
+Breaks:
+ confusb (<< 0.2.12-1),
+Replaces:
+ confusb (<< 0.2.12-1),
+Description: USB devices in the web browser, for servers
+ A system service that shows what confusb knows about the USB devices of a
+ computer without a screen: the devices and their full detail, the USB ports,
+ the live activity, the processor and the RAM, the log of connections and
+ the suggested drivers and applications. With the actions allowed it also
+ installs what confusb suggests.
+ .
+ The service starts with the package but opens no port until the web access
+ is enabled with "confusb --web enable". By default it listens only on this
+ computer, and it always asks for a password (a token only root can read).
+ Optionally it serves HTTPS.
+ .
+ It does not need a graphical toolkit: only the files of confusb-common.

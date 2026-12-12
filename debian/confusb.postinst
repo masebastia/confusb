@@ -1,0 +1,22 @@
+#!/bin/sh
+# Hasta la 0.2.11 este paquete traía el servicio de sistema del acceso web (confusb-web.service) y lo activaba. Desde la
+# 0.2.12 está en el paquete confusb-web, que solo hace falta en un servidor. Al actualizar desde una versión anterior, si
+# esa unidad ya no la trae nadie (confusb-web no está instalado), se para el servicio viejo y se olvida su activación,
+# para que no quede un proceso sin su código ni un enlace roto.
+set -e
+
+#DEBHELPER#
+
+if [ "$1" = configure ] && [ -n "$2" ] && dpkg --compare-versions "$2" lt 0.2.12-1; then
+    if [ ! -e /usr/lib/systemd/system/confusb-web.service ] && [ ! -e /lib/systemd/system/confusb-web.service ]; then
+        deb-systemd-invoke stop confusb-web.service >/dev/null 2>&1 || true
+        deb-systemd-helper purge confusb-web.service >/dev/null 2>&1 || true
+        deb-systemd-helper unmask confusb-web.service >/dev/null 2>&1 || true
+        if grep -qs '"habilitado": *true' /etc/confusb/web.json; then
+            echo "confusb: the web access is now in the package confusb-web, for servers." >&2
+            echo "confusb: it was on and is now off; install that package to get it back (its settings are kept)." >&2
+        fi
+    fi
+fi
+
+exit 0

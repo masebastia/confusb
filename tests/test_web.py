@@ -113,9 +113,10 @@ class PruebasConfiguracion(Base):
 
 
 class PruebasOrdenes(Base):
-    def ejecutar(self, *args, root=True, **kw):
+    def ejecutar(self, *args, root=True, instalado=True, **kw):
         with mock.patch("os.geteuid", return_value=0 if root else 1000), \
                 mock.patch("confusb.webconf.servicio_activo", return_value="active"), \
+                mock.patch("confusb.webconf.servicio_instalado", return_value=instalado), \
                 mock.patch("builtins.print") as p:
             codigo = webconf.orden(*args, carpeta=self.conf_dir, **kw)
         return codigo, "\n".join(str(c.args[0]) for c in p.call_args_list if c.args)
@@ -126,6 +127,21 @@ class PruebasOrdenes(Base):
         self.assertTrue(os.path.exists(self.conf.ruta_token))     # el token existe antes de la primera entrada
         self.assertEqual(self.ejecutar("disable")[0], 0)
         self.assertFalse(webconf.Configuracion(self.conf_dir).habilitado)
+
+    def test_sin_el_servicio_instalado_no_se_habilita_y_se_dice_que_paquete_falta(self):
+        codigo, texto = self.ejecutar("enable", instalado=False)
+        self.assertEqual(codigo, 1)
+        self.assertFalse(os.path.exists(self.conf.ruta))       # no se escribe nada
+        self.assertIn("confusb-web", texto)                         # dice qué paquete falta
+
+    def test_el_estado_sin_el_servicio_instalado_lo_dice(self):
+        codigo, texto = self.ejecutar("status", instalado=False)
+        self.assertEqual(codigo, 0)
+        self.assertIn("confusb-web", texto)
+        self.assertNotIn("active", texto)
+
+    def test_deshabilitar_sigue_pudiendose_sin_el_servicio(self):
+        self.assertEqual(self.ejecutar("disable", instalado=False)[0], 0)
 
     def test_habilitar_con_direccion_puerto_e_idioma(self):
         self.assertEqual(self.ejecutar("enable", "0.0.0.0", 9100, "es")[0], 0)

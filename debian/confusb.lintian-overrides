@@ -1,0 +1,4 @@
+# El comando «confusb» está en confusb-common (lo necesitan también los servidores, sin ventana), de la que depende este
+# paquete con la misma versión.
+confusb: desktop-command-not-in-package confusb [usr/share/applications/es.masebastia.confusb.desktop]
+confusb: desktop-command-not-in-package confusb [usr/share/applications/es.masebastia.confusb.servicio.desktop]

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 19:58+0100\n"
+"POT-Creation-Date: 2026-12-12 20:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:21+0000\n"
 "Last-Translator: the confusb authors\n"
 "Language-Team: Español\n"
@@ -75,7 +75,7 @@ msgstr "Mostrar la lista de dispositivos USB conectados"
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr "Mostrar la ventana de un dispositivo (1-5, VID:PID o ruta sysfs)"
 
-#: confusb/app.py:58 confusb/cli.py:66
+#: confusb/app.py:58 confusb/cli.py:74
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "No se encuentra el dispositivo «{name}»"
@@ -223,7 +223,7 @@ msgstr ""
 "navegadores…) no se les ofrece ninguna: WirePlumber no les da acceso a ella. "
 "Reiniciar WirePlumber suele arreglarlo."
 
-#: confusb/cli.py:31
+#: confusb/cli.py:40
 msgid ""
 "Shows the information of a USB device when it is connected and looks for its "
 "driver and the applications to use it."
@@ -231,7 +231,7 @@ msgstr ""
 "Muestra la información de un dispositivo USB al conectarlo y busca su "
 "controlador y las aplicaciones para usarlo."
 
-#: confusb/cli.py:33
+#: confusb/cli.py:42
 msgid ""
 "Without arguments it runs as a service that watches the USB connections "
 "according to the settings."
@@ -239,47 +239,51 @@ msgstr ""
 "Sin argumentos se ejecuta como servicio que vigila las conexiones USB según "
 "los ajustes."
 
-#: confusb/cli.py:34
+#: confusb/cli.py:43
 msgid "show the window with the connected devices"
 msgstr "mostrar la ventana con los dispositivos conectados"
 
-#: confusb/cli.py:35
+#: confusb/cli.py:44
 msgid "open the details of a device (1-5, VID:PID or sysfs path)"
 msgstr "abrir el detalle de un dispositivo (1-5, VID:PID o ruta sysfs)"
 
-#: confusb/cli.py:36
+#: confusb/cli.py:45
 msgid "list the USB devices and exit"
 msgstr "listar los dispositivos USB y salir"
 
-#: confusb/cli.py:38
+#: confusb/cli.py:47
 msgid ""
 "print all the information of a device and exit (1-5, VID:PID or sysfs path)"
 msgstr ""
 "imprimir toda la información de un dispositivo y salir (1-5, VID:PID o ruta "
 "sysfs)"
 
-#: confusb/cli.py:40
+#: confusb/cli.py:49
 #, python-brace-format
 msgid ""
 "web access for servers: without an action it runs the service; the actions "
 "are {actions}"
-msgstr "acceso web para servidores: sin acción ejecuta el servicio; las acciones son {actions}"
+msgstr ""
+"acceso web para servidores: sin acción ejecuta el servicio; las acciones son "
+"{actions}"
 
-#: confusb/cli.py:42
+#: confusb/cli.py:51
 msgid ""
 "with «--web enable»: the IP address to listen on (default 127.0.0.1, only "
 "this computer)"
-msgstr "con «--web enable»: la dirección IP en la que escuchar (por defecto 127.0.0.1, solo este equipo)"
+msgstr ""
+"con «--web enable»: la dirección IP en la que escuchar (por defecto "
+"127.0.0.1, solo este equipo)"
 
-#: confusb/cli.py:44
+#: confusb/cli.py:53
 msgid "with «--web enable»: the port (default 8420)"
 msgstr "con «--web enable»: el puerto (por defecto 8420)"
 
-#: confusb/cli.py:45
+#: confusb/cli.py:54
 msgid "with «--web enable»: the language of the web page (es, en…)"
 msgstr "con «--web enable»: el idioma de la página web (es, en…)"
 
-#: confusb/cli.py:46
+#: confusb/cli.py:55
 msgid "show the version and exit"
 msgstr "mostrar la versión y salir"
 
@@ -435,7 +439,9 @@ msgstr "Permitir el acceso desde un navegador web"
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
-msgstr "Necesita permisos de administrador. El navegador pide siempre una contraseña que solo un administrador puede leer."
+msgstr ""
+"Necesita permisos de administrador. El navegador pide siempre una contraseña "
+"que solo un administrador puede leer."
 
 #: confusb/componentes.py:676
 msgid "Let the browser install what confusb suggests"
@@ -449,7 +455,7 @@ msgstr "Copiar el enlace de acceso"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Copia la dirección con la contraseña. Pide permisos de administrador."
 
-#: confusb/componentes.py:702
+#: confusb/componentes.py:702 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "El servicio confusb-web no está instalado."
 
@@ -468,7 +474,7 @@ msgid "Working…"
 msgstr "Trabajando…"
 
 #: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:255
+#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Error: {error}"
@@ -477,7 +483,9 @@ msgstr "Error: {error}"
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
-msgstr "No se pueden pedir permisos de administrador desde aquí: ejecuta «sudo confusb --web enable» en una terminal."
+msgstr ""
+"No se pueden pedir permisos de administrador desde aquí: ejecuta «sudo "
+"confusb --web enable» en una terminal."
 
 #: confusb/componentes.py:740
 msgid "Access link copied."
@@ -2471,91 +2479,97 @@ msgstr "Salida de la orden"
 
 #: confusb/web.py:68
 msgid "This server does not allow actions: the suggestions are read only."
-msgstr "Este servidor no permite acciones: las sugerencias son de solo lectura."
+msgstr ""
+"Este servidor no permite acciones: las sugerencias son de solo lectura."
 
 #: confusb/web.py:69
 msgid "Connection with the server lost"
 msgstr "Se ha perdido la conexión con el servidor"
 
-#: confusb/webconf.py:196
+#: confusb/webconf.py:197
+#, python-brace-format
+msgid "This needs the package {package}, which is not installed."
+msgstr "Esto necesita el paquete {package}, que no está instalado."
+
+#: confusb/webconf.py:203
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Esto necesita permisos de administrador: ejecútalo con sudo."
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Acceso web: {state}"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "enabled"
 msgstr "activado"
 
-#: confusb/webconf.py:206
+#: confusb/webconf.py:213
 msgid "disabled"
 msgstr "desactivado"
 
-#: confusb/webconf.py:207
+#: confusb/webconf.py:214
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Dirección: {url}"
 
-#: confusb/webconf.py:209
+#: confusb/webconf.py:216
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Escucha en la red: {how}."
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "encrypted (HTTPS)"
 msgstr "cifrado (HTTPS)"
 
-#: confusb/webconf.py:210
+#: confusb/webconf.py:217
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "sin cifrar (HTTP): usa un túnel SSH o un certificado"
 
-#: confusb/webconf.py:212
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Acciones (instalar lo que confusb sugiere): {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "allowed"
 msgstr "permitidas"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:220
 msgid "not allowed"
 msgstr "no permitidas"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:226
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Servicio {unit}: {state}"
 
-#: confusb/webconf.py:223
+#: confusb/webconf.py:235
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» no es una dirección IP."
 
-#: confusb/webconf.py:228
+#: confusb/webconf.py:240
 msgid "The port must be between 1 and 65535."
 msgstr "El puerto debe estar entre 1 y 65535."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access enabled."
 msgstr "Acceso web activado."
 
-#: confusb/webconf.py:237
+#: confusb/webconf.py:249
 msgid "Web access disabled."
 msgstr "Acceso web desactivado."
 
-#: confusb/webconf.py:239
+#: confusb/webconf.py:251
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Abre {url} y usa la contraseña de «confusb --web token»."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions allowed."
 msgstr "Acciones permitidas."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:255
 msgid "Actions not allowed: read only."
 msgstr "Acciones no permitidas: solo lectura."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:39+0100\n"
+"POT-Creation-Date: 2026-12-12 07:11+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Shqip\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:304 confusb/ui.py:397
+#: confusb/ui.py:338 confusb/ui.py:431
 msgid "Capacity"
 msgstr "Kapaciteti"
 
@@ -96,15 +96,15 @@ msgstr "U shkëput: {name}"
 msgid "Connected: {name}"
 msgstr "U lidh: {name}"
 
-#: confusb/camara.py:35 confusb/componentes.py:29
+#: confusb/camara.py:35 confusb/componentes.py:30
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/componentes.py:32
+#: confusb/camara.py:35 confusb/componentes.py:33
 msgid "Problem"
 msgstr "Problem"
 
-#: confusb/camara.py:35 confusb/componentes.py:31
+#: confusb/camara.py:35 confusb/componentes.py:32
 msgid "Could not check"
 msgstr "Nuk u mund të kontrollohej"
 
@@ -257,13 +257,178 @@ msgstr ""
 msgid "show the version and exit"
 msgstr ""
 
-#: confusb/configuracion.py:33 confusb/componentes.py:30
+#: confusb/componentes.py:30
+msgid "Installed"
+msgstr "I instaluar"
+
+#: confusb/componentes.py:30
+msgid "Active driver"
+msgstr "Drajveri aktiv"
+
+#: confusb/componentes.py:30
+msgid "User space"
+msgstr "Hapësira e përdoruesit"
+
+#: confusb/componentes.py:30
+msgid "Supported"
+msgstr "Mbështetur"
+
+#: confusb/componentes.py:30
+msgid "Has driver"
+msgstr "Ka drajver"
+
+#: confusb/componentes.py:31 confusb/configuracion.py:33
 msgid "Configurable"
 msgstr "I konfigurueshëm"
 
-#: confusb/configuracion.py:33 confusb/componentes.py:31
+#: confusb/componentes.py:32
+msgid "Needs installing"
+msgstr "Duhet instaluar"
+
+#: confusb/componentes.py:32
+msgid "Not bound"
+msgstr "Pa lidhje"
+
+#: confusb/componentes.py:32 confusb/configuracion.py:33
 msgid "Maybe configurable"
 msgstr "Ndoshta i konfigurueshëm"
+
+#: confusb/componentes.py:33
+msgid "No driver"
+msgstr "Pa drajver"
+
+#: confusb/componentes.py:33
+msgid "Not in the repositories"
+msgstr "Nuk është në depot"
+
+#: confusb/componentes.py:154
+msgid "Language"
+msgstr "Gjuha"
+
+#: confusb/componentes.py:323
+msgid "Close the notice"
+msgstr "Mbyll njoftimin"
+
+#: confusb/componentes.py:508 confusb/ui.py:95
+msgid "Interface"
+msgstr "Ndërfaqja"
+
+#: confusb/componentes.py:512
+msgid "Cards"
+msgstr "Kartat"
+
+#: confusb/componentes.py:513
+msgid "Card opacity"
+msgstr "Patejdukshmëria e kartave"
+
+#: confusb/componentes.py:516
+msgid "Corners"
+msgstr "Këndet"
+
+#: confusb/componentes.py:519
+msgid "Glass effect (the cards show the blurred background)"
+msgstr "Efekti i xhamit (kartat shfaqin sfondin e turbullt)"
+
+#: confusb/componentes.py:523
+msgid "Blur"
+msgstr "Turbullimi"
+
+#: confusb/componentes.py:529
+msgid "Title color"
+msgstr "Ngjyra e titujve"
+
+#: confusb/componentes.py:539
+msgid "Frame"
+msgstr "Korniza"
+
+#: confusb/componentes.py:541
+msgid "Shadow under the cards"
+msgstr "Hija nën kartat"
+
+#: confusb/componentes.py:544
+msgid "Show «View information →» on the cards"
+msgstr "Shfaq «Shiko informacionin →» në karta"
+
+#: confusb/componentes.py:547
+msgid "Show the device activity graph"
+msgstr "Shfaq grafikun e aktivitetit të pajisjeve"
+
+#: confusb/componentes.py:550
+msgid "Show the USB ports"
+msgstr "Shfaq portat USB"
+
+#: confusb/componentes.py:554
+msgid "Main window background"
+msgstr "Sfondi i dritares kryesore"
+
+#: confusb/componentes.py:557 confusb/componentes.py:559
+msgid "Background color"
+msgstr "Ngjyra e sfondit"
+
+#: confusb/componentes.py:566
+msgid "When a device is connected"
+msgstr "Kur lidhet një pajisje"
+
+#: confusb/componentes.py:568
+msgid "Only for devices not seen before"
+msgstr "Vetëm për pajisje që nuk janë parë më parë"
+
+#: confusb/componentes.py:571
+msgid "Open storage drives with the default application"
+msgstr "Hap njësitë e ruajtjes me aplikacionin e paracaktuar"
+
+#: confusb/componentes.py:576
+msgid "Check cameras and fix them when they do not work"
+msgstr "Kontrollo kamerat dhe rregulloji kur nuk funksionojnë"
+
+#: confusb/componentes.py:578
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Kur fillon sesioni dhe kur lidhet një kamerë. Mund ta rinisë WirePlumber, "
+"gjë që e ndërpret zërin për rreth një sekondë"
+
+#: confusb/componentes.py:583
+msgid "Forget known devices"
+msgstr "Harro pajisjet e njohura"
+
+#: confusb/componentes.py:583
+msgid "The next time they are connected they will count as new"
+msgstr "Herën tjetër që të lidhen, do të llogariten si të reja"
+
+#: confusb/componentes.py:588
+msgid "Reset"
+msgstr "Rivendos"
+
+#: confusb/componentes.py:588 confusb/componentes.py:674
+msgid "Close"
+msgstr "Mbyll"
+
+#: confusb/componentes.py:658
+msgid "About confusb"
+msgstr "Rreth confusb"
+
+#: confusb/componentes.py:665
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Versioni {version}"
+
+#: confusb/componentes.py:666
+msgid ""
+"Notifies when a USB device is connected, shows its information and looks for "
+"its driver and the applications to use it."
+msgstr ""
+"Njofton kur lidhet një pajisje USB, shfaq informacionin e saj dhe kërkon "
+"drajverin dhe aplikacionet për ta përdorur."
+
+#: confusb/componentes.py:670
+msgid "License GPL-3.0-or-later"
+msgstr "Licenca GPL-3.0-or-later"
+
+#: confusb/componentes.py:671
+msgid "Source code on GitHub"
+msgstr "Kodi burimor në GitHub"
 
 #: confusb/configuracion.py:34
 msgid "System settings"
@@ -512,497 +677,42 @@ msgstr "Kërko nga libratbag ta mbështesë"
 msgid "Configuration tools"
 msgstr "Mjetet e konfigurimit"
 
-#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
+#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
 msgid "Configuration"
 msgstr "Konfigurimi"
 
-#: confusb/configuracion.py:523 confusb/ui.py:464
+#: confusb/configuracion.py:523 confusb/ui.py:498
 msgid "Can it be configured?"
 msgstr "A mund të konfigurohet?"
 
-#: confusb/grafica.py:92
+#: confusb/grafica.py:94
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} kërkesa/s"
 
-#: confusb/grafica.py:258
+#: confusb/grafica.py:261
 msgid "Computer"
 msgstr "Kompjuteri"
 
-#: confusb/grafica.py:279 confusb/grafica.py:287
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
 msgid "Device activity"
 msgstr "Aktiviteti i pajisjeve"
 
-#: confusb/grafica.py:303
+#: confusb/grafica.py:307
 msgid "To the device"
 msgstr "Drejt pajisjes"
 
-#: confusb/grafica.py:304
+#: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Nga pajisja"
 
-#: confusb/preferencias.py:17
-msgid "Like the theme"
-msgstr "Si tema"
-
-#: confusb/preferencias.py:18
-msgid "Blue"
-msgstr "Blu"
-
-#: confusb/preferencias.py:19
-msgid "Green"
-msgstr "Jeshile"
-
-#: confusb/preferencias.py:20
-msgid "Cyan"
-msgstr "Cian"
-
-#: confusb/preferencias.py:21
-msgid "Violet"
-msgstr "Vjollcë"
-
-#: confusb/preferencias.py:22
-msgid "Pink"
-msgstr "Rozë"
-
-#: confusb/preferencias.py:23
-msgid "Amber"
-msgstr "Qelibar"
-
-#: confusb/preferencias.py:24
-msgid "Light gray"
-msgstr "Gri e çelët"
-
-#: confusb/preferencias.py:27
-msgid "Highlighted (border and glow on hover)"
-msgstr "E theksuar (kornizë dhe shkëlqim kur kalon miun)"
-
-#: confusb/preferencias.py:28
-msgid "Subtle (discreet border, no glow)"
-msgstr "E butë (kornizë diskrete, pa shkëlqim)"
-
-#: confusb/preferencias.py:29
-msgid "No frame"
-msgstr "Pa kornizë"
-
-#: confusb/preferencias.py:32
-msgid "Image (circuit board and logo)"
-msgstr "Imazh (qark i printuar dhe logo)"
-
-#: confusb/preferencias.py:33
-msgid "Solid color"
-msgstr "Ngjyrë e plotë"
-
-#: confusb/preferencias.py:36
-msgid "Open a window with the information"
-msgstr "Hap një dritare me informacionin"
-
-#: confusb/preferencias.py:37
-msgid "Show a notification"
-msgstr "Shfaq një njoftim"
-
-#: confusb/preferencias.py:38
-msgid "Do nothing"
-msgstr "Mos bëj asgjë"
-
-#: confusb/servicio.py:201
-msgid "USB device connected"
-msgstr "Pajisja USB u lidh"
-
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
-msgid "View information"
-msgstr "Shfaq informacionin"
-
-#: confusb/servicio.py:264
-msgid "Camera fixed"
-msgstr "Kamera u rregullua"
-
-#: confusb/servicio.py:265
-#, python-brace-format
-msgid ""
-"{camera}: PipeWire and WirePlumber were not running. confusb started them "
-"and now the camera works."
-msgstr ""
-"{camera}: PipeWire dhe WirePlumber nuk ishin në punë. confusb i nisi dhe "
-"tani kamera funksionon."
-
-#: confusb/servicio.py:267
-#, python-brace-format
-msgid ""
-"{camera}: the applications could not see it. confusb restarted WirePlumber "
-"and now they can."
-msgstr ""
-"{camera}: aplikacionet nuk e shihnin. confusb e rinisi WirePlumber dhe tani "
-"e shohin."
-
-#: confusb/servicio.py:270 confusb/servicio.py:274
-msgid "The camera does not work"
-msgstr "Kamera nuk funksionon"
-
-#: confusb/servicio.py:271
-#, python-brace-format
-msgid ""
-"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
-"it, but it would interrupt the sound that is playing. Open the information "
-"to do it when you want."
-msgstr ""
-"{camera}: aplikacionet nuk e shohin. Rinisja e WirePlumber do ta "
-"rregullonte, por do ta ndërpriste zërin që po luhet. Hapni informacionin për "
-"ta bërë kur të doni."
-
-#: confusb/servicio.py:275
-#, python-brace-format
-msgid ""
-"{camera}: it is connected but the applications cannot use it. Open the "
-"information to see why and how to fix it."
-msgstr ""
-"{camera}: është e lidhur, por aplikacionet nuk mund ta përdorin. Hapni "
-"informacionin për të parë pse dhe si rregullohet."
-
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
-msgid "Unknown"
-msgstr "E panjohur"
-
-#: confusb/sondas.py:44
-msgid "Charging"
-msgstr "Po ngarkohet"
-
-#: confusb/sondas.py:44
-msgid "Discharging"
-msgstr "Po shkarkohet"
-
-#: confusb/sondas.py:44
-msgid "Not charging"
-msgstr "Nuk ngarkohet"
-
-#: confusb/sondas.py:45
-msgid "Full"
-msgstr "E plotë"
-
-#: confusb/sondas.py:46
-msgid "Good"
-msgstr "E mirë"
-
-#: confusb/sondas.py:46
-msgid "Overheating"
-msgstr "Mbinxehje"
-
-#: confusb/sondas.py:46
-msgid "Dead"
-msgstr "E dëmtuar"
-
-#: confusb/sondas.py:47
-msgid "Over voltage"
-msgstr "Mbitension"
-
-#: confusb/sondas.py:47
-msgid "Failure"
-msgstr "Dështim"
-
-#: confusb/sondas.py:47
-msgid "Cold"
-msgstr "E ftohtë"
-
-#: confusb/sondas.py:171
-#, python-brace-format
-msgid "{n} cores"
-msgstr "{n} bërthama"
-
-#: confusb/sondas.py:178
-msgid "locked"
-msgstr "i kyçur"
-
-#: confusb/sondas.py:178
-msgid "unlocked"
-msgstr "i shkyçur"
-
-#: confusb/sondas.py:182
-msgid "Commercial name"
-msgstr "Emri tregtar"
-
-#: confusb/sondas.py:183
-msgid "Manufacturer"
-msgstr "Prodhuesi"
-
-#: confusb/sondas.py:184
-msgid "Model"
-msgstr "Modeli"
-
-#: confusb/sondas.py:185
-msgid "Android version"
-msgstr "Versioni i Android"
-
-#: confusb/sondas.py:186
-msgid "Security patch"
-msgstr "Përditësimi i sigurisë"
-
-#: confusb/sondas.py:187
-msgid "Build"
-msgstr "Ndërtimi"
-
-#: confusb/sondas.py:188
-msgid "Platform"
-msgstr "Platforma"
-
-#: confusb/sondas.py:189
-msgid "CPU architecture"
-msgstr "Arkitektura e procesorit"
-
-#: confusb/sondas.py:190
-msgid "RAM"
-msgstr ""
-
-#: confusb/sondas.py:191
-msgid "Screen"
-msgstr "Ekrani"
-
-#: confusb/sondas.py:192
-msgid "Baseband"
-msgstr ""
-
-#: confusb/sondas.py:193
-msgid "Bootloader"
-msgstr ""
-
-#: confusb/sondas.py:195
-msgid "Android phone"
-msgstr "Telefon Android"
-
-#: confusb/sondas.py:204
-msgid "Wireless"
-msgstr "Pa tel"
-
-#: confusb/sondas.py:207
-msgid "Level"
-msgstr "Niveli"
-
-#: confusb/sondas.py:208
-msgid "Status"
-msgstr "Gjendja"
-
-#: confusb/sondas.py:209
-msgid "Health"
-msgstr "Shëndeti"
-
-#: confusb/sondas.py:210
-msgid "Temperature"
-msgstr "Temperatura"
-
-#: confusb/sondas.py:211
-msgid "Voltage"
-msgstr "Tensioni"
-
-#: confusb/sondas.py:212
-msgid "Technology"
-msgstr "Teknologjia"
-
-#: confusb/sondas.py:213
-msgid "Power source"
-msgstr "Burimi i energjisë"
-
-#: confusb/sondas.py:213
-msgid "On battery"
-msgstr "Me bateri"
-
-#: confusb/sondas.py:214
-msgid "Battery"
-msgstr "Bateria"
-
-#: confusb/sondas.py:222 confusb/sondas.py:312
-msgid "Phone storage"
-msgstr "Ruajtja e telefonit"
-
-#: confusb/sondas.py:223
-msgid "Internal storage"
-msgstr "Ruajtja e brendshme"
-
-#: confusb/sondas.py:224
-#, python-brace-format
-msgid "{used} used"
-msgstr "{used} të përdorura"
-
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Instalo adb (sudo apt install adb) për të lexuar të dhënat e harduerit të "
-"telefonit."
-
-#: confusb/sondas.py:256
-msgid "The phone does not answer through adb: unplug it and plug it in again."
-msgstr "Telefoni nuk përgjigjet përmes adb: shkëpute dhe lidhe përsëri."
-
-#: confusb/sondas.py:258
-msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
-msgstr ""
-"Shkyçe telefonin dhe prano «Të lejohet korrigjimi USB?» për të lexuar të "
-"dhënat e tij."
-
-#: confusb/sondas.py:313
-msgid "Unlock the phone and open it in the file manager to see its storage."
-msgstr ""
-"Shkyçe telefonin dhe hape në menaxherin e skedarëve për të parë ruajtjen e "
-"tij."
-
-#: confusb/sondas.py:318
-msgid "Storage (MTP)"
-msgstr "Ruajtja (MTP)"
-
-#: confusb/sondas.py:325
-msgid "udev attributes (udevadm info -a)"
-msgstr "Atributet e udev (udevadm info -a)"
-
-#: confusb/componentes.py:29
-msgid "Installed"
-msgstr "I instaluar"
-
-#: confusb/componentes.py:29
-msgid "Active driver"
-msgstr "Drajveri aktiv"
-
-#: confusb/componentes.py:29
-msgid "User space"
-msgstr "Hapësira e përdoruesit"
-
-#: confusb/componentes.py:29
-msgid "Supported"
-msgstr "Mbështetur"
-
-#: confusb/componentes.py:29
-msgid "Has driver"
-msgstr "Ka drajver"
-
-#: confusb/componentes.py:31
-msgid "Needs installing"
-msgstr "Duhet instaluar"
-
-#: confusb/componentes.py:31
-msgid "Not bound"
-msgstr "Pa lidhje"
-
-#: confusb/componentes.py:32
-msgid "No driver"
-msgstr "Pa drajver"
-
-#: confusb/componentes.py:32
-msgid "Not in the repositories"
-msgstr "Nuk është në depot"
-
-#: confusb/componentes.py:148
-msgid "Language"
-msgstr "Gjuha"
-
-#: confusb/componentes.py:317
-msgid "Close the notice"
-msgstr "Mbyll njoftimin"
-
-#: confusb/componentes.py:502 confusb/ui.py:93
-msgid "Interface"
-msgstr "Ndërfaqja"
-
-#: confusb/componentes.py:506
-msgid "Cards"
-msgstr "Kartat"
-
-#: confusb/componentes.py:507
-msgid "Card opacity"
-msgstr "Patejdukshmëria e kartave"
-
-#: confusb/componentes.py:509
-msgid "Corners"
-msgstr "Këndet"
-
-#: confusb/componentes.py:512
-msgid "Title color"
-msgstr "Ngjyra e titujve"
-
-#: confusb/componentes.py:522
-msgid "Frame"
-msgstr "Korniza"
-
-#: confusb/componentes.py:524
-msgid "Shadow under the cards"
-msgstr "Hija nën kartat"
-
-#: confusb/componentes.py:527
-msgid "Show «View information →» on the cards"
-msgstr "Shfaq «Shiko informacionin →» në karta"
-
-#: confusb/componentes.py:530
-msgid "Show the device activity graph"
-msgstr "Shfaq grafikun e aktivitetit të pajisjeve"
-
-#: confusb/componentes.py:534
-msgid "Main window background"
-msgstr "Sfondi i dritares kryesore"
-
-#: confusb/componentes.py:537 confusb/componentes.py:539
-msgid "Background color"
-msgstr "Ngjyra e sfondit"
-
-#: confusb/componentes.py:546
-msgid "When a device is connected"
-msgstr "Kur lidhet një pajisje"
-
-#: confusb/componentes.py:548
-msgid "Only for devices not seen before"
-msgstr "Vetëm për pajisje që nuk janë parë më parë"
-
-#: confusb/componentes.py:551
-msgid "Open storage drives with the default application"
-msgstr "Hap njësitë e ruajtjes me aplikacionin e paracaktuar"
-
-#: confusb/componentes.py:556
-msgid "Check cameras and fix them when they do not work"
-msgstr "Kontrollo kamerat dhe rregulloji kur nuk funksionojnë"
-
-#: confusb/componentes.py:558
-msgid ""
-"When the session starts and when a camera is connected. It may restart "
-"WirePlumber, which interrupts the sound for about a second"
-msgstr ""
-"Kur fillon sesioni dhe kur lidhet një kamerë. Mund ta rinisë WirePlumber, "
-"gjë që e ndërpret zërin për rreth një sekondë"
-
-#: confusb/componentes.py:563
-msgid "Forget known devices"
-msgstr "Harro pajisjet e njohura"
-
-#: confusb/componentes.py:563
-msgid "The next time they are connected they will count as new"
-msgstr "Herën tjetër që të lidhen, do të llogariten si të reja"
-
-#: confusb/componentes.py:568
-msgid "Reset"
-msgstr "Rivendos"
-
-#: confusb/componentes.py:568 confusb/componentes.py:642
-msgid "Close"
-msgstr "Mbyll"
-
-#: confusb/componentes.py:626
-msgid "About confusb"
-msgstr "Rreth confusb"
-
-#: confusb/componentes.py:633
-#, python-brace-format
-msgid "Version {version}"
-msgstr "Versioni {version}"
-
-#: confusb/componentes.py:634
-msgid ""
-"Notifies when a USB device is connected, shows its information and looks for "
-"its driver and the applications to use it."
-msgstr ""
-"Njofton kur lidhet një pajisje USB, shfaq informacionin e saj dhe kërkon "
-"drajverin dhe aplikacionet për ta përdorur."
-
-#: confusb/componentes.py:638
-msgid "License GPL-3.0-or-later"
-msgstr "Licenca GPL-3.0-or-later"
-
-#: confusb/componentes.py:639
-msgid "Source code on GitHub"
-msgstr "Kodi burimor në GitHub"
+#: confusb/grafica.py:361
+msgid "Hide the device activity"
+msgstr "Fshih aktivitetin e pajisjeve"
+
+#: confusb/grafica.py:361
+msgid "Show the device activity"
+msgstr "Shfaq aktivitetin e pajisjeve"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1318,6 +1028,152 @@ msgstr "Shfaq kamerën dhe rregullon kontrollet e imazhit të saj."
 msgid "Open guvcview"
 msgstr "Hap guvcview"
 
+#: confusb/preferencias.py:17
+msgid "Like the theme"
+msgstr "Si tema"
+
+#: confusb/preferencias.py:18
+msgid "Blue"
+msgstr "Blu"
+
+#: confusb/preferencias.py:19
+msgid "Green"
+msgstr "Jeshile"
+
+#: confusb/preferencias.py:20
+msgid "Cyan"
+msgstr "Cian"
+
+#: confusb/preferencias.py:21
+msgid "Violet"
+msgstr "Vjollcë"
+
+#: confusb/preferencias.py:22
+msgid "Pink"
+msgstr "Rozë"
+
+#: confusb/preferencias.py:23
+msgid "Amber"
+msgstr "Qelibar"
+
+#: confusb/preferencias.py:24
+msgid "Light gray"
+msgstr "Gri e çelët"
+
+#: confusb/preferencias.py:27
+msgid "Highlighted (border and glow on hover)"
+msgstr "E theksuar (kornizë dhe shkëlqim kur kalon miun)"
+
+#: confusb/preferencias.py:28
+msgid "Subtle (discreet border, no glow)"
+msgstr "E butë (kornizë diskrete, pa shkëlqim)"
+
+#: confusb/preferencias.py:29
+msgid "No frame"
+msgstr "Pa kornizë"
+
+#: confusb/preferencias.py:32
+msgid "Image (circuit board and logo)"
+msgstr "Imazh (qark i printuar dhe logo)"
+
+#: confusb/preferencias.py:33
+msgid "Solid color"
+msgstr "Ngjyrë e plotë"
+
+#: confusb/preferencias.py:36
+msgid "Open a window with the information"
+msgstr "Hap një dritare me informacionin"
+
+#: confusb/preferencias.py:37
+msgid "Show a notification"
+msgstr "Shfaq një njoftim"
+
+#: confusb/preferencias.py:38
+msgid "Do nothing"
+msgstr "Mos bëj asgjë"
+
+#: confusb/puertos.py:29
+msgid "Rear"
+msgstr "Pas"
+
+#: confusb/puertos.py:29
+msgid "Front"
+msgstr "Përpara"
+
+#: confusb/puertos.py:29
+msgid "Top"
+msgstr "Sipër"
+
+#: confusb/puertos.py:29
+msgid "Bottom"
+msgstr "Poshtë"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Left"
+msgstr "Majtas"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Right"
+msgstr "Djathtas"
+
+#: confusb/puertos.py:32
+msgid "Upper"
+msgstr "Lart"
+
+#: confusb/puertos.py:32
+msgid "Lower"
+msgstr "Poshtë"
+
+#: confusb/puertos.py:138
+#, python-brace-format
+msgid "Bus {bus}, port {n}"
+msgstr "Autobusi {bus}, porta {n}"
+
+#: confusb/puertos.py:304
+#, python-brace-format
+msgid ""
+"It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
+"long cable, a hub or a worn port can cause it (or the device may simply be "
+"that old). Try another cable or a port directly on the computer."
+msgstr ""
+"Punon me {speed}, shumë më ngadalë se USB 2.0 (480 Mb/s). Shkak mund të "
+"jetë një kabllo e dëmtuar ose shumë e gjatë, një hub ose një portë e "
+"konsumuar (ose pajisja është thjesht kaq e vjetër). Provo një kabllo "
+"tjetër ose një portë drejtpërdrejt në kompjuter."
+
+#: confusb/puertos.py:310
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
+"supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
+"charging cables, limit it): try another one."
+msgstr ""
+"Mund të jetë një pajisje USB 3 që punon me shpejtësinë e USB 2.0 (480 "
+"Mb/s) në një portë që mbështet USB 3. Shkak mund të jetë kablloja "
+"(kabllot USB 2.0, si shumica e atyre të karikimit, e kufizojnë): provo "
+"një tjetër."
+
+#: confusb/puertos.py:315
+#, python-brace-format
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
+"connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
+"free: {ports}."
+msgstr ""
+"Mund të jetë një pajisje USB 3 që punon me shpejtësinë e USB 2.0 (480 "
+"Mb/s) sepse është lidhur me një portë ose hub që mbështet vetëm USB 2.0. "
+"Këto porta USB 3 janë të lira: {ports}."
+
+#: confusb/puertos.py:320
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
+"port it is in. All the USB 3 ports are in use: if another device does not "
+"need the speed, swap them."
+msgstr ""
+"Mund të jetë një pajisje USB 3 që punon me shpejtësinë e USB 2.0 (480 "
+"Mb/s) për shkak të portës ku ndodhet. Të gjitha portat USB 3 janë në "
+"përdorim: nëse një pajisje tjetër nuk e ka nevojë për shpejtësinë, "
+"këmbeji."
+
 #: confusb/resolver.py:146
 #, python-brace-format
 msgid "Packages: {list}"
@@ -1395,12 +1251,12 @@ msgstr "Hub USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Menaxhohet nga drajveri «hub» i kernelit."
 
-#: confusb/resolver.py:206 confusb/ui.py:412
+#: confusb/resolver.py:206 confusb/ui.py:446
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Ndërfaqja {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:417
+#: confusb/resolver.py:207 confusb/ui.py:451
 msgid "none found"
 msgstr "nuk u gjet asnjë"
 
@@ -1558,202 +1414,448 @@ msgstr "Gabim kërkimi"
 msgid "Error while querying"
 msgstr "Gabim gjatë kërkesës"
 
-#: confusb/ui.py:94
+#: confusb/servicio.py:201
+msgid "USB device connected"
+msgstr "Pajisja USB u lidh"
+
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+msgid "View information"
+msgstr "Shfaq informacionin"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Kamera u rregullua"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: PipeWire dhe WirePlumber nuk ishin në punë. confusb i nisi dhe "
+"tani kamera funksionon."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: aplikacionet nuk e shihnin. confusb e rinisi WirePlumber dhe tani "
+"e shohin."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Kamera nuk funksionon"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: aplikacionet nuk e shohin. Rinisja e WirePlumber do ta "
+"rregullonte, por do ta ndërpriste zërin që po luhet. Hapni informacionin për "
+"ta bërë kur të doni."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: është e lidhur, por aplikacionet nuk mund ta përdorin. Hapni "
+"informacionin për të parë pse dhe si rregullohet."
+
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+msgid "Unknown"
+msgstr "E panjohur"
+
+#: confusb/sondas.py:44
+msgid "Charging"
+msgstr "Po ngarkohet"
+
+#: confusb/sondas.py:44
+msgid "Discharging"
+msgstr "Po shkarkohet"
+
+#: confusb/sondas.py:44
+msgid "Not charging"
+msgstr "Nuk ngarkohet"
+
+#: confusb/sondas.py:45
+msgid "Full"
+msgstr "E plotë"
+
+#: confusb/sondas.py:46
+msgid "Good"
+msgstr "E mirë"
+
+#: confusb/sondas.py:46
+msgid "Overheating"
+msgstr "Mbinxehje"
+
+#: confusb/sondas.py:46
+msgid "Dead"
+msgstr "E dëmtuar"
+
+#: confusb/sondas.py:47
+msgid "Over voltage"
+msgstr "Mbitension"
+
+#: confusb/sondas.py:47
+msgid "Failure"
+msgstr "Dështim"
+
+#: confusb/sondas.py:47
+msgid "Cold"
+msgstr "E ftohtë"
+
+#: confusb/sondas.py:171
+#, python-brace-format
+msgid "{n} cores"
+msgstr "{n} bërthama"
+
+#: confusb/sondas.py:178
+msgid "locked"
+msgstr "i kyçur"
+
+#: confusb/sondas.py:178
+msgid "unlocked"
+msgstr "i shkyçur"
+
+#: confusb/sondas.py:182
+msgid "Commercial name"
+msgstr "Emri tregtar"
+
+#: confusb/sondas.py:183
+msgid "Manufacturer"
+msgstr "Prodhuesi"
+
+#: confusb/sondas.py:184
+msgid "Model"
+msgstr "Modeli"
+
+#: confusb/sondas.py:185
+msgid "Android version"
+msgstr "Versioni i Android"
+
+#: confusb/sondas.py:186
+msgid "Security patch"
+msgstr "Përditësimi i sigurisë"
+
+#: confusb/sondas.py:187
+msgid "Build"
+msgstr "Ndërtimi"
+
+#: confusb/sondas.py:188
+msgid "Platform"
+msgstr "Platforma"
+
+#: confusb/sondas.py:189
+msgid "CPU architecture"
+msgstr "Arkitektura e procesorit"
+
+#: confusb/sondas.py:190
+msgid "RAM"
+msgstr ""
+
+#: confusb/sondas.py:191
+msgid "Screen"
+msgstr "Ekrani"
+
+#: confusb/sondas.py:192
+msgid "Baseband"
+msgstr ""
+
+#: confusb/sondas.py:193
+msgid "Bootloader"
+msgstr ""
+
+#: confusb/sondas.py:195
+msgid "Android phone"
+msgstr "Telefon Android"
+
+#: confusb/sondas.py:204
+msgid "Wireless"
+msgstr "Pa tel"
+
+#: confusb/sondas.py:207
+msgid "Level"
+msgstr "Niveli"
+
+#: confusb/sondas.py:208
+msgid "Status"
+msgstr "Gjendja"
+
+#: confusb/sondas.py:209
+msgid "Health"
+msgstr "Shëndeti"
+
+#: confusb/sondas.py:210
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: confusb/sondas.py:211
+msgid "Voltage"
+msgstr "Tensioni"
+
+#: confusb/sondas.py:212
+msgid "Technology"
+msgstr "Teknologjia"
+
+#: confusb/sondas.py:213
+msgid "Power source"
+msgstr "Burimi i energjisë"
+
+#: confusb/sondas.py:213
+msgid "On battery"
+msgstr "Me bateri"
+
+#: confusb/sondas.py:214
+msgid "Battery"
+msgstr "Bateria"
+
+#: confusb/sondas.py:222 confusb/sondas.py:312
+msgid "Phone storage"
+msgstr "Ruajtja e telefonit"
+
+#: confusb/sondas.py:223
+msgid "Internal storage"
+msgstr "Ruajtja e brendshme"
+
+#: confusb/sondas.py:224
+#, python-brace-format
+msgid "{used} used"
+msgstr "{used} të përdorura"
+
+#: confusb/sondas.py:250
+msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
+msgstr ""
+"Instalo adb (sudo apt install adb) për të lexuar të dhënat e harduerit të "
+"telefonit."
+
+#: confusb/sondas.py:256
+msgid "The phone does not answer through adb: unplug it and plug it in again."
+msgstr "Telefoni nuk përgjigjet përmes adb: shkëpute dhe lidhe përsëri."
+
+#: confusb/sondas.py:258
+msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
+msgstr ""
+"Shkyçe telefonin dhe prano «Të lejohet korrigjimi USB?» për të lexuar të "
+"dhënat e tij."
+
+#: confusb/sondas.py:313
+msgid "Unlock the phone and open it in the file manager to see its storage."
+msgstr ""
+"Shkyçe telefonin dhe hape në menaxherin e skedarëve për të parë ruajtjen e "
+"tij."
+
+#: confusb/sondas.py:318
+msgid "Storage (MTP)"
+msgstr "Ruajtja (MTP)"
+
+#: confusb/sondas.py:325
+msgid "udev attributes (udevadm info -a)"
+msgstr "Atributet e udev (udevadm info -a)"
+
+#: confusb/ui.py:96
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Pamja e aplikacionit dhe çfarë të bëhet kur lidhet një pajisje"
 
-#: confusb/ui.py:95
+#: confusb/ui.py:97
 msgid "About"
 msgstr "Rreth"
 
-#: confusb/ui.py:158
+#: confusb/ui.py:162
 msgid "(no output)"
 msgstr "(pa dalje)"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "Connected USB devices"
 msgstr "Pajisjet USB të lidhura"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "USB devices"
 msgstr "Pajisjet USB"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Refresh"
 msgstr "Rifresko"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Read the connected devices again"
 msgstr "Lexo sërish pajisjet e lidhura"
 
-#: confusb/ui.py:216
+#: confusb/ui.py:228
 msgid "Notices"
 msgstr "Njoftimet"
 
-#: confusb/ui.py:220
+#: confusb/ui.py:232
 msgid "Dismiss all"
 msgstr "Hiqi të gjitha"
 
-#: confusb/ui.py:230
+#: confusb/ui.py:242
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Lidhur në {time}"
 
-#: confusb/ui.py:234
+#: confusb/ui.py:246
 msgid "Dismiss"
 msgstr "Hiq"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:282
 msgid "Reading devices…"
 msgstr "Po lexohen pajisjet…"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:302
 msgid "Could not read the devices"
 msgstr "Pajisjet nuk mund të lexoheshin"
 
-#: confusb/ui.py:271
+#: confusb/ui.py:303
 msgid "Error reading the devices"
 msgstr "Gabim gjatë leximit të pajisjeve"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:312
 msgid "No USB devices connected"
 msgstr "Nuk ka pajisje USB të lidhura"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:313
 msgid "Connect one and it will appear here automatically."
 msgstr "Lidh një dhe do të shfaqet këtu automatikisht."
 
-#: confusb/ui.py:282
+#: confusb/ui.py:316
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Pajisjet USB të lidhura: {n}"
 
-#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
+#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
 msgid "Unknown manufacturer"
 msgstr "Prodhues i panjohur"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:336
 msgid "Type"
 msgstr "Lloji"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:339
 msgid "Port"
 msgstr "Porta"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:340
 msgid "Driver"
 msgstr "Drajveri"
 
-#: confusb/ui.py:306 confusb/ui.py:416
+#: confusb/ui.py:340 confusb/ui.py:450
 msgid "none"
 msgstr "asnjë"
 
-#: confusb/ui.py:310
+#: confusb/ui.py:344
 msgid "View information →"
 msgstr "Shiko informacionin →"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back"
 msgstr "Mbrapa"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back to the list of devices"
 msgstr "Kthehu te lista e pajisjeve"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy"
 msgstr "Kopjo"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy all the information to the clipboard"
 msgstr "Kopjo të gjithë informacionin në kujtesën e fragmenteve"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Information"
 msgstr "Informacioni"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Drivers and applications"
 msgstr "Drajverat dhe aplikacionet"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:391
 msgid "Connected"
 msgstr "I lidhur"
 
-#: confusb/ui.py:381
+#: confusb/ui.py:415
 msgid "Information copied to the clipboard"
 msgstr "Informacioni u kopjua në kujtesën e fragmenteve"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Interfaces"
 msgstr "Ndërfaqet"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Each interface can have its own driver"
 msgstr "Çdo ndërfaqe mund të ketë drajverin e vet"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:448
 msgid "Class"
 msgstr "Klasa"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:449
 msgid "Subclass / protocol"
 msgstr "Nënklasa / protokolli"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:450
 msgid "Bound driver"
 msgstr "Drajveri i lidhur"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:451
 msgid "Kernel modules"
 msgstr "Modulet e kernelit"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:458
 msgid "Nodes created in the system"
 msgstr "Nyjet e krijuara në sistem"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:462
 msgid "Raw data"
 msgstr "Të dhëna të papërpunuara"
 
-#: confusb/ui.py:429
+#: confusb/ui.py:463
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Vetitë e udev ({n})"
 
-#: confusb/ui.py:435
+#: confusb/ui.py:469
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Dalja e lsusb -v (përshkruesit e plotë USB)"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:484
 msgid "Checking what can be configured…"
 msgstr "Po kontrollohet çfarë mund të konfigurohet…"
 
-#: confusb/ui.py:490
+#: confusb/ui.py:524
 msgid "Reading more information from the device…"
 msgstr "Po lexohen më shumë informacione nga pajisja…"
 
-#: confusb/ui.py:508
+#: confusb/ui.py:542
 msgid "Tips"
 msgstr "Këshilla"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:567
 msgid "Looking for drivers and applications…"
 msgstr "Po kërkohen drajvera dhe aplikacione…"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:590
 msgid "Checking that the camera reaches the applications…"
 msgstr "Po kontrollohet nëse kamera arrin te aplikacionet…"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Camera check"
 msgstr "Kontrolli i kamerës"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Kontrollon hap pas hapi nëse kamera arrin te aplikacionet"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:605
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1761,71 +1863,71 @@ msgstr ""
 "Gjithçka është në rregull. Nëse një aplikacion që ishte hapur më parë nuk e "
 "shfaq kamerën, mbylleni dhe hapeni përsëri."
 
-#: confusb/ui.py:573
+#: confusb/ui.py:607
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "U gjet një problem. Përdorni butonin pranë tij për ta zgjidhur."
 
-#: confusb/ui.py:574
+#: confusb/ui.py:608
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Nuk u gjet asnjë problem, por disa hapa nuk u kontrolluan dot."
 
-#: confusb/ui.py:582 confusb/ui.py:588
+#: confusb/ui.py:616 confusb/ui.py:622
 msgid "Check again"
 msgstr "Kontrollo përsëri"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid "Still not working?"
 msgstr "Ende nuk funksionon?"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Provoni ta riniseni WirePlumber. Zëri ndërpritet për rreth një sekondë."
 
-#: confusb/ui.py:638 confusb/ui.py:672
+#: confusb/ui.py:672 confusb/ui.py:706
 msgid "Working…"
 msgstr "Po punohet…"
 
-#: confusb/ui.py:644 confusb/ui.py:678
+#: confusb/ui.py:678 confusb/ui.py:712
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Gabim: {error}"
 
-#: confusb/ui.py:648
+#: confusb/ui.py:682
 msgid "Done. Checking the camera again…"
 msgstr "U krye. Po kontrollohet përsëri kamera…"
 
-#: confusb/ui.py:650
+#: confusb/ui.py:684
 msgid "The camera could not be fixed"
 msgstr "Kamera nuk u riparua dot"
 
-#: confusb/ui.py:659
+#: confusb/ui.py:693
 msgid "No terminal emulator found"
 msgstr "Nuk u gjet asnjë emulator terminali"
 
-#: confusb/ui.py:661
+#: confusb/ui.py:695
 msgid "Press Enter to close…"
 msgstr "Shtyp Enter për të mbyllur…"
 
-#: confusb/ui.py:681
+#: confusb/ui.py:715
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(kodi i daljes {code})"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:719
 msgid "Installation completed"
 msgstr "Instalimi përfundoi"
 
-#: confusb/ui.py:689
+#: confusb/ui.py:723
 msgid "The installation failed"
 msgstr "Instalimi dështoi"
 
-#: confusb/ui.py:698
+#: confusb/ui.py:732
 msgid "Disconnected"
 msgstr "I shkëputur"
 
-#: confusb/ui.py:699
+#: confusb/ui.py:733
 msgid "The device has been disconnected"
 msgstr "Pajisja u shkëput"
 
@@ -2001,140 +2103,188 @@ msgstr "Emri i konfigurimit"
 msgid "Kernel quirks"
 msgstr "Veçoritë e kernelit"
 
-#: confusb/usbinfo.py:180
+#: confusb/usbinfo.py:182
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:181
+#: confusb/usbinfo.py:183
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:185
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:184
+#: confusb/usbinfo.py:186
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:195
+#: confusb/usbinfo.py:197
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:229
+#: confusb/usbinfo.py:231
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:262
+#: confusb/usbinfo.py:264
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "ndërfaqe rrjeti {name}"
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:316
 msgid "Manufacturer (usb.ids)"
 msgstr "Prodhuesi (usb.ids)"
 
-#: confusb/usbinfo.py:310
+#: confusb/usbinfo.py:317
 msgid "Product (usb.ids)"
 msgstr "Produkti (usb.ids)"
 
-#: confusb/usbinfo.py:311
+#: confusb/usbinfo.py:318
 msgid "sysfs path"
 msgstr "rruga sysfs"
 
-#: confusb/usbinfo.py:312
+#: confusb/usbinfo.py:319
 msgid "/dev node"
 msgstr "nyja /dev"
 
-#: confusb/usbinfo.py:313
+#: confusb/usbinfo.py:320
 msgid "Subsystem / type"
 msgstr "Nënsistemi / lloji"
 
-#: confusb/usbinfo.py:314
+#: confusb/usbinfo.py:321
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:315
+#: confusb/usbinfo.py:322
 msgid "Device driver"
 msgstr "Drajveri i pajisjes"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:324
 msgid "Persistent paths (ID_PATH)"
 msgstr "Rrugë të përhershme (ID_PATH)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:325
 msgid "udev tags (TAGS)"
 msgstr "Etiketat udev (TAGS)"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:328
 msgid "Identification"
 msgstr "Identifikimi"
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:329
 msgid "Descriptors and configuration"
 msgstr "Përshkruesit dhe konfigurimi"
 
-#: confusb/usbinfo.py:323
+#: confusb/usbinfo.py:330
 msgid "System"
 msgstr "Sistemi"
 
-#: confusb/usbinfo.py:327
+#: confusb/usbinfo.py:334
 msgid "Power control"
 msgstr "Kontrolli i energjisë"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:335
 msgid "Power state"
 msgstr "Gjendja e energjisë"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:336
 msgid "Autosuspend delay (ms)"
 msgstr "Vonesa e pezullimit automatik (ms)"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:337
 msgid "Persistence"
 msgstr "Qëndrueshmëria"
 
-#: confusb/usbinfo.py:331
+#: confusb/usbinfo.py:338
 msgid "System wake-up"
 msgstr "Zgjimi i sistemit"
 
-#: confusb/usbinfo.py:332
+#: confusb/usbinfo.py:339
 msgid "Active time (ms)"
 msgstr "Koha aktive (ms)"
 
-#: confusb/usbinfo.py:333
+#: confusb/usbinfo.py:340
 msgid "Connected time (ms)"
 msgstr "Koha e lidhur (ms)"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:341
 msgid "URBs processed"
 msgstr "URB të përpunuara"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:347
 msgid "Power and statistics"
 msgstr "Energjia dhe statistikat"
 
-#: confusb/usbinfo.py:346
+#: confusb/usbinfo.py:353
 msgid "Topology"
 msgstr "Topologjia"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:354
 msgid "Connected to"
 msgstr "I lidhur me"
 
-#: confusb/usbinfo.py:348
+#: confusb/usbinfo.py:355
 msgid "Parent path"
 msgstr "Rruga e prindit"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:382
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (i ngarkuar)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:398
 msgid "Storage"
 msgstr "Ruajtja"
+
+#: confusb/vistapuertos.py:29
+msgid "Free"
+msgstr "E lirë"
+
+#: confusb/vistapuertos.py:33
+#, python-brace-format
+msgid "Running at {speed}"
+msgstr "Punon me {speed}"
+
+#: confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "Portat USB"
+
+#: confusb/vistapuertos.py:65
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} të lira nga {total}"
+
+#: confusb/vistapuertos.py:67
+#, python-brace-format
+msgid "USB 3: {free} free of {total}"
+msgstr "USB 3: {free} të lira nga {total}"
+
+#: confusb/vistapuertos.py:79
+#, python-brace-format
+msgid "On the hub «{name}»"
+msgstr "Në hubin «{name}»"
+
+#: confusb/vistapuertos.py:81
+msgid ""
+"The type is the speed the port supports. The computer does not report "
+"whether the connector is A or C."
+msgstr ""
+"Lloji është shpejtësia që mbështet porta. Kompjuteri nuk tregon nëse "
+"lidhësi është A ose C."
+
+#: confusb/vistapuertos.py:88
+msgid "Could be better connected"
+msgstr "Mund të ishin lidhur më mirë"
+
+#: confusb/vistapuertos.py:89
+msgid ""
+"These devices may work faster or more reliably with another port or another "
+"cable."
+msgstr ""
+"Këto pajisje mund të punonin më shpejt ose më besueshëm në një portë "
+"tjetër ose me një kabllo tjetër."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:39+0100\n"
+"POT-Creation-Date: 2026-12-12 07:11+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Lietuvių\n"
@@ -19,7 +19,7 @@ msgstr ""
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:304 confusb/ui.py:397
+#: confusb/ui.py:338 confusb/ui.py:431
 msgid "Capacity"
 msgstr "Talpa"
 
@@ -97,15 +97,15 @@ msgstr "Atjungta: {name}"
 msgid "Connected: {name}"
 msgstr "Prijungta: {name}"
 
-#: confusb/camara.py:35 confusb/componentes.py:29
+#: confusb/camara.py:35 confusb/componentes.py:30
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/componentes.py:32
+#: confusb/camara.py:35 confusb/componentes.py:33
 msgid "Problem"
 msgstr "Problema"
 
-#: confusb/camara.py:35 confusb/componentes.py:31
+#: confusb/camara.py:35 confusb/componentes.py:32
 msgid "Could not check"
 msgstr "Nepavyko patikrinti"
 
@@ -256,13 +256,178 @@ msgstr ""
 msgid "show the version and exit"
 msgstr ""
 
-#: confusb/configuracion.py:33 confusb/componentes.py:30
+#: confusb/componentes.py:30
+msgid "Installed"
+msgstr "Įdiegta"
+
+#: confusb/componentes.py:30
+msgid "Active driver"
+msgstr "Tvarkyklė aktyvi"
+
+#: confusb/componentes.py:30
+msgid "User space"
+msgstr "Naudotojo erdvė"
+
+#: confusb/componentes.py:30
+msgid "Supported"
+msgstr "Palaikoma"
+
+#: confusb/componentes.py:30
+msgid "Has driver"
+msgstr "Turi tvarkyklę"
+
+#: confusb/componentes.py:31 confusb/configuracion.py:33
 msgid "Configurable"
 msgstr "Konfigūruojamas"
 
-#: confusb/configuracion.py:33 confusb/componentes.py:31
+#: confusb/componentes.py:32
+msgid "Needs installing"
+msgstr "Reikia įdiegti"
+
+#: confusb/componentes.py:32
+msgid "Not bound"
+msgstr "Nesusieta"
+
+#: confusb/componentes.py:32 confusb/configuracion.py:33
 msgid "Maybe configurable"
 msgstr "Gal konfigūruojamas"
+
+#: confusb/componentes.py:33
+msgid "No driver"
+msgstr "Nėra tvarkyklės"
+
+#: confusb/componentes.py:33
+msgid "Not in the repositories"
+msgstr "Nėra saugyklose"
+
+#: confusb/componentes.py:154
+msgid "Language"
+msgstr "Kalba"
+
+#: confusb/componentes.py:323
+msgid "Close the notice"
+msgstr "Uždaryti pranešimą"
+
+#: confusb/componentes.py:508 confusb/ui.py:95
+msgid "Interface"
+msgstr "Sąsaja"
+
+#: confusb/componentes.py:512
+msgid "Cards"
+msgstr "Kortelės"
+
+#: confusb/componentes.py:513
+msgid "Card opacity"
+msgstr "Kortelių nepermatomumas"
+
+#: confusb/componentes.py:516
+msgid "Corners"
+msgstr "Kampai"
+
+#: confusb/componentes.py:519
+msgid "Glass effect (the cards show the blurred background)"
+msgstr "Stiklo efektas (kortelės rodo sulietą foną)"
+
+#: confusb/componentes.py:523
+msgid "Blur"
+msgstr "Suliejimas"
+
+#: confusb/componentes.py:529
+msgid "Title color"
+msgstr "Antraščių spalva"
+
+#: confusb/componentes.py:539
+msgid "Frame"
+msgstr "Rėmelis"
+
+#: confusb/componentes.py:541
+msgid "Shadow under the cards"
+msgstr "Šešėlis po kortelėmis"
+
+#: confusb/componentes.py:544
+msgid "Show «View information →» on the cards"
+msgstr "Rodyti «Peržiūrėti informaciją →» kortelėse"
+
+#: confusb/componentes.py:547
+msgid "Show the device activity graph"
+msgstr "Rodyti įrenginių veiklos grafiką"
+
+#: confusb/componentes.py:550
+msgid "Show the USB ports"
+msgstr "Rodyti USB prievadus"
+
+#: confusb/componentes.py:554
+msgid "Main window background"
+msgstr "Pagrindinio lango fonas"
+
+#: confusb/componentes.py:557 confusb/componentes.py:559
+msgid "Background color"
+msgstr "Fono spalva"
+
+#: confusb/componentes.py:566
+msgid "When a device is connected"
+msgstr "Kai prijungiamas įrenginys"
+
+#: confusb/componentes.py:568
+msgid "Only for devices not seen before"
+msgstr "Tik anksčiau nematytiems įrenginiams"
+
+#: confusb/componentes.py:571
+msgid "Open storage drives with the default application"
+msgstr "Atverti duomenų saugojimo diskus numatytąja programa"
+
+#: confusb/componentes.py:576
+msgid "Check cameras and fix them when they do not work"
+msgstr "Tikrinti kameras ir taisyti jas, kai neveikia"
+
+#: confusb/componentes.py:578
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Pradedant seansą ir prijungus kamerą. Gali iš naujo paleisti „WirePlumber“, "
+"o tai nutraukia garsą maždaug sekundei"
+
+#: confusb/componentes.py:583
+msgid "Forget known devices"
+msgstr "Pamiršti žinomus įrenginius"
+
+#: confusb/componentes.py:583
+msgid "The next time they are connected they will count as new"
+msgstr "Kitą kartą prijungus jie bus laikomi naujais"
+
+#: confusb/componentes.py:588
+msgid "Reset"
+msgstr "Atstatyti"
+
+#: confusb/componentes.py:588 confusb/componentes.py:674
+msgid "Close"
+msgstr "Uždaryti"
+
+#: confusb/componentes.py:658
+msgid "About confusb"
+msgstr "Apie confusb"
+
+#: confusb/componentes.py:665
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Versija {version}"
+
+#: confusb/componentes.py:666
+msgid ""
+"Notifies when a USB device is connected, shows its information and looks for "
+"its driver and the applications to use it."
+msgstr ""
+"Praneša, kai prijungiamas USB įrenginys, parodo jo informaciją ir ieško jo "
+"tvarkyklės bei programų jam naudoti."
+
+#: confusb/componentes.py:670
+msgid "License GPL-3.0-or-later"
+msgstr "Licencija GPL-3.0-or-later"
+
+#: confusb/componentes.py:671
+msgid "Source code on GitHub"
+msgstr "Šaltinio kodas GitHub"
 
 #: confusb/configuracion.py:34
 msgid "System settings"
@@ -509,497 +674,42 @@ msgstr "Paprašyti libratbag jį palaikyti"
 msgid "Configuration tools"
 msgstr "Konfigūravimo įrankiai"
 
-#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
+#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
 msgid "Configuration"
 msgstr "Konfigūracija"
 
-#: confusb/configuracion.py:523 confusb/ui.py:464
+#: confusb/configuracion.py:523 confusb/ui.py:498
 msgid "Can it be configured?"
 msgstr "Ar jį galima konfigūruoti?"
 
-#: confusb/grafica.py:92
+#: confusb/grafica.py:94
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} užklausų/s"
 
-#: confusb/grafica.py:258
+#: confusb/grafica.py:261
 msgid "Computer"
 msgstr "Kompiuteris"
 
-#: confusb/grafica.py:279 confusb/grafica.py:287
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
 msgid "Device activity"
 msgstr "Įrenginių veikla"
 
-#: confusb/grafica.py:303
+#: confusb/grafica.py:307
 msgid "To the device"
 msgstr "Į įrenginį"
 
-#: confusb/grafica.py:304
+#: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Iš įrenginio"
 
-#: confusb/preferencias.py:17
-msgid "Like the theme"
-msgstr "Kaip tema"
-
-#: confusb/preferencias.py:18
-msgid "Blue"
-msgstr "Mėlyna"
-
-#: confusb/preferencias.py:19
-msgid "Green"
-msgstr "Žalia"
-
-#: confusb/preferencias.py:20
-msgid "Cyan"
-msgstr "Žydra"
-
-#: confusb/preferencias.py:21
-msgid "Violet"
-msgstr "Violetinė"
-
-#: confusb/preferencias.py:22
-msgid "Pink"
-msgstr "Rožinė"
-
-#: confusb/preferencias.py:23
-msgid "Amber"
-msgstr "Gintarinė"
-
-#: confusb/preferencias.py:24
-msgid "Light gray"
-msgstr "Šviesiai pilka"
-
-#: confusb/preferencias.py:27
-msgid "Highlighted (border and glow on hover)"
-msgstr "Paryškintas (rėmelis ir švytėjimas užvedus pelę)"
-
-#: confusb/preferencias.py:28
-msgid "Subtle (discreet border, no glow)"
-msgstr "Santūrus (nežymus rėmelis, be švytėjimo)"
-
-#: confusb/preferencias.py:29
-msgid "No frame"
-msgstr "Be rėmelio"
-
-#: confusb/preferencias.py:32
-msgid "Image (circuit board and logo)"
-msgstr "Paveikslėlis (spausdintinė plokštė ir logotipas)"
-
-#: confusb/preferencias.py:33
-msgid "Solid color"
-msgstr "Vientisa spalva"
-
-#: confusb/preferencias.py:36
-msgid "Open a window with the information"
-msgstr "Atidaryti langą su informacija"
-
-#: confusb/preferencias.py:37
-msgid "Show a notification"
-msgstr "Rodyti pranešimą"
-
-#: confusb/preferencias.py:38
-msgid "Do nothing"
-msgstr "Nieko nedaryti"
-
-#: confusb/servicio.py:201
-msgid "USB device connected"
-msgstr "USB įrenginys prijungtas"
-
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
-msgid "View information"
-msgstr "Rodyti informaciją"
-
-#: confusb/servicio.py:264
-msgid "Camera fixed"
-msgstr "Kamera sutaisyta"
-
-#: confusb/servicio.py:265
-#, python-brace-format
-msgid ""
-"{camera}: PipeWire and WirePlumber were not running. confusb started them "
-"and now the camera works."
-msgstr ""
-"{camera}: „PipeWire“ ir „WirePlumber“ neveikė. „confusb“ juos paleido, ir "
-"dabar kamera veikia."
-
-#: confusb/servicio.py:267
-#, python-brace-format
-msgid ""
-"{camera}: the applications could not see it. confusb restarted WirePlumber "
-"and now they can."
-msgstr ""
-"{camera}: programos jos nematė. „confusb“ iš naujo paleido „WirePlumber“, ir "
-"dabar jos ją mato."
-
-#: confusb/servicio.py:270 confusb/servicio.py:274
-msgid "The camera does not work"
-msgstr "Kamera neveikia"
-
-#: confusb/servicio.py:271
-#, python-brace-format
-msgid ""
-"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
-"it, but it would interrupt the sound that is playing. Open the information "
-"to do it when you want."
-msgstr ""
-"{camera}: programos jos nemato. Iš naujo paleidus „WirePlumber“ tai būtų "
-"ištaisyta, bet būtų nutrauktas šiuo metu grojamas garsas. Atidarykite "
-"informaciją, kad tai padarytumėte, kai norėsite."
-
-#: confusb/servicio.py:275
-#, python-brace-format
-msgid ""
-"{camera}: it is connected but the applications cannot use it. Open the "
-"information to see why and how to fix it."
-msgstr ""
-"{camera}: ji prijungta, bet programos negali jos naudoti. Atidarykite "
-"informaciją, kad pamatytumėte, kodėl ir kaip tai ištaisyti."
-
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
-msgid "Unknown"
-msgstr "Nežinoma"
-
-#: confusb/sondas.py:44
-msgid "Charging"
-msgstr "Kraunasi"
-
-#: confusb/sondas.py:44
-msgid "Discharging"
-msgstr "Išsikrauna"
-
-#: confusb/sondas.py:44
-msgid "Not charging"
-msgstr "Nekraunama"
-
-#: confusb/sondas.py:45
-msgid "Full"
-msgstr "Pilna"
-
-#: confusb/sondas.py:46
-msgid "Good"
-msgstr "Gera"
-
-#: confusb/sondas.py:46
-msgid "Overheating"
-msgstr "Perkaitimas"
-
-#: confusb/sondas.py:46
-msgid "Dead"
-msgstr "Sugedusi"
-
-#: confusb/sondas.py:47
-msgid "Over voltage"
-msgstr "Viršįtampis"
-
-#: confusb/sondas.py:47
-msgid "Failure"
-msgstr "Gedimas"
-
-#: confusb/sondas.py:47
-msgid "Cold"
-msgstr "Šalta"
-
-#: confusb/sondas.py:171
-#, python-brace-format
-msgid "{n} cores"
-msgstr "{n} branduoliai"
-
-#: confusb/sondas.py:178
-msgid "locked"
-msgstr "užrakintas"
-
-#: confusb/sondas.py:178
-msgid "unlocked"
-msgstr "atrakintas"
-
-#: confusb/sondas.py:182
-msgid "Commercial name"
-msgstr "Prekinis pavadinimas"
-
-#: confusb/sondas.py:183
-msgid "Manufacturer"
-msgstr "Gamintojas"
-
-#: confusb/sondas.py:184
-msgid "Model"
-msgstr "Modelis"
-
-#: confusb/sondas.py:185
-msgid "Android version"
-msgstr "„Android“ versija"
-
-#: confusb/sondas.py:186
-msgid "Security patch"
-msgstr "Saugos pataisa"
-
-#: confusb/sondas.py:187
-msgid "Build"
-msgstr "Surinkimas"
-
-#: confusb/sondas.py:188
-msgid "Platform"
-msgstr "Platforma"
-
-#: confusb/sondas.py:189
-msgid "CPU architecture"
-msgstr "Procesoriaus architektūra"
-
-#: confusb/sondas.py:190
-msgid "RAM"
-msgstr ""
-
-#: confusb/sondas.py:191
-msgid "Screen"
-msgstr "Ekranas"
-
-#: confusb/sondas.py:192
-msgid "Baseband"
-msgstr ""
-
-#: confusb/sondas.py:193
-msgid "Bootloader"
-msgstr ""
-
-#: confusb/sondas.py:195
-msgid "Android phone"
-msgstr "„Android“ telefonas"
-
-#: confusb/sondas.py:204
-msgid "Wireless"
-msgstr "Belaidis"
-
-#: confusb/sondas.py:207
-msgid "Level"
-msgstr "Lygis"
-
-#: confusb/sondas.py:208
-msgid "Status"
-msgstr "Būsena"
-
-#: confusb/sondas.py:209
-msgid "Health"
-msgstr "Būklė"
-
-#: confusb/sondas.py:210
-msgid "Temperature"
-msgstr "Temperatūra"
-
-#: confusb/sondas.py:211
-msgid "Voltage"
-msgstr "Įtampa"
-
-#: confusb/sondas.py:212
-msgid "Technology"
-msgstr "Technologija"
-
-#: confusb/sondas.py:213
-msgid "Power source"
-msgstr "Maitinimo šaltinis"
-
-#: confusb/sondas.py:213
-msgid "On battery"
-msgstr "Iš baterijos"
-
-#: confusb/sondas.py:214
-msgid "Battery"
-msgstr "Baterija"
-
-#: confusb/sondas.py:222 confusb/sondas.py:312
-msgid "Phone storage"
-msgstr "Telefono saugykla"
-
-#: confusb/sondas.py:223
-msgid "Internal storage"
-msgstr "Vidinė saugykla"
-
-#: confusb/sondas.py:224
-#, python-brace-format
-msgid "{used} used"
-msgstr "{used} naudojama"
-
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Įdiekite adb (sudo apt install adb), kad galėtumėte skaityti telefono "
-"aparatinės įrangos duomenis."
-
-#: confusb/sondas.py:256
-msgid "The phone does not answer through adb: unplug it and plug it in again."
-msgstr "Telefonas neatsako per adb: atjunkite jį ir vėl prijunkite."
-
-#: confusb/sondas.py:258
-msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
-msgstr ""
-"Atrakinkite telefoną ir sutikite su „Leisti USB derinimą?“, kad galėtumėte "
-"skaityti jo duomenis."
-
-#: confusb/sondas.py:313
-msgid "Unlock the phone and open it in the file manager to see its storage."
-msgstr ""
-"Atrakinkite telefoną ir atverkite jį failų tvarkyklėje, kad pamatytumėte jo "
-"saugyklą."
-
-#: confusb/sondas.py:318
-msgid "Storage (MTP)"
-msgstr "Saugykla (MTP)"
-
-#: confusb/sondas.py:325
-msgid "udev attributes (udevadm info -a)"
-msgstr "udev atributai (udevadm info -a)"
-
-#: confusb/componentes.py:29
-msgid "Installed"
-msgstr "Įdiegta"
-
-#: confusb/componentes.py:29
-msgid "Active driver"
-msgstr "Tvarkyklė aktyvi"
-
-#: confusb/componentes.py:29
-msgid "User space"
-msgstr "Naudotojo erdvė"
-
-#: confusb/componentes.py:29
-msgid "Supported"
-msgstr "Palaikoma"
-
-#: confusb/componentes.py:29
-msgid "Has driver"
-msgstr "Turi tvarkyklę"
-
-#: confusb/componentes.py:31
-msgid "Needs installing"
-msgstr "Reikia įdiegti"
-
-#: confusb/componentes.py:31
-msgid "Not bound"
-msgstr "Nesusieta"
-
-#: confusb/componentes.py:32
-msgid "No driver"
-msgstr "Nėra tvarkyklės"
-
-#: confusb/componentes.py:32
-msgid "Not in the repositories"
-msgstr "Nėra saugyklose"
-
-#: confusb/componentes.py:148
-msgid "Language"
-msgstr "Kalba"
-
-#: confusb/componentes.py:317
-msgid "Close the notice"
-msgstr "Uždaryti pranešimą"
-
-#: confusb/componentes.py:502 confusb/ui.py:93
-msgid "Interface"
-msgstr "Sąsaja"
-
-#: confusb/componentes.py:506
-msgid "Cards"
-msgstr "Kortelės"
-
-#: confusb/componentes.py:507
-msgid "Card opacity"
-msgstr "Kortelių nepermatomumas"
-
-#: confusb/componentes.py:509
-msgid "Corners"
-msgstr "Kampai"
-
-#: confusb/componentes.py:512
-msgid "Title color"
-msgstr "Antraščių spalva"
-
-#: confusb/componentes.py:522
-msgid "Frame"
-msgstr "Rėmelis"
-
-#: confusb/componentes.py:524
-msgid "Shadow under the cards"
-msgstr "Šešėlis po kortelėmis"
-
-#: confusb/componentes.py:527
-msgid "Show «View information →» on the cards"
-msgstr "Rodyti «Peržiūrėti informaciją →» kortelėse"
-
-#: confusb/componentes.py:530
-msgid "Show the device activity graph"
-msgstr "Rodyti įrenginių veiklos grafiką"
-
-#: confusb/componentes.py:534
-msgid "Main window background"
-msgstr "Pagrindinio lango fonas"
-
-#: confusb/componentes.py:537 confusb/componentes.py:539
-msgid "Background color"
-msgstr "Fono spalva"
-
-#: confusb/componentes.py:546
-msgid "When a device is connected"
-msgstr "Kai prijungiamas įrenginys"
-
-#: confusb/componentes.py:548
-msgid "Only for devices not seen before"
-msgstr "Tik anksčiau nematytiems įrenginiams"
-
-#: confusb/componentes.py:551
-msgid "Open storage drives with the default application"
-msgstr "Atverti duomenų saugojimo diskus numatytąja programa"
-
-#: confusb/componentes.py:556
-msgid "Check cameras and fix them when they do not work"
-msgstr "Tikrinti kameras ir taisyti jas, kai neveikia"
-
-#: confusb/componentes.py:558
-msgid ""
-"When the session starts and when a camera is connected. It may restart "
-"WirePlumber, which interrupts the sound for about a second"
-msgstr ""
-"Pradedant seansą ir prijungus kamerą. Gali iš naujo paleisti „WirePlumber“, "
-"o tai nutraukia garsą maždaug sekundei"
-
-#: confusb/componentes.py:563
-msgid "Forget known devices"
-msgstr "Pamiršti žinomus įrenginius"
-
-#: confusb/componentes.py:563
-msgid "The next time they are connected they will count as new"
-msgstr "Kitą kartą prijungus jie bus laikomi naujais"
-
-#: confusb/componentes.py:568
-msgid "Reset"
-msgstr "Atstatyti"
-
-#: confusb/componentes.py:568 confusb/componentes.py:642
-msgid "Close"
-msgstr "Uždaryti"
-
-#: confusb/componentes.py:626
-msgid "About confusb"
-msgstr "Apie confusb"
-
-#: confusb/componentes.py:633
-#, python-brace-format
-msgid "Version {version}"
-msgstr "Versija {version}"
-
-#: confusb/componentes.py:634
-msgid ""
-"Notifies when a USB device is connected, shows its information and looks for "
-"its driver and the applications to use it."
-msgstr ""
-"Praneša, kai prijungiamas USB įrenginys, parodo jo informaciją ir ieško jo "
-"tvarkyklės bei programų jam naudoti."
-
-#: confusb/componentes.py:638
-msgid "License GPL-3.0-or-later"
-msgstr "Licencija GPL-3.0-or-later"
-
-#: confusb/componentes.py:639
-msgid "Source code on GitHub"
-msgstr "Šaltinio kodas GitHub"
+#: confusb/grafica.py:361
+msgid "Hide the device activity"
+msgstr "Slėpti įrenginių veiklą"
+
+#: confusb/grafica.py:361
+msgid "Show the device activity"
+msgstr "Rodyti įrenginių veiklą"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1318,6 +1028,151 @@ msgstr "Rodo kamerą ir koreguoja jos vaizdo valdiklius."
 msgid "Open guvcview"
 msgstr "Atverti guvcview"
 
+#: confusb/preferencias.py:17
+msgid "Like the theme"
+msgstr "Kaip tema"
+
+#: confusb/preferencias.py:18
+msgid "Blue"
+msgstr "Mėlyna"
+
+#: confusb/preferencias.py:19
+msgid "Green"
+msgstr "Žalia"
+
+#: confusb/preferencias.py:20
+msgid "Cyan"
+msgstr "Žydra"
+
+#: confusb/preferencias.py:21
+msgid "Violet"
+msgstr "Violetinė"
+
+#: confusb/preferencias.py:22
+msgid "Pink"
+msgstr "Rožinė"
+
+#: confusb/preferencias.py:23
+msgid "Amber"
+msgstr "Gintarinė"
+
+#: confusb/preferencias.py:24
+msgid "Light gray"
+msgstr "Šviesiai pilka"
+
+#: confusb/preferencias.py:27
+msgid "Highlighted (border and glow on hover)"
+msgstr "Paryškintas (rėmelis ir švytėjimas užvedus pelę)"
+
+#: confusb/preferencias.py:28
+msgid "Subtle (discreet border, no glow)"
+msgstr "Santūrus (nežymus rėmelis, be švytėjimo)"
+
+#: confusb/preferencias.py:29
+msgid "No frame"
+msgstr "Be rėmelio"
+
+#: confusb/preferencias.py:32
+msgid "Image (circuit board and logo)"
+msgstr "Paveikslėlis (spausdintinė plokštė ir logotipas)"
+
+#: confusb/preferencias.py:33
+msgid "Solid color"
+msgstr "Vientisa spalva"
+
+#: confusb/preferencias.py:36
+msgid "Open a window with the information"
+msgstr "Atidaryti langą su informacija"
+
+#: confusb/preferencias.py:37
+msgid "Show a notification"
+msgstr "Rodyti pranešimą"
+
+#: confusb/preferencias.py:38
+msgid "Do nothing"
+msgstr "Nieko nedaryti"
+
+#: confusb/puertos.py:29
+msgid "Rear"
+msgstr "Galinė pusė"
+
+#: confusb/puertos.py:29
+msgid "Front"
+msgstr "Priekinė pusė"
+
+#: confusb/puertos.py:29
+msgid "Top"
+msgstr "Viršus"
+
+#: confusb/puertos.py:29
+msgid "Bottom"
+msgstr "Apačia"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Left"
+msgstr "Kairė"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Right"
+msgstr "Dešinė"
+
+#: confusb/puertos.py:32
+msgid "Upper"
+msgstr "Viršutinis"
+
+#: confusb/puertos.py:32
+msgid "Lower"
+msgstr "Apatinis"
+
+#: confusb/puertos.py:138
+#, python-brace-format
+msgid "Bus {bus}, port {n}"
+msgstr "Magistralė {bus}, prievadas {n}"
+
+#: confusb/puertos.py:304
+#, python-brace-format
+msgid ""
+"It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
+"long cable, a hub or a worn port can cause it (or the device may simply be "
+"that old). Try another cable or a port directly on the computer."
+msgstr ""
+"Veikia {speed} sparta, daug lėčiau nei USB 2.0 (480 Mb/s). Priežastis "
+"gali būti pažeistas arba labai ilgas kabelis, šakotuvas arba nusidėvėjęs "
+"prievadas (arba įrenginys tiesiog toks senas). Išbandykite kitą kabelį "
+"arba prievadą tiesiai kompiuteryje."
+
+#: confusb/puertos.py:310
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
+"supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
+"charging cables, limit it): try another one."
+msgstr ""
+"Gali būti, kad tai USB 3 įrenginys, veikiantis USB 2.0 sparta (480 Mb/s) "
+"prievade, palaikančiame USB 3. Priežastis gali būti kabelis (USB 2.0 "
+"kabeliai, kaip ir dauguma įkrovimo kabelių, riboja spartą): išbandykite "
+"kitą."
+
+#: confusb/puertos.py:315
+#, python-brace-format
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
+"connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
+"free: {ports}."
+msgstr ""
+"Gali būti, kad tai USB 3 įrenginys, veikiantis USB 2.0 sparta (480 Mb/s), "
+"nes prijungtas prie prievado ar šakotuvo, palaikančio tik USB 2.0. Šie "
+"USB 3 prievadai laisvi: {ports}."
+
+#: confusb/puertos.py:320
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
+"port it is in. All the USB 3 ports are in use: if another device does not "
+"need the speed, swap them."
+msgstr ""
+"Gali būti, kad tai USB 3 įrenginys, veikiantis USB 2.0 sparta (480 Mb/s) "
+"dėl prievado, kuriame jis yra. Visi USB 3 prievadai užimti: jei kitam "
+"įrenginiui tokios spartos nereikia, sukeiskite juos vietomis."
+
 #: confusb/resolver.py:146
 #, python-brace-format
 msgid "Packages: {list}"
@@ -1393,12 +1248,12 @@ msgstr "USB šakotuvas"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Valdo branduolio «hub» tvarkyklė."
 
-#: confusb/resolver.py:206 confusb/ui.py:412
+#: confusb/resolver.py:206 confusb/ui.py:446
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Sąsaja {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:417
+#: confusb/resolver.py:207 confusb/ui.py:451
 msgid "none found"
 msgstr "nerasta nė vieno"
 
@@ -1556,202 +1411,448 @@ msgstr "Paieškos klaida"
 msgid "Error while querying"
 msgstr "Užklausos klaida"
 
-#: confusb/ui.py:94
+#: confusb/servicio.py:201
+msgid "USB device connected"
+msgstr "USB įrenginys prijungtas"
+
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+msgid "View information"
+msgstr "Rodyti informaciją"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Kamera sutaisyta"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: „PipeWire“ ir „WirePlumber“ neveikė. „confusb“ juos paleido, ir "
+"dabar kamera veikia."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: programos jos nematė. „confusb“ iš naujo paleido „WirePlumber“, ir "
+"dabar jos ją mato."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Kamera neveikia"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: programos jos nemato. Iš naujo paleidus „WirePlumber“ tai būtų "
+"ištaisyta, bet būtų nutrauktas šiuo metu grojamas garsas. Atidarykite "
+"informaciją, kad tai padarytumėte, kai norėsite."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: ji prijungta, bet programos negali jos naudoti. Atidarykite "
+"informaciją, kad pamatytumėte, kodėl ir kaip tai ištaisyti."
+
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+msgid "Unknown"
+msgstr "Nežinoma"
+
+#: confusb/sondas.py:44
+msgid "Charging"
+msgstr "Kraunasi"
+
+#: confusb/sondas.py:44
+msgid "Discharging"
+msgstr "Išsikrauna"
+
+#: confusb/sondas.py:44
+msgid "Not charging"
+msgstr "Nekraunama"
+
+#: confusb/sondas.py:45
+msgid "Full"
+msgstr "Pilna"
+
+#: confusb/sondas.py:46
+msgid "Good"
+msgstr "Gera"
+
+#: confusb/sondas.py:46
+msgid "Overheating"
+msgstr "Perkaitimas"
+
+#: confusb/sondas.py:46
+msgid "Dead"
+msgstr "Sugedusi"
+
+#: confusb/sondas.py:47
+msgid "Over voltage"
+msgstr "Viršįtampis"
+
+#: confusb/sondas.py:47
+msgid "Failure"
+msgstr "Gedimas"
+
+#: confusb/sondas.py:47
+msgid "Cold"
+msgstr "Šalta"
+
+#: confusb/sondas.py:171
+#, python-brace-format
+msgid "{n} cores"
+msgstr "{n} branduoliai"
+
+#: confusb/sondas.py:178
+msgid "locked"
+msgstr "užrakintas"
+
+#: confusb/sondas.py:178
+msgid "unlocked"
+msgstr "atrakintas"
+
+#: confusb/sondas.py:182
+msgid "Commercial name"
+msgstr "Prekinis pavadinimas"
+
+#: confusb/sondas.py:183
+msgid "Manufacturer"
+msgstr "Gamintojas"
+
+#: confusb/sondas.py:184
+msgid "Model"
+msgstr "Modelis"
+
+#: confusb/sondas.py:185
+msgid "Android version"
+msgstr "„Android“ versija"
+
+#: confusb/sondas.py:186
+msgid "Security patch"
+msgstr "Saugos pataisa"
+
+#: confusb/sondas.py:187
+msgid "Build"
+msgstr "Surinkimas"
+
+#: confusb/sondas.py:188
+msgid "Platform"
+msgstr "Platforma"
+
+#: confusb/sondas.py:189
+msgid "CPU architecture"
+msgstr "Procesoriaus architektūra"
+
+#: confusb/sondas.py:190
+msgid "RAM"
+msgstr ""
+
+#: confusb/sondas.py:191
+msgid "Screen"
+msgstr "Ekranas"
+
+#: confusb/sondas.py:192
+msgid "Baseband"
+msgstr ""
+
+#: confusb/sondas.py:193
+msgid "Bootloader"
+msgstr ""
+
+#: confusb/sondas.py:195
+msgid "Android phone"
+msgstr "„Android“ telefonas"
+
+#: confusb/sondas.py:204
+msgid "Wireless"
+msgstr "Belaidis"
+
+#: confusb/sondas.py:207
+msgid "Level"
+msgstr "Lygis"
+
+#: confusb/sondas.py:208
+msgid "Status"
+msgstr "Būsena"
+
+#: confusb/sondas.py:209
+msgid "Health"
+msgstr "Būklė"
+
+#: confusb/sondas.py:210
+msgid "Temperature"
+msgstr "Temperatūra"
+
+#: confusb/sondas.py:211
+msgid "Voltage"
+msgstr "Įtampa"
+
+#: confusb/sondas.py:212
+msgid "Technology"
+msgstr "Technologija"
+
+#: confusb/sondas.py:213
+msgid "Power source"
+msgstr "Maitinimo šaltinis"
+
+#: confusb/sondas.py:213
+msgid "On battery"
+msgstr "Iš baterijos"
+
+#: confusb/sondas.py:214
+msgid "Battery"
+msgstr "Baterija"
+
+#: confusb/sondas.py:222 confusb/sondas.py:312
+msgid "Phone storage"
+msgstr "Telefono saugykla"
+
+#: confusb/sondas.py:223
+msgid "Internal storage"
+msgstr "Vidinė saugykla"
+
+#: confusb/sondas.py:224
+#, python-brace-format
+msgid "{used} used"
+msgstr "{used} naudojama"
+
+#: confusb/sondas.py:250
+msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
+msgstr ""
+"Įdiekite adb (sudo apt install adb), kad galėtumėte skaityti telefono "
+"aparatinės įrangos duomenis."
+
+#: confusb/sondas.py:256
+msgid "The phone does not answer through adb: unplug it and plug it in again."
+msgstr "Telefonas neatsako per adb: atjunkite jį ir vėl prijunkite."
+
+#: confusb/sondas.py:258
+msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
+msgstr ""
+"Atrakinkite telefoną ir sutikite su „Leisti USB derinimą?“, kad galėtumėte "
+"skaityti jo duomenis."
+
+#: confusb/sondas.py:313
+msgid "Unlock the phone and open it in the file manager to see its storage."
+msgstr ""
+"Atrakinkite telefoną ir atverkite jį failų tvarkyklėje, kad pamatytumėte jo "
+"saugyklą."
+
+#: confusb/sondas.py:318
+msgid "Storage (MTP)"
+msgstr "Saugykla (MTP)"
+
+#: confusb/sondas.py:325
+msgid "udev attributes (udevadm info -a)"
+msgstr "udev atributai (udevadm info -a)"
+
+#: confusb/ui.py:96
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Programos išvaizda ir kas turi vykti prijungus įrenginį"
 
-#: confusb/ui.py:95
+#: confusb/ui.py:97
 msgid "About"
 msgstr "Apie"
 
-#: confusb/ui.py:158
+#: confusb/ui.py:162
 msgid "(no output)"
 msgstr "(nėra išvesties)"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "Connected USB devices"
 msgstr "Prijungti USB įrenginiai"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "USB devices"
 msgstr "USB įrenginiai"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Read the connected devices again"
 msgstr "Iš naujo nuskaityti prijungtus įrenginius"
 
-#: confusb/ui.py:216
+#: confusb/ui.py:228
 msgid "Notices"
 msgstr "Pranešimai"
 
-#: confusb/ui.py:220
+#: confusb/ui.py:232
 msgid "Dismiss all"
 msgstr "Atmesti visus"
 
-#: confusb/ui.py:230
+#: confusb/ui.py:242
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Prijungta {time}"
 
-#: confusb/ui.py:234
+#: confusb/ui.py:246
 msgid "Dismiss"
 msgstr "Atmesti"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:282
 msgid "Reading devices…"
 msgstr "Skaitomi įrenginiai…"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:302
 msgid "Could not read the devices"
 msgstr "Nepavyko nuskaityti įrenginių"
 
-#: confusb/ui.py:271
+#: confusb/ui.py:303
 msgid "Error reading the devices"
 msgstr "Įrenginių skaitymo klaida"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:312
 msgid "No USB devices connected"
 msgstr "Neprijungta jokių USB įrenginių"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:313
 msgid "Connect one and it will appear here automatically."
 msgstr "Prijunkite vieną ir jis automatiškai atsiras čia."
 
-#: confusb/ui.py:282
+#: confusb/ui.py:316
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Prijungti USB įrenginiai: {n}"
 
-#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
+#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
 msgid "Unknown manufacturer"
 msgstr "Nežinomas gamintojas"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:336
 msgid "Type"
 msgstr "Tipas"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:339
 msgid "Port"
 msgstr "Prievadas"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:340
 msgid "Driver"
 msgstr "Tvarkyklė"
 
-#: confusb/ui.py:306 confusb/ui.py:416
+#: confusb/ui.py:340 confusb/ui.py:450
 msgid "none"
 msgstr "nėra"
 
-#: confusb/ui.py:310
+#: confusb/ui.py:344
 msgid "View information →"
 msgstr "Peržiūrėti informaciją →"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back"
 msgstr "Atgal"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back to the list of devices"
 msgstr "Atgal į įrenginių sąrašą"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy"
 msgstr "Kopijuoti"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy all the information to the clipboard"
 msgstr "Nukopijuoti visą informaciją į iškarpinę"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Information"
 msgstr "Informacija"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Drivers and applications"
 msgstr "Tvarkyklės ir programos"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:391
 msgid "Connected"
 msgstr "Prijungta"
 
-#: confusb/ui.py:381
+#: confusb/ui.py:415
 msgid "Information copied to the clipboard"
 msgstr "Informacija nukopijuota į iškarpinę"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Interfaces"
 msgstr "Sąsajos"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Each interface can have its own driver"
 msgstr "Kiekviena sąsaja gali turėti savo tvarkyklę"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:448
 msgid "Class"
 msgstr "Klasė"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:449
 msgid "Subclass / protocol"
 msgstr "Poklasis / protokolas"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:450
 msgid "Bound driver"
 msgstr "Susieta tvarkyklė"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:451
 msgid "Kernel modules"
 msgstr "Branduolio moduliai"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:458
 msgid "Nodes created in the system"
 msgstr "Sistemoje sukurti mazgai"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:462
 msgid "Raw data"
 msgstr "Neapdoroti duomenys"
 
-#: confusb/ui.py:429
+#: confusb/ui.py:463
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev savybės ({n})"
 
-#: confusb/ui.py:435
+#: confusb/ui.py:469
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v išvestis (pilni USB deskriptoriai)"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:484
 msgid "Checking what can be configured…"
 msgstr "Tikrinama, ką galima konfigūruoti…"
 
-#: confusb/ui.py:490
+#: confusb/ui.py:524
 msgid "Reading more information from the device…"
 msgstr "Skaitoma daugiau informacijos iš įrenginio…"
 
-#: confusb/ui.py:508
+#: confusb/ui.py:542
 msgid "Tips"
 msgstr "Patarimai"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:567
 msgid "Looking for drivers and applications…"
 msgstr "Ieškoma tvarkyklių ir programų…"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:590
 msgid "Checking that the camera reaches the applications…"
 msgstr "Tikrinama, ar kamera pasiekia programas…"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Camera check"
 msgstr "Kameros patikra"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Žingsnis po žingsnio tikrina, ar kamera pasiekia programas"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:605
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1759,72 +1860,72 @@ msgstr ""
 "Viskas gerai. Jei jau atidaryta programa kameros nerodo, uždarykite ją ir "
 "atidarykite iš naujo."
 
-#: confusb/ui.py:573
+#: confusb/ui.py:607
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Rasta problema. Pataisykite ją šalia esančiu mygtuku."
 
-#: confusb/ui.py:574
+#: confusb/ui.py:608
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Problemų nerasta, bet kai kurių žingsnių nepavyko patikrinti."
 
-#: confusb/ui.py:582 confusb/ui.py:588
+#: confusb/ui.py:616 confusb/ui.py:622
 msgid "Check again"
 msgstr "Tikrinti iš naujo"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid "Still not working?"
 msgstr "Vis dar neveikia?"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Pabandykite iš naujo paleisti „WirePlumber“. Garsas bus nutrauktas maždaug "
 "sekundei."
 
-#: confusb/ui.py:638 confusb/ui.py:672
+#: confusb/ui.py:672 confusb/ui.py:706
 msgid "Working…"
 msgstr "Dirbama…"
 
-#: confusb/ui.py:644 confusb/ui.py:678
+#: confusb/ui.py:678 confusb/ui.py:712
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Klaida: {error}"
 
-#: confusb/ui.py:648
+#: confusb/ui.py:682
 msgid "Done. Checking the camera again…"
 msgstr "Atlikta. Kamera tikrinama iš naujo…"
 
-#: confusb/ui.py:650
+#: confusb/ui.py:684
 msgid "The camera could not be fixed"
 msgstr "Kameros nepavyko pataisyti"
 
-#: confusb/ui.py:659
+#: confusb/ui.py:693
 msgid "No terminal emulator found"
 msgstr "Terminalo emuliatoriaus nerasta"
 
-#: confusb/ui.py:661
+#: confusb/ui.py:695
 msgid "Press Enter to close…"
 msgstr "Paspauskite Enter, kad uždarytumėte…"
 
-#: confusb/ui.py:681
+#: confusb/ui.py:715
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(išėjimo kodas {code})"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:719
 msgid "Installation completed"
 msgstr "Diegimas baigtas"
 
-#: confusb/ui.py:689
+#: confusb/ui.py:723
 msgid "The installation failed"
 msgstr "Diegimas nepavyko"
 
-#: confusb/ui.py:698
+#: confusb/ui.py:732
 msgid "Disconnected"
 msgstr "Atjungta"
 
-#: confusb/ui.py:699
+#: confusb/ui.py:733
 msgid "The device has been disconnected"
 msgstr "Įrenginys buvo atjungtas"
 
@@ -2000,140 +2101,188 @@ msgstr "Konfigūracijos pavadinimas"
 msgid "Kernel quirks"
 msgstr "Branduolio ypatumai"
 
-#: confusb/usbinfo.py:180
+#: confusb/usbinfo.py:182
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:181
+#: confusb/usbinfo.py:183
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:185
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:184
+#: confusb/usbinfo.py:186
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:195
+#: confusb/usbinfo.py:197
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:229
+#: confusb/usbinfo.py:231
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:262
+#: confusb/usbinfo.py:264
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "tinklo sąsaja {name}"
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:316
 msgid "Manufacturer (usb.ids)"
 msgstr "Gamintojas (usb.ids)"
 
-#: confusb/usbinfo.py:310
+#: confusb/usbinfo.py:317
 msgid "Product (usb.ids)"
 msgstr "Gaminys (usb.ids)"
 
-#: confusb/usbinfo.py:311
+#: confusb/usbinfo.py:318
 msgid "sysfs path"
 msgstr "sysfs kelias"
 
-#: confusb/usbinfo.py:312
+#: confusb/usbinfo.py:319
 msgid "/dev node"
 msgstr "/dev mazgas"
 
-#: confusb/usbinfo.py:313
+#: confusb/usbinfo.py:320
 msgid "Subsystem / type"
 msgstr "Posistemis / tipas"
 
-#: confusb/usbinfo.py:314
+#: confusb/usbinfo.py:321
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:315
+#: confusb/usbinfo.py:322
 msgid "Device driver"
 msgstr "Įrenginio tvarkyklė"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:324
 msgid "Persistent paths (ID_PATH)"
 msgstr "Pastovūs keliai (ID_PATH)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:325
 msgid "udev tags (TAGS)"
 msgstr "udev žymos (TAGS)"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:328
 msgid "Identification"
 msgstr "Identifikavimas"
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:329
 msgid "Descriptors and configuration"
 msgstr "Deskriptoriai ir konfigūracija"
 
-#: confusb/usbinfo.py:323
+#: confusb/usbinfo.py:330
 msgid "System"
 msgstr "Sistema"
 
-#: confusb/usbinfo.py:327
+#: confusb/usbinfo.py:334
 msgid "Power control"
 msgstr "Maitinimo valdymas"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:335
 msgid "Power state"
 msgstr "Maitinimo būsena"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:336
 msgid "Autosuspend delay (ms)"
 msgstr "Automatinio užmigdymo delsa (ms)"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:337
 msgid "Persistence"
 msgstr "Pastovumas"
 
-#: confusb/usbinfo.py:331
+#: confusb/usbinfo.py:338
 msgid "System wake-up"
 msgstr "Sistemos pažadinimas"
 
-#: confusb/usbinfo.py:332
+#: confusb/usbinfo.py:339
 msgid "Active time (ms)"
 msgstr "Aktyvumo laikas (ms)"
 
-#: confusb/usbinfo.py:333
+#: confusb/usbinfo.py:340
 msgid "Connected time (ms)"
 msgstr "Prijungimo laikas (ms)"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:341
 msgid "URBs processed"
 msgstr "Apdoroti URB"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:347
 msgid "Power and statistics"
 msgstr "Maitinimas ir statistika"
 
-#: confusb/usbinfo.py:346
+#: confusb/usbinfo.py:353
 msgid "Topology"
 msgstr "Topologija"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:354
 msgid "Connected to"
 msgstr "Prijungta prie"
 
-#: confusb/usbinfo.py:348
+#: confusb/usbinfo.py:355
 msgid "Parent path"
 msgstr "Tėvinio kelias"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:382
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (įkeltas)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:398
 msgid "Storage"
 msgstr "Saugykla"
+
+#: confusb/vistapuertos.py:29
+msgid "Free"
+msgstr "Laisvas"
+
+#: confusb/vistapuertos.py:33
+#, python-brace-format
+msgid "Running at {speed}"
+msgstr "Veikia {speed} sparta"
+
+#: confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB prievadai"
+
+#: confusb/vistapuertos.py:65
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "Laisvi {free} iš {total}"
+
+#: confusb/vistapuertos.py:67
+#, python-brace-format
+msgid "USB 3: {free} free of {total}"
+msgstr "USB 3: laisvi {free} iš {total}"
+
+#: confusb/vistapuertos.py:79
+#, python-brace-format
+msgid "On the hub «{name}»"
+msgstr "Šakotuve „{name}“"
+
+#: confusb/vistapuertos.py:81
+msgid ""
+"The type is the speed the port supports. The computer does not report "
+"whether the connector is A or C."
+msgstr ""
+"Tipas yra sparta, kurią palaiko prievadas. Kompiuteris nepraneša, ar "
+"jungtis yra A, ar C."
+
+#: confusb/vistapuertos.py:88
+msgid "Could be better connected"
+msgstr "Galėtų būti geriau prijungti"
+
+#: confusb/vistapuertos.py:89
+msgid ""
+"These devices may work faster or more reliably with another port or another "
+"cable."
+msgstr ""
+"Šie įrenginiai galėtų veikti greičiau ar patikimiau kitame prievade arba "
+"su kitu kabeliu."

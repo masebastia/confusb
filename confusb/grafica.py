@@ -23,6 +23,7 @@ from . import actividad  # noqa: E402
 from .actividad import Tasa  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .componentes import HUECO, label  # noqa: E402
+from .cristal import Tarjeta  # noqa: E402
 from .i18n import _  # noqa: E402
 from .usbinfo import DeviceInfo  # noqa: E402
 
@@ -266,7 +267,7 @@ class Lienzo(Gtk.Widget):
             self._texto(snap, texto_tasa(f.tasa), dx + RADIO_NODO + 12, ry + 9, tenue, escala=0.85, ancho=ancho_txt)
 
 
-class TarjetaActividad(Gtk.Box):
+class TarjetaActividad(Tarjeta):
     """La tarjeta: título, leyenda de colores y el dibujo. Muestrea los contadores mientras se ve."""
 
     def __init__(self, emoji_de: Callable[[DeviceInfo], str]):

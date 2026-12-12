@@ -99,8 +99,8 @@ class PruebasPuertos(unittest.TestCase):
 
     def test_la_ubicacion_solo_se_dice_si_distingue_los_puertos(self):
         etiquetas = {p.numero: p.etiqueta for p in self.puertos}
-        self.assertEqual(etiquetas[2], "Back · left")
-        self.assertEqual(etiquetas[5], "Front · left")
+        self.assertEqual(etiquetas[2], "Rear · Left")
+        self.assertEqual(etiquetas[5], "Front · Left")
         # todos con la misma ubicación (el firmware no distingue): se usa el bus y el número
         s = SysfsFalso()
         self.addCleanup(s.borrar)
@@ -146,8 +146,8 @@ class PruebasMejoras(unittest.TestCase):
         (m,) = puertos.mejoras([info("1-3", 480, "2.10", {0x08}, "Portable SSD")], self.puertos)
         self.assertEqual(m.titulo, "Portable SSD")
         self.assertIn("may be a USB 3 device", m.texto)
-        self.assertIn("only supports USB 2.0", m.texto)
-        self.assertIn("Back · left (Bus 1, port 2)", m.texto)       # el puerto USB 3 libre
+        self.assertIn("port or hub that only supports USB 2.0", m.texto)
+        self.assertIn("Rear · Left (Bus 1, port 2)", m.texto)       # el puerto USB 3 libre
 
     def test_disco_usb_3_a_480_en_un_puerto_que_admite_usb_3_apunta_al_cable(self):
         otro = SysfsFalso()

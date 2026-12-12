@@ -26,10 +26,10 @@ RAIZ = "/sys/bus/usb/devices"
 
 # Palabras de «physical_location» (el firmware describe dónde está el puerto): se traducen al mostrarlas
 LUGARES = {
-    "back": N_("Back"), "front": N_("Front"), "top": N_("Top"), "bottom": N_("Bottom"),
+    "back": N_("Rear"), "front": N_("Front"), "top": N_("Top"), "bottom": N_("Bottom"),
     "left": N_("Left"), "right": N_("Right"),
 }
-POSICIONES = {"left": N_("left"), "right": N_("right"), "upper": N_("upper"), "lower": N_("lower")}
+POSICIONES = {"left": N_("Left"), "right": N_("Right"), "upper": N_("Upper"), "lower": N_("Lower")}
 
 # Pistas de que un aparato es USB 3 aunque ahora funcione a velocidad USB 2
 _PISTAS_USB3 = re.compile(r"usb ?3|usb-3|super ?speed|\b3\.[012]\b|\bgen ?[12]\b", re.IGNORECASE)
@@ -301,9 +301,9 @@ def mejoras(dispositivos: list[DeviceInfo], puertos: list[Puerto]) -> list[Mejor
         v = d.velocidad
         if v <= 12 and (d.es_almacenamiento or 0x0E in d.classes):
             lista.append(Mejora(d.syspath, d.title, _(
-                "It works at {speed}, much slower than the {usb2} of USB 2.0. A damaged or very long cable, a hub "
+                "It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very long cable, a hub "
                 "or a worn port can cause it (or the device may simply be that old). Try another cable or a port "
-                "directly on the computer.").format(speed=nombre_velocidad(v), usb2="480 Mb/s")))
+                "directly on the computer.").format(speed=nombre_velocidad(v))))
         elif v <= 480 and d.es_almacenamiento and parece_usb3(d) and hay_usb3:
             if puerto is not None and puerto.es_usb3:
                 lista.append(Mejora(d.syspath, d.title, _(
@@ -311,11 +311,10 @@ def mejoras(dispositivos: list[DeviceInfo], puertos: list[Puerto]) -> list[Mejor
                     "The cable may be the cause (USB 2.0 cables, like most charging cables, limit it): try another "
                     "one.")))
             elif libres_usb3:
-                donde = (_("It is connected to a hub that only works at USB 2.0.") if puerto is not None
-                         and puerto.externo else _("It is connected to a port that only supports USB 2.0."))
                 lista.append(Mejora(d.syspath, d.title, _(
-                    "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s). {where} These USB 3 ports are "
-                    "free: {ports}.").format(where=donde, ports=_lista(libres_usb3))))
+                    "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is connected to a "
+                    "port or hub that only supports USB 2.0. These USB 3 ports are free: {ports}.").format(
+                        ports=_lista(libres_usb3))))
             else:
                 lista.append(Mejora(d.syspath, d.title, _(
                     "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the port it is in. "

@@ -41,6 +41,8 @@ ESQUEMA = 2   # 2: «al_conectar» pasa a «notificar» por defecto y se añaden
 DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": False, "esquinas": 12,
             "pie": True, "al_conectar": "notificar", "solo_nuevos": True, "abrir_almacenamiento": True,
             "actividad": True,   # la tarjeta «Actividad de los dispositivos» de la ventana principal
+            "cristal": False,            # las tarjetas como cristal esmerilado: enseñan el fondo desenfocado
+            "cristal_desenfoque": 18,    # cuánto se desenfoca (px)
             "actividad_plegada": False,   # la tarjeta de actividad, recogida: solo se ve su lengüeta
             "puertos": True,     # la tarjeta «Puertos USB» (libres, ocupados y de qué tipo)
             "camara_auto": False,   # el servicio comprueba las cámaras y arregla lo que pueda (ver camara.py)
@@ -76,6 +78,8 @@ class Preferencias:
             v["opacidad"] = max(20, min(100, d["opacidad"]))
         if isinstance(d.get("esquinas"), int):
             v["esquinas"] = max(0, min(24, d["esquinas"]))
+        if isinstance(d.get("cristal_desenfoque"), int) and not isinstance(d["cristal_desenfoque"], bool):
+            v["cristal_desenfoque"] = max(2, min(40, d["cristal_desenfoque"]))
         if d.get("titulo") in COLORES:
             v["titulo"] = d["titulo"]
         if d.get("marco") in MARCOS:
@@ -89,7 +93,7 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
-        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "actividad_plegada", "puertos", "camara_auto"):
+        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "actividad_plegada", "cristal", "puertos", "camara_auto"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:39+0100\n"
+"POT-Creation-Date: 2026-12-12 07:11+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Français\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:304 confusb/ui.py:397
+#: confusb/ui.py:338 confusb/ui.py:431
 msgid "Capacity"
 msgstr "Capacité"
 
@@ -96,15 +96,15 @@ msgstr "Déconnecté : {name}"
 msgid "Connected: {name}"
 msgstr "Connecté : {name}"
 
-#: confusb/camara.py:35 confusb/componentes.py:29
+#: confusb/camara.py:35 confusb/componentes.py:30
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/componentes.py:32
+#: confusb/camara.py:35 confusb/componentes.py:33
 msgid "Problem"
 msgstr "Problème"
 
-#: confusb/camara.py:35 confusb/componentes.py:31
+#: confusb/camara.py:35 confusb/componentes.py:32
 msgid "Could not check"
 msgstr "Vérification impossible"
 
@@ -258,13 +258,178 @@ msgstr ""
 msgid "show the version and exit"
 msgstr ""
 
-#: confusb/configuracion.py:33 confusb/componentes.py:30
+#: confusb/componentes.py:30
+msgid "Installed"
+msgstr "Installé"
+
+#: confusb/componentes.py:30
+msgid "Active driver"
+msgstr "Pilote actif"
+
+#: confusb/componentes.py:30
+msgid "User space"
+msgstr "Espace utilisateur"
+
+#: confusb/componentes.py:30
+msgid "Supported"
+msgstr "Pris en charge"
+
+#: confusb/componentes.py:30
+msgid "Has driver"
+msgstr "A un pilote"
+
+#: confusb/componentes.py:31 confusb/configuracion.py:33
 msgid "Configurable"
 msgstr "Configurable"
 
-#: confusb/configuracion.py:33 confusb/componentes.py:31
+#: confusb/componentes.py:32
+msgid "Needs installing"
+msgstr "À installer"
+
+#: confusb/componentes.py:32
+msgid "Not bound"
+msgstr "Non lié"
+
+#: confusb/componentes.py:32 confusb/configuracion.py:33
 msgid "Maybe configurable"
 msgstr "Peut-être configurable"
+
+#: confusb/componentes.py:33
+msgid "No driver"
+msgstr "Sans pilote"
+
+#: confusb/componentes.py:33
+msgid "Not in the repositories"
+msgstr "Absent des dépôts"
+
+#: confusb/componentes.py:154
+msgid "Language"
+msgstr "Langue"
+
+#: confusb/componentes.py:323
+msgid "Close the notice"
+msgstr "Fermer l'avis"
+
+#: confusb/componentes.py:508 confusb/ui.py:95
+msgid "Interface"
+msgstr "Interface"
+
+#: confusb/componentes.py:512
+msgid "Cards"
+msgstr "Cartes"
+
+#: confusb/componentes.py:513
+msgid "Card opacity"
+msgstr "Opacité des cartes"
+
+#: confusb/componentes.py:516
+msgid "Corners"
+msgstr "Coins"
+
+#: confusb/componentes.py:519
+msgid "Glass effect (the cards show the blurred background)"
+msgstr "Effet verre (les cartes montrent l’arrière-plan flouté)"
+
+#: confusb/componentes.py:523
+msgid "Blur"
+msgstr "Flou"
+
+#: confusb/componentes.py:529
+msgid "Title color"
+msgstr "Couleur des titres"
+
+#: confusb/componentes.py:539
+msgid "Frame"
+msgstr "Cadre"
+
+#: confusb/componentes.py:541
+msgid "Shadow under the cards"
+msgstr "Ombre sous les cartes"
+
+#: confusb/componentes.py:544
+msgid "Show «View information →» on the cards"
+msgstr "Afficher «Voir les informations →» sur les cartes"
+
+#: confusb/componentes.py:547
+msgid "Show the device activity graph"
+msgstr "Afficher le graphique d'activité des périphériques"
+
+#: confusb/componentes.py:550
+msgid "Show the USB ports"
+msgstr "Afficher les ports USB"
+
+#: confusb/componentes.py:554
+msgid "Main window background"
+msgstr "Arrière-plan de la fenêtre principale"
+
+#: confusb/componentes.py:557 confusb/componentes.py:559
+msgid "Background color"
+msgstr "Couleur d'arrière-plan"
+
+#: confusb/componentes.py:566
+msgid "When a device is connected"
+msgstr "Lorsqu'un appareil est connecté"
+
+#: confusb/componentes.py:568
+msgid "Only for devices not seen before"
+msgstr "Uniquement pour les appareils jamais vus auparavant"
+
+#: confusb/componentes.py:571
+msgid "Open storage drives with the default application"
+msgstr "Ouvrir les unités de stockage avec l'application par défaut"
+
+#: confusb/componentes.py:576
+msgid "Check cameras and fix them when they do not work"
+msgstr "Vérifier les caméras et les réparer quand elles ne fonctionnent pas"
+
+#: confusb/componentes.py:578
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Au démarrage de la session et au branchement d'une caméra. WirePlumber peut "
+"être redémarré, ce qui interrompt le son environ une seconde"
+
+#: confusb/componentes.py:583
+msgid "Forget known devices"
+msgstr "Oublier les appareils connus"
+
+#: confusb/componentes.py:583
+msgid "The next time they are connected they will count as new"
+msgstr "À la prochaine connexion, ils seront considérés comme nouveaux"
+
+#: confusb/componentes.py:588
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: confusb/componentes.py:588 confusb/componentes.py:674
+msgid "Close"
+msgstr "Fermer"
+
+#: confusb/componentes.py:658
+msgid "About confusb"
+msgstr "À propos de confusb"
+
+#: confusb/componentes.py:665
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: confusb/componentes.py:666
+msgid ""
+"Notifies when a USB device is connected, shows its information and looks for "
+"its driver and the applications to use it."
+msgstr ""
+"Avertit lorsqu'un appareil USB est connecté, affiche ses informations et "
+"cherche son pilote et les applications pour l'utiliser."
+
+#: confusb/componentes.py:670
+msgid "License GPL-3.0-or-later"
+msgstr "Licence GPL-3.0-or-later"
+
+#: confusb/componentes.py:671
+msgid "Source code on GitHub"
+msgstr "Code source sur GitHub"
 
 #: confusb/configuracion.py:34
 msgid "System settings"
@@ -516,497 +681,42 @@ msgstr "Demander à libratbag de le prendre en charge"
 msgid "Configuration tools"
 msgstr "Outils de configuration"
 
-#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
+#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
 msgid "Configuration"
 msgstr "Configuration"
 
-#: confusb/configuracion.py:523 confusb/ui.py:464
+#: confusb/configuracion.py:523 confusb/ui.py:498
 msgid "Can it be configured?"
 msgstr "Peut-il être configuré ?"
 
-#: confusb/grafica.py:92
+#: confusb/grafica.py:94
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} requêtes/s"
 
-#: confusb/grafica.py:258
+#: confusb/grafica.py:261
 msgid "Computer"
 msgstr "Ordinateur"
 
-#: confusb/grafica.py:279 confusb/grafica.py:287
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
 msgid "Device activity"
 msgstr "Activité des périphériques"
 
-#: confusb/grafica.py:303
+#: confusb/grafica.py:307
 msgid "To the device"
 msgstr "Vers le périphérique"
 
-#: confusb/grafica.py:304
+#: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Depuis le périphérique"
 
-#: confusb/preferencias.py:17
-msgid "Like the theme"
-msgstr "Comme le thème"
-
-#: confusb/preferencias.py:18
-msgid "Blue"
-msgstr "Bleu"
-
-#: confusb/preferencias.py:19
-msgid "Green"
-msgstr "Vert"
-
-#: confusb/preferencias.py:20
-msgid "Cyan"
-msgstr "Cyan"
-
-#: confusb/preferencias.py:21
-msgid "Violet"
-msgstr "Violet"
-
-#: confusb/preferencias.py:22
-msgid "Pink"
-msgstr "Rose"
-
-#: confusb/preferencias.py:23
-msgid "Amber"
-msgstr "Ambre"
-
-#: confusb/preferencias.py:24
-msgid "Light gray"
-msgstr "Gris clair"
-
-#: confusb/preferencias.py:27
-msgid "Highlighted (border and glow on hover)"
-msgstr "Mis en évidence (bordure et halo au survol)"
-
-#: confusb/preferencias.py:28
-msgid "Subtle (discreet border, no glow)"
-msgstr "Discret (bordure discrète, sans halo)"
-
-#: confusb/preferencias.py:29
-msgid "No frame"
-msgstr "Sans cadre"
-
-#: confusb/preferencias.py:32
-msgid "Image (circuit board and logo)"
-msgstr "Image (circuit imprimé et logo)"
-
-#: confusb/preferencias.py:33
-msgid "Solid color"
-msgstr "Couleur unie"
-
-#: confusb/preferencias.py:36
-msgid "Open a window with the information"
-msgstr "Ouvrir une fenêtre avec les informations"
-
-#: confusb/preferencias.py:37
-msgid "Show a notification"
-msgstr "Afficher une notification"
-
-#: confusb/preferencias.py:38
-msgid "Do nothing"
-msgstr "Ne rien faire"
-
-#: confusb/servicio.py:201
-msgid "USB device connected"
-msgstr "Appareil USB connecté"
-
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
-msgid "View information"
-msgstr "Afficher les informations"
-
-#: confusb/servicio.py:264
-msgid "Camera fixed"
-msgstr "Caméra réparée"
-
-#: confusb/servicio.py:265
-#, python-brace-format
-msgid ""
-"{camera}: PipeWire and WirePlumber were not running. confusb started them "
-"and now the camera works."
-msgstr ""
-"{camera} : PipeWire et WirePlumber n'étaient pas en marche. confusb les a "
-"démarrés et la caméra fonctionne maintenant."
-
-#: confusb/servicio.py:267
-#, python-brace-format
-msgid ""
-"{camera}: the applications could not see it. confusb restarted WirePlumber "
-"and now they can."
-msgstr ""
-"{camera} : les applications ne pouvaient pas la voir. confusb a redémarré "
-"WirePlumber et elles la voient maintenant."
-
-#: confusb/servicio.py:270 confusb/servicio.py:274
-msgid "The camera does not work"
-msgstr "La caméra ne fonctionne pas"
-
-#: confusb/servicio.py:271
-#, python-brace-format
-msgid ""
-"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
-"it, but it would interrupt the sound that is playing. Open the information "
-"to do it when you want."
-msgstr ""
-"{camera} : les applications ne la voient pas. Redémarrer WirePlumber "
-"résoudrait le problème, mais couperait le son en cours de lecture. Ouvrez "
-"les informations pour le faire quand vous voulez."
-
-#: confusb/servicio.py:275
-#, python-brace-format
-msgid ""
-"{camera}: it is connected but the applications cannot use it. Open the "
-"information to see why and how to fix it."
-msgstr ""
-"{camera} : elle est branchée, mais les applications ne peuvent pas "
-"l'utiliser. Ouvrez les informations pour voir pourquoi et comment y remédier."
-
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
-msgid "Unknown"
-msgstr "Inconnue"
-
-#: confusb/sondas.py:44
-msgid "Charging"
-msgstr "En charge"
-
-#: confusb/sondas.py:44
-msgid "Discharging"
-msgstr "Se décharge"
-
-#: confusb/sondas.py:44
-msgid "Not charging"
-msgstr "Ne charge pas"
-
-#: confusb/sondas.py:45
-msgid "Full"
-msgstr "Pleine"
-
-#: confusb/sondas.py:46
-msgid "Good"
-msgstr "Bonne"
-
-#: confusb/sondas.py:46
-msgid "Overheating"
-msgstr "Surchauffe"
-
-#: confusb/sondas.py:46
-msgid "Dead"
-msgstr "Hors service"
-
-#: confusb/sondas.py:47
-msgid "Over voltage"
-msgstr "Surtension"
-
-#: confusb/sondas.py:47
-msgid "Failure"
-msgstr "Défaillance"
-
-#: confusb/sondas.py:47
-msgid "Cold"
-msgstr "Froide"
-
-#: confusb/sondas.py:171
-#, python-brace-format
-msgid "{n} cores"
-msgstr "{n} cœurs"
-
-#: confusb/sondas.py:178
-msgid "locked"
-msgstr "verrouillé"
-
-#: confusb/sondas.py:178
-msgid "unlocked"
-msgstr "déverrouillé"
-
-#: confusb/sondas.py:182
-msgid "Commercial name"
-msgstr "Nom commercial"
-
-#: confusb/sondas.py:183
-msgid "Manufacturer"
-msgstr "Fabricant"
-
-#: confusb/sondas.py:184
-msgid "Model"
-msgstr "Modèle"
-
-#: confusb/sondas.py:185
-msgid "Android version"
-msgstr "Version d'Android"
-
-#: confusb/sondas.py:186
-msgid "Security patch"
-msgstr "Correctif de sécurité"
-
-#: confusb/sondas.py:187
-msgid "Build"
-msgstr "Build"
-
-#: confusb/sondas.py:188
-msgid "Platform"
-msgstr "Plateforme"
-
-#: confusb/sondas.py:189
-msgid "CPU architecture"
-msgstr "Architecture du processeur"
-
-#: confusb/sondas.py:190
-msgid "RAM"
-msgstr ""
-
-#: confusb/sondas.py:191
-msgid "Screen"
-msgstr "Écran"
-
-#: confusb/sondas.py:192
-msgid "Baseband"
-msgstr ""
-
-#: confusb/sondas.py:193
-msgid "Bootloader"
-msgstr ""
-
-#: confusb/sondas.py:195
-msgid "Android phone"
-msgstr "Téléphone Android"
-
-#: confusb/sondas.py:204
-msgid "Wireless"
-msgstr "Sans fil"
-
-#: confusb/sondas.py:207
-msgid "Level"
-msgstr "Niveau"
-
-#: confusb/sondas.py:208
-msgid "Status"
-msgstr "État"
-
-#: confusb/sondas.py:209
-msgid "Health"
-msgstr "Santé"
-
-#: confusb/sondas.py:210
-msgid "Temperature"
-msgstr "Température"
-
-#: confusb/sondas.py:211
-msgid "Voltage"
-msgstr "Tension"
-
-#: confusb/sondas.py:212
-msgid "Technology"
-msgstr "Technologie"
-
-#: confusb/sondas.py:213
-msgid "Power source"
-msgstr "Source d'alimentation"
-
-#: confusb/sondas.py:213
-msgid "On battery"
-msgstr "Sur batterie"
-
-#: confusb/sondas.py:214
-msgid "Battery"
-msgstr "Batterie"
-
-#: confusb/sondas.py:222 confusb/sondas.py:312
-msgid "Phone storage"
-msgstr "Stockage du téléphone"
-
-#: confusb/sondas.py:223
-msgid "Internal storage"
-msgstr "Stockage interne"
-
-#: confusb/sondas.py:224
-#, python-brace-format
-msgid "{used} used"
-msgstr "{used} utilisés"
-
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Installez adb (sudo apt install adb) pour lire les données matérielles du "
-"téléphone."
-
-#: confusb/sondas.py:256
-msgid "The phone does not answer through adb: unplug it and plug it in again."
-msgstr "Le téléphone ne répond pas via adb : débranchez-le et rebranchez-le."
-
-#: confusb/sondas.py:258
-msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
-msgstr ""
-"Déverrouillez le téléphone et acceptez « Autoriser le débogage USB ? » pour "
-"lire ses données."
-
-#: confusb/sondas.py:313
-msgid "Unlock the phone and open it in the file manager to see its storage."
-msgstr ""
-"Déverrouillez le téléphone et ouvrez-le dans le gestionnaire de fichiers "
-"pour voir son stockage."
-
-#: confusb/sondas.py:318
-msgid "Storage (MTP)"
-msgstr "Stockage (MTP)"
-
-#: confusb/sondas.py:325
-msgid "udev attributes (udevadm info -a)"
-msgstr "Attributs udev (udevadm info -a)"
-
-#: confusb/componentes.py:29
-msgid "Installed"
-msgstr "Installé"
-
-#: confusb/componentes.py:29
-msgid "Active driver"
-msgstr "Pilote actif"
-
-#: confusb/componentes.py:29
-msgid "User space"
-msgstr "Espace utilisateur"
-
-#: confusb/componentes.py:29
-msgid "Supported"
-msgstr "Pris en charge"
-
-#: confusb/componentes.py:29
-msgid "Has driver"
-msgstr "A un pilote"
-
-#: confusb/componentes.py:31
-msgid "Needs installing"
-msgstr "À installer"
-
-#: confusb/componentes.py:31
-msgid "Not bound"
-msgstr "Non lié"
-
-#: confusb/componentes.py:32
-msgid "No driver"
-msgstr "Sans pilote"
-
-#: confusb/componentes.py:32
-msgid "Not in the repositories"
-msgstr "Absent des dépôts"
-
-#: confusb/componentes.py:148
-msgid "Language"
-msgstr "Langue"
-
-#: confusb/componentes.py:317
-msgid "Close the notice"
-msgstr "Fermer l'avis"
-
-#: confusb/componentes.py:502 confusb/ui.py:93
-msgid "Interface"
-msgstr "Interface"
-
-#: confusb/componentes.py:506
-msgid "Cards"
-msgstr "Cartes"
-
-#: confusb/componentes.py:507
-msgid "Card opacity"
-msgstr "Opacité des cartes"
-
-#: confusb/componentes.py:509
-msgid "Corners"
-msgstr "Coins"
-
-#: confusb/componentes.py:512
-msgid "Title color"
-msgstr "Couleur des titres"
-
-#: confusb/componentes.py:522
-msgid "Frame"
-msgstr "Cadre"
-
-#: confusb/componentes.py:524
-msgid "Shadow under the cards"
-msgstr "Ombre sous les cartes"
-
-#: confusb/componentes.py:527
-msgid "Show «View information →» on the cards"
-msgstr "Afficher «Voir les informations →» sur les cartes"
-
-#: confusb/componentes.py:530
-msgid "Show the device activity graph"
-msgstr "Afficher le graphique d'activité des périphériques"
-
-#: confusb/componentes.py:534
-msgid "Main window background"
-msgstr "Arrière-plan de la fenêtre principale"
-
-#: confusb/componentes.py:537 confusb/componentes.py:539
-msgid "Background color"
-msgstr "Couleur d'arrière-plan"
-
-#: confusb/componentes.py:546
-msgid "When a device is connected"
-msgstr "Lorsqu'un appareil est connecté"
-
-#: confusb/componentes.py:548
-msgid "Only for devices not seen before"
-msgstr "Uniquement pour les appareils jamais vus auparavant"
-
-#: confusb/componentes.py:551
-msgid "Open storage drives with the default application"
-msgstr "Ouvrir les unités de stockage avec l'application par défaut"
-
-#: confusb/componentes.py:556
-msgid "Check cameras and fix them when they do not work"
-msgstr "Vérifier les caméras et les réparer quand elles ne fonctionnent pas"
-
-#: confusb/componentes.py:558
-msgid ""
-"When the session starts and when a camera is connected. It may restart "
-"WirePlumber, which interrupts the sound for about a second"
-msgstr ""
-"Au démarrage de la session et au branchement d'une caméra. WirePlumber peut "
-"être redémarré, ce qui interrompt le son environ une seconde"
-
-#: confusb/componentes.py:563
-msgid "Forget known devices"
-msgstr "Oublier les appareils connus"
-
-#: confusb/componentes.py:563
-msgid "The next time they are connected they will count as new"
-msgstr "À la prochaine connexion, ils seront considérés comme nouveaux"
-
-#: confusb/componentes.py:568
-msgid "Reset"
-msgstr "Réinitialiser"
-
-#: confusb/componentes.py:568 confusb/componentes.py:642
-msgid "Close"
-msgstr "Fermer"
-
-#: confusb/componentes.py:626
-msgid "About confusb"
-msgstr "À propos de confusb"
-
-#: confusb/componentes.py:633
-#, python-brace-format
-msgid "Version {version}"
-msgstr "Version {version}"
-
-#: confusb/componentes.py:634
-msgid ""
-"Notifies when a USB device is connected, shows its information and looks for "
-"its driver and the applications to use it."
-msgstr ""
-"Avertit lorsqu'un appareil USB est connecté, affiche ses informations et "
-"cherche son pilote et les applications pour l'utiliser."
-
-#: confusb/componentes.py:638
-msgid "License GPL-3.0-or-later"
-msgstr "Licence GPL-3.0-or-later"
-
-#: confusb/componentes.py:639
-msgid "Source code on GitHub"
-msgstr "Code source sur GitHub"
+#: confusb/grafica.py:361
+msgid "Hide the device activity"
+msgstr "Masquer l’activité des périphériques"
+
+#: confusb/grafica.py:361
+msgid "Show the device activity"
+msgstr "Afficher l’activité des périphériques"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1327,6 +1037,152 @@ msgstr "Affiche la caméra et règle ses paramètres d'image."
 msgid "Open guvcview"
 msgstr "Ouvrir guvcview"
 
+#: confusb/preferencias.py:17
+msgid "Like the theme"
+msgstr "Comme le thème"
+
+#: confusb/preferencias.py:18
+msgid "Blue"
+msgstr "Bleu"
+
+#: confusb/preferencias.py:19
+msgid "Green"
+msgstr "Vert"
+
+#: confusb/preferencias.py:20
+msgid "Cyan"
+msgstr "Cyan"
+
+#: confusb/preferencias.py:21
+msgid "Violet"
+msgstr "Violet"
+
+#: confusb/preferencias.py:22
+msgid "Pink"
+msgstr "Rose"
+
+#: confusb/preferencias.py:23
+msgid "Amber"
+msgstr "Ambre"
+
+#: confusb/preferencias.py:24
+msgid "Light gray"
+msgstr "Gris clair"
+
+#: confusb/preferencias.py:27
+msgid "Highlighted (border and glow on hover)"
+msgstr "Mis en évidence (bordure et halo au survol)"
+
+#: confusb/preferencias.py:28
+msgid "Subtle (discreet border, no glow)"
+msgstr "Discret (bordure discrète, sans halo)"
+
+#: confusb/preferencias.py:29
+msgid "No frame"
+msgstr "Sans cadre"
+
+#: confusb/preferencias.py:32
+msgid "Image (circuit board and logo)"
+msgstr "Image (circuit imprimé et logo)"
+
+#: confusb/preferencias.py:33
+msgid "Solid color"
+msgstr "Couleur unie"
+
+#: confusb/preferencias.py:36
+msgid "Open a window with the information"
+msgstr "Ouvrir une fenêtre avec les informations"
+
+#: confusb/preferencias.py:37
+msgid "Show a notification"
+msgstr "Afficher une notification"
+
+#: confusb/preferencias.py:38
+msgid "Do nothing"
+msgstr "Ne rien faire"
+
+#: confusb/puertos.py:29
+msgid "Rear"
+msgstr "Arrière"
+
+#: confusb/puertos.py:29
+msgid "Front"
+msgstr "Avant"
+
+#: confusb/puertos.py:29
+msgid "Top"
+msgstr "Dessus"
+
+#: confusb/puertos.py:29
+msgid "Bottom"
+msgstr "Dessous"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Left"
+msgstr "Gauche"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Right"
+msgstr "Droite"
+
+#: confusb/puertos.py:32
+msgid "Upper"
+msgstr "Haut"
+
+#: confusb/puertos.py:32
+msgid "Lower"
+msgstr "Bas"
+
+#: confusb/puertos.py:138
+#, python-brace-format
+msgid "Bus {bus}, port {n}"
+msgstr "Bus {bus}, port {n}"
+
+#: confusb/puertos.py:304
+#, python-brace-format
+msgid ""
+"It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
+"long cable, a hub or a worn port can cause it (or the device may simply be "
+"that old). Try another cable or a port directly on the computer."
+msgstr ""
+"Il fonctionne à {speed}, bien plus lentement que l’USB 2.0 (480 Mb/s). Un "
+"câble endommagé ou très long, un hub ou un port usé peuvent en être la "
+"cause (ou le périphérique est simplement aussi ancien). Essayez un autre "
+"câble ou un port directement sur l’ordinateur."
+
+#: confusb/puertos.py:310
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
+"supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
+"charging cables, limit it): try another one."
+msgstr ""
+"Ce pourrait être un périphérique USB 3 qui fonctionne à la vitesse de "
+"l’USB 2.0 (480 Mb/s) sur un port compatible USB 3. Le câble peut en être "
+"la cause (les câbles USB 2.0, comme la plupart des câbles de charge, la "
+"limitent) : essayez-en un autre."
+
+#: confusb/puertos.py:315
+#, python-brace-format
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
+"connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
+"free: {ports}."
+msgstr ""
+"Ce pourrait être un périphérique USB 3 qui fonctionne à la vitesse de "
+"l’USB 2.0 (480 Mb/s) parce qu’il est branché sur un port ou un hub qui ne "
+"gère que l’USB 2.0. Ces ports USB 3 sont libres : {ports}."
+
+#: confusb/puertos.py:320
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
+"port it is in. All the USB 3 ports are in use: if another device does not "
+"need the speed, swap them."
+msgstr ""
+"Ce pourrait être un périphérique USB 3 qui fonctionne à la vitesse de "
+"l’USB 2.0 (480 Mb/s) à cause du port où il est branché. Tous les ports "
+"USB 3 sont occupés : si un autre périphérique n’a pas besoin de cette "
+"vitesse, échangez-les."
+
 #: confusb/resolver.py:146
 #, python-brace-format
 msgid "Packages: {list}"
@@ -1403,12 +1259,12 @@ msgstr "Concentrateur USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Géré par le pilote «hub» du noyau."
 
-#: confusb/resolver.py:206 confusb/ui.py:412
+#: confusb/resolver.py:206 confusb/ui.py:446
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:417
+#: confusb/resolver.py:207 confusb/ui.py:451
 msgid "none found"
 msgstr "aucun trouvé"
 
@@ -1567,204 +1423,450 @@ msgstr "Erreur de recherche"
 msgid "Error while querying"
 msgstr "Erreur lors de la requête"
 
-#: confusb/ui.py:94
+#: confusb/servicio.py:201
+msgid "USB device connected"
+msgstr "Appareil USB connecté"
+
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+msgid "View information"
+msgstr "Afficher les informations"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Caméra réparée"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera} : PipeWire et WirePlumber n'étaient pas en marche. confusb les a "
+"démarrés et la caméra fonctionne maintenant."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera} : les applications ne pouvaient pas la voir. confusb a redémarré "
+"WirePlumber et elles la voient maintenant."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "La caméra ne fonctionne pas"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera} : les applications ne la voient pas. Redémarrer WirePlumber "
+"résoudrait le problème, mais couperait le son en cours de lecture. Ouvrez "
+"les informations pour le faire quand vous voulez."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera} : elle est branchée, mais les applications ne peuvent pas "
+"l'utiliser. Ouvrez les informations pour voir pourquoi et comment y remédier."
+
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+msgid "Unknown"
+msgstr "Inconnue"
+
+#: confusb/sondas.py:44
+msgid "Charging"
+msgstr "En charge"
+
+#: confusb/sondas.py:44
+msgid "Discharging"
+msgstr "Se décharge"
+
+#: confusb/sondas.py:44
+msgid "Not charging"
+msgstr "Ne charge pas"
+
+#: confusb/sondas.py:45
+msgid "Full"
+msgstr "Pleine"
+
+#: confusb/sondas.py:46
+msgid "Good"
+msgstr "Bonne"
+
+#: confusb/sondas.py:46
+msgid "Overheating"
+msgstr "Surchauffe"
+
+#: confusb/sondas.py:46
+msgid "Dead"
+msgstr "Hors service"
+
+#: confusb/sondas.py:47
+msgid "Over voltage"
+msgstr "Surtension"
+
+#: confusb/sondas.py:47
+msgid "Failure"
+msgstr "Défaillance"
+
+#: confusb/sondas.py:47
+msgid "Cold"
+msgstr "Froide"
+
+#: confusb/sondas.py:171
+#, python-brace-format
+msgid "{n} cores"
+msgstr "{n} cœurs"
+
+#: confusb/sondas.py:178
+msgid "locked"
+msgstr "verrouillé"
+
+#: confusb/sondas.py:178
+msgid "unlocked"
+msgstr "déverrouillé"
+
+#: confusb/sondas.py:182
+msgid "Commercial name"
+msgstr "Nom commercial"
+
+#: confusb/sondas.py:183
+msgid "Manufacturer"
+msgstr "Fabricant"
+
+#: confusb/sondas.py:184
+msgid "Model"
+msgstr "Modèle"
+
+#: confusb/sondas.py:185
+msgid "Android version"
+msgstr "Version d'Android"
+
+#: confusb/sondas.py:186
+msgid "Security patch"
+msgstr "Correctif de sécurité"
+
+#: confusb/sondas.py:187
+msgid "Build"
+msgstr "Build"
+
+#: confusb/sondas.py:188
+msgid "Platform"
+msgstr "Plateforme"
+
+#: confusb/sondas.py:189
+msgid "CPU architecture"
+msgstr "Architecture du processeur"
+
+#: confusb/sondas.py:190
+msgid "RAM"
+msgstr ""
+
+#: confusb/sondas.py:191
+msgid "Screen"
+msgstr "Écran"
+
+#: confusb/sondas.py:192
+msgid "Baseband"
+msgstr ""
+
+#: confusb/sondas.py:193
+msgid "Bootloader"
+msgstr ""
+
+#: confusb/sondas.py:195
+msgid "Android phone"
+msgstr "Téléphone Android"
+
+#: confusb/sondas.py:204
+msgid "Wireless"
+msgstr "Sans fil"
+
+#: confusb/sondas.py:207
+msgid "Level"
+msgstr "Niveau"
+
+#: confusb/sondas.py:208
+msgid "Status"
+msgstr "État"
+
+#: confusb/sondas.py:209
+msgid "Health"
+msgstr "Santé"
+
+#: confusb/sondas.py:210
+msgid "Temperature"
+msgstr "Température"
+
+#: confusb/sondas.py:211
+msgid "Voltage"
+msgstr "Tension"
+
+#: confusb/sondas.py:212
+msgid "Technology"
+msgstr "Technologie"
+
+#: confusb/sondas.py:213
+msgid "Power source"
+msgstr "Source d'alimentation"
+
+#: confusb/sondas.py:213
+msgid "On battery"
+msgstr "Sur batterie"
+
+#: confusb/sondas.py:214
+msgid "Battery"
+msgstr "Batterie"
+
+#: confusb/sondas.py:222 confusb/sondas.py:312
+msgid "Phone storage"
+msgstr "Stockage du téléphone"
+
+#: confusb/sondas.py:223
+msgid "Internal storage"
+msgstr "Stockage interne"
+
+#: confusb/sondas.py:224
+#, python-brace-format
+msgid "{used} used"
+msgstr "{used} utilisés"
+
+#: confusb/sondas.py:250
+msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
+msgstr ""
+"Installez adb (sudo apt install adb) pour lire les données matérielles du "
+"téléphone."
+
+#: confusb/sondas.py:256
+msgid "The phone does not answer through adb: unplug it and plug it in again."
+msgstr "Le téléphone ne répond pas via adb : débranchez-le et rebranchez-le."
+
+#: confusb/sondas.py:258
+msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
+msgstr ""
+"Déverrouillez le téléphone et acceptez « Autoriser le débogage USB ? » pour "
+"lire ses données."
+
+#: confusb/sondas.py:313
+msgid "Unlock the phone and open it in the file manager to see its storage."
+msgstr ""
+"Déverrouillez le téléphone et ouvrez-le dans le gestionnaire de fichiers "
+"pour voir son stockage."
+
+#: confusb/sondas.py:318
+msgid "Storage (MTP)"
+msgstr "Stockage (MTP)"
+
+#: confusb/sondas.py:325
+msgid "udev attributes (udevadm info -a)"
+msgstr "Attributs udev (udevadm info -a)"
+
+#: confusb/ui.py:96
 msgid "Look of the application and what to do when a device is connected"
 msgstr ""
 "Apparence de l'application et action à effectuer lorsqu'un appareil est "
 "connecté"
 
-#: confusb/ui.py:95
+#: confusb/ui.py:97
 msgid "About"
 msgstr "À propos"
 
-#: confusb/ui.py:158
+#: confusb/ui.py:162
 msgid "(no output)"
 msgstr "(aucune sortie)"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "Connected USB devices"
 msgstr "Appareils USB connectés"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "USB devices"
 msgstr "Appareils USB"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Read the connected devices again"
 msgstr "Relire les appareils connectés"
 
-#: confusb/ui.py:216
+#: confusb/ui.py:228
 msgid "Notices"
 msgstr "Avis"
 
-#: confusb/ui.py:220
+#: confusb/ui.py:232
 msgid "Dismiss all"
 msgstr "Tout ignorer"
 
-#: confusb/ui.py:230
+#: confusb/ui.py:242
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Connecté à {time}"
 
-#: confusb/ui.py:234
+#: confusb/ui.py:246
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:282
 msgid "Reading devices…"
 msgstr "Lecture des appareils…"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:302
 msgid "Could not read the devices"
 msgstr "Impossible de lire les appareils"
 
-#: confusb/ui.py:271
+#: confusb/ui.py:303
 msgid "Error reading the devices"
 msgstr "Erreur de lecture des appareils"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:312
 msgid "No USB devices connected"
 msgstr "Aucun appareil USB connecté"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:313
 msgid "Connect one and it will appear here automatically."
 msgstr "Branchez-en un et il apparaîtra ici automatiquement."
 
-#: confusb/ui.py:282
+#: confusb/ui.py:316
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Appareils USB connectés : {n}"
 
-#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
+#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
 msgid "Unknown manufacturer"
 msgstr "Fabricant inconnu"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:336
 msgid "Type"
 msgstr "Type"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:339
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:340
 msgid "Driver"
 msgstr "Pilote"
 
-#: confusb/ui.py:306 confusb/ui.py:416
+#: confusb/ui.py:340 confusb/ui.py:450
 msgid "none"
 msgstr "aucun"
 
-#: confusb/ui.py:310
+#: confusb/ui.py:344
 msgid "View information →"
 msgstr "Voir les informations →"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back"
 msgstr "Retour"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back to the list of devices"
 msgstr "Retour à la liste des appareils"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy"
 msgstr "Copier"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy all the information to the clipboard"
 msgstr "Copier toutes les informations dans le presse-papiers"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Information"
 msgstr "Informations"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Drivers and applications"
 msgstr "Pilotes et applications"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:391
 msgid "Connected"
 msgstr "Connecté"
 
-#: confusb/ui.py:381
+#: confusb/ui.py:415
 msgid "Information copied to the clipboard"
 msgstr "Informations copiées dans le presse-papiers"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Each interface can have its own driver"
 msgstr "Chaque interface peut avoir son propre pilote"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:448
 msgid "Class"
 msgstr "Classe"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:449
 msgid "Subclass / protocol"
 msgstr "Sous-classe / protocole"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:450
 msgid "Bound driver"
 msgstr "Pilote lié"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:451
 msgid "Kernel modules"
 msgstr "Modules du noyau"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:458
 msgid "Nodes created in the system"
 msgstr "Nœuds créés dans le système"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:462
 msgid "Raw data"
 msgstr "Données brutes"
 
-#: confusb/ui.py:429
+#: confusb/ui.py:463
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Propriétés udev ({n})"
 
-#: confusb/ui.py:435
+#: confusb/ui.py:469
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Sortie de lsusb -v (descripteurs USB complets)"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:484
 msgid "Checking what can be configured…"
 msgstr "Vérification de ce qui peut être configuré…"
 
-#: confusb/ui.py:490
+#: confusb/ui.py:524
 msgid "Reading more information from the device…"
 msgstr "Lecture d'autres informations de l'appareil…"
 
-#: confusb/ui.py:508
+#: confusb/ui.py:542
 msgid "Tips"
 msgstr "Conseils"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:567
 msgid "Looking for drivers and applications…"
 msgstr "Recherche des pilotes et des applications…"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:590
 msgid "Checking that the camera reaches the applications…"
 msgstr "Vérification que la caméra arrive jusqu'aux applications…"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Camera check"
 msgstr "Vérification de la caméra"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Vérifie, étape par étape, que la caméra arrive jusqu'aux applications"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:605
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1772,73 +1874,73 @@ msgstr ""
 "Tout va bien. Si une application déjà ouverte n'affiche pas la caméra, "
 "fermez-la et rouvrez-la."
 
-#: confusb/ui.py:573
+#: confusb/ui.py:607
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Un problème a été trouvé. Utilisez le bouton à côté pour le corriger."
 
-#: confusb/ui.py:574
+#: confusb/ui.py:608
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Aucun problème n'a été trouvé, mais certaines étapes n'ont pas pu être "
 "vérifiées."
 
-#: confusb/ui.py:582 confusb/ui.py:588
+#: confusb/ui.py:616 confusb/ui.py:622
 msgid "Check again"
 msgstr "Vérifier à nouveau"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid "Still not working?"
 msgstr "Ça ne marche toujours pas ?"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Essayez de redémarrer WirePlumber. Le son est interrompu environ une seconde."
 
-#: confusb/ui.py:638 confusb/ui.py:672
+#: confusb/ui.py:672 confusb/ui.py:706
 msgid "Working…"
 msgstr "En cours…"
 
-#: confusb/ui.py:644 confusb/ui.py:678
+#: confusb/ui.py:678 confusb/ui.py:712
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Erreur : {error}"
 
-#: confusb/ui.py:648
+#: confusb/ui.py:682
 msgid "Done. Checking the camera again…"
 msgstr "Terminé. Nouvelle vérification de la caméra…"
 
-#: confusb/ui.py:650
+#: confusb/ui.py:684
 msgid "The camera could not be fixed"
 msgstr "La caméra n'a pas pu être réparée"
 
-#: confusb/ui.py:659
+#: confusb/ui.py:693
 msgid "No terminal emulator found"
 msgstr "Aucun émulateur de terminal trouvé"
 
-#: confusb/ui.py:661
+#: confusb/ui.py:695
 msgid "Press Enter to close…"
 msgstr "Appuyez sur Entrée pour fermer…"
 
-#: confusb/ui.py:681
+#: confusb/ui.py:715
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(code de sortie {code})"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:719
 msgid "Installation completed"
 msgstr "Installation terminée"
 
-#: confusb/ui.py:689
+#: confusb/ui.py:723
 msgid "The installation failed"
 msgstr "L'installation a échoué"
 
-#: confusb/ui.py:698
+#: confusb/ui.py:732
 msgid "Disconnected"
 msgstr "Déconnecté"
 
-#: confusb/ui.py:699
+#: confusb/ui.py:733
 msgid "The device has been disconnected"
 msgstr "L'appareil a été déconnecté"
 
@@ -2014,140 +2116,188 @@ msgstr "Nom de la configuration"
 msgid "Kernel quirks"
 msgstr "Particularités du noyau"
 
-#: confusb/usbinfo.py:180
+#: confusb/usbinfo.py:182
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:181
+#: confusb/usbinfo.py:183
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:185
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:184
+#: confusb/usbinfo.py:186
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:195
+#: confusb/usbinfo.py:197
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:229
+#: confusb/usbinfo.py:231
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:262
+#: confusb/usbinfo.py:264
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "interface réseau {name}"
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:316
 msgid "Manufacturer (usb.ids)"
 msgstr "Fabricant (usb.ids)"
 
-#: confusb/usbinfo.py:310
+#: confusb/usbinfo.py:317
 msgid "Product (usb.ids)"
 msgstr "Produit (usb.ids)"
 
-#: confusb/usbinfo.py:311
+#: confusb/usbinfo.py:318
 msgid "sysfs path"
 msgstr "chemin sysfs"
 
-#: confusb/usbinfo.py:312
+#: confusb/usbinfo.py:319
 msgid "/dev node"
 msgstr "nœud /dev"
 
-#: confusb/usbinfo.py:313
+#: confusb/usbinfo.py:320
 msgid "Subsystem / type"
 msgstr "Sous-système / type"
 
-#: confusb/usbinfo.py:314
+#: confusb/usbinfo.py:321
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:315
+#: confusb/usbinfo.py:322
 msgid "Device driver"
 msgstr "Pilote de l'appareil"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:324
 msgid "Persistent paths (ID_PATH)"
 msgstr "Chemins persistants (ID_PATH)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:325
 msgid "udev tags (TAGS)"
 msgstr "Étiquettes udev (TAGS)"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:328
 msgid "Identification"
 msgstr "Identification"
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:329
 msgid "Descriptors and configuration"
 msgstr "Descripteurs et configuration"
 
-#: confusb/usbinfo.py:323
+#: confusb/usbinfo.py:330
 msgid "System"
 msgstr "Système"
 
-#: confusb/usbinfo.py:327
+#: confusb/usbinfo.py:334
 msgid "Power control"
 msgstr "Gestion de l'alimentation"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:335
 msgid "Power state"
 msgstr "État d'alimentation"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:336
 msgid "Autosuspend delay (ms)"
 msgstr "Délai d'auto-suspension (ms)"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:337
 msgid "Persistence"
 msgstr "Persistance"
 
-#: confusb/usbinfo.py:331
+#: confusb/usbinfo.py:338
 msgid "System wake-up"
 msgstr "Réveil du système"
 
-#: confusb/usbinfo.py:332
+#: confusb/usbinfo.py:339
 msgid "Active time (ms)"
 msgstr "Temps actif (ms)"
 
-#: confusb/usbinfo.py:333
+#: confusb/usbinfo.py:340
 msgid "Connected time (ms)"
 msgstr "Temps connecté (ms)"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:341
 msgid "URBs processed"
 msgstr "URB traités"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:347
 msgid "Power and statistics"
 msgstr "Alimentation et statistiques"
 
-#: confusb/usbinfo.py:346
+#: confusb/usbinfo.py:353
 msgid "Topology"
 msgstr "Topologie"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:354
 msgid "Connected to"
 msgstr "Connecté à"
 
-#: confusb/usbinfo.py:348
+#: confusb/usbinfo.py:355
 msgid "Parent path"
 msgstr "Chemin du parent"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:382
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (chargé)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:398
 msgid "Storage"
 msgstr "Stockage"
+
+#: confusb/vistapuertos.py:29
+msgid "Free"
+msgstr "Libre"
+
+#: confusb/vistapuertos.py:33
+#, python-brace-format
+msgid "Running at {speed}"
+msgstr "Fonctionne à {speed}"
+
+#: confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "Ports USB"
+
+#: confusb/vistapuertos.py:65
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} libres sur {total}"
+
+#: confusb/vistapuertos.py:67
+#, python-brace-format
+msgid "USB 3: {free} free of {total}"
+msgstr "USB 3 : {free} libres sur {total}"
+
+#: confusb/vistapuertos.py:79
+#, python-brace-format
+msgid "On the hub «{name}»"
+msgstr "Sur le hub « {name} »"
+
+#: confusb/vistapuertos.py:81
+msgid ""
+"The type is the speed the port supports. The computer does not report "
+"whether the connector is A or C."
+msgstr ""
+"Le type est la vitesse que le port prend en charge. L’ordinateur "
+"n’indique pas si le connecteur est de type A ou C."
+
+#: confusb/vistapuertos.py:88
+msgid "Could be better connected"
+msgstr "Pourraient être mieux branchés"
+
+#: confusb/vistapuertos.py:89
+msgid ""
+"These devices may work faster or more reliably with another port or another "
+"cable."
+msgstr ""
+"Ces périphériques pourraient fonctionner plus vite ou plus fiablement sur "
+"un autre port ou avec un autre câble."

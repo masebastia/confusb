@@ -18,6 +18,7 @@ from gi.repository import Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
 from . import __version__, conexion, fondo  # noqa: E402
 from .ajustes import AJUSTES, AL_CONECTAR, COLORES, DEFECTOS, FONDOS, MARCOS  # noqa: E402
+from .cristal import Tarjeta  # noqa: E402
 from .i18n import IDIOMAS, N_, _, etiqueta, mayusculas  # noqa: E402
 from .usbinfo import ENV  # noqa: E402
 
@@ -78,7 +79,7 @@ def pila(spacing: int = HUECO) -> Gtk.Box:
 
 
 def tarjeta(titulo: str = "", subtitulo: str = "", clase: str = "card") -> Gtk.Box:
-    box = pila()
+    box = Tarjeta(orientation=Gtk.Orientation.VERTICAL, spacing=HUECO)
     box.add_css_class(clase)
     if titulo:
         box.append(label(titulo, "section"))
@@ -509,9 +510,20 @@ class InterfazDialogo(CristalDialogo):
         self._ignorar = False
         c = self.cuerpo
         c.append(rubrica(_("Cards")))
-        c.append(_con_valor(_("Card opacity"), 20, 100, AJUSTES.opacidad, " %",
-                            lambda v: AJUSTES.cambiar(opacidad=v)))
-        c.append(_con_valor(_("Corners"), 0, 24, AJUSTES.esquinas, " px", lambda v: AJUSTES.cambiar(esquinas=v)))
+        self.opacidad = _con_valor(_("Card opacity"), 20, 100, AJUSTES.opacidad, " %",
+                                   lambda v: AJUSTES.cambiar(opacidad=v))
+        c.append(self.opacidad)
+        self.esquinas = _con_valor(_("Corners"), 0, 24, AJUSTES.esquinas, " px",
+                                   lambda v: AJUSTES.cambiar(esquinas=v))
+        c.append(self.esquinas)
+        self.cristal = Gtk.CheckButton(label=_("Glass effect (the cards show the blurred background)"),
+                                       active=AJUSTES.cristal)
+        self.cristal.connect("toggled", self._al_elegir_cristal)
+        c.append(self.cristal)
+        self.desenfoque = _con_valor(_("Blur"), 2, 40, AJUSTES.cristal_desenfoque, " px",
+                                     lambda v: AJUSTES.cambiar(cristal_desenfoque=v))
+        self.desenfoque.set_sensitive(AJUSTES.cristal)
+        c.append(self.desenfoque)
 
         fila = Gtk.Box(spacing=12)
         fila.append(label(_("Title color"), wrap=False))
@@ -591,6 +603,12 @@ class InterfazDialogo(CristalDialogo):
             r.connect("toggled", lambda w, i=k: w.get_active() and al_elegir(i))
         return radios
 
+    def _al_elegir_cristal(self, w):
+        if self._ignorar:
+            return
+        AJUSTES.cambiar(cristal=w.get_active())
+        self.desenfoque.set_sensitive(w.get_active())
+
     def _poner_color(self, hexa: str):
         rgba = Gdk.RGBA()
         rgba.parse(hexa)
@@ -622,6 +640,11 @@ class InterfazDialogo(CristalDialogo):
         self.pie.set_active(DEFECTOS["pie"])
         self.actividad.set_active(DEFECTOS["actividad"])
         self.puertos.set_active(DEFECTOS["puertos"])
+        self.cristal.set_active(DEFECTOS["cristal"])
+        self.desenfoque.set_sensitive(DEFECTOS["cristal"])
+        for caja, clave in ((self.opacidad, "opacidad"), (self.esquinas, "esquinas"),
+                            (self.desenfoque, "cristal_desenfoque")):
+            caja.get_last_child().set_value(DEFECTOS[clave])      # la escala; su texto se actualiza con ella
         self.marcos[DEFECTOS["marco"]].set_active(True)
         self.fondos[DEFECTOS["fondo"]].set_active(True)
         self._poner_color(DEFECTOS["color_fondo"])

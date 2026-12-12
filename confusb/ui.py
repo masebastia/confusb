@@ -18,6 +18,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import almacenamiento, camara, configuracion, fondo, puertos, resolver, sondas, usbinfo, vistapuertos  # noqa: E402
+from .cristal import FuenteCristal  # noqa: E402
 from .grafica import PanelActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
@@ -84,6 +85,7 @@ class VentanaBase(Gtk.ApplicationWindow):
         self.toasts = Adw.ToastOverlay(child=self.exterior)
         self.set_child(self.toasts)
 
+        self.cristal = FuenteCristal(self) if self.CON_FONDO else None    # el fondo desenfocado de las tarjetas de cristal
         AJUSTES.suscribir(self._al_ajustes)
         self.connect("close-request", self._al_cerrar)
         self._actualizar_fondo()
@@ -119,6 +121,8 @@ class VentanaBase(Gtk.ApplicationWindow):
 
     def _al_ajustes(self):
         self._actualizar_fondo()
+        if self.cristal is not None:
+            self.cristal.invalidar()
         self.cabecera.refrescar()
         self.al_cambiar_ajustes()
         if self.dialogo is not None and not self._recaptura:   # el cristal vuelve a desenfocar lo de detrás

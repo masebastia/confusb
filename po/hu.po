@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:39+0100\n"
+"POT-Creation-Date: 2026-12-12 07:11+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Magyar\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:304 confusb/ui.py:397
+#: confusb/ui.py:338 confusb/ui.py:431
 msgid "Capacity"
 msgstr "Kapacitás"
 
@@ -96,15 +96,15 @@ msgstr "Leválasztva: {name}"
 msgid "Connected: {name}"
 msgstr "Csatlakoztatva: {name}"
 
-#: confusb/camara.py:35 confusb/componentes.py:29
+#: confusb/camara.py:35 confusb/componentes.py:30
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/componentes.py:32
+#: confusb/camara.py:35 confusb/componentes.py:33
 msgid "Problem"
 msgstr "Hiba"
 
-#: confusb/camara.py:35 confusb/componentes.py:31
+#: confusb/camara.py:35 confusb/componentes.py:32
 msgid "Could not check"
 msgstr "Nem sikerült ellenőrizni"
 
@@ -255,13 +255,179 @@ msgstr ""
 msgid "show the version and exit"
 msgstr ""
 
-#: confusb/configuracion.py:33 confusb/componentes.py:30
+#: confusb/componentes.py:30
+msgid "Installed"
+msgstr "Telepítve"
+
+#: confusb/componentes.py:30
+msgid "Active driver"
+msgstr "Az illesztőprogram aktív"
+
+#: confusb/componentes.py:30
+msgid "User space"
+msgstr "Felhasználói tér"
+
+#: confusb/componentes.py:30
+msgid "Supported"
+msgstr "Támogatott"
+
+#: confusb/componentes.py:30
+msgid "Has driver"
+msgstr "Van illesztőprogramja"
+
+#: confusb/componentes.py:31 confusb/configuracion.py:33
 msgid "Configurable"
 msgstr "Konfigurálható"
 
-#: confusb/configuracion.py:33 confusb/componentes.py:31
+#: confusb/componentes.py:32
+msgid "Needs installing"
+msgstr "Telepíteni kell"
+
+#: confusb/componentes.py:32
+msgid "Not bound"
+msgstr "Nincs társítva"
+
+#: confusb/componentes.py:32 confusb/configuracion.py:33
 msgid "Maybe configurable"
 msgstr "Talán konfigurálható"
+
+#: confusb/componentes.py:33
+msgid "No driver"
+msgstr "Nincs illesztőprogram"
+
+#: confusb/componentes.py:33
+msgid "Not in the repositories"
+msgstr "Nincs a tárolókban"
+
+#: confusb/componentes.py:154
+msgid "Language"
+msgstr "Nyelv"
+
+#: confusb/componentes.py:323
+msgid "Close the notice"
+msgstr "Értesítés bezárása"
+
+#: confusb/componentes.py:508 confusb/ui.py:95
+msgid "Interface"
+msgstr "Felület"
+
+#: confusb/componentes.py:512
+msgid "Cards"
+msgstr "Kártyák"
+
+#: confusb/componentes.py:513
+msgid "Card opacity"
+msgstr "A kártyák átlátszatlansága"
+
+#: confusb/componentes.py:516
+msgid "Corners"
+msgstr "Sarkok"
+
+#: confusb/componentes.py:519
+msgid "Glass effect (the cards show the blurred background)"
+msgstr "Üveghatás (a kártyák az elmosott hátteret mutatják)"
+
+#: confusb/componentes.py:523
+msgid "Blur"
+msgstr "Elmosás"
+
+#: confusb/componentes.py:529
+msgid "Title color"
+msgstr "A címek színe"
+
+#: confusb/componentes.py:539
+msgid "Frame"
+msgstr "Keret"
+
+#: confusb/componentes.py:541
+msgid "Shadow under the cards"
+msgstr "Árnyék a kártyák alatt"
+
+#: confusb/componentes.py:544
+msgid "Show «View information →» on the cards"
+msgstr "«Információk megtekintése →» megjelenítése a kártyákon"
+
+#: confusb/componentes.py:547
+msgid "Show the device activity graph"
+msgstr "Az eszközök aktivitási grafikonjának megjelenítése"
+
+#: confusb/componentes.py:550
+msgid "Show the USB ports"
+msgstr "USB-portok megjelenítése"
+
+#: confusb/componentes.py:554
+msgid "Main window background"
+msgstr "A főablak háttere"
+
+#: confusb/componentes.py:557 confusb/componentes.py:559
+msgid "Background color"
+msgstr "Háttérszín"
+
+#: confusb/componentes.py:566
+msgid "When a device is connected"
+msgstr "Eszköz csatlakoztatásakor"
+
+#: confusb/componentes.py:568
+msgid "Only for devices not seen before"
+msgstr "Csak a korábban nem látott eszközökhöz"
+
+#: confusb/componentes.py:571
+msgid "Open storage drives with the default application"
+msgstr "A tárolóeszközök megnyitása az alapértelmezett alkalmazással"
+
+#: confusb/componentes.py:576
+msgid "Check cameras and fix them when they do not work"
+msgstr "A kamerák ellenőrzése és javítása, ha nem működnek"
+
+#: confusb/componentes.py:578
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"A munkamenet indításakor és kamera csatlakoztatásakor. Újraindíthatja a "
+"WirePlumbert, ami nagyjából egy másodpercre megszakítja a hangot"
+
+#: confusb/componentes.py:583
+msgid "Forget known devices"
+msgstr "Ismert eszközök elfelejtése"
+
+#: confusb/componentes.py:583
+msgid "The next time they are connected they will count as new"
+msgstr "Legközelebbi csatlakoztatáskor újnak számítanak"
+
+#: confusb/componentes.py:588
+msgid "Reset"
+msgstr "Alaphelyzet"
+
+#: confusb/componentes.py:588 confusb/componentes.py:674
+msgid "Close"
+msgstr "Bezárás"
+
+#: confusb/componentes.py:658
+msgid "About confusb"
+msgstr "A confusb névjegye"
+
+#: confusb/componentes.py:665
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Verzió: {version}"
+
+#: confusb/componentes.py:666
+msgid ""
+"Notifies when a USB device is connected, shows its information and looks for "
+"its driver and the applications to use it."
+msgstr ""
+"Értesít, ha USB-eszközt csatlakoztatnak, megjeleníti az eszköz adatait, és "
+"keresi hozzá az illesztőprogramot és a használatához szükséges "
+"alkalmazásokat."
+
+#: confusb/componentes.py:670
+msgid "License GPL-3.0-or-later"
+msgstr "Licenc: GPL-3.0-or-later"
+
+#: confusb/componentes.py:671
+msgid "Source code on GitHub"
+msgstr "Forráskód a GitHubon"
 
 #: confusb/configuracion.py:34
 msgid "System settings"
@@ -512,498 +678,42 @@ msgstr "Kérje a libratbagot a támogatásra"
 msgid "Configuration tools"
 msgstr "Konfigurációs eszközök"
 
-#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
+#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
 msgid "Configuration"
 msgstr "Konfiguráció"
 
-#: confusb/configuracion.py:523 confusb/ui.py:464
+#: confusb/configuracion.py:523 confusb/ui.py:498
 msgid "Can it be configured?"
 msgstr "Konfigurálható?"
 
-#: confusb/grafica.py:92
+#: confusb/grafica.py:94
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} kérés/s"
 
-#: confusb/grafica.py:258
+#: confusb/grafica.py:261
 msgid "Computer"
 msgstr "Számítógép"
 
-#: confusb/grafica.py:279 confusb/grafica.py:287
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
 msgid "Device activity"
 msgstr "Eszközök aktivitása"
 
-#: confusb/grafica.py:303
+#: confusb/grafica.py:307
 msgid "To the device"
 msgstr "Az eszköz felé"
 
-#: confusb/grafica.py:304
+#: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Az eszköztől"
 
-#: confusb/preferencias.py:17
-msgid "Like the theme"
-msgstr "Mint a téma"
-
-#: confusb/preferencias.py:18
-msgid "Blue"
-msgstr "Kék"
-
-#: confusb/preferencias.py:19
-msgid "Green"
-msgstr "Zöld"
-
-#: confusb/preferencias.py:20
-msgid "Cyan"
-msgstr "Ciánkék"
-
-#: confusb/preferencias.py:21
-msgid "Violet"
-msgstr "Ibolya"
-
-#: confusb/preferencias.py:22
-msgid "Pink"
-msgstr "Rózsaszín"
-
-#: confusb/preferencias.py:23
-msgid "Amber"
-msgstr "Borostyán"
-
-#: confusb/preferencias.py:24
-msgid "Light gray"
-msgstr "Világosszürke"
-
-#: confusb/preferencias.py:27
-msgid "Highlighted (border and glow on hover)"
-msgstr "Kiemelt (szegély és fény rámutatáskor)"
-
-#: confusb/preferencias.py:28
-msgid "Subtle (discreet border, no glow)"
-msgstr "Visszafogott (diszkrét szegély, fény nélkül)"
-
-#: confusb/preferencias.py:29
-msgid "No frame"
-msgstr "Keret nélkül"
-
-#: confusb/preferencias.py:32
-msgid "Image (circuit board and logo)"
-msgstr "Kép (nyomtatott áramkör és logó)"
-
-#: confusb/preferencias.py:33
-msgid "Solid color"
-msgstr "Egyszínű"
-
-#: confusb/preferencias.py:36
-msgid "Open a window with the information"
-msgstr "Ablak megnyitása az információkkal"
-
-#: confusb/preferencias.py:37
-msgid "Show a notification"
-msgstr "Értesítés megjelenítése"
-
-#: confusb/preferencias.py:38
-msgid "Do nothing"
-msgstr "Semmi"
-
-#: confusb/servicio.py:201
-msgid "USB device connected"
-msgstr "USB-eszköz csatlakoztatva"
-
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
-msgid "View information"
-msgstr "Információk megjelenítése"
-
-#: confusb/servicio.py:264
-msgid "Camera fixed"
-msgstr "A kamera megjavítva"
-
-#: confusb/servicio.py:265
-#, python-brace-format
-msgid ""
-"{camera}: PipeWire and WirePlumber were not running. confusb started them "
-"and now the camera works."
-msgstr ""
-"{camera}: A PipeWire és a WirePlumber nem futott. A confusb elindította "
-"őket, és most a kamera működik."
-
-#: confusb/servicio.py:267
-#, python-brace-format
-msgid ""
-"{camera}: the applications could not see it. confusb restarted WirePlumber "
-"and now they can."
-msgstr ""
-"{camera}: Az alkalmazások nem látták. A confusb újraindította a "
-"WirePlumbert, és most már látják."
-
-#: confusb/servicio.py:270 confusb/servicio.py:274
-msgid "The camera does not work"
-msgstr "A kamera nem működik"
-
-#: confusb/servicio.py:271
-#, python-brace-format
-msgid ""
-"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
-"it, but it would interrupt the sound that is playing. Open the information "
-"to do it when you want."
-msgstr ""
-"{camera}: Az alkalmazások nem látják. A WirePlumber újraindítása megoldaná, "
-"de megszakítaná a most játszódó hangot. Nyissa meg az adatokat, hogy akkor "
-"tegye meg, amikor akarja."
-
-#: confusb/servicio.py:275
-#, python-brace-format
-msgid ""
-"{camera}: it is connected but the applications cannot use it. Open the "
-"information to see why and how to fix it."
-msgstr ""
-"{camera}: Csatlakoztatva van, de az alkalmazások nem tudják használni. "
-"Nyissa meg az adatokat, hogy lássa, miért, és hogyan javítható."
-
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
-msgid "Unknown"
-msgstr "Ismeretlen"
-
-#: confusb/sondas.py:44
-msgid "Charging"
-msgstr "Töltés"
-
-#: confusb/sondas.py:44
-msgid "Discharging"
-msgstr "Merül"
-
-#: confusb/sondas.py:44
-msgid "Not charging"
-msgstr "Nem tölt"
-
-#: confusb/sondas.py:45
-msgid "Full"
-msgstr "Teli"
-
-#: confusb/sondas.py:46
-msgid "Good"
-msgstr "Jó"
-
-#: confusb/sondas.py:46
-msgid "Overheating"
-msgstr "Túlmelegedés"
-
-#: confusb/sondas.py:46
-msgid "Dead"
-msgstr "Használhatatlan"
-
-#: confusb/sondas.py:47
-msgid "Over voltage"
-msgstr "Túlfeszültség"
-
-#: confusb/sondas.py:47
-msgid "Failure"
-msgstr "Hiba"
-
-#: confusb/sondas.py:47
-msgid "Cold"
-msgstr "Hideg"
-
-#: confusb/sondas.py:171
-#, python-brace-format
-msgid "{n} cores"
-msgstr "{n} mag"
-
-#: confusb/sondas.py:178
-msgid "locked"
-msgstr "zárolt"
-
-#: confusb/sondas.py:178
-msgid "unlocked"
-msgstr "feloldott"
-
-#: confusb/sondas.py:182
-msgid "Commercial name"
-msgstr "Kereskedelmi név"
-
-#: confusb/sondas.py:183
-msgid "Manufacturer"
-msgstr "Gyártó"
-
-#: confusb/sondas.py:184
-msgid "Model"
-msgstr "Típus"
-
-#: confusb/sondas.py:185
-msgid "Android version"
-msgstr "Android-verzió"
-
-#: confusb/sondas.py:186
-msgid "Security patch"
-msgstr "Biztonsági javítás"
-
-#: confusb/sondas.py:187
-msgid "Build"
-msgstr "Összeállítás"
-
-#: confusb/sondas.py:188
-msgid "Platform"
-msgstr "Platform"
-
-#: confusb/sondas.py:189
-msgid "CPU architecture"
-msgstr "Processzorarchitektúra"
-
-#: confusb/sondas.py:190
-msgid "RAM"
-msgstr ""
-
-#: confusb/sondas.py:191
-msgid "Screen"
-msgstr "Képernyő"
-
-#: confusb/sondas.py:192
-msgid "Baseband"
-msgstr ""
-
-#: confusb/sondas.py:193
-msgid "Bootloader"
-msgstr ""
-
-#: confusb/sondas.py:195
-msgid "Android phone"
-msgstr "Android-telefon"
-
-#: confusb/sondas.py:204
-msgid "Wireless"
-msgstr "Vezeték nélküli"
-
-#: confusb/sondas.py:207
-msgid "Level"
-msgstr "Szint"
-
-#: confusb/sondas.py:208
-msgid "Status"
-msgstr "Állapot"
-
-#: confusb/sondas.py:209
-msgid "Health"
-msgstr "Egészség"
-
-#: confusb/sondas.py:210
-msgid "Temperature"
-msgstr "Hőmérséklet"
-
-#: confusb/sondas.py:211
-msgid "Voltage"
-msgstr "Feszültség"
-
-#: confusb/sondas.py:212
-msgid "Technology"
-msgstr "Technológia"
-
-#: confusb/sondas.py:213
-msgid "Power source"
-msgstr "Tápforrás"
-
-#: confusb/sondas.py:213
-msgid "On battery"
-msgstr "Akkumulátorról"
-
-#: confusb/sondas.py:214
-msgid "Battery"
-msgstr "Akkumulátor"
-
-#: confusb/sondas.py:222 confusb/sondas.py:312
-msgid "Phone storage"
-msgstr "A telefon tárhelye"
-
-#: confusb/sondas.py:223
-msgid "Internal storage"
-msgstr "Belső tárhely"
-
-#: confusb/sondas.py:224
-#, python-brace-format
-msgid "{used} used"
-msgstr "{used} használt"
-
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Telepítse az adb-t (sudo apt install adb) a telefon hardveradatainak "
-"olvasásához."
-
-#: confusb/sondas.py:256
-msgid "The phone does not answer through adb: unplug it and plug it in again."
-msgstr "A telefon nem válaszol adb-n keresztül: húzza ki, majd dugja vissza."
-
-#: confusb/sondas.py:258
-msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
-msgstr ""
-"Oldja fel a telefont, és fogadja el az „USB-hibakeresés engedélyezése?” "
-"kérdést az adatok olvasásához."
-
-#: confusb/sondas.py:313
-msgid "Unlock the phone and open it in the file manager to see its storage."
-msgstr ""
-"Oldja fel a telefont, és nyissa meg a fájlkezelőben a tárhelye "
-"megtekintéséhez."
-
-#: confusb/sondas.py:318
-msgid "Storage (MTP)"
-msgstr "Tárhely (MTP)"
-
-#: confusb/sondas.py:325
-msgid "udev attributes (udevadm info -a)"
-msgstr "udev-attribútumok (udevadm info -a)"
-
-#: confusb/componentes.py:29
-msgid "Installed"
-msgstr "Telepítve"
-
-#: confusb/componentes.py:29
-msgid "Active driver"
-msgstr "Az illesztőprogram aktív"
-
-#: confusb/componentes.py:29
-msgid "User space"
-msgstr "Felhasználói tér"
-
-#: confusb/componentes.py:29
-msgid "Supported"
-msgstr "Támogatott"
-
-#: confusb/componentes.py:29
-msgid "Has driver"
-msgstr "Van illesztőprogramja"
-
-#: confusb/componentes.py:31
-msgid "Needs installing"
-msgstr "Telepíteni kell"
-
-#: confusb/componentes.py:31
-msgid "Not bound"
-msgstr "Nincs társítva"
-
-#: confusb/componentes.py:32
-msgid "No driver"
-msgstr "Nincs illesztőprogram"
-
-#: confusb/componentes.py:32
-msgid "Not in the repositories"
-msgstr "Nincs a tárolókban"
-
-#: confusb/componentes.py:148
-msgid "Language"
-msgstr "Nyelv"
-
-#: confusb/componentes.py:317
-msgid "Close the notice"
-msgstr "Értesítés bezárása"
-
-#: confusb/componentes.py:502 confusb/ui.py:93
-msgid "Interface"
-msgstr "Felület"
-
-#: confusb/componentes.py:506
-msgid "Cards"
-msgstr "Kártyák"
-
-#: confusb/componentes.py:507
-msgid "Card opacity"
-msgstr "A kártyák átlátszatlansága"
-
-#: confusb/componentes.py:509
-msgid "Corners"
-msgstr "Sarkok"
-
-#: confusb/componentes.py:512
-msgid "Title color"
-msgstr "A címek színe"
-
-#: confusb/componentes.py:522
-msgid "Frame"
-msgstr "Keret"
-
-#: confusb/componentes.py:524
-msgid "Shadow under the cards"
-msgstr "Árnyék a kártyák alatt"
-
-#: confusb/componentes.py:527
-msgid "Show «View information →» on the cards"
-msgstr "«Információk megtekintése →» megjelenítése a kártyákon"
-
-#: confusb/componentes.py:530
-msgid "Show the device activity graph"
-msgstr "Az eszközök aktivitási grafikonjának megjelenítése"
-
-#: confusb/componentes.py:534
-msgid "Main window background"
-msgstr "A főablak háttere"
-
-#: confusb/componentes.py:537 confusb/componentes.py:539
-msgid "Background color"
-msgstr "Háttérszín"
-
-#: confusb/componentes.py:546
-msgid "When a device is connected"
-msgstr "Eszköz csatlakoztatásakor"
-
-#: confusb/componentes.py:548
-msgid "Only for devices not seen before"
-msgstr "Csak a korábban nem látott eszközökhöz"
-
-#: confusb/componentes.py:551
-msgid "Open storage drives with the default application"
-msgstr "A tárolóeszközök megnyitása az alapértelmezett alkalmazással"
-
-#: confusb/componentes.py:556
-msgid "Check cameras and fix them when they do not work"
-msgstr "A kamerák ellenőrzése és javítása, ha nem működnek"
-
-#: confusb/componentes.py:558
-msgid ""
-"When the session starts and when a camera is connected. It may restart "
-"WirePlumber, which interrupts the sound for about a second"
-msgstr ""
-"A munkamenet indításakor és kamera csatlakoztatásakor. Újraindíthatja a "
-"WirePlumbert, ami nagyjából egy másodpercre megszakítja a hangot"
-
-#: confusb/componentes.py:563
-msgid "Forget known devices"
-msgstr "Ismert eszközök elfelejtése"
-
-#: confusb/componentes.py:563
-msgid "The next time they are connected they will count as new"
-msgstr "Legközelebbi csatlakoztatáskor újnak számítanak"
-
-#: confusb/componentes.py:568
-msgid "Reset"
-msgstr "Alaphelyzet"
-
-#: confusb/componentes.py:568 confusb/componentes.py:642
-msgid "Close"
-msgstr "Bezárás"
-
-#: confusb/componentes.py:626
-msgid "About confusb"
-msgstr "A confusb névjegye"
-
-#: confusb/componentes.py:633
-#, python-brace-format
-msgid "Version {version}"
-msgstr "Verzió: {version}"
-
-#: confusb/componentes.py:634
-msgid ""
-"Notifies when a USB device is connected, shows its information and looks for "
-"its driver and the applications to use it."
-msgstr ""
-"Értesít, ha USB-eszközt csatlakoztatnak, megjeleníti az eszköz adatait, és "
-"keresi hozzá az illesztőprogramot és a használatához szükséges "
-"alkalmazásokat."
-
-#: confusb/componentes.py:638
-msgid "License GPL-3.0-or-later"
-msgstr "Licenc: GPL-3.0-or-later"
-
-#: confusb/componentes.py:639
-msgid "Source code on GitHub"
-msgstr "Forráskód a GitHubon"
+#: confusb/grafica.py:361
+msgid "Hide the device activity"
+msgstr "Az eszközök tevékenységének elrejtése"
+
+#: confusb/grafica.py:361
+msgid "Show the device activity"
+msgstr "Az eszközök tevékenységének megjelenítése"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1325,6 +1035,150 @@ msgstr "Megjeleníti a kamerát, és beállítja a képvezérlőit."
 msgid "Open guvcview"
 msgstr "guvcview megnyitása"
 
+#: confusb/preferencias.py:17
+msgid "Like the theme"
+msgstr "Mint a téma"
+
+#: confusb/preferencias.py:18
+msgid "Blue"
+msgstr "Kék"
+
+#: confusb/preferencias.py:19
+msgid "Green"
+msgstr "Zöld"
+
+#: confusb/preferencias.py:20
+msgid "Cyan"
+msgstr "Ciánkék"
+
+#: confusb/preferencias.py:21
+msgid "Violet"
+msgstr "Ibolya"
+
+#: confusb/preferencias.py:22
+msgid "Pink"
+msgstr "Rózsaszín"
+
+#: confusb/preferencias.py:23
+msgid "Amber"
+msgstr "Borostyán"
+
+#: confusb/preferencias.py:24
+msgid "Light gray"
+msgstr "Világosszürke"
+
+#: confusb/preferencias.py:27
+msgid "Highlighted (border and glow on hover)"
+msgstr "Kiemelt (szegély és fény rámutatáskor)"
+
+#: confusb/preferencias.py:28
+msgid "Subtle (discreet border, no glow)"
+msgstr "Visszafogott (diszkrét szegély, fény nélkül)"
+
+#: confusb/preferencias.py:29
+msgid "No frame"
+msgstr "Keret nélkül"
+
+#: confusb/preferencias.py:32
+msgid "Image (circuit board and logo)"
+msgstr "Kép (nyomtatott áramkör és logó)"
+
+#: confusb/preferencias.py:33
+msgid "Solid color"
+msgstr "Egyszínű"
+
+#: confusb/preferencias.py:36
+msgid "Open a window with the information"
+msgstr "Ablak megnyitása az információkkal"
+
+#: confusb/preferencias.py:37
+msgid "Show a notification"
+msgstr "Értesítés megjelenítése"
+
+#: confusb/preferencias.py:38
+msgid "Do nothing"
+msgstr "Semmi"
+
+#: confusb/puertos.py:29
+msgid "Rear"
+msgstr "Hátul"
+
+#: confusb/puertos.py:29
+msgid "Front"
+msgstr "Elöl"
+
+#: confusb/puertos.py:29
+msgid "Top"
+msgstr "Felül"
+
+#: confusb/puertos.py:29
+msgid "Bottom"
+msgstr "Alul"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Left"
+msgstr "Bal"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Right"
+msgstr "Jobb"
+
+#: confusb/puertos.py:32
+msgid "Upper"
+msgstr "Felső"
+
+#: confusb/puertos.py:32
+msgid "Lower"
+msgstr "Alsó"
+
+#: confusb/puertos.py:138
+#, python-brace-format
+msgid "Bus {bus}, port {n}"
+msgstr "{bus}. busz, {n}. port"
+
+#: confusb/puertos.py:304
+#, python-brace-format
+msgid ""
+"It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
+"long cable, a hub or a worn port can cause it (or the device may simply be "
+"that old). Try another cable or a port directly on the computer."
+msgstr ""
+"{speed} sebességgel működik, jóval lassabban az USB 2.0-nál (480 Mb/s). "
+"Oka lehet egy sérült vagy nagyon hosszú kábel, egy elosztó vagy egy "
+"elhasználódott port (vagy az eszköz egyszerűen ilyen régi). Próbáljon "
+"másik kábelt, vagy portot közvetlenül a számítógépen."
+
+#: confusb/puertos.py:310
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
+"supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
+"charging cables, limit it): try another one."
+msgstr ""
+"Lehet, hogy USB 3-as eszköz, amely USB 2.0 sebességgel (480 Mb/s) működik "
+"egy USB 3-at támogató porton. Az oka a kábel lehet (az USB 2.0-s kábelek, "
+"mint a legtöbb töltőkábel, korlátozzák a sebességet): próbáljon másikat."
+
+#: confusb/puertos.py:315
+#, python-brace-format
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
+"connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
+"free: {ports}."
+msgstr ""
+"Lehet, hogy USB 3-as eszköz, amely USB 2.0 sebességgel (480 Mb/s) "
+"működik, mert olyan porthoz vagy elosztóhoz csatlakozik, amely csak USB "
+"2.0-t támogat. Ezek az USB 3-portok szabadok: {ports}."
+
+#: confusb/puertos.py:320
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
+"port it is in. All the USB 3 ports are in use: if another device does not "
+"need the speed, swap them."
+msgstr ""
+"Lehet, hogy USB 3-as eszköz, amely USB 2.0 sebességgel (480 Mb/s) működik "
+"a port miatt, amelyben van. Minden USB 3-port foglalt: ha egy másik "
+"eszköznek nincs szüksége a sebességre, cserélje meg őket."
+
 #: confusb/resolver.py:146
 #, python-brace-format
 msgid "Packages: {list}"
@@ -1400,12 +1254,12 @@ msgstr "USB-elosztó"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "A kernel «hub» illesztőprogramja kezeli."
 
-#: confusb/resolver.py:206 confusb/ui.py:412
+#: confusb/resolver.py:206 confusb/ui.py:446
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "{number}. interfész · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:417
+#: confusb/resolver.py:207 confusb/ui.py:451
 msgid "none found"
 msgstr "egyik sem található"
 
@@ -1564,202 +1418,448 @@ msgstr "Keresési hiba"
 msgid "Error while querying"
 msgstr "Hiba a lekérdezéskor"
 
-#: confusb/ui.py:94
+#: confusb/servicio.py:201
+msgid "USB device connected"
+msgstr "USB-eszköz csatlakoztatva"
+
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+msgid "View information"
+msgstr "Információk megjelenítése"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "A kamera megjavítva"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: A PipeWire és a WirePlumber nem futott. A confusb elindította "
+"őket, és most a kamera működik."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: Az alkalmazások nem látták. A confusb újraindította a "
+"WirePlumbert, és most már látják."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "A kamera nem működik"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: Az alkalmazások nem látják. A WirePlumber újraindítása megoldaná, "
+"de megszakítaná a most játszódó hangot. Nyissa meg az adatokat, hogy akkor "
+"tegye meg, amikor akarja."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: Csatlakoztatva van, de az alkalmazások nem tudják használni. "
+"Nyissa meg az adatokat, hogy lássa, miért, és hogyan javítható."
+
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+#: confusb/sondas.py:44
+msgid "Charging"
+msgstr "Töltés"
+
+#: confusb/sondas.py:44
+msgid "Discharging"
+msgstr "Merül"
+
+#: confusb/sondas.py:44
+msgid "Not charging"
+msgstr "Nem tölt"
+
+#: confusb/sondas.py:45
+msgid "Full"
+msgstr "Teli"
+
+#: confusb/sondas.py:46
+msgid "Good"
+msgstr "Jó"
+
+#: confusb/sondas.py:46
+msgid "Overheating"
+msgstr "Túlmelegedés"
+
+#: confusb/sondas.py:46
+msgid "Dead"
+msgstr "Használhatatlan"
+
+#: confusb/sondas.py:47
+msgid "Over voltage"
+msgstr "Túlfeszültség"
+
+#: confusb/sondas.py:47
+msgid "Failure"
+msgstr "Hiba"
+
+#: confusb/sondas.py:47
+msgid "Cold"
+msgstr "Hideg"
+
+#: confusb/sondas.py:171
+#, python-brace-format
+msgid "{n} cores"
+msgstr "{n} mag"
+
+#: confusb/sondas.py:178
+msgid "locked"
+msgstr "zárolt"
+
+#: confusb/sondas.py:178
+msgid "unlocked"
+msgstr "feloldott"
+
+#: confusb/sondas.py:182
+msgid "Commercial name"
+msgstr "Kereskedelmi név"
+
+#: confusb/sondas.py:183
+msgid "Manufacturer"
+msgstr "Gyártó"
+
+#: confusb/sondas.py:184
+msgid "Model"
+msgstr "Típus"
+
+#: confusb/sondas.py:185
+msgid "Android version"
+msgstr "Android-verzió"
+
+#: confusb/sondas.py:186
+msgid "Security patch"
+msgstr "Biztonsági javítás"
+
+#: confusb/sondas.py:187
+msgid "Build"
+msgstr "Összeállítás"
+
+#: confusb/sondas.py:188
+msgid "Platform"
+msgstr "Platform"
+
+#: confusb/sondas.py:189
+msgid "CPU architecture"
+msgstr "Processzorarchitektúra"
+
+#: confusb/sondas.py:190
+msgid "RAM"
+msgstr ""
+
+#: confusb/sondas.py:191
+msgid "Screen"
+msgstr "Képernyő"
+
+#: confusb/sondas.py:192
+msgid "Baseband"
+msgstr ""
+
+#: confusb/sondas.py:193
+msgid "Bootloader"
+msgstr ""
+
+#: confusb/sondas.py:195
+msgid "Android phone"
+msgstr "Android-telefon"
+
+#: confusb/sondas.py:204
+msgid "Wireless"
+msgstr "Vezeték nélküli"
+
+#: confusb/sondas.py:207
+msgid "Level"
+msgstr "Szint"
+
+#: confusb/sondas.py:208
+msgid "Status"
+msgstr "Állapot"
+
+#: confusb/sondas.py:209
+msgid "Health"
+msgstr "Egészség"
+
+#: confusb/sondas.py:210
+msgid "Temperature"
+msgstr "Hőmérséklet"
+
+#: confusb/sondas.py:211
+msgid "Voltage"
+msgstr "Feszültség"
+
+#: confusb/sondas.py:212
+msgid "Technology"
+msgstr "Technológia"
+
+#: confusb/sondas.py:213
+msgid "Power source"
+msgstr "Tápforrás"
+
+#: confusb/sondas.py:213
+msgid "On battery"
+msgstr "Akkumulátorról"
+
+#: confusb/sondas.py:214
+msgid "Battery"
+msgstr "Akkumulátor"
+
+#: confusb/sondas.py:222 confusb/sondas.py:312
+msgid "Phone storage"
+msgstr "A telefon tárhelye"
+
+#: confusb/sondas.py:223
+msgid "Internal storage"
+msgstr "Belső tárhely"
+
+#: confusb/sondas.py:224
+#, python-brace-format
+msgid "{used} used"
+msgstr "{used} használt"
+
+#: confusb/sondas.py:250
+msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
+msgstr ""
+"Telepítse az adb-t (sudo apt install adb) a telefon hardveradatainak "
+"olvasásához."
+
+#: confusb/sondas.py:256
+msgid "The phone does not answer through adb: unplug it and plug it in again."
+msgstr "A telefon nem válaszol adb-n keresztül: húzza ki, majd dugja vissza."
+
+#: confusb/sondas.py:258
+msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
+msgstr ""
+"Oldja fel a telefont, és fogadja el az „USB-hibakeresés engedélyezése?” "
+"kérdést az adatok olvasásához."
+
+#: confusb/sondas.py:313
+msgid "Unlock the phone and open it in the file manager to see its storage."
+msgstr ""
+"Oldja fel a telefont, és nyissa meg a fájlkezelőben a tárhelye "
+"megtekintéséhez."
+
+#: confusb/sondas.py:318
+msgid "Storage (MTP)"
+msgstr "Tárhely (MTP)"
+
+#: confusb/sondas.py:325
+msgid "udev attributes (udevadm info -a)"
+msgstr "udev-attribútumok (udevadm info -a)"
+
+#: confusb/ui.py:96
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Az alkalmazás megjelenése, és mi történjen eszköz csatlakoztatásakor"
 
-#: confusb/ui.py:95
+#: confusb/ui.py:97
 msgid "About"
 msgstr "Névjegy"
 
-#: confusb/ui.py:158
+#: confusb/ui.py:162
 msgid "(no output)"
 msgstr "(nincs kimenet)"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "Connected USB devices"
 msgstr "Csatlakoztatott USB-eszközök"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "USB devices"
 msgstr "USB-eszközök"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Refresh"
 msgstr "Frissítés"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Read the connected devices again"
 msgstr "A csatlakoztatott eszközök újraolvasása"
 
-#: confusb/ui.py:216
+#: confusb/ui.py:228
 msgid "Notices"
 msgstr "Értesítések"
 
-#: confusb/ui.py:220
+#: confusb/ui.py:232
 msgid "Dismiss all"
 msgstr "Összes elvetése"
 
-#: confusb/ui.py:230
+#: confusb/ui.py:242
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Csatlakoztatva: {time}"
 
-#: confusb/ui.py:234
+#: confusb/ui.py:246
 msgid "Dismiss"
 msgstr "Elvetés"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:282
 msgid "Reading devices…"
 msgstr "Eszközök beolvasása…"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:302
 msgid "Could not read the devices"
 msgstr "Az eszközöket nem sikerült beolvasni"
 
-#: confusb/ui.py:271
+#: confusb/ui.py:303
 msgid "Error reading the devices"
 msgstr "Hiba az eszközök beolvasásakor"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:312
 msgid "No USB devices connected"
 msgstr "Nincs csatlakoztatott USB-eszköz"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:313
 msgid "Connect one and it will appear here automatically."
 msgstr "Csatlakoztasson egyet, és automatikusan megjelenik itt."
 
-#: confusb/ui.py:282
+#: confusb/ui.py:316
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Csatlakoztatott USB-eszközök: {n}"
 
-#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
+#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
 msgid "Unknown manufacturer"
 msgstr "Ismeretlen gyártó"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:336
 msgid "Type"
 msgstr "Típus"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:339
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:340
 msgid "Driver"
 msgstr "Illesztőprogram"
 
-#: confusb/ui.py:306 confusb/ui.py:416
+#: confusb/ui.py:340 confusb/ui.py:450
 msgid "none"
 msgstr "nincs"
 
-#: confusb/ui.py:310
+#: confusb/ui.py:344
 msgid "View information →"
 msgstr "Információk megtekintése →"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back"
 msgstr "Vissza"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back to the list of devices"
 msgstr "Vissza az eszközlistához"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy"
 msgstr "Másolás"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy all the information to the clipboard"
 msgstr "Az összes információ másolása a vágólapra"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Information"
 msgstr "Információk"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Drivers and applications"
 msgstr "Illesztőprogramok és alkalmazások"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:391
 msgid "Connected"
 msgstr "Csatlakoztatva"
 
-#: confusb/ui.py:381
+#: confusb/ui.py:415
 msgid "Information copied to the clipboard"
 msgstr "Az információk a vágólapra másolva"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Interfaces"
 msgstr "Interfészek"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Each interface can have its own driver"
 msgstr "Minden interfésznek lehet saját illesztőprogramja"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:448
 msgid "Class"
 msgstr "Osztály"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:449
 msgid "Subclass / protocol"
 msgstr "Alosztály / protokoll"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:450
 msgid "Bound driver"
 msgstr "Társított illesztőprogram"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:451
 msgid "Kernel modules"
 msgstr "Kernelmodulok"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:458
 msgid "Nodes created in the system"
 msgstr "A rendszerben létrehozott csomópontok"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:462
 msgid "Raw data"
 msgstr "Nyers adatok"
 
-#: confusb/ui.py:429
+#: confusb/ui.py:463
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-tulajdonságok ({n})"
 
-#: confusb/ui.py:435
+#: confusb/ui.py:469
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Az lsusb -v kimenete (teljes USB-leírók)"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:484
 msgid "Checking what can be configured…"
 msgstr "Annak ellenőrzése, mi konfigurálható…"
 
-#: confusb/ui.py:490
+#: confusb/ui.py:524
 msgid "Reading more information from the device…"
 msgstr "További információk olvasása az eszközről…"
 
-#: confusb/ui.py:508
+#: confusb/ui.py:542
 msgid "Tips"
 msgstr "Tippek"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:567
 msgid "Looking for drivers and applications…"
 msgstr "Illesztőprogramok és alkalmazások keresése…"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:590
 msgid "Checking that the camera reaches the applications…"
 msgstr "Annak ellenőrzése, hogy a kamera eléri-e az alkalmazásokat…"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Camera check"
 msgstr "Kameraellenőrzés"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Lépésről lépésre ellenőrzi, hogy a kamera eléri-e az alkalmazásokat"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:605
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1767,72 +1867,72 @@ msgstr ""
 "Minden rendben. Ha egy már megnyitott alkalmazás nem mutatja a kamerát, "
 "zárja be, és nyissa meg újra."
 
-#: confusb/ui.py:573
+#: confusb/ui.py:607
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Hibát találtunk. A mellette lévő gombbal javíthatja."
 
-#: confusb/ui.py:574
+#: confusb/ui.py:608
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Nem találtunk hibát, de néhány lépést nem sikerült ellenőrizni."
 
-#: confusb/ui.py:582 confusb/ui.py:588
+#: confusb/ui.py:616 confusb/ui.py:622
 msgid "Check again"
 msgstr "Ellenőrzés újra"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid "Still not working?"
 msgstr "Még mindig nem működik?"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Próbálja meg újraindítani a WirePlumbert. A hang nagyjából egy másodpercre "
 "megszakad."
 
-#: confusb/ui.py:638 confusb/ui.py:672
+#: confusb/ui.py:672 confusb/ui.py:706
 msgid "Working…"
 msgstr "Folyamatban…"
 
-#: confusb/ui.py:644 confusb/ui.py:678
+#: confusb/ui.py:678 confusb/ui.py:712
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Hiba: {error}"
 
-#: confusb/ui.py:648
+#: confusb/ui.py:682
 msgid "Done. Checking the camera again…"
 msgstr "Kész. A kamera ellenőrzése újra…"
 
-#: confusb/ui.py:650
+#: confusb/ui.py:684
 msgid "The camera could not be fixed"
 msgstr "A kamerát nem sikerült megjavítani"
 
-#: confusb/ui.py:659
+#: confusb/ui.py:693
 msgid "No terminal emulator found"
 msgstr "Nem található terminálemulátor"
 
-#: confusb/ui.py:661
+#: confusb/ui.py:695
 msgid "Press Enter to close…"
 msgstr "A bezáráshoz nyomja meg az Entert…"
 
-#: confusb/ui.py:681
+#: confusb/ui.py:715
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(kilépési kód: {code})"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:719
 msgid "Installation completed"
 msgstr "A telepítés befejeződött"
 
-#: confusb/ui.py:689
+#: confusb/ui.py:723
 msgid "The installation failed"
 msgstr "A telepítés sikertelen volt"
 
-#: confusb/ui.py:698
+#: confusb/ui.py:732
 msgid "Disconnected"
 msgstr "Leválasztva"
 
-#: confusb/ui.py:699
+#: confusb/ui.py:733
 msgid "The device has been disconnected"
 msgstr "Az eszközt leválasztották"
 
@@ -2008,140 +2108,188 @@ msgstr "A konfiguráció neve"
 msgid "Kernel quirks"
 msgstr "Kernel-sajátosságok"
 
-#: confusb/usbinfo.py:180
+#: confusb/usbinfo.py:182
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:181
+#: confusb/usbinfo.py:183
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:185
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:184
+#: confusb/usbinfo.py:186
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:195
+#: confusb/usbinfo.py:197
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:229
+#: confusb/usbinfo.py:231
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:262
+#: confusb/usbinfo.py:264
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "hálózati interfész: {name}"
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:316
 msgid "Manufacturer (usb.ids)"
 msgstr "Gyártó (usb.ids)"
 
-#: confusb/usbinfo.py:310
+#: confusb/usbinfo.py:317
 msgid "Product (usb.ids)"
 msgstr "Termék (usb.ids)"
 
-#: confusb/usbinfo.py:311
+#: confusb/usbinfo.py:318
 msgid "sysfs path"
 msgstr "sysfs-útvonal"
 
-#: confusb/usbinfo.py:312
+#: confusb/usbinfo.py:319
 msgid "/dev node"
 msgstr "/dev csomópont"
 
-#: confusb/usbinfo.py:313
+#: confusb/usbinfo.py:320
 msgid "Subsystem / type"
 msgstr "Alrendszer / típus"
 
-#: confusb/usbinfo.py:314
+#: confusb/usbinfo.py:321
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:315
+#: confusb/usbinfo.py:322
 msgid "Device driver"
 msgstr "Az eszköz illesztőprogramja"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:324
 msgid "Persistent paths (ID_PATH)"
 msgstr "Állandó útvonalak (ID_PATH)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:325
 msgid "udev tags (TAGS)"
 msgstr "udev-címkék (TAGS)"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:328
 msgid "Identification"
 msgstr "Azonosítás"
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:329
 msgid "Descriptors and configuration"
 msgstr "Leírók és konfiguráció"
 
-#: confusb/usbinfo.py:323
+#: confusb/usbinfo.py:330
 msgid "System"
 msgstr "Rendszer"
 
-#: confusb/usbinfo.py:327
+#: confusb/usbinfo.py:334
 msgid "Power control"
 msgstr "Energiavezérlés"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:335
 msgid "Power state"
 msgstr "Energiaállapot"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:336
 msgid "Autosuspend delay (ms)"
 msgstr "Automatikus felfüggesztés késleltetése (ms)"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:337
 msgid "Persistence"
 msgstr "Állandóság"
 
-#: confusb/usbinfo.py:331
+#: confusb/usbinfo.py:338
 msgid "System wake-up"
 msgstr "A rendszer felébresztése"
 
-#: confusb/usbinfo.py:332
+#: confusb/usbinfo.py:339
 msgid "Active time (ms)"
 msgstr "Aktív idő (ms)"
 
-#: confusb/usbinfo.py:333
+#: confusb/usbinfo.py:340
 msgid "Connected time (ms)"
 msgstr "Csatlakozási idő (ms)"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:341
 msgid "URBs processed"
 msgstr "Feldolgozott URB-k"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:347
 msgid "Power and statistics"
 msgstr "Energia és statisztika"
 
-#: confusb/usbinfo.py:346
+#: confusb/usbinfo.py:353
 msgid "Topology"
 msgstr "Topológia"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:354
 msgid "Connected to"
 msgstr "Csatlakoztatva ehhez"
 
-#: confusb/usbinfo.py:348
+#: confusb/usbinfo.py:355
 msgid "Parent path"
 msgstr "A szülő útvonala"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:382
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (betöltve)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:398
 msgid "Storage"
 msgstr "Tároló"
+
+#: confusb/vistapuertos.py:29
+msgid "Free"
+msgstr "Szabad"
+
+#: confusb/vistapuertos.py:33
+#, python-brace-format
+msgid "Running at {speed}"
+msgstr "{speed} sebességgel működik"
+
+#: confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB-portok"
+
+#: confusb/vistapuertos.py:65
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} szabad {total} közül"
+
+#: confusb/vistapuertos.py:67
+#, python-brace-format
+msgid "USB 3: {free} free of {total}"
+msgstr "USB 3: {free} szabad {total} közül"
+
+#: confusb/vistapuertos.py:79
+#, python-brace-format
+msgid "On the hub «{name}»"
+msgstr "A(z) „{name}” elosztón"
+
+#: confusb/vistapuertos.py:81
+msgid ""
+"The type is the speed the port supports. The computer does not report "
+"whether the connector is A or C."
+msgstr ""
+"A típus a port által támogatott sebesség. A számítógép nem jelzi, hogy a "
+"csatlakozó A vagy C típusú-e."
+
+#: confusb/vistapuertos.py:88
+msgid "Could be better connected"
+msgstr "Jobban is csatlakoztathatók lennének"
+
+#: confusb/vistapuertos.py:89
+msgid ""
+"These devices may work faster or more reliably with another port or another "
+"cable."
+msgstr ""
+"Ezek az eszközök egy másik porton vagy másik kábellel gyorsabban vagy "
+"megbízhatóbban működhetnének."

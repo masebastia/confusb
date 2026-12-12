@@ -20,6 +20,7 @@ from . import color  # noqa: E402
 from .preferencias import (AL_CONECTAR, COLORES, DEFECTOS, ESQUEMA, FONDOS, MARCOS, Preferencias)  # noqa: E402,F401
 
 RES = os.path.join(os.path.dirname(__file__), "recursos")
+FACTOR_CRISTAL = 0.62     # con el cristal, las tarjetas son así de opacas respecto a la opacidad elegida (si no, taparían el fondo)
 
 # Paleta de Contabilizando (theme.py). Oscuro: azul azabache con un leve degradado.
 OSCURO = {
@@ -101,6 +102,13 @@ class Ajustes(Preferencias):
         Adw.StyleManager.get_default().connect("notify::dark", lambda *_: self._regenerar())
         self._regenerar()
 
+    def alfa_tarjeta(self, hover: bool = False) -> float:
+        """La opacidad del tinte de las tarjetas: la del ajuste, y con el cristal menor para que se vea a su través."""
+        op = self.valores["opacidad"] / 100
+        if hover:
+            op = min(1.0, op + 0.08)
+        return op * FACTOR_CRISTAL if self.valores["cristal"] else op
+
     @staticmethod
     def _rgba(rgb: tuple[int, int, int], alfa: float) -> str:
         return f"rgba({rgb[0]}, {rgb[1]}, {rgb[2]}, {alfa:.2f})"
@@ -108,7 +116,6 @@ class Ajustes(Preferencias):
     def _regenerar(self):
         self._aplicar_esquema()
         p, v = self.paleta, self.valores
-        op = v["opacidad"] / 100
         defs = f"""
 @define-color cx_bg {p["bg"]};
 @define-color cx_bg2 {p["bg2"]};
@@ -122,8 +129,8 @@ class Ajustes(Preferencias):
 @define-color cx_warn {p["warn"]};
 @define-color cx_danger {p["danger"]};
 @define-color cx_brand {p["brand"]};
-@define-color cx_card_bg {self._rgba(p["card"], op)};
-@define-color cx_card_hover {self._rgba(p["card_hover"], min(1.0, op + 0.08))};
+@define-color cx_card_bg {self._rgba(p["card"], self.alfa_tarjeta())};
+@define-color cx_card_hover {self._rgba(p["card_hover"], self.alfa_tarjeta(True))};
 @define-color cx_glass {self._rgba(p["glass"], p["glass_alpha"])};
 @define-color cx_glass_border {p["glass_border"]};
 @define-color cx_glass_input {p["glass_input"]};
@@ -131,6 +138,8 @@ class Ajustes(Preferencias):
 """
         # Reglas que se añaden al final, según «Interfaz» (como en Contabilizando)
         extra = [f".card, .modcard {{ border-radius: {v['esquinas']}px; }}"]
+        if v["cristal"]:       # el cristal esmerilado: borde claro y una sombra suave (lo demás lo pinta cristal.py)
+            extra.append(".card, .modcard { border-color: @cx_glass_border; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.26); }")
         if v["marco"] == "resaltado":
             extra.append(".modcard:hover { border-color: @accent_bg_color; "
                          "box-shadow: 0 0 14px alpha(@accent_bg_color, 0.35); }")

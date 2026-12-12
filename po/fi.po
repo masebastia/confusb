@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-11 20:39+0100\n"
+"POT-Creation-Date: 2026-12-12 07:11+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Suomi\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:304 confusb/ui.py:397
+#: confusb/ui.py:338 confusb/ui.py:431
 msgid "Capacity"
 msgstr "Kapasiteetti"
 
@@ -96,15 +96,15 @@ msgstr "Irrotettu: {name}"
 msgid "Connected: {name}"
 msgstr "Liitetty: {name}"
 
-#: confusb/camara.py:35 confusb/componentes.py:29
+#: confusb/camara.py:35 confusb/componentes.py:30
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/componentes.py:32
+#: confusb/camara.py:35 confusb/componentes.py:33
 msgid "Problem"
 msgstr "Ongelma"
 
-#: confusb/camara.py:35 confusb/componentes.py:31
+#: confusb/camara.py:35 confusb/componentes.py:32
 msgid "Could not check"
 msgstr "Tarkistus ei onnistunut"
 
@@ -257,13 +257,178 @@ msgstr ""
 msgid "show the version and exit"
 msgstr ""
 
-#: confusb/configuracion.py:33 confusb/componentes.py:30
+#: confusb/componentes.py:30
+msgid "Installed"
+msgstr "Asennettu"
+
+#: confusb/componentes.py:30
+msgid "Active driver"
+msgstr "Ohjain aktiivinen"
+
+#: confusb/componentes.py:30
+msgid "User space"
+msgstr "Käyttäjätila"
+
+#: confusb/componentes.py:30
+msgid "Supported"
+msgstr "Tuettu"
+
+#: confusb/componentes.py:30
+msgid "Has driver"
+msgstr "Ohjain löytyy"
+
+#: confusb/componentes.py:31 confusb/configuracion.py:33
 msgid "Configurable"
 msgstr "Määritettävissä"
 
-#: confusb/configuracion.py:33 confusb/componentes.py:31
+#: confusb/componentes.py:32
+msgid "Needs installing"
+msgstr "Asennus puuttuu"
+
+#: confusb/componentes.py:32
+msgid "Not bound"
+msgstr "Sitomaton"
+
+#: confusb/componentes.py:32 confusb/configuracion.py:33
 msgid "Maybe configurable"
 msgstr "Mahdollisesti määritettävissä"
+
+#: confusb/componentes.py:33
+msgid "No driver"
+msgstr "Ei ohjainta"
+
+#: confusb/componentes.py:33
+msgid "Not in the repositories"
+msgstr "Ei ole ohjelmistolähteissä"
+
+#: confusb/componentes.py:154
+msgid "Language"
+msgstr "Kieli"
+
+#: confusb/componentes.py:323
+msgid "Close the notice"
+msgstr "Sulje ilmoitus"
+
+#: confusb/componentes.py:508 confusb/ui.py:95
+msgid "Interface"
+msgstr "Käyttöliittymä"
+
+#: confusb/componentes.py:512
+msgid "Cards"
+msgstr "Kortit"
+
+#: confusb/componentes.py:513
+msgid "Card opacity"
+msgstr "Korttien läpinäkymättömyys"
+
+#: confusb/componentes.py:516
+msgid "Corners"
+msgstr "Kulmat"
+
+#: confusb/componentes.py:519
+msgid "Glass effect (the cards show the blurred background)"
+msgstr "Lasiefekti (kortit näyttävät sumennetun taustan)"
+
+#: confusb/componentes.py:523
+msgid "Blur"
+msgstr "Sumennus"
+
+#: confusb/componentes.py:529
+msgid "Title color"
+msgstr "Otsikoiden väri"
+
+#: confusb/componentes.py:539
+msgid "Frame"
+msgstr "Kehys"
+
+#: confusb/componentes.py:541
+msgid "Shadow under the cards"
+msgstr "Korttien alla oleva varjo"
+
+#: confusb/componentes.py:544
+msgid "Show «View information →» on the cards"
+msgstr "Näytä «Näytä tiedot →» korteilla"
+
+#: confusb/componentes.py:547
+msgid "Show the device activity graph"
+msgstr "Näytä laitteiden toimintakaavio"
+
+#: confusb/componentes.py:550
+msgid "Show the USB ports"
+msgstr "Näytä USB-portit"
+
+#: confusb/componentes.py:554
+msgid "Main window background"
+msgstr "Pääikkunan tausta"
+
+#: confusb/componentes.py:557 confusb/componentes.py:559
+msgid "Background color"
+msgstr "Taustaväri"
+
+#: confusb/componentes.py:566
+msgid "When a device is connected"
+msgstr "Kun laite liitetään"
+
+#: confusb/componentes.py:568
+msgid "Only for devices not seen before"
+msgstr "Vain laitteille, joita ei ole nähty aiemmin"
+
+#: confusb/componentes.py:571
+msgid "Open storage drives with the default application"
+msgstr "Avaa tallennusasemat oletussovelluksella"
+
+#: confusb/componentes.py:576
+msgid "Check cameras and fix them when they do not work"
+msgstr "Tarkista kamerat ja korjaa ne, kun ne eivät toimi"
+
+#: confusb/componentes.py:578
+msgid ""
+"When the session starts and when a camera is connected. It may restart "
+"WirePlumber, which interrupts the sound for about a second"
+msgstr ""
+"Istunnon alkaessa ja kameraa liitettäessä. WirePlumber voidaan käynnistää "
+"uudelleen, mikä keskeyttää äänen noin sekunniksi"
+
+#: confusb/componentes.py:583
+msgid "Forget known devices"
+msgstr "Unohda tunnetut laitteet"
+
+#: confusb/componentes.py:583
+msgid "The next time they are connected they will count as new"
+msgstr "Seuraavalla kerralla, kun ne kytketään, ne lasketaan uusiksi"
+
+#: confusb/componentes.py:588
+msgid "Reset"
+msgstr "Palauta oletukset"
+
+#: confusb/componentes.py:588 confusb/componentes.py:674
+msgid "Close"
+msgstr "Sulje"
+
+#: confusb/componentes.py:658
+msgid "About confusb"
+msgstr "Tietoja: confusb"
+
+#: confusb/componentes.py:665
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Versio {version}"
+
+#: confusb/componentes.py:666
+msgid ""
+"Notifies when a USB device is connected, shows its information and looks for "
+"its driver and the applications to use it."
+msgstr ""
+"Ilmoittaa, kun USB-laite liitetään, näyttää sen tiedot ja etsii sen ohjaimen "
+"ja sovellukset sen käyttöön."
+
+#: confusb/componentes.py:670
+msgid "License GPL-3.0-or-later"
+msgstr "Lisenssi GPL-3.0-or-later"
+
+#: confusb/componentes.py:671
+msgid "Source code on GitHub"
+msgstr "Lähdekoodi GitHubissa"
 
 #: confusb/configuracion.py:34
 msgid "System settings"
@@ -510,496 +675,42 @@ msgstr "Pyydä libratbagia tukemaan sitä"
 msgid "Configuration tools"
 msgstr "Määritystyökalut"
 
-#: confusb/configuracion.py:523 confusb/ui.py:308 confusb/ui.py:349
+#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
 msgid "Configuration"
 msgstr "Määritys"
 
-#: confusb/configuracion.py:523 confusb/ui.py:464
+#: confusb/configuracion.py:523 confusb/ui.py:498
 msgid "Can it be configured?"
 msgstr "Voiko sen määrittää?"
 
-#: confusb/grafica.py:92
+#: confusb/grafica.py:94
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} pyyntöä/s"
 
-#: confusb/grafica.py:258
+#: confusb/grafica.py:261
 msgid "Computer"
 msgstr "Tietokone"
 
-#: confusb/grafica.py:279 confusb/grafica.py:287
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
 msgid "Device activity"
 msgstr "Laitteiden toiminta"
 
-#: confusb/grafica.py:303
+#: confusb/grafica.py:307
 msgid "To the device"
 msgstr "Laitteeseen"
 
-#: confusb/grafica.py:304
+#: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Laitteesta"
 
-#: confusb/preferencias.py:17
-msgid "Like the theme"
-msgstr "Kuten teema"
-
-#: confusb/preferencias.py:18
-msgid "Blue"
-msgstr "Sininen"
-
-#: confusb/preferencias.py:19
-msgid "Green"
-msgstr "Vihreä"
-
-#: confusb/preferencias.py:20
-msgid "Cyan"
-msgstr "Syaani"
-
-#: confusb/preferencias.py:21
-msgid "Violet"
-msgstr "Violetti"
-
-#: confusb/preferencias.py:22
-msgid "Pink"
-msgstr "Vaaleanpunainen"
-
-#: confusb/preferencias.py:23
-msgid "Amber"
-msgstr "Meripihka"
-
-#: confusb/preferencias.py:24
-msgid "Light gray"
-msgstr "Vaaleanharmaa"
-
-#: confusb/preferencias.py:27
-msgid "Highlighted (border and glow on hover)"
-msgstr "Korostettu (reunus ja hehku osoitettaessa)"
-
-#: confusb/preferencias.py:28
-msgid "Subtle (discreet border, no glow)"
-msgstr "Hillitty (hienovarainen reunus, ei hehkua)"
-
-#: confusb/preferencias.py:29
-msgid "No frame"
-msgstr "Ei kehystä"
-
-#: confusb/preferencias.py:32
-msgid "Image (circuit board and logo)"
-msgstr "Kuva (piirilevy ja logo)"
-
-#: confusb/preferencias.py:33
-msgid "Solid color"
-msgstr "Yksivärinen"
-
-#: confusb/preferencias.py:36
-msgid "Open a window with the information"
-msgstr "Avaa ikkuna tietoineen"
-
-#: confusb/preferencias.py:37
-msgid "Show a notification"
-msgstr "Näytä ilmoitus"
-
-#: confusb/preferencias.py:38
-msgid "Do nothing"
-msgstr "Älä tee mitään"
-
-#: confusb/servicio.py:201
-msgid "USB device connected"
-msgstr "USB-laite liitetty"
-
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:232
-msgid "View information"
-msgstr "Näytä tiedot"
-
-#: confusb/servicio.py:264
-msgid "Camera fixed"
-msgstr "Kamera korjattu"
-
-#: confusb/servicio.py:265
-#, python-brace-format
-msgid ""
-"{camera}: PipeWire and WirePlumber were not running. confusb started them "
-"and now the camera works."
-msgstr ""
-"{camera}: PipeWire ja WirePlumber eivät olleet käynnissä. confusb käynnisti "
-"ne, ja nyt kamera toimii."
-
-#: confusb/servicio.py:267
-#, python-brace-format
-msgid ""
-"{camera}: the applications could not see it. confusb restarted WirePlumber "
-"and now they can."
-msgstr ""
-"{camera}: sovellukset eivät nähneet sitä. confusb käynnisti WirePlumberin "
-"uudelleen, ja nyt ne näkevät sen."
-
-#: confusb/servicio.py:270 confusb/servicio.py:274
-msgid "The camera does not work"
-msgstr "Kamera ei toimi"
-
-#: confusb/servicio.py:271
-#, python-brace-format
-msgid ""
-"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
-"it, but it would interrupt the sound that is playing. Open the information "
-"to do it when you want."
-msgstr ""
-"{camera}: sovellukset eivät näe sitä. WirePlumberin uudelleenkäynnistys "
-"korjaisi asian, mutta keskeyttäisi parhaillaan soivan äänen. Avaa tiedot, "
-"kun haluat tehdä sen."
-
-#: confusb/servicio.py:275
-#, python-brace-format
-msgid ""
-"{camera}: it is connected but the applications cannot use it. Open the "
-"information to see why and how to fix it."
-msgstr ""
-"{camera}: se on liitetty, mutta sovellukset eivät voi käyttää sitä. Avaa "
-"tiedot nähdäksesi syyn ja korjausohjeet."
-
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
-msgid "Unknown"
-msgstr "Tuntematon"
-
-#: confusb/sondas.py:44
-msgid "Charging"
-msgstr "Latautuu"
-
-#: confusb/sondas.py:44
-msgid "Discharging"
-msgstr "Purkautuu"
-
-#: confusb/sondas.py:44
-msgid "Not charging"
-msgstr "Ei lataa"
-
-#: confusb/sondas.py:45
-msgid "Full"
-msgstr "Täynnä"
-
-#: confusb/sondas.py:46
-msgid "Good"
-msgstr "Hyvä"
-
-#: confusb/sondas.py:46
-msgid "Overheating"
-msgstr "Ylikuumenee"
-
-#: confusb/sondas.py:46
-msgid "Dead"
-msgstr "Käyttökelvoton"
-
-#: confusb/sondas.py:47
-msgid "Over voltage"
-msgstr "Ylijännite"
-
-#: confusb/sondas.py:47
-msgid "Failure"
-msgstr "Vika"
-
-#: confusb/sondas.py:47
-msgid "Cold"
-msgstr "Kylmä"
-
-#: confusb/sondas.py:171
-#, python-brace-format
-msgid "{n} cores"
-msgstr "{n} ydintä"
-
-#: confusb/sondas.py:178
-msgid "locked"
-msgstr "lukittu"
-
-#: confusb/sondas.py:178
-msgid "unlocked"
-msgstr "avattu"
-
-#: confusb/sondas.py:182
-msgid "Commercial name"
-msgstr "Kauppanimi"
-
-#: confusb/sondas.py:183
-msgid "Manufacturer"
-msgstr "Valmistaja"
-
-#: confusb/sondas.py:184
-msgid "Model"
-msgstr "Malli"
-
-#: confusb/sondas.py:185
-msgid "Android version"
-msgstr "Android-versio"
-
-#: confusb/sondas.py:186
-msgid "Security patch"
-msgstr "Tietoturvakorjaus"
-
-#: confusb/sondas.py:187
-msgid "Build"
-msgstr "Koontiversio"
-
-#: confusb/sondas.py:188
-msgid "Platform"
-msgstr "Alusta"
-
-#: confusb/sondas.py:189
-msgid "CPU architecture"
-msgstr "Suorittimen arkkitehtuuri"
-
-#: confusb/sondas.py:190
-msgid "RAM"
-msgstr ""
-
-#: confusb/sondas.py:191
-msgid "Screen"
-msgstr "Näyttö"
-
-#: confusb/sondas.py:192
-msgid "Baseband"
-msgstr ""
-
-#: confusb/sondas.py:193
-msgid "Bootloader"
-msgstr ""
-
-#: confusb/sondas.py:195
-msgid "Android phone"
-msgstr "Android-puhelin"
-
-#: confusb/sondas.py:204
-msgid "Wireless"
-msgstr "Langaton"
-
-#: confusb/sondas.py:207
-msgid "Level"
-msgstr "Taso"
-
-#: confusb/sondas.py:208
-msgid "Status"
-msgstr "Tila"
-
-#: confusb/sondas.py:209
-msgid "Health"
-msgstr "Kunto"
-
-#: confusb/sondas.py:210
-msgid "Temperature"
-msgstr "Lämpötila"
-
-#: confusb/sondas.py:211
-msgid "Voltage"
-msgstr "Jännite"
-
-#: confusb/sondas.py:212
-msgid "Technology"
-msgstr "Teknologia"
-
-#: confusb/sondas.py:213
-msgid "Power source"
-msgstr "Virtalähde"
-
-#: confusb/sondas.py:213
-msgid "On battery"
-msgstr "Akulla"
-
-#: confusb/sondas.py:214
-msgid "Battery"
-msgstr "Akku"
-
-#: confusb/sondas.py:222 confusb/sondas.py:312
-msgid "Phone storage"
-msgstr "Puhelimen tallennustila"
-
-#: confusb/sondas.py:223
-msgid "Internal storage"
-msgstr "Sisäinen tallennustila"
-
-#: confusb/sondas.py:224
-#, python-brace-format
-msgid "{used} used"
-msgstr "{used} käytetty"
-
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Asenna adb (sudo apt install adb) lukeaksesi puhelimen laitteistotiedot."
-
-#: confusb/sondas.py:256
-msgid "The phone does not answer through adb: unplug it and plug it in again."
-msgstr "Puhelin ei vastaa adb:n kautta: irrota se ja kytke uudelleen."
-
-#: confusb/sondas.py:258
-msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
-msgstr ""
-"Avaa puhelimen lukitus ja hyväksy «Sallitaanko USB-vianetsintä?» lukeaksesi "
-"sen tiedot."
-
-#: confusb/sondas.py:313
-msgid "Unlock the phone and open it in the file manager to see its storage."
-msgstr ""
-"Avaa puhelimen lukitus ja avaa se tiedostonhallinnassa nähdäksesi sen "
-"tallennustilan."
-
-#: confusb/sondas.py:318
-msgid "Storage (MTP)"
-msgstr "Tallennustila (MTP)"
-
-#: confusb/sondas.py:325
-msgid "udev attributes (udevadm info -a)"
-msgstr "udev-attribuutit (udevadm info -a)"
-
-#: confusb/componentes.py:29
-msgid "Installed"
-msgstr "Asennettu"
-
-#: confusb/componentes.py:29
-msgid "Active driver"
-msgstr "Ohjain aktiivinen"
-
-#: confusb/componentes.py:29
-msgid "User space"
-msgstr "Käyttäjätila"
-
-#: confusb/componentes.py:29
-msgid "Supported"
-msgstr "Tuettu"
-
-#: confusb/componentes.py:29
-msgid "Has driver"
-msgstr "Ohjain löytyy"
-
-#: confusb/componentes.py:31
-msgid "Needs installing"
-msgstr "Asennus puuttuu"
-
-#: confusb/componentes.py:31
-msgid "Not bound"
-msgstr "Sitomaton"
-
-#: confusb/componentes.py:32
-msgid "No driver"
-msgstr "Ei ohjainta"
-
-#: confusb/componentes.py:32
-msgid "Not in the repositories"
-msgstr "Ei ole ohjelmistolähteissä"
-
-#: confusb/componentes.py:148
-msgid "Language"
-msgstr "Kieli"
-
-#: confusb/componentes.py:317
-msgid "Close the notice"
-msgstr "Sulje ilmoitus"
-
-#: confusb/componentes.py:502 confusb/ui.py:93
-msgid "Interface"
-msgstr "Käyttöliittymä"
-
-#: confusb/componentes.py:506
-msgid "Cards"
-msgstr "Kortit"
-
-#: confusb/componentes.py:507
-msgid "Card opacity"
-msgstr "Korttien läpinäkymättömyys"
-
-#: confusb/componentes.py:509
-msgid "Corners"
-msgstr "Kulmat"
-
-#: confusb/componentes.py:512
-msgid "Title color"
-msgstr "Otsikoiden väri"
-
-#: confusb/componentes.py:522
-msgid "Frame"
-msgstr "Kehys"
-
-#: confusb/componentes.py:524
-msgid "Shadow under the cards"
-msgstr "Korttien alla oleva varjo"
-
-#: confusb/componentes.py:527
-msgid "Show «View information →» on the cards"
-msgstr "Näytä «Näytä tiedot →» korteilla"
-
-#: confusb/componentes.py:530
-msgid "Show the device activity graph"
-msgstr "Näytä laitteiden toimintakaavio"
-
-#: confusb/componentes.py:534
-msgid "Main window background"
-msgstr "Pääikkunan tausta"
-
-#: confusb/componentes.py:537 confusb/componentes.py:539
-msgid "Background color"
-msgstr "Taustaväri"
-
-#: confusb/componentes.py:546
-msgid "When a device is connected"
-msgstr "Kun laite liitetään"
-
-#: confusb/componentes.py:548
-msgid "Only for devices not seen before"
-msgstr "Vain laitteille, joita ei ole nähty aiemmin"
-
-#: confusb/componentes.py:551
-msgid "Open storage drives with the default application"
-msgstr "Avaa tallennusasemat oletussovelluksella"
-
-#: confusb/componentes.py:556
-msgid "Check cameras and fix them when they do not work"
-msgstr "Tarkista kamerat ja korjaa ne, kun ne eivät toimi"
-
-#: confusb/componentes.py:558
-msgid ""
-"When the session starts and when a camera is connected. It may restart "
-"WirePlumber, which interrupts the sound for about a second"
-msgstr ""
-"Istunnon alkaessa ja kameraa liitettäessä. WirePlumber voidaan käynnistää "
-"uudelleen, mikä keskeyttää äänen noin sekunniksi"
-
-#: confusb/componentes.py:563
-msgid "Forget known devices"
-msgstr "Unohda tunnetut laitteet"
-
-#: confusb/componentes.py:563
-msgid "The next time they are connected they will count as new"
-msgstr "Seuraavalla kerralla, kun ne kytketään, ne lasketaan uusiksi"
-
-#: confusb/componentes.py:568
-msgid "Reset"
-msgstr "Palauta oletukset"
-
-#: confusb/componentes.py:568 confusb/componentes.py:642
-msgid "Close"
-msgstr "Sulje"
-
-#: confusb/componentes.py:626
-msgid "About confusb"
-msgstr "Tietoja: confusb"
-
-#: confusb/componentes.py:633
-#, python-brace-format
-msgid "Version {version}"
-msgstr "Versio {version}"
-
-#: confusb/componentes.py:634
-msgid ""
-"Notifies when a USB device is connected, shows its information and looks for "
-"its driver and the applications to use it."
-msgstr ""
-"Ilmoittaa, kun USB-laite liitetään, näyttää sen tiedot ja etsii sen ohjaimen "
-"ja sovellukset sen käyttöön."
-
-#: confusb/componentes.py:638
-msgid "License GPL-3.0-or-later"
-msgstr "Lisenssi GPL-3.0-or-later"
-
-#: confusb/componentes.py:639
-msgid "Source code on GitHub"
-msgstr "Lähdekoodi GitHubissa"
+#: confusb/grafica.py:361
+msgid "Hide the device activity"
+msgstr "Piilota laitteiden toiminta"
+
+#: confusb/grafica.py:361
+msgid "Show the device activity"
+msgstr "Näytä laitteiden toiminta"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1317,6 +1028,150 @@ msgstr "Näyttää kameran ja säätää sen kuvansäätimiä."
 msgid "Open guvcview"
 msgstr "Avaa guvcview"
 
+#: confusb/preferencias.py:17
+msgid "Like the theme"
+msgstr "Kuten teema"
+
+#: confusb/preferencias.py:18
+msgid "Blue"
+msgstr "Sininen"
+
+#: confusb/preferencias.py:19
+msgid "Green"
+msgstr "Vihreä"
+
+#: confusb/preferencias.py:20
+msgid "Cyan"
+msgstr "Syaani"
+
+#: confusb/preferencias.py:21
+msgid "Violet"
+msgstr "Violetti"
+
+#: confusb/preferencias.py:22
+msgid "Pink"
+msgstr "Vaaleanpunainen"
+
+#: confusb/preferencias.py:23
+msgid "Amber"
+msgstr "Meripihka"
+
+#: confusb/preferencias.py:24
+msgid "Light gray"
+msgstr "Vaaleanharmaa"
+
+#: confusb/preferencias.py:27
+msgid "Highlighted (border and glow on hover)"
+msgstr "Korostettu (reunus ja hehku osoitettaessa)"
+
+#: confusb/preferencias.py:28
+msgid "Subtle (discreet border, no glow)"
+msgstr "Hillitty (hienovarainen reunus, ei hehkua)"
+
+#: confusb/preferencias.py:29
+msgid "No frame"
+msgstr "Ei kehystä"
+
+#: confusb/preferencias.py:32
+msgid "Image (circuit board and logo)"
+msgstr "Kuva (piirilevy ja logo)"
+
+#: confusb/preferencias.py:33
+msgid "Solid color"
+msgstr "Yksivärinen"
+
+#: confusb/preferencias.py:36
+msgid "Open a window with the information"
+msgstr "Avaa ikkuna tietoineen"
+
+#: confusb/preferencias.py:37
+msgid "Show a notification"
+msgstr "Näytä ilmoitus"
+
+#: confusb/preferencias.py:38
+msgid "Do nothing"
+msgstr "Älä tee mitään"
+
+#: confusb/puertos.py:29
+msgid "Rear"
+msgstr "Takana"
+
+#: confusb/puertos.py:29
+msgid "Front"
+msgstr "Edessä"
+
+#: confusb/puertos.py:29
+msgid "Top"
+msgstr "Päällä"
+
+#: confusb/puertos.py:29
+msgid "Bottom"
+msgstr "Alla"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Left"
+msgstr "Vasen"
+
+#: confusb/puertos.py:30 confusb/puertos.py:32
+msgid "Right"
+msgstr "Oikea"
+
+#: confusb/puertos.py:32
+msgid "Upper"
+msgstr "Ylä"
+
+#: confusb/puertos.py:32
+msgid "Lower"
+msgstr "Ala"
+
+#: confusb/puertos.py:138
+#, python-brace-format
+msgid "Bus {bus}, port {n}"
+msgstr "Väylä {bus}, portti {n}"
+
+#: confusb/puertos.py:304
+#, python-brace-format
+msgid ""
+"It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
+"long cable, a hub or a worn port can cause it (or the device may simply be "
+"that old). Try another cable or a port directly on the computer."
+msgstr ""
+"Se toimii nopeudella {speed}, paljon hitaammin kuin USB 2.0 (480 Mb/s). "
+"Syynä voi olla vaurioitunut tai hyvin pitkä kaapeli, keskitin tai kulunut "
+"portti (tai laite on yksinkertaisesti niin vanha). Kokeile toista "
+"kaapelia tai suoraan tietokoneessa olevaa porttia."
+
+#: confusb/puertos.py:310
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
+"supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
+"charging cables, limit it): try another one."
+msgstr ""
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) USB "
+"3:a tukevassa portissa. Syynä voi olla kaapeli (USB 2.0 -kaapelit, kuten "
+"useimmat latauskaapelit, rajoittavat nopeutta): kokeile toista."
+
+#: confusb/puertos.py:315
+#, python-brace-format
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
+"connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
+"free: {ports}."
+msgstr ""
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s), "
+"koska se on kytketty porttiin tai keskittimeen, joka tukee vain USB "
+"2.0:aa. Nämä USB 3 -portit ovat vapaina: {ports}."
+
+#: confusb/puertos.py:320
+msgid ""
+"It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
+"port it is in. All the USB 3 ports are in use: if another device does not "
+"need the speed, swap them."
+msgstr ""
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) "
+"portin takia, johon se on kytketty. Kaikki USB 3 -portit ovat käytössä: "
+"jos jokin toinen laite ei tarvitse nopeutta, vaihda niiden paikkaa."
+
 #: confusb/resolver.py:146
 #, python-brace-format
 msgid "Packages: {list}"
@@ -1392,12 +1247,12 @@ msgstr "USB-keskitin"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Ytimen «hub»-ohjain hallitsee."
 
-#: confusb/resolver.py:206 confusb/ui.py:412
+#: confusb/resolver.py:206 confusb/ui.py:446
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liitäntä {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:417
+#: confusb/resolver.py:207 confusb/ui.py:451
 msgid "none found"
 msgstr "ei löytynyt yhtään"
 
@@ -1554,202 +1409,447 @@ msgstr "Hakuvirhe"
 msgid "Error while querying"
 msgstr "Kyselyvirhe"
 
-#: confusb/ui.py:94
+#: confusb/servicio.py:201
+msgid "USB device connected"
+msgstr "USB-laite liitetty"
+
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+msgid "View information"
+msgstr "Näytä tiedot"
+
+#: confusb/servicio.py:264
+msgid "Camera fixed"
+msgstr "Kamera korjattu"
+
+#: confusb/servicio.py:265
+#, python-brace-format
+msgid ""
+"{camera}: PipeWire and WirePlumber were not running. confusb started them "
+"and now the camera works."
+msgstr ""
+"{camera}: PipeWire ja WirePlumber eivät olleet käynnissä. confusb käynnisti "
+"ne, ja nyt kamera toimii."
+
+#: confusb/servicio.py:267
+#, python-brace-format
+msgid ""
+"{camera}: the applications could not see it. confusb restarted WirePlumber "
+"and now they can."
+msgstr ""
+"{camera}: sovellukset eivät nähneet sitä. confusb käynnisti WirePlumberin "
+"uudelleen, ja nyt ne näkevät sen."
+
+#: confusb/servicio.py:270 confusb/servicio.py:274
+msgid "The camera does not work"
+msgstr "Kamera ei toimi"
+
+#: confusb/servicio.py:271
+#, python-brace-format
+msgid ""
+"{camera}: the applications cannot see it. Restarting WirePlumber would fix "
+"it, but it would interrupt the sound that is playing. Open the information "
+"to do it when you want."
+msgstr ""
+"{camera}: sovellukset eivät näe sitä. WirePlumberin uudelleenkäynnistys "
+"korjaisi asian, mutta keskeyttäisi parhaillaan soivan äänen. Avaa tiedot, "
+"kun haluat tehdä sen."
+
+#: confusb/servicio.py:275
+#, python-brace-format
+msgid ""
+"{camera}: it is connected but the applications cannot use it. Open the "
+"information to see why and how to fix it."
+msgstr ""
+"{camera}: se on liitetty, mutta sovellukset eivät voi käyttää sitä. Avaa "
+"tiedot nähdäksesi syyn ja korjausohjeet."
+
+#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:110
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: confusb/sondas.py:44
+msgid "Charging"
+msgstr "Latautuu"
+
+#: confusb/sondas.py:44
+msgid "Discharging"
+msgstr "Purkautuu"
+
+#: confusb/sondas.py:44
+msgid "Not charging"
+msgstr "Ei lataa"
+
+#: confusb/sondas.py:45
+msgid "Full"
+msgstr "Täynnä"
+
+#: confusb/sondas.py:46
+msgid "Good"
+msgstr "Hyvä"
+
+#: confusb/sondas.py:46
+msgid "Overheating"
+msgstr "Ylikuumenee"
+
+#: confusb/sondas.py:46
+msgid "Dead"
+msgstr "Käyttökelvoton"
+
+#: confusb/sondas.py:47
+msgid "Over voltage"
+msgstr "Ylijännite"
+
+#: confusb/sondas.py:47
+msgid "Failure"
+msgstr "Vika"
+
+#: confusb/sondas.py:47
+msgid "Cold"
+msgstr "Kylmä"
+
+#: confusb/sondas.py:171
+#, python-brace-format
+msgid "{n} cores"
+msgstr "{n} ydintä"
+
+#: confusb/sondas.py:178
+msgid "locked"
+msgstr "lukittu"
+
+#: confusb/sondas.py:178
+msgid "unlocked"
+msgstr "avattu"
+
+#: confusb/sondas.py:182
+msgid "Commercial name"
+msgstr "Kauppanimi"
+
+#: confusb/sondas.py:183
+msgid "Manufacturer"
+msgstr "Valmistaja"
+
+#: confusb/sondas.py:184
+msgid "Model"
+msgstr "Malli"
+
+#: confusb/sondas.py:185
+msgid "Android version"
+msgstr "Android-versio"
+
+#: confusb/sondas.py:186
+msgid "Security patch"
+msgstr "Tietoturvakorjaus"
+
+#: confusb/sondas.py:187
+msgid "Build"
+msgstr "Koontiversio"
+
+#: confusb/sondas.py:188
+msgid "Platform"
+msgstr "Alusta"
+
+#: confusb/sondas.py:189
+msgid "CPU architecture"
+msgstr "Suorittimen arkkitehtuuri"
+
+#: confusb/sondas.py:190
+msgid "RAM"
+msgstr ""
+
+#: confusb/sondas.py:191
+msgid "Screen"
+msgstr "Näyttö"
+
+#: confusb/sondas.py:192
+msgid "Baseband"
+msgstr ""
+
+#: confusb/sondas.py:193
+msgid "Bootloader"
+msgstr ""
+
+#: confusb/sondas.py:195
+msgid "Android phone"
+msgstr "Android-puhelin"
+
+#: confusb/sondas.py:204
+msgid "Wireless"
+msgstr "Langaton"
+
+#: confusb/sondas.py:207
+msgid "Level"
+msgstr "Taso"
+
+#: confusb/sondas.py:208
+msgid "Status"
+msgstr "Tila"
+
+#: confusb/sondas.py:209
+msgid "Health"
+msgstr "Kunto"
+
+#: confusb/sondas.py:210
+msgid "Temperature"
+msgstr "Lämpötila"
+
+#: confusb/sondas.py:211
+msgid "Voltage"
+msgstr "Jännite"
+
+#: confusb/sondas.py:212
+msgid "Technology"
+msgstr "Teknologia"
+
+#: confusb/sondas.py:213
+msgid "Power source"
+msgstr "Virtalähde"
+
+#: confusb/sondas.py:213
+msgid "On battery"
+msgstr "Akulla"
+
+#: confusb/sondas.py:214
+msgid "Battery"
+msgstr "Akku"
+
+#: confusb/sondas.py:222 confusb/sondas.py:312
+msgid "Phone storage"
+msgstr "Puhelimen tallennustila"
+
+#: confusb/sondas.py:223
+msgid "Internal storage"
+msgstr "Sisäinen tallennustila"
+
+#: confusb/sondas.py:224
+#, python-brace-format
+msgid "{used} used"
+msgstr "{used} käytetty"
+
+#: confusb/sondas.py:250
+msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
+msgstr ""
+"Asenna adb (sudo apt install adb) lukeaksesi puhelimen laitteistotiedot."
+
+#: confusb/sondas.py:256
+msgid "The phone does not answer through adb: unplug it and plug it in again."
+msgstr "Puhelin ei vastaa adb:n kautta: irrota se ja kytke uudelleen."
+
+#: confusb/sondas.py:258
+msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
+msgstr ""
+"Avaa puhelimen lukitus ja hyväksy «Sallitaanko USB-vianetsintä?» lukeaksesi "
+"sen tiedot."
+
+#: confusb/sondas.py:313
+msgid "Unlock the phone and open it in the file manager to see its storage."
+msgstr ""
+"Avaa puhelimen lukitus ja avaa se tiedostonhallinnassa nähdäksesi sen "
+"tallennustilan."
+
+#: confusb/sondas.py:318
+msgid "Storage (MTP)"
+msgstr "Tallennustila (MTP)"
+
+#: confusb/sondas.py:325
+msgid "udev attributes (udevadm info -a)"
+msgstr "udev-attribuutit (udevadm info -a)"
+
+#: confusb/ui.py:96
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Sovelluksen ulkoasu ja mitä tapahtuu, kun laite liitetään"
 
-#: confusb/ui.py:95
+#: confusb/ui.py:97
 msgid "About"
 msgstr "Tietoja"
 
-#: confusb/ui.py:158
+#: confusb/ui.py:162
 msgid "(no output)"
 msgstr "(ei tulostetta)"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "Connected USB devices"
 msgstr "Liitetyt USB-laitteet"
 
-#: confusb/ui.py:175
+#: confusb/ui.py:179
 msgid "USB devices"
 msgstr "USB-laitteet"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Refresh"
 msgstr "Päivitä"
 
-#: confusb/ui.py:181
+#: confusb/ui.py:185
 msgid "Read the connected devices again"
 msgstr "Lue liitetyt laitteet uudelleen"
 
-#: confusb/ui.py:216
+#: confusb/ui.py:228
 msgid "Notices"
 msgstr "Ilmoitukset"
 
-#: confusb/ui.py:220
+#: confusb/ui.py:232
 msgid "Dismiss all"
 msgstr "Hylkää kaikki"
 
-#: confusb/ui.py:230
+#: confusb/ui.py:242
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Kytketty klo {time}"
 
-#: confusb/ui.py:234
+#: confusb/ui.py:246
 msgid "Dismiss"
 msgstr "Hylkää"
 
-#: confusb/ui.py:254
+#: confusb/ui.py:282
 msgid "Reading devices…"
 msgstr "Luetaan laitteita…"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:302
 msgid "Could not read the devices"
 msgstr "Laitteita ei voitu lukea"
 
-#: confusb/ui.py:271
+#: confusb/ui.py:303
 msgid "Error reading the devices"
 msgstr "Virhe laitteiden lukemisessa"
 
-#: confusb/ui.py:279
+#: confusb/ui.py:312
 msgid "No USB devices connected"
 msgstr "Ei liitettyjä USB-laitteita"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:313
 msgid "Connect one and it will appear here automatically."
 msgstr "Liitä yksi, ja se ilmestyy tähän automaattisesti."
 
-#: confusb/ui.py:282
+#: confusb/ui.py:316
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Liitetyt USB-laitteet: {n}"
 
-#: confusb/ui.py:299 confusb/ui.py:353 confusb/ui.py:395
+#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
 msgid "Unknown manufacturer"
 msgstr "Tuntematon valmistaja"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:336
 msgid "Type"
 msgstr "Tyyppi"
 
-#: confusb/ui.py:305
+#: confusb/ui.py:339
 msgid "Port"
 msgstr "Portti"
 
-#: confusb/ui.py:306
+#: confusb/ui.py:340
 msgid "Driver"
 msgstr "Ohjain"
 
-#: confusb/ui.py:306 confusb/ui.py:416
+#: confusb/ui.py:340 confusb/ui.py:450
 msgid "none"
 msgstr "ei mitään"
 
-#: confusb/ui.py:310
+#: confusb/ui.py:344
 msgid "View information →"
 msgstr "Näytä tiedot →"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back"
 msgstr "Takaisin"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:372
 msgid "Back to the list of devices"
 msgstr "Takaisin laiteluetteloon"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy"
 msgstr "Kopioi"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:373
 msgid "Copy all the information to the clipboard"
 msgstr "Kopioi kaikki tiedot leikepöydälle"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Information"
 msgstr "Tiedot"
 
-#: confusb/ui.py:348
+#: confusb/ui.py:382
 msgid "Drivers and applications"
 msgstr "Ohjaimet ja sovellukset"
 
-#: confusb/ui.py:357
+#: confusb/ui.py:391
 msgid "Connected"
 msgstr "Liitetty"
 
-#: confusb/ui.py:381
+#: confusb/ui.py:415
 msgid "Information copied to the clipboard"
 msgstr "Tiedot kopioitu leikepöydälle"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Interfaces"
 msgstr "Liitännät"
 
-#: confusb/ui.py:410
+#: confusb/ui.py:444
 msgid "Each interface can have its own driver"
 msgstr "Jokaisella liitännällä voi olla oma ohjain"
 
-#: confusb/ui.py:414
+#: confusb/ui.py:448
 msgid "Class"
 msgstr "Luokka"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:449
 msgid "Subclass / protocol"
 msgstr "Aliluokka / protokolla"
 
-#: confusb/ui.py:416
+#: confusb/ui.py:450
 msgid "Bound driver"
 msgstr "Sidottu ohjain"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:451
 msgid "Kernel modules"
 msgstr "Ytimen moduulit"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:458
 msgid "Nodes created in the system"
 msgstr "Järjestelmään luodut solmut"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:462
 msgid "Raw data"
 msgstr "Raakadata"
 
-#: confusb/ui.py:429
+#: confusb/ui.py:463
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-ominaisuudet ({n})"
 
-#: confusb/ui.py:435
+#: confusb/ui.py:469
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v:n tuloste (täydelliset USB-kuvaajat)"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:484
 msgid "Checking what can be configured…"
 msgstr "Tarkistetaan, mitä voidaan määrittää…"
 
-#: confusb/ui.py:490
+#: confusb/ui.py:524
 msgid "Reading more information from the device…"
 msgstr "Luetaan lisää tietoja laitteesta…"
 
-#: confusb/ui.py:508
+#: confusb/ui.py:542
 msgid "Tips"
 msgstr "Vinkit"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:567
 msgid "Looking for drivers and applications…"
 msgstr "Etsitään ohjaimia ja sovelluksia…"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:590
 msgid "Checking that the camera reaches the applications…"
 msgstr "Tarkistetaan, että kamera tavoittaa sovellukset…"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Camera check"
 msgstr "Kameran tarkistus"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:604
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Tarkistaa vaihe vaiheelta, että kamera tavoittaa sovellukset"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:605
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1757,71 +1857,71 @@ msgstr ""
 "Kaikki on kunnossa. Jos jo avoinna ollut sovellus ei näytä kameraa, sulje se "
 "ja avaa uudelleen."
 
-#: confusb/ui.py:573
+#: confusb/ui.py:607
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Ongelma löytyi. Korjaa se vieressä olevalla painikkeella."
 
-#: confusb/ui.py:574
+#: confusb/ui.py:608
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Ongelmia ei löytynyt, mutta joitakin vaiheita ei voitu tarkistaa."
 
-#: confusb/ui.py:582 confusb/ui.py:588
+#: confusb/ui.py:616 confusb/ui.py:622
 msgid "Check again"
 msgstr "Tarkista uudelleen"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid "Still not working?"
 msgstr "Eikö vieläkään toimi?"
 
-#: confusb/ui.py:585
+#: confusb/ui.py:619
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Yritä käynnistää WirePlumber uudelleen. Ääni keskeytyy noin sekunniksi."
 
-#: confusb/ui.py:638 confusb/ui.py:672
+#: confusb/ui.py:672 confusb/ui.py:706
 msgid "Working…"
 msgstr "Työskennellään…"
 
-#: confusb/ui.py:644 confusb/ui.py:678
+#: confusb/ui.py:678 confusb/ui.py:712
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Virhe: {error}"
 
-#: confusb/ui.py:648
+#: confusb/ui.py:682
 msgid "Done. Checking the camera again…"
 msgstr "Valmis. Tarkistetaan kamera uudelleen…"
 
-#: confusb/ui.py:650
+#: confusb/ui.py:684
 msgid "The camera could not be fixed"
 msgstr "Kameraa ei voitu korjata"
 
-#: confusb/ui.py:659
+#: confusb/ui.py:693
 msgid "No terminal emulator found"
 msgstr "Päätteen emulaattoria ei löytynyt"
 
-#: confusb/ui.py:661
+#: confusb/ui.py:695
 msgid "Press Enter to close…"
 msgstr "Sulje painamalla Enter…"
 
-#: confusb/ui.py:681
+#: confusb/ui.py:715
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(paluukoodi {code})"
 
-#: confusb/ui.py:685
+#: confusb/ui.py:719
 msgid "Installation completed"
 msgstr "Asennus valmis"
 
-#: confusb/ui.py:689
+#: confusb/ui.py:723
 msgid "The installation failed"
 msgstr "Asennus epäonnistui"
 
-#: confusb/ui.py:698
+#: confusb/ui.py:732
 msgid "Disconnected"
 msgstr "Irrotettu"
 
-#: confusb/ui.py:699
+#: confusb/ui.py:733
 msgid "The device has been disconnected"
 msgstr "Laite on irrotettu"
 
@@ -1997,140 +2097,188 @@ msgstr "Kokoonpanon nimi"
 msgid "Kernel quirks"
 msgstr "Ytimen erikoisuudet"
 
-#: confusb/usbinfo.py:180
+#: confusb/usbinfo.py:182
 #, python-brace-format
 msgid "== Interface {name} =="
 msgstr ""
 
-#: confusb/usbinfo.py:181
+#: confusb/usbinfo.py:183
 #, python-brace-format
 msgid "class={cls} subclass=0x{sub:02x} protocol=0x{proto:02x}"
 msgstr ""
 
-#: confusb/usbinfo.py:183
+#: confusb/usbinfo.py:185
 #, python-brace-format
 msgid "driver={driver} modules={modules}"
 msgstr ""
 
-#: confusb/usbinfo.py:184
+#: confusb/usbinfo.py:186
 msgid "(none)"
 msgstr ""
 
-#: confusb/usbinfo.py:195
+#: confusb/usbinfo.py:197
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:229
+#: confusb/usbinfo.py:231
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:262
+#: confusb/usbinfo.py:264
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "verkkoliitäntä {name}"
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:316
 msgid "Manufacturer (usb.ids)"
 msgstr "Valmistaja (usb.ids)"
 
-#: confusb/usbinfo.py:310
+#: confusb/usbinfo.py:317
 msgid "Product (usb.ids)"
 msgstr "Tuote (usb.ids)"
 
-#: confusb/usbinfo.py:311
+#: confusb/usbinfo.py:318
 msgid "sysfs path"
 msgstr "sysfs-polku"
 
-#: confusb/usbinfo.py:312
+#: confusb/usbinfo.py:319
 msgid "/dev node"
 msgstr "/dev-solmu"
 
-#: confusb/usbinfo.py:313
+#: confusb/usbinfo.py:320
 msgid "Subsystem / type"
 msgstr "Alijärjestelmä / tyyppi"
 
-#: confusb/usbinfo.py:314
+#: confusb/usbinfo.py:321
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:315
+#: confusb/usbinfo.py:322
 msgid "Device driver"
 msgstr "Laitteen ohjain"
 
-#: confusb/usbinfo.py:317
+#: confusb/usbinfo.py:324
 msgid "Persistent paths (ID_PATH)"
 msgstr "Pysyvät polut (ID_PATH)"
 
-#: confusb/usbinfo.py:318
+#: confusb/usbinfo.py:325
 msgid "udev tags (TAGS)"
 msgstr "udev-tunnisteet (TAGS)"
 
-#: confusb/usbinfo.py:321
+#: confusb/usbinfo.py:328
 msgid "Identification"
 msgstr "Tunnistus"
 
-#: confusb/usbinfo.py:322
+#: confusb/usbinfo.py:329
 msgid "Descriptors and configuration"
 msgstr "Kuvaajat ja kokoonpano"
 
-#: confusb/usbinfo.py:323
+#: confusb/usbinfo.py:330
 msgid "System"
 msgstr "Järjestelmä"
 
-#: confusb/usbinfo.py:327
+#: confusb/usbinfo.py:334
 msgid "Power control"
 msgstr "Virranhallinta"
 
-#: confusb/usbinfo.py:328
+#: confusb/usbinfo.py:335
 msgid "Power state"
 msgstr "Virran tila"
 
-#: confusb/usbinfo.py:329
+#: confusb/usbinfo.py:336
 msgid "Autosuspend delay (ms)"
 msgstr "Automaattisen lepotilan viive (ms)"
 
-#: confusb/usbinfo.py:330
+#: confusb/usbinfo.py:337
 msgid "Persistence"
 msgstr "Pysyvyys"
 
-#: confusb/usbinfo.py:331
+#: confusb/usbinfo.py:338
 msgid "System wake-up"
 msgstr "Järjestelmän herättäminen"
 
-#: confusb/usbinfo.py:332
+#: confusb/usbinfo.py:339
 msgid "Active time (ms)"
 msgstr "Aktiivinen aika (ms)"
 
-#: confusb/usbinfo.py:333
+#: confusb/usbinfo.py:340
 msgid "Connected time (ms)"
 msgstr "Liitetty aika (ms)"
 
-#: confusb/usbinfo.py:334
+#: confusb/usbinfo.py:341
 msgid "URBs processed"
 msgstr "Käsitellyt URB:t"
 
-#: confusb/usbinfo.py:340
+#: confusb/usbinfo.py:347
 msgid "Power and statistics"
 msgstr "Virta ja tilastot"
 
-#: confusb/usbinfo.py:346
+#: confusb/usbinfo.py:353
 msgid "Topology"
 msgstr "Topologia"
 
-#: confusb/usbinfo.py:347
+#: confusb/usbinfo.py:354
 msgid "Connected to"
 msgstr "Liitetty kohteeseen"
 
-#: confusb/usbinfo.py:348
+#: confusb/usbinfo.py:355
 msgid "Parent path"
 msgstr "Ylätason polku"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:382
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (ladattu)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:398
 msgid "Storage"
 msgstr "Tallennustila"
+
+#: confusb/vistapuertos.py:29
+msgid "Free"
+msgstr "Vapaa"
+
+#: confusb/vistapuertos.py:33
+#, python-brace-format
+msgid "Running at {speed}"
+msgstr "Toimii nopeudella {speed}"
+
+#: confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB-portit"
+
+#: confusb/vistapuertos.py:65
+#, python-brace-format
+msgid "{free} free of {total}"
+msgstr "{free} vapaana ({total} portista)"
+
+#: confusb/vistapuertos.py:67
+#, python-brace-format
+msgid "USB 3: {free} free of {total}"
+msgstr "USB 3: {free} vapaana ({total} portista)"
+
+#: confusb/vistapuertos.py:79
+#, python-brace-format
+msgid "On the hub «{name}»"
+msgstr "Keskittimessä ”{name}”"
+
+#: confusb/vistapuertos.py:81
+msgid ""
+"The type is the speed the port supports. The computer does not report "
+"whether the connector is A or C."
+msgstr ""
+"Tyyppi on nopeus, jota portti tukee. Tietokone ei kerro, onko liitin A- "
+"vai C-tyyppinen."
+
+#: confusb/vistapuertos.py:88
+msgid "Could be better connected"
+msgstr "Voisivat olla paremmin kytkettyjä"
+
+#: confusb/vistapuertos.py:89
+msgid ""
+"These devices may work faster or more reliably with another port or another "
+"cable."
+msgstr ""
+"Nämä laitteet voivat toimia nopeammin tai luotettavammin toisessa "
+"portissa tai toisella kaapelilla."

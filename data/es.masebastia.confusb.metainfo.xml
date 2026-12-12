@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.11" date="2026-12-12">
+      <description>
+        <p>Web access for servers: a system service, confusb-web, shows the devices, the USB ports, the live activity and the suggested drivers in a web page, and can install what confusb suggests. It opens no port until it is enabled (confusb --web enable), listens only on this computer by default and always asks for a token. The version of confusb now appears in the title of its windows.</p>
+        <p xml:lang="es">Acceso web para servidores: un servicio de sistema, confusb-web, enseña los dispositivos, los puertos USB, la actividad en directo y los controladores sugeridos en una página web, y puede instalar lo que confusb sugiere. No abre ningún puerto hasta que se habilita (confusb --web enable), escucha solo en este equipo por defecto y siempre pide un token. La versión de confusb aparece ahora en el título de sus ventanas.</p>
+      </description>
+    </release>
     <release version="0.2.10" date="2026-12-12">
       <description>
         <p>The notice that confusb is not running as administrator now has a "Reopen as administrator" button, which opens confusb again with those rights (with sudo if it does not need a password, otherwise with pkexec). Smart card readers (CCID) now show "Has driver" when pcscd and libccid are installed.</p>

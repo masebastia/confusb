@@ -1,3 +1,27 @@
+confusb (0.2.11-1) unstable; urgency=medium
+
+  * Web access for servers. The package now installs and starts a system
+    service, confusb-web.service (not the user service of the desktop), that
+    opens no port until the web access is enabled with "confusb --web enable"
+    or in the new "Web access" section of the Interface dialog. While idle it
+    only watches /etc/confusb/web.json and uses about 19 MB.
+  * The web page (plain HTML, CSS and JavaScript, no dependencies and no CDN)
+    shows the devices and their full detail, the USB ports and tips, the live
+    activity, the processor and the RAM, the log of connections and the
+    suggested drivers and applications. When actions are allowed it installs
+    what confusb suggests and runs its diagnostics.
+  * Security: it listens on 127.0.0.1 by default; it always asks for a token
+    (/etc/confusb/web.token, mode 0600, root only), also locally; session
+    cookie HttpOnly and SameSite=Strict, lock after five failed logins, CSP
+    headers, Host and origin checks. The browser never sends a command, only
+    the identifier of one that the server offered; actions run one at a time
+    and are logged in the journal. Optional HTTPS with a certificate and key.
+  * The version of confusb is shown in the title of its windows.
+  * The README has a compatibility section.
+  * Translation of the new texts in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 20:14:09 +0100
+
 confusb (0.2.10-1) unstable; urgency=medium
 
   * The notice that confusb is not running as administrator now has a "Reopen

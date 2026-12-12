@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.6" date="2026-12-12">
+      <description>
+        <p>New USB ports card: which ports are free and of what type they are (USB 2 or USB 3). New advice for devices that could be better connected, for example a drive that looks like USB 3 working at USB 2 speed. The device activity card moves to the bottom of the window, with a tab to fold it away. Optional glass effect for the cards. Icons are readable in the light theme.</p>
+        <p xml:lang="es">Nueva tarjeta de puertos USB: cuáles están libres y de qué tipo son (USB 2 o USB 3). Nuevos consejos para los dispositivos que podrían ir mejor conectados, por ejemplo una unidad que parece USB 3 funcionando a velocidad USB 2. La tarjeta de actividad de los dispositivos pasa a la parte baja de la ventana, con una lengüeta para recogerla. Efecto cristal opcional en las tarjetas. Los iconos se leen bien en el tema claro.</p>
+      </description>
+    </release>
     <release version="0.2.5" date="2026-12-11">
       <description>
         <p>First version prepared for the official Debian archive. Same features as 0.2.4.</p>

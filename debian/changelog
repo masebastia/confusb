@@ -1,3 +1,26 @@
+confusb (0.2.6-1) unstable; urgency=medium
+
+  * New "USB ports" card in the main window: every port of the computer and of
+    the hubs plugged into it, which ones are free, what is plugged into the
+    others and at what speed, and their type (USB 2.0, USB 3.0, USB 3.1...).
+    It reads /sys/bus/usb/devices, without special permissions, and can be
+    hidden from the Interface dialog.
+  * New "Could be better connected" card, shown only when there is something
+    to say: a drive that looks like USB 3 working at USB 2.0 speed (and which
+    USB 3 ports are free, or that the cable may be the cause), and drives or
+    cameras working at USB 1.1 speed. The wording is cautious: without
+    administrator rights it cannot be read whether a device really is USB 3.
+  * The "Device activity" card now sits at the bottom of the main window,
+    with a tab on its left that folds it away or brings it back.
+  * Optional glass effect for the cards (Interface dialog): they show the
+    blurred background image behind them, with an adjustable blur. The Reset
+    button now also puts the sliders back.
+  * Icons are readable in the light theme (the pale mouse and keyboard emojis
+    were lost against the white cards).
+  * Translations of everything new in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 07:21:15 +0100
+
 confusb (0.2.5-1) unstable; urgency=medium
 
   * Initial release. (Closes: #1157135)

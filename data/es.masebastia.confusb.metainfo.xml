@@ -47,6 +47,28 @@
     <binary>confusb</binary>
   </provides>
   <content_rating type="oars-1.1"/>
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/main-window.png</image>
+      <caption>The connected devices and their live activity</caption>
+      <caption xml:lang="es">Los dispositivos conectados y su actividad en vivo</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/device-information.png</image>
+      <caption>Everything the system knows about a device</caption>
+      <caption xml:lang="es">Todo lo que el sistema sabe de un dispositivo</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/drivers-and-camera-check.png</image>
+      <caption>Drivers, applications and the camera check</caption>
+      <caption xml:lang="es">Controladores, aplicaciones y la comprobación de la cámara</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/configuration.png</image>
+      <caption>Whether the device can be configured, and with which tools</caption>
+      <caption xml:lang="es">Si el dispositivo se puede configurar y con qué herramientas</caption>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="0.2.5" date="2026-12-11">
       <description>

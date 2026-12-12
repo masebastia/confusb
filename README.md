@@ -8,6 +8,17 @@ everything the system knows about it and looks for its **driver** and the **appl
 It started when a Spanish national ID card reader (DNIe) showed up on USB but did nothing: `pcscd` was missing.
 confusb detects that and offers to install it.
 
+## Screenshots
+
+![Main window: the connected devices and their live activity](docs/img/main-window.png)
+
+*The traffic drawn in this first screenshot is sample data, to show how the card looks.*
+
+| | |
+|---|---|
+| ![Device information](docs/img/device-information.png) | ![Drivers and applications, with the camera check](docs/img/drivers-and-camera-check.png) |
+| ![Configuration](docs/img/configuration.png) | |
+
 ## What it does
 
 - **Main window** (opens maximized): the connected USB devices, updated automatically when something is plugged

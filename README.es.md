@@ -8,6 +8,18 @@ muestra toda su información y busca su **controlador** y las **aplicaciones** c
 Nació al comprobar que un lector de DNIe se veía en USB pero no hacía nada: faltaba `pcscd`. confusb lo
 detecta y ofrece instalarlo.
 
+## Capturas
+
+![Ventana principal: los dispositivos conectados y su actividad en vivo](docs/img/main-window.png)
+
+*El tráfico de esta primera captura es de ejemplo, para que se vea cómo queda la tarjeta. Las capturas están con la
+interfaz en inglés.*
+
+| | |
+|---|---|
+| ![Información del dispositivo](docs/img/device-information.png) | ![Controladores y aplicaciones, con la comprobación de la cámara](docs/img/drivers-and-camera-check.png) |
+| ![Configuración](docs/img/configuration.png) | |
+
 ## Qué hace
 
 - **Ventana principal** (se abre maximizada): los dispositivos USB conectados, que se actualiza sola al

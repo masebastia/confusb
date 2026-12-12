@@ -153,6 +153,21 @@ La ayuda de la línea de comandos solo está traducida al español.
 
 Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar.
 
+## Compatibilidad
+
+- **Probado en:** Debian 13 «trixie» con GNOME sobre Wayland (Python 3.13, GTK 4.18, libadwaita 1.7). Es el único
+  sistema en el que se ha probado.
+- **Qué necesita:** Linux con systemd y udev, Python 3.11 o posterior, GTK 4.14 o posterior (la gráfica de actividad
+  usa `Gsk.PathBuilder`), libadwaita 1.x, PyGObject, el typelib de GUdev y `usbutils`.
+- **Debian y derivadas** que lo cumplan (Ubuntu 24.04 o posterior, Linux Mint 22 o posterior…) deberían funcionar con
+  el `.deb`, pero no se han probado. Debian 12 y Ubuntu 22.04 llevan un GTK anterior al 4.14 y no son compatibles.
+- **Otras distribuciones** (Fedora, Arch, openSUSE…): no hay paquete; se puede ejecutar desde el código fuente (más
+  abajo) con las dependencias equivalentes, tampoco probado. Todo lo que lee el sistema (dispositivos, descriptores,
+  puertos, actividad, comprobación de la cámara, configuración) no depende de la distribución; buscar e instalar
+  paquetes usa `apt` y `dpkg`, así que fuera de los sistemas basados en Debian solo funcionan las sugerencias de
+  Flatpak, fwupd y los enlaces web.
+- **Escritorio:** pensado para GNOME; otros escritorios no se han probado.
+
 ## Instalación
 
 **Con apt (Debian 13 y derivadas; recomendado)**, desde el [repositorio APT](https://github.com/masebastia/apt) de

@@ -17,8 +17,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
-from . import (almacenamiento, camara, configuracion, elevar, fondo, puertos, resolver, sondas, usbinfo,  # noqa: E402
-               vistapuertos)
+from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, puertos, resolver,  # noqa: E402
+               sondas, usbinfo, vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
@@ -27,6 +27,11 @@ from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSis
                           SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
                           pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
+
+
+def titulo_ventana(texto: str) -> str:
+    """El título de una ventana: «confusb 0.2.10 · …», para ver de un vistazo qué versión es."""
+    return f"confusb {__version__} · {texto}"
 
 
 def emoji_de(info: DeviceInfo) -> str:
@@ -177,7 +182,7 @@ class DevicesWindow(VentanaBase):
     CON_FONDO = True
 
     def __init__(self, app, al_abrir):
-        super().__init__(app, "confusb · " + _("Connected USB devices"), _("USB devices"), 1280, 800)
+        super().__init__(app, titulo_ventana(_("Connected USB devices")), _("USB devices"), 1280, 800)
         self.maximize()
         self.al_abrir = al_abrir
         self.gen = 0
@@ -375,7 +380,7 @@ class DeviceWindow(VentanaBase):
     Se abre sin maximizar; el botón «Volver» regresa a la ventana principal."""
 
     def __init__(self, app, info: DeviceInfo):
-        super().__init__(app, f"confusb · {info.title}", f"{info.title} · {info.usb_id}", 1100, 780)
+        super().__init__(app, titulo_ventana(info.title), f"{info.title} · {info.usb_id}", 1100, 780)
         self.info = info
         self.disconnected = False
         self.gen = 0

@@ -38,3 +38,12 @@ class PruebasTema(unittest.TestCase):
                 self.assertIn("@define-color cx_icono ", cargado["css"])        # la insignia bajo los iconos
                 self.assertIn("window.confusb.secundaria", cargado["css"])
                 self.assertIn("color: #4fa3ff", cargado["css"])        # el color de los títulos sigue funcionando
+
+
+class PruebasTitulo(unittest.TestCase):
+    """El título de las ventanas lleva la versión de confusb."""
+
+    def test_el_titulo_lleva_la_version(self):
+        from confusb import __version__
+        self.assertEqual(ui.titulo_ventana("Connected USB devices"), f"confusb {__version__} · Connected USB devices")
+        self.assertRegex(ui.titulo_ventana("x"), r"^confusb \d+\.\d+\.\d+ · x$")

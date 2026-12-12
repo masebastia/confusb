@@ -155,6 +155,20 @@ only translated into Spanish.
 
 When run from the source tree the `.po` files are read directly, without compiling.
 
+## Compatibility
+
+- **Tried on:** Debian 13 «trixie» with GNOME on Wayland (Python 3.13, GTK 4.18, libadwaita 1.7). It is the only
+  system it has been tested on.
+- **What it needs:** Linux with systemd and udev, Python 3.11 or later, GTK 4.14 or later (the activity graph uses
+  `Gsk.PathBuilder`), libadwaita 1.x, PyGObject, the GUdev typelib and `usbutils`.
+- **Debian and derivatives** that meet that (Ubuntu 24.04 or later, Linux Mint 22 or later…) should work with the
+  `.deb`, but have not been tried. Debian 12 and Ubuntu 22.04 ship a GTK older than 4.14 and are not supported.
+- **Other distributions** (Fedora, Arch, openSUSE…): there is no package; it can be run from the source tree
+  (see below) with the equivalent dependencies, also untried. Everything that reads the system (devices, descriptors,
+  ports, activity, camera check, configuration) does not depend on the distribution; looking for and installing
+  packages uses `apt` and `dpkg`, so outside Debian-based systems only the Flatpak, fwupd and web-link suggestions work.
+- **Desktop:** designed for GNOME; other desktops have not been tried.
+
 ## Installation
 
 **With apt (Debian 13 and derivatives; recommended)**, from the author's signed

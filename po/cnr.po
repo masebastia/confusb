@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:33+0100\n"
+"POT-Creation-Date: 2026-12-12 07:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Crnogorski\n"
@@ -352,7 +352,7 @@ msgstr "Prikaži «Prikaži informacije →» na karticama"
 msgid "Show the device activity graph"
 msgstr "Prikaži grafikon aktivnosti uređaja"
 
-#: confusb/componentes.py:550 confusb/panelinferior.py:28
+#: confusb/componentes.py:550 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Prikaži USB priključke"
 
@@ -692,7 +692,7 @@ msgstr "{n} zahtjeva/s"
 msgid "Computer"
 msgstr "Računar"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
 msgid "Device activity"
 msgstr "Aktivnost uređaja"
 
@@ -1019,19 +1019,19 @@ msgstr "Prikazuje kameru i podešava njene kontrole slike."
 msgid "Open guvcview"
 msgstr "Otvori guvcview"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Hide the device activity"
 msgstr "Sakrij aktivnost uređaja"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Show the device activity"
 msgstr "Prikaži aktivnost uređaja"
 
-#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62
 msgid "USB ports"
 msgstr "USB priključci"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the USB ports"
 msgstr "Sakrij USB priključke"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:33+0100\n"
+"POT-Creation-Date: 2026-12-12 07:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Português\n"
@@ -353,7 +353,7 @@ msgstr "Mostrar «Ver informação →» nos cartões"
 msgid "Show the device activity graph"
 msgstr "Mostrar o gráfico de atividade dos dispositivos"
 
-#: confusb/componentes.py:550 confusb/panelinferior.py:28
+#: confusb/componentes.py:550 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Mostrar as portas USB"
 
@@ -696,7 +696,7 @@ msgstr "{n} pedidos/s"
 msgid "Computer"
 msgstr "Computador"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
 msgid "Device activity"
 msgstr "Atividade dos dispositivos"
 
@@ -1025,19 +1025,19 @@ msgstr "Mostra a câmara e ajusta os seus controlos de imagem."
 msgid "Open guvcview"
 msgstr "Abrir o guvcview"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Hide the device activity"
 msgstr "Ocultar a atividade dos dispositivos"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Show the device activity"
 msgstr "Mostrar a atividade dos dispositivos"
 
-#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62
 msgid "USB ports"
 msgstr "Portas USB"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the USB ports"
 msgstr "Ocultar as portas USB"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:33+0100\n"
+"POT-Creation-Date: 2026-12-12 07:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Suomi\n"
@@ -353,7 +353,7 @@ msgstr "Näytä «Näytä tiedot →» korteilla"
 msgid "Show the device activity graph"
 msgstr "Näytä laitteiden toimintakaavio"
 
-#: confusb/componentes.py:550 confusb/panelinferior.py:28
+#: confusb/componentes.py:550 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Näytä USB-portit"
 
@@ -692,7 +692,7 @@ msgstr "{n} pyyntöä/s"
 msgid "Computer"
 msgstr "Tietokone"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
 msgid "Device activity"
 msgstr "Laitteiden toiminta"
 
@@ -1020,19 +1020,19 @@ msgstr "Näyttää kameran ja säätää sen kuvansäätimiä."
 msgid "Open guvcview"
 msgstr "Avaa guvcview"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Hide the device activity"
 msgstr "Piilota laitteiden toiminta"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Show the device activity"
 msgstr "Näytä laitteiden toiminta"
 
-#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62
 msgid "USB ports"
 msgstr "USB-portit"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the USB ports"
 msgstr "Piilota USB-portit"
 

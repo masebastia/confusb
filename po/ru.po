@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:33+0100\n"
+"POT-Creation-Date: 2026-12-12 07:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:33+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Русский\n"
@@ -352,7 +352,7 @@ msgstr "Показывать «Посмотреть информацию →» �
 msgid "Show the device activity graph"
 msgstr "Показывать график активности устройств"
 
-#: confusb/componentes.py:550 confusb/panelinferior.py:28
+#: confusb/componentes.py:550 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Показывать порты USB"
 
@@ -695,7 +695,7 @@ msgstr "{n} запросов/с"
 msgid "Computer"
 msgstr "Компьютер"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
 msgid "Device activity"
 msgstr "Активность устройств"
 
@@ -1023,19 +1023,19 @@ msgstr "Показывает камеру и настраивает её рег�
 msgid "Open guvcview"
 msgstr "Открыть guvcview"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Hide the device activity"
 msgstr "Скрыть активность устройств"
 
-#: confusb/panelinferior.py:27
+#: confusb/panelinferior.py:28
 msgid "Show the device activity"
 msgstr "Показать активность устройств"
 
-#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62
 msgid "USB ports"
 msgstr "Порты USB"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the USB ports"
 msgstr "Скрыть порты USB"
 

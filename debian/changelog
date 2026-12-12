@@ -1,3 +1,13 @@
+confusb (0.2.8-1) unstable; urgency=medium
+
+  * The tabs of the bottom panel ("Device activity" and "USB ports") now sit
+    under the card, fixed to the bottom edge of the window, like the sheets of
+    a spreadsheet: they never move, their text does not change, and pressing
+    one slides its card up (pressing the open one folds it away). The open
+    tab is marked with the colour of the card and an accent line.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 07:49:07 +0100
+
 confusb (0.2.7-1) unstable; urgency=medium
 
   * The "USB ports" card moves to the bottom panel, next to "Device activity".

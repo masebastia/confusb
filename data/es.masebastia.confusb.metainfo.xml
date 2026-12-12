@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.8" date="2026-12-12">
+      <description>
+        <p>The tabs of the bottom panel now sit under the card, fixed to the bottom edge of the window, like the sheets of a spreadsheet: they never move, and pressing one slides its card up or folds it away.</p>
+        <p xml:lang="es">Las lengüetas del panel de abajo pasan debajo de la tarjeta, fijas en el borde inferior de la ventana, como las hojas de una hoja de cálculo: no se mueven, y al pulsar una sube su tarjeta o la recoge.</p>
+      </description>
+    </release>
     <release version="0.2.7" date="2026-12-12">
       <description>
         <p>The USB ports card moves to the bottom panel, next to the device activity card. Each one has its own tab; the tabs sit side by side like the dividers of a notebook and only one card is open at a time. The choice is remembered.</p>

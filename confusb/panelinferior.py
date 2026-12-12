@@ -13,7 +13,9 @@ from typing import Callable
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+gi.require_version("Graphene", "1.0")
+gi.require_version("Gsk", "4.0")
+from gi.repository import Graphene, Gsk, Gtk  # noqa: E402
 
 from .ajustes import AJUSTES  # noqa: E402
 from .componentes import pila  # noqa: E402
@@ -22,6 +24,7 @@ from .i18n import N_, _  # noqa: E402
 from .usbinfo import DeviceInfo  # noqa: E402
 
 MARGEN = 20
+FRACCION_PANEL = 0.4  # lo máximo de la altura que puede ocupar el panel de abajo: el resto es para las tarjetas
 SOMBRA = 18          # sitio que se deja por encima y a los lados de la tarjeta para que no se corte su sombra
 
 # (clave del ajuste, título de la lengüeta, texto de «recoger», texto de «mostrar»): se traducen al mostrarlos
@@ -132,3 +135,52 @@ class PanelInferior(Gtk.Box):
     def _pulsar(self, clave: str):
         AJUSTES.cambiar(panel_abajo="ninguno" if self.elegida == clave else clave)
         self.refrescar()
+
+
+class _RepartoVertical(Gtk.LayoutManager):
+    """Reparte la altura entre el primer hijo (las tarjetas, que se desplazan) y el último (el panel de abajo)."""
+
+    def do_measure(self, caja, orientacion, para):
+        minimo = natural = 0
+        hijo = caja.get_first_child()
+        while hijo is not None:
+            if hijo.get_visible():
+                m, n, _b1, _b2 = hijo.measure(orientacion, para if orientacion == Gtk.Orientation.VERTICAL else -1)
+                if orientacion == Gtk.Orientation.VERTICAL:
+                    minimo, natural = minimo + m, natural + n
+                else:
+                    minimo, natural = max(minimo, m), max(natural, n)
+            hijo = hijo.get_next_sibling()
+        return minimo, natural, -1, -1
+
+    def do_allocate(self, caja, ancho, alto, linea_base):
+        arriba, panel = caja.get_first_child(), caja.get_last_child()
+        alto_panel = alto_del_panel(arriba, panel, ancho, alto)
+        arriba.allocate(ancho, alto - alto_panel, -1, None)
+        if panel.get_visible():
+            panel.allocate(ancho, alto_panel, -1, Gsk.Transform().translate(Graphene.Point().init(0, alto - alto_panel)))
+
+
+def alto_del_panel(arriba: Gtk.Widget, panel: Gtk.Widget, ancho: int, alto: int) -> int:
+    """La altura que se le da al panel en un cuerpo de ese tamaño (0 si no se ve): lo que necesita, pero sin pasar
+    de FRACCION_PANEL de la altura (salvo que ni así quepa lo mínimo de cada uno)."""
+    if not panel.get_visible():
+        return 0
+    minimo, natural, _b1, _b2 = panel.measure(Gtk.Orientation.VERTICAL, ancho)
+    arriba_min = arriba.measure(Gtk.Orientation.VERTICAL, ancho)[0] if arriba.get_visible() else 0
+    tope = max(minimo, int(alto * FRACCION_PANEL))
+    return max(minimo, min(natural, tope, alto - arriba_min))
+
+
+def reparto(arriba: Gtk.Widget, panel: Gtk.Widget) -> Gtk.Box:
+    """Las tarjetas de arriba (que se desplazan) y el panel de abajo (fijo) repartiéndose la altura de la ventana.
+
+    El panel ocupa lo que necesita pero nunca más de FRACCION_PANEL de la altura: si no cabe, es su tarjeta la que se
+    desplaza por dentro. Con el reparto normal de GTK el panel (que mide poco) se quedaba con toda su altura y a las
+    tarjetas de dispositivos solo les quedaba una franja, cortadas por el panel. La cabecera no está aquí y no se
+    mueve: lo único que se desplaza son las tarjetas."""
+    caja = Gtk.Box(vexpand=True)
+    caja.set_layout_manager(_RepartoVertical())
+    caja.append(arriba)
+    caja.append(panel)
+    return caja

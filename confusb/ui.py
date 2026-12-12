@@ -20,7 +20,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, puertos, resolver,  # noqa: E402
                sondas, usbinfo, vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
-from .panelinferior import PanelInferior  # noqa: E402
+from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSistema, InterfazDialogo, Masonry,  # noqa: E402
@@ -214,8 +214,7 @@ class DevicesWindow(VentanaBase):
         contenido.append(self.caja_avisos)
         contenido.append(self.caja_mejoras)
         contenido.append(self.grid)
-        self.cuerpo.append(desplazable(contenido))
-        self.cuerpo.append(self.panel)
+        self.cuerpo.append(reparto(desplazable(contenido), self.panel))
         self.pintar_avisos()
         self.refresh()
 

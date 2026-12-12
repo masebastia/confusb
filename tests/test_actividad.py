@@ -324,6 +324,46 @@ class PruebasPanel(unittest.TestCase):
         self.assertIn(panel.espacio, panel.igualar.get_widgets())
         self.assertIn(panel.lenguetas, panel.igualar.get_widgets())
 
+    def reparto(self, panel):
+        from gi.repository import Gtk
+
+        from confusb.panelinferior import reparto
+        arriba = Gtk.ScrolledWindow(child=Gtk.Label(label="tarjeta\n" * 200), vexpand=True)
+        return arriba, reparto(arriba, panel)
+
+    def alturas(self, arriba, caja, panel, alto, ancho=1000):
+        from gi.repository import Gtk
+        caja.measure(Gtk.Orientation.VERTICAL, ancho)
+        caja.allocate(ancho, alto, -1, None)
+        return arriba.get_height(), panel.get_height()
+
+    def test_el_panel_no_quita_mas_del_40_por_ciento_de_la_altura_a_las_tarjetas(self):
+        """Con la altura justa, el panel (que mide menos que las tarjetas) se quedaba con toda la suya y las tarjetas
+        solo veían una franja, cortadas por él: ahora es el panel el que se recoge (y se desplaza por dentro)."""
+        panel = self.panel()
+        arriba, caja = self.reparto(panel)
+        for alto in (400, 480, 700):          # por debajo, ni el mínimo del panel cabe en el 40 %
+            sobre, bajo = self.alturas(arriba, caja, panel, alto)
+            self.assertLessEqual(bajo, int(alto * 0.4), alto)
+            self.assertEqual(sobre + bajo, alto)                      # nada se monta ni queda hueco
+        sobre, bajo = self.alturas(arriba, caja, panel, 480)
+        self.assertGreaterEqual(sobre, 480 - int(480 * 0.4))
+
+    def test_con_altura_de_sobra_el_panel_se_queda_con_lo_que_necesita_y_no_mas(self):
+        from gi.repository import Gtk
+        panel = self.panel()
+        arriba, caja = self.reparto(panel)
+        natural = panel.measure(Gtk.Orientation.VERTICAL, 1000)[1]
+        sobre, bajo = self.alturas(arriba, caja, panel, natural * 4)
+        self.assertEqual(bajo, natural)
+        self.assertEqual(sobre, natural * 4 - natural)
+
+    def test_sin_panel_las_tarjetas_ocupan_todo(self):
+        panel = self.panel(con_actividad=False, con_puertos=False)
+        self.assertFalse(panel.get_visible())
+        arriba, caja = self.reparto(panel)
+        self.assertEqual(self.alturas(arriba, caja, panel, 500), (500, panel.get_height()))
+
     def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
         panel = self.panel()
         self.assertTrue(panel.get_visible())

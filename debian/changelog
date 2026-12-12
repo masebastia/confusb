@@ -3,6 +3,11 @@ confusb (0.2.13-1) UNRELEASED; urgency=medium
   * The cards of the bottom panel (device activity and USB ports) now have the
     same shadow as the device cards: it was cut off by the container that
     holds them. The tabs now sit over the lower edge of the shadow.
+  * In a window that is not very tall the bottom panel no longer takes all its
+    height and leaves only a strip for the device cards, cut off by it: the
+    panel never takes more than 40% of the height and its card scrolls inside
+    when it does not fit. The cards above keep scrolling, and the header stays
+    where it is.
   * The "Interface" button and dialog are now called "Settings" (in Spanish,
     "Configuración"), translated in all the languages.
 

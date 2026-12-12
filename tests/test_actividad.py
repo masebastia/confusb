@@ -292,16 +292,25 @@ class PruebasPanel(unittest.TestCase):
             etiquetas.append(b.get_label())
             b = b.get_next_sibling()
         self.assertEqual(len(etiquetas), 2)
-        self.assertIn("Device activity", etiquetas[0])
-        self.assertIn("USB ports", etiquetas[1])
+        self.assertEqual(etiquetas, ["Device activity", "USB ports"])
+
+    def test_las_lenguetas_estan_debajo_de_la_tarjeta_y_no_cambian_al_abrir_o_recoger(self):
+        panel = self.panel()
+        self.assertIs(panel.get_first_child(), panel.revelador)         # la tarjeta arriba…
+        self.assertIs(panel.get_last_child(), panel.lenguetas)          # …y las lengüetas abajo
+        antes = [b.get_label() for b in panel.botones.values()]
+        panel.botones["actividad"].emit("clicked")                      # recoge
+        panel.botones["puertos"].emit("clicked")                        # abre otra
+        self.assertEqual([b.get_label() for b in panel.botones.values()], antes)    # el texto no cambia
+        self.assertIs(panel.get_last_child(), panel.lenguetas)
 
     def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
         panel = self.panel()
         self.assertTrue(panel.get_visible())
         self.assertEqual(self.elegida(panel), "actividad")
         self.assertTrue(panel.botones["puertos"].get_visible())
-        self.assertIn("▾", panel.botones["actividad"].get_label())
-        self.assertIn("▴", panel.botones["puertos"].get_label())
+        self.assertTrue(panel.botones["actividad"].has_css_class("activa"))
+        self.assertFalse(panel.botones["puertos"].has_css_class("activa"))
 
     def test_pulsar_otra_lengueta_cambia_de_tarjeta_y_pulsar_la_abierta_recoge_el_panel(self):
         panel = self.panel()

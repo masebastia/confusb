@@ -28,8 +28,9 @@ interfaz en inglés.*
 - **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
   derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
-  tanto 1 KB/s como 100 MB/s). La tarjeta está en un **panel de la parte baja** de la ventana cuyas lengüetas, una junto a otra como los separadores de un
-  cuaderno, la recogen y la vuelven a desplegar (se recuerda; solo hay una tarjeta abierta a la vez). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
+  tanto 1 KB/s como 100 MB/s). La tarjeta está en un **panel de la parte baja** de la ventana. Debajo de ella, fijas en el borde inferior, están las
+  **lengüetas**, una junto a otra como las hojas de una hoja de cálculo: no se mueven, y al pulsar una sube su tarjeta
+  (pulsar la abierta la recoge). Se recuerda lo elegido y solo hay una tarjeta abierta a la vez. Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
   dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
   el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
   dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en

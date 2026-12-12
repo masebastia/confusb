@@ -29,14 +29,15 @@ window.confusb headerbar label.title { font-weight: 600; }
 .datos-valor { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-size: 12px; font-feature-settings: "tnum"; }
 .caja { border-radius: 8px; padding: 8px 10px; background-color: alpha(@cx_text, 0.06); }
 
-/* ---- Lengüetas del panel de abajo (actividad, puertos USB): contiguas, como las de un cuaderno con separadores.
-        La abierta lleva el color de la tarjeta, para que parezca parte de ella; las demás, un tono más apagado. ---- */
+/* ---- Lengüetas del panel de abajo (actividad, puertos USB): fijas en el borde de abajo, una junto a otra, como las
+        hojas de una hoja de cálculo. La abierta lleva el color de la tarjeta y una raya de acento; las demás, un tono
+        más apagado. ---- */
 button.lengueta { background-image: none; background-color: alpha(@cx_text, 0.07); color: @cx_dim; box-shadow: none;
-  min-height: 0; border: 1px solid @cx_border; border-bottom: none; border-radius: 10px 10px 0 0;
-  padding: 3px 14px 3px 12px; font-size: 12px; font-weight: 600; }
+  min-height: 0; border: 1px solid @cx_border; border-top: none; border-radius: 0 0 10px 10px;
+  padding: 3px 14px 4px; font-size: 12px; font-weight: 600; }
 button.lengueta:not(:first-child) { border-left-width: 0; }
 button.lengueta:hover { background-color: @cx_card_hover; color: @cx_text; }
-button.lengueta.activa { background-color: @cx_card_bg; color: @cx_text; }
+button.lengueta.activa { background-color: @cx_card_bg; color: @cx_text; border-bottom: 2px solid @accent_bg_color; padding-bottom: 3px; }
 
 /* ---- Puertos USB: una casilla por conector; verde si está libre ---- */
 .puerto { border: 1px solid @cx_border; border-radius: 10px; padding: 8px 10px; background-color: alpha(@cx_text, 0.05); }

@@ -27,8 +27,9 @@ confusb detects that and offers to install it.
 - **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
   them, a thread along which particles travel in the real direction of the data: blue from the computer to the
   device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so
-  that both 1 KB/s and 100 MB/s are visible). The card sits in a **bottom panel** whose tabs, side by side like the dividers of a notebook, fold it away or
-  bring it back (the choice is remembered; only one card is open at a time). Without special permissions it measures what the kernel lets
+  that both 1 KB/s and 100 MB/s are visible). The card sits in a **bottom panel**. Under it, fixed to the bottom edge of the window, are the **tabs**, side by side
+  like the sheets of a spreadsheet: they never move, and pressing one slides its card up (pressing the open one folds
+  it away). The choice is remembered, and only one card is open at a time. Without special permissions it measures what the kernel lets
   user space read: the **real bytes**, with their direction, for disks, network adapters and Bluetooth; the
   throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
   cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels

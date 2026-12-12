@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""El panel de la parte baja de la ventana principal: una fila de lengüetas, contiguas como las de un cuaderno con
-separadores, y debajo la tarjeta de la lengüeta elegida («Actividad de los dispositivos» o «Puertos USB»).
+"""El panel de la parte baja de la ventana principal: la tarjeta de la lengüeta elegida («Actividad de los
+dispositivos» o «Puertos USB») y, debajo, la fila de lengüetas, como las hojas de una hoja de cálculo.
 
-Pulsar la lengüeta de otra tarjeta cambia a ella; pulsar la que está abierta recoge el panel y solo quedan las
-lengüetas. Lo elegido se recuerda (ajuste «panel_abajo»). La tarjeta que no se ve no se dibuja, y la de actividad,
+Las lengüetas no se mueven nunca: están siempre en el borde de abajo, una junto a otra, y lo que sube o baja es la
+tarjeta. Pulsar la lengüeta de otra tarjeta cambia a ella; pulsar la que está abierta recoge la tarjeta y solo quedan
+las lengüetas. Lo elegido se recuerda (ajuste «panel_abajo»). La tarjeta que no se ve no se dibuja, y la de actividad,
 entonces, deja de muestrear."""
 from __future__ import annotations
 
@@ -37,8 +38,6 @@ class PanelInferior(Gtk.Box):
         self.hay_puertos = False
 
         self.pila = Gtk.Stack(vhomogeneous=False, hhomogeneous=False)
-        for widget in (self.actividad, self.caja_puertos):
-            widget.set_margin_bottom(8)
         self.actividad.set_margin_start(MARGEN)
         self.actividad.set_margin_end(MARGEN)
         desplazable = Gtk.ScrolledWindow(child=self.caja_puertos, hscrollbar_policy=Gtk.PolicyType.NEVER,
@@ -49,8 +48,8 @@ class PanelInferior(Gtk.Box):
         self.revelador = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP, transition_duration=220,
                                       child=self.pila)
 
-        # las lengüetas, una junto a otra (sin hueco entre ellas)
-        self.lenguetas = Gtk.Box(halign=Gtk.Align.START, margin_start=MARGEN)
+        # las lengüetas, una junto a otra (sin hueco entre ellas), pegadas a la tarjeta por debajo
+        self.lenguetas = Gtk.Box(halign=Gtk.Align.START, margin_start=MARGEN, margin_bottom=8)
         self.botones: dict[str, Gtk.Button] = {}
         for clave, *_resto in PAGINAS:
             b = Gtk.Button(has_frame=False)
@@ -59,8 +58,8 @@ class PanelInferior(Gtk.Box):
             b.connect("clicked", lambda _b, k=clave: self._pulsar(k))
             self.botones[clave] = b
             self.lenguetas.append(b)
-        self.append(self.lenguetas)
         self.append(self.revelador)
+        self.append(self.lenguetas)
         self.set_visible(False)
         self.refrescar()
 
@@ -93,7 +92,7 @@ class PanelInferior(Gtk.Box):
             b = self.botones[clave]
             b.set_visible(clave in visibles)
             abierta = clave == elegida
-            b.set_label(("▾  " if abierta else "▴  ") + _(titulo))
+            b.set_label(_(titulo))
             b.set_tooltip_text(_(ocultar) if abierta else _(mostrar))
             (b.add_css_class if abierta else b.remove_css_class)("activa")
         if elegida is not None:

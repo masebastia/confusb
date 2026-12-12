@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.12" date="2026-12-12">
+      <description>
+        <p>The web access for servers is now a package of its own, confusb-web, so a desktop no longer installs a system service that nobody will connect to: install confusb-web only on a server. The parts that do not need a graphical toolkit are in confusb-common, which confusb-web needs instead of GTK.</p>
+        <p xml:lang="es">El acceso web para servidores pasa a ser un paquete aparte, confusb-web, así que un escritorio ya no instala un servicio de sistema al que nadie se conectará: instala confusb-web solo en un servidor. Lo que no necesita un entorno gráfico está en confusb-common, que confusb-web necesita en lugar de GTK.</p>
+      </description>
+    </release>
     <release version="0.2.11" date="2026-12-12">
       <description>
         <p>Web access for servers: a system service, confusb-web, shows the devices, the USB ports, the live activity and the suggested drivers in a web page, and can install what confusb suggests. It opens no port until it is enabled (confusb --web enable), listens only on this computer by default and always asks for a token. The version of confusb now appears in the title of its windows.</p>

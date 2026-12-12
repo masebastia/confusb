@@ -17,6 +17,7 @@ interfaz en inglés.*
 
 | | |
 |---|---|
+| ![Puertos USB: cuáles están libres y de qué tipo son](docs/img/usb-ports.png) | ![Efecto cristal opcional en las tarjetas (tema claro)](docs/img/glass-effect.png) |
 | ![Información del dispositivo](docs/img/device-information.png) | ![Controladores y aplicaciones, con la comprobación de la cámara](docs/img/drivers-and-camera-check.png) |
 | ![Configuración](docs/img/configuration.png) | |
 
@@ -27,11 +28,25 @@ interfaz en inglés.*
 - **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
   derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
-  tanto 1 KB/s como 100 MB/s). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
+  tanto 1 KB/s como 100 MB/s). La tarjeta está en la parte baja de la ventana, con una **lengüeta a su izquierda**
+  que la recoge y la vuelve a desplegar (se recuerda). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
   dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
   el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
   dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
   *Interfaz*.
+- **Puertos USB** (tarjeta al final de la ventana principal): todos los puertos del equipo y de los hubs enchufados a él,
+  cuáles están **libres** y cuáles en uso (y con qué, y a qué velocidad funciona), y de **qué tipo** es cada uno: USB 2.0
+  (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… Las mitades USB 2 y USB 3 de un mismo conector se enseñan como un
+  solo puerto. Si el firmware dice dónde está un puerto (trasero, frontal, izquierda…) también se muestra. Lee
+  `/sys/bus/usb/devices`, sin permisos especiales. La forma del conector (A o C) no la da el equipo, así que el tipo es
+  la velocidad que admite el puerto. Los puertos cableados por dentro (una cámara o un Bluetooth integrados) no se
+  muestran, porque no se pueden usar.
+- **Podrían ir mejor conectados** (tarjeta que solo aparece si hay algo que decir): dispositivos que funcionan por
+  debajo de lo que podrían. Sin permisos de administrador no se puede leer si un dispositivo es de verdad USB 3, así que
+  se guía por indicios (la versión USB 2.1 de su descriptor, su nombre, ser una unidad de almacenamiento) y lo dice con
+  cautela («puede ser»): una unidad que parece USB 3 funcionando a velocidad USB 2.0 en un puerto que solo admite USB 2.0
+  (y qué puertos USB 3 están libres), o en un puerto USB 3 (entonces suele ser el cable), y unidades o cámaras que
+  funcionan a velocidad USB 1.1. Los ratones y teclados nunca reciben consejos: no necesitan la velocidad.
 - **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
@@ -71,8 +86,9 @@ interfaz en inglés.*
   libratbag (Piper), Solaar u OpenRazer lo soportan (con sus listas incluidas: no hace falta instalarlos para saberlo) y
   los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
-- **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, color de los títulos, marco
-  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad, **fondo de la ventana
+- **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, **efecto cristal** (las tarjetas muestran el fondo desenfocado que tienen detrás, con
+  desenfoque ajustable), color de los títulos, marco
+  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad y los puertos USB, **fondo de la ventana
   principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
   color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
   (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento; comprobar y arreglar las cámaras). Los cambios se ven al momento y se guardan en

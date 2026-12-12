@@ -28,6 +28,8 @@
       <li xml:lang="es">Ventana con los dispositivos USB conectados, que se actualiza sola</li>
       <li>Live graph of the data moving between the computer and each device</li>
       <li xml:lang="es">Gráfica en vivo de los datos que se mueven entre el equipo y cada dispositivo</li>
+      <li>USB ports: which ones are free, their type (USB 2 or USB 3) and advice for devices that could be better connected</li>
+      <li xml:lang="es">Puertos USB: cuáles están libres, de qué tipo son (USB 2 o USB 3) y consejos para los dispositivos que podrían ir mejor conectados</li>
       <li>Camera check: finds why a detected camera does not work in the applications and fixes it</li>
       <li xml:lang="es">Comprobación de la cámara: encuentra por qué una cámara detectada no funciona en las aplicaciones y lo arregla</li>
       <li>Full details of each device, ready to copy and share</li>
@@ -52,6 +54,16 @@
       <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/main-window.png</image>
       <caption>The connected devices and their live activity</caption>
       <caption xml:lang="es">Los dispositivos conectados y su actividad en vivo</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/usb-ports.png</image>
+      <caption>Which USB ports are free and of what type they are</caption>
+      <caption xml:lang="es">Qué puertos USB están libres y de qué tipo son</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/glass-effect.png</image>
+      <caption>Optional glass effect on the cards (light theme)</caption>
+      <caption xml:lang="es">Efecto cristal opcional en las tarjetas (tema claro)</caption>
     </screenshot>
     <screenshot>
       <image type="source">https://raw.githubusercontent.com/masebastia/confusb/main/docs/img/device-information.png</image>

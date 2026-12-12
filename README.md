@@ -16,6 +16,7 @@ confusb detects that and offers to install it.
 
 | | |
 |---|---|
+| ![USB ports: which are free and their type](docs/img/usb-ports.png) | ![Optional glass effect on the cards (light theme)](docs/img/glass-effect.png) |
 | ![Device information](docs/img/device-information.png) | ![Drivers and applications, with the camera check](docs/img/drivers-and-camera-check.png) |
 | ![Configuration](docs/img/configuration.png) | |
 
@@ -26,11 +27,25 @@ confusb detects that and offers to install it.
 - **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
   them, a thread along which particles travel in the real direction of the data: blue from the computer to the
   device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so
-  that both 1 KB/s and 100 MB/s are visible). Without special permissions it measures what the kernel lets
+  that both 1 KB/s and 100 MB/s are visible). The card sits at the bottom of the window, with a **tab on its left**
+  that folds it away or brings it back (the choice is remembered). Without special permissions it measures what the kernel lets
   user space read: the **real bytes**, with their direction, for disks, network adapters and Bluetooth; the
   throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
   cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels
   towards the device (blue) and its response comes back (green). It can be hidden in *Interface*.
+- **USB ports** (a card at the end of the main window): every port of the computer and of the hubs plugged into it,
+  which are **free** and which are in use (and by what, and at what speed it is running), and of **what type** each
+  one is: USB 2.0 (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… The USB 2 and USB 3 halves of one connector are
+  shown as a single port. Where the firmware says where a port is (rear, front, left…) that is shown too. It reads
+  `/sys/bus/usb/devices`, with no special permissions. The shape of the connector (A or C) is not reported by the
+  computer, so the type is the speed the port supports. Ports wired inside the computer (a built-in camera or
+  Bluetooth) are left out, since they cannot be used.
+- **Could be better connected** (a card that only appears when there is something to say): devices that work below
+  what they could. Without administrator rights it is not possible to read whether a device really is USB 3, so it
+  goes by clues (the USB 2.1 version in its descriptor, its name, being a drive) and says "may be": a drive that
+  looks like USB 3 working at USB 2.0 speed in a port that only supports USB 2.0 (and which USB 3 ports are free), or
+  in a USB 3 port (then the cable is the usual culprit), and drives or cameras working at USB 1.1 speed. Mice and
+  keyboards never get advice: they do not need the speed.
 - **Device details** (a window that is not maximized, with a *Back* button):
   - *Information*: descriptors, VID/PID, speed, power draw, interfaces and endpoints, kernel driver and modules,
     `/dev` nodes, power state, udev properties and `lsusb -v`. Everything can be copied.
@@ -73,8 +88,9 @@ confusb detects that and offers to install it.
   they are installed, and the HID analysis in case you want to see the evidence. Each card in the list shows the
   verdict.
 - **Interface** (the "🎨 Interface" button of the main window; it applies to all windows): card opacity and
-  corners, title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
-  activity card, **main window background** (the circuit-board image or a solid colour of your choice; the other
+  corners, a **glass effect** (the cards show the blurred background image behind them, with an adjustable blur),
+  title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
+  activity card and the USB ports, **main window background** (the circuit-board image or a solid colour of your choice; the other
   windows have a plain background; with a solid colour the theme switches to light or dark, whichever reads
   better on it) and what to do when a device is connected (notification, open a window or nothing; only new
   devices; open storage drives; check and fix cameras). Changes show immediately and are saved in

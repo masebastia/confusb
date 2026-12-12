@@ -38,6 +38,7 @@ def _version():
 def merge():
     for po in sorted(glob.glob(os.path.join(PO, "*.po"))):
         run("msgmerge", "--quiet", "--update", "--backup=none", po, "po/confusb.pot")
+        run("msgattrib", "--no-obsolete", "--output-file=" + po, po)      # sin las entradas que ya no se usan (#~)
 
 
 def _entradas(ruta):

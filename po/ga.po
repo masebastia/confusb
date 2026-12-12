@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 20:28+0100\n"
+"POT-Creation-Date: 2026-12-12 20:52+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Gaeilge\n"
@@ -330,8 +330,8 @@ msgid "Close the notice"
 msgstr "Dún an fógra"
 
 #: confusb/componentes.py:581 confusb/ui.py:101
-msgid "Interface"
-msgstr "Comhéadan"
+msgid "Settings"
+msgstr "Socruithe"
 
 #: confusb/componentes.py:585
 msgid "Cards"
@@ -373,7 +373,7 @@ msgstr "Taispeáin «Féach ar an eolas →» ar na cártaí"
 msgid "Show the device activity graph"
 msgstr "Taispeáin graf gníomhaíochta na ngléasanna"
 
-#: confusb/componentes.py:623 confusb/panelinferior.py:29
+#: confusb/componentes.py:623 confusb/panelinferior.py:30
 msgid "Show the USB ports"
 msgstr "Taispeáin na calafoirt USB"
 
@@ -789,7 +789,7 @@ msgstr "{n} iarratas/s"
 msgid "Computer"
 msgstr "Ríomhaire"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:29
 msgid "Device activity"
 msgstr "Gníomhaíocht na ngléasanna"
 
@@ -1119,19 +1119,19 @@ msgstr "Taispeánann sé an ceamara agus coigeartaíonn sé a rialuithe íomhá.
 msgid "Open guvcview"
 msgstr "Oscail guvcview"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the device activity"
 msgstr "Folaigh gníomhaíocht na ngléasanna"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Show the device activity"
 msgstr "Taispeáin gníomhaíocht na ngléasanna"
 
-#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62 confusb/web.py:60
+#: confusb/panelinferior.py:30 confusb/vistapuertos.py:62 confusb/web.py:60
 msgid "USB ports"
 msgstr "Calafoirt USB"
 
-#: confusb/panelinferior.py:29
+#: confusb/panelinferior.py:30
 msgid "Hide the USB ports"
 msgstr "Folaigh na calafoirt USB"
 

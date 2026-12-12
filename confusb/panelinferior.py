@@ -22,6 +22,7 @@ from .i18n import N_, _  # noqa: E402
 from .usbinfo import DeviceInfo  # noqa: E402
 
 MARGEN = 20
+SOMBRA = 18          # sitio que se deja por encima y a los lados de la tarjeta para que no se corte su sombra
 
 # (clave del ajuste, título de la lengüeta, texto de «recoger», texto de «mostrar»): se traducen al mostrarlos
 PAGINAS = [
@@ -37,19 +38,33 @@ class PanelInferior(Gtk.Box):
         self.caja_puertos = pila(0)              # la tarjeta «Puertos USB» (la rehace la ventana al leer los puertos)
         self.hay_puertos = False
 
+        # La sombra de una tarjeta se pinta fuera de ella, y el revelador y el desplazamiento recortan lo que se sale
+        # de su sitio: por eso las tarjetas llevan su margen por dentro (como las de la zona de arriba) y no por fuera.
         self.pila = Gtk.Stack(vhomogeneous=False, hhomogeneous=False)
-        self.actividad.set_margin_start(MARGEN)
-        self.actividad.set_margin_end(MARGEN)
+        for margen in ("start", "end"):
+            getattr(self.actividad, f"set_margin_{margen}")(MARGEN)
+            getattr(self.caja_puertos, f"set_margin_{margen}")(MARGEN)
+        self.actividad.set_margin_top(SOMBRA)
+        self.caja_puertos.set_margin_top(SOMBRA)
+        self.caja_puertos.set_margin_bottom(4)
         desplazable = Gtk.ScrolledWindow(child=self.caja_puertos, hscrollbar_policy=Gtk.PolicyType.NEVER,
-                                         propagate_natural_height=True, max_content_height=ALTO_MAX + 40,
-                                         margin_start=MARGEN, margin_end=MARGEN)
+                                         propagate_natural_height=True, max_content_height=ALTO_MAX + 40 + SOMBRA)
         self.pila.add_named(self.actividad, "actividad")
         self.pila.add_named(desplazable, "puertos")
+        # debajo de la tarjeta queda un hueco tan alto como las lengüetas: ahí cae la sombra y las lengüetas, que van
+        # encima (Overlay), la tapan, sin que la tarjeta pierda su sombra por abajo
+        self.espacio = Gtk.Box()
+        contenido = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        contenido.append(self.pila)
+        contenido.append(self.espacio)
         self.revelador = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP, transition_duration=220,
-                                      child=self.pila)
+                                      child=contenido)
 
         # las lengüetas, una junto a otra (sin hueco entre ellas), pegadas a la tarjeta por debajo
-        self.lenguetas = Gtk.Box(halign=Gtk.Align.START, margin_start=MARGEN, margin_bottom=8)
+        self.lenguetas = Gtk.Box(halign=Gtk.Align.START, valign=Gtk.Align.END, margin_start=MARGEN, margin_bottom=8)
+        self.igualar = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.VERTICAL)
+        self.igualar.add_widget(self.lenguetas)
+        self.igualar.add_widget(self.espacio)
         self.botones: dict[str, Gtk.Button] = {}
         for clave, *_resto in PAGINAS:
             b = Gtk.Button(has_frame=False)
@@ -58,8 +73,10 @@ class PanelInferior(Gtk.Box):
             b.connect("clicked", lambda _b, k=clave: self._pulsar(k))
             self.botones[clave] = b
             self.lenguetas.append(b)
-        self.append(self.revelador)
-        self.append(self.lenguetas)
+        encima = Gtk.Overlay(child=self.revelador)
+        encima.add_overlay(self.lenguetas)
+        encima.set_measure_overlay(self.lenguetas, True)       # sin tarjeta, el panel mide lo que las lengüetas
+        self.append(encima)
         self.set_visible(False)
         self.refrescar()
 

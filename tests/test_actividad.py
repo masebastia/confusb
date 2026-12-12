@@ -295,14 +295,34 @@ class PruebasPanel(unittest.TestCase):
         self.assertEqual(etiquetas, ["Device activity", "USB ports"])
 
     def test_las_lenguetas_estan_debajo_de_la_tarjeta_y_no_cambian_al_abrir_o_recoger(self):
+        from gi.repository import Gtk
         panel = self.panel()
-        self.assertIs(panel.get_first_child(), panel.revelador)         # la tarjeta arriba…
-        self.assertIs(panel.get_last_child(), panel.lenguetas)          # …y las lengüetas abajo
+        encima = panel.get_first_child()
+        self.assertIsInstance(encima, Gtk.Overlay)
+        self.assertIs(encima.get_child(), panel.revelador)              # la tarjeta arriba…
+        self.assertIs(encima.get_last_child(), panel.lenguetas)         # …y las lengüetas encima de su borde de abajo
+        self.assertEqual(panel.lenguetas.get_valign(), Gtk.Align.END)
         antes = [b.get_label() for b in panel.botones.values()]
         panel.botones["actividad"].emit("clicked")                      # recoge
         panel.botones["puertos"].emit("clicked")                        # abre otra
         self.assertEqual([b.get_label() for b in panel.botones.values()], antes)    # el texto no cambia
-        self.assertIs(panel.get_last_child(), panel.lenguetas)
+        self.assertIs(encima.get_last_child(), panel.lenguetas)
+
+    def test_las_tarjetas_llevan_dentro_el_sitio_de_su_sombra(self):
+        """El revelador y el desplazamiento recortan lo que se sale de ellos: si el margen de la tarjeta estuviera
+        fuera (como estaba), su sombra se cortaba y las de abajo no tenían sombra como las de arriba."""
+        from gi.repository import Gtk
+
+        from confusb.panelinferior import MARGEN, SOMBRA
+        panel = self.panel()
+        for tarjeta in (panel.actividad, panel.caja_puertos):
+            self.assertEqual((tarjeta.get_margin_start(), tarjeta.get_margin_end()), (MARGEN, MARGEN))
+            self.assertGreaterEqual(tarjeta.get_margin_top(), SOMBRA)
+        desplazable = panel.caja_puertos.get_ancestor(Gtk.ScrolledWindow)
+        self.assertEqual((desplazable.get_margin_start(), desplazable.get_margin_end()), (0, 0))
+        # debajo de la tarjeta hay un hueco tan alto como las lengüetas (comparten tamaño): ahí cae la sombra
+        self.assertIn(panel.espacio, panel.igualar.get_widgets())
+        self.assertIn(panel.lenguetas, panel.igualar.get_widgets())
 
     def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
         panel = self.panel()

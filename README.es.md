@@ -42,7 +42,7 @@ interfaz en inglés.*
   dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
   el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
   dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
-  *Interfaz*.
+  *Configuración*.
 - **Puertos USB** (tarjeta del mismo panel de abajo, con su propia lengüeta junto a la de actividad): todos los puertos del equipo y de los hubs enchufados a él,
   cuáles están **libres** y cuáles en uso (y con qué, y a qué velocidad funciona), y de **qué tipo** es cada uno: USB 2.0
   (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… Las mitades USB 2 y USB 3 de un mismo conector se enseñan como un
@@ -83,7 +83,7 @@ interfaz en inglés.*
   Después vuelve a comprobar y lo dice. El caso que lo motivó: la cámara funcionaba en el sistema y PipeWire la tenía,
   pero WirePlumber no daba acceso a las aplicaciones y ninguna la veía hasta reiniciarlo. Si falta el controlador o los
   permisos, explica qué hacer. Todo se hace sin permisos de administrador, solo con los servicios de tu sesión.
-  Opcionalmente (*Interfaz › Comprobar las cámaras y arreglarlas cuando no funcionan*, desactivado por defecto) el
+  Opcionalmente (*Configuración › Comprobar las cámaras y arreglarlas cuando no funcionan*, desactivado por defecto) el
   servicio lo hace solo al iniciar la sesión y al conectar una cámara: si todo va bien no avisa; si hay que arrancar
   los servicios o reiniciar WirePlumber lo hace y te lo cuenta en una notificación; si no puede arreglarlo, o hay
   sonido sonando (reiniciar WirePlumber lo cortaría un segundo), te avisa y lo dejas para cuando quieras. PipeWire
@@ -95,7 +95,7 @@ interfaz en inglés.*
   libratbag (Piper), Solaar u OpenRazer lo soportan (con sus listas incluidas: no hace falta instalarlos para saberlo) y
   los ajustes del sistema (ratón, teclado, impresora, Bluetooth, red…). Añade las herramientas que sirven y si están
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
-- **Interfaz** (botón «🎨 Interfaz» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, **efecto cristal** (las tarjetas muestran el fondo desenfocado que tienen detrás, con
+- **Configuración** (botón «🎨 Configuración» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, **efecto cristal** (las tarjetas muestran el fondo desenfocado que tienen detrás, con
   desenfoque ajustable), color de los títulos, marco
   (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad y los puertos USB, **fondo de la ventana
   principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
@@ -113,7 +113,7 @@ confusb no salta con cada conexión. Al enchufar un dispositivo comprueba, por e
    en `~/.local/share/confusb/dispositivos.json` (al arrancar por primera vez se apuntan los que ya están
    conectados). Si uno conocido deja de tener controlador, sí avisa.
 3. **Si es la primera vez**: ofrece abrir la información con una notificación (botón *Ver información*), o abre
-   la ventana directamente si así se ha elegido en «Interfaz».
+   la ventana directamente si así se ha elegido en «Configuración».
 4. **Si es una unidad de almacenamiento**: espera a que el sistema la monte y la abre con la aplicación
    predeterminada para unidades (el gestor de archivos, o la de su tipo de contenido si se ha configurado en
    GNOME). Si GNOME ya la abre por sí mismo (*Configuración › Medios extraíbles*), confusb no la abre otra vez.
@@ -122,7 +122,7 @@ Lo que se ha ofrecido y sigue pendiente también aparece dentro de la aplicació
 ventana principal (con *Ver información* y *Descartar*). Al abrir la ventana se retiran las notificaciones del
 sistema y con ellas el contador del icono; el aviso caduca solo si el dispositivo se desconecta.
 
-Las dos últimas reglas se pueden cambiar en «Interfaz», que además tiene un botón para olvidar los
+Las dos últimas reglas se pueden cambiar en «Configuración», que además tiene un botón para olvidar los
 dispositivos conocidos. De las unidades de almacenamiento se muestra la **capacidad**, el modelo, la tabla de
 particiones y, por partición, el sistema de ficheros, la etiqueta, el espacio libre y dónde está montada.
 
@@ -223,7 +223,7 @@ unos 20 MB.
     sudo confusb --web url                    # la dirección con la contraseña, para abrirla en el navegador
     ssh -L 8420:127.0.0.1:8420 servidor       # desde tu equipo; después abre http://localhost:8420/
 
-También se habilita desde el diálogo **Interfaz** de la ventana (sección *Acceso web*), que pide permisos de
+También se habilita desde el diálogo **Configuración** de la ventana (sección *Acceso web*), que pide permisos de
 administrador. La página enseña los dispositivos conectados y todo su detalle (con la salida completa de `lsusb -v`,
 porque el servicio corre como root), los puertos USB y sus consejos, la actividad de cada dispositivo en directo, el
 procesador y la RAM, un registro de conexiones y desconexiones (que se apunta aunque nadie tenga la página abierta) y

@@ -574,11 +574,11 @@ def _con_valor(titulo: str, minimo: int, maximo: int, actual: int, sufijo: str,
 
 
 class InterfazDialogo(CristalDialogo):
-    """«🎨 Interfaz»: los ajustes de aspecto de Contabilizando y qué hacer al conectar un dispositivo.
+    """«🎨 Configuración»: los ajustes de aspecto de Contabilizando y qué hacer al conectar un dispositivo.
     Los cambios se ven al momento."""
 
     def __init__(self, anfitrion, al_cerrar):
-        super().__init__(anfitrion, "🎨  " + _("Interface"), al_cerrar, derecha=True)
+        super().__init__(anfitrion, "🎨  " + _("Settings"), al_cerrar, derecha=True)
         self.cuerpo.set_size_request(380, -1)
         self._ignorar = False
         c = self.cuerpo

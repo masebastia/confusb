@@ -41,7 +41,7 @@ confusb detects that and offers to install it.
   user space read: the **real bytes**, with their direction, for disks, network adapters and Bluetooth; the
   throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
   cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels
-  towards the device (blue) and its response comes back (green). It can be hidden in *Interface*.
+  towards the device (blue) and its response comes back (green). It can be hidden in *Settings*.
 - **USB ports** (a card in the same bottom panel, with its own tab next to the activity one): every port of the computer and of the hubs plugged into it,
   which are **free** and which are in use (and by what, and at what speed it is running), and of **what type** each
   one is: USB 2.0 (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… The USB 2 and USB 3 halves of one connector are
@@ -83,7 +83,7 @@ confusb detects that and offers to install it.
   the camera worked in the system and PipeWire had it, but WirePlumber gave the applications no access and none
   of them could see it until it was restarted. If the driver or the permissions are missing, it explains what to
   do. Everything is done without administrator rights, only with the services of your session.
-  Optionally (*Interface › Check cameras and fix them when they do not work*, off by default) the service does it
+  Optionally (*Settings › Check cameras and fix them when they do not work*, off by default) the service does it
   by itself when the session starts and when a camera is plugged in: if all is well it says nothing; if it has to
   start the services or restart WirePlumber it does so and tells you in a notification; if it cannot fix the
   problem, or sound is playing (restarting WirePlumber would cut it for a second), it only warns you and leaves it
@@ -96,7 +96,7 @@ confusb detects that and offers to install it.
   the system settings (mouse, keyboard, printer, Bluetooth, network…). It adds the tools that help and whether
   they are installed, and the HID analysis in case you want to see the evidence. Each card in the list shows the
   verdict.
-- **Interface** (the "🎨 Interface" button of the main window; it applies to all windows): card opacity and
+- **Settings** (the "🎨 Settings" button of the main window; it applies to all windows): card opacity and
   corners, a **glass effect** (the cards show the blurred background image behind them, with an adjustable blur),
   title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
   activity card and the USB ports, **main window background** (the circuit-board image or a solid colour of your choice; the other
@@ -115,7 +115,7 @@ confusb does not pop up on every connection. When a device is plugged in it chec
    `~/.local/share/confusb/dispositivos.json` (on the first start, those already connected are recorded). If a
    known device loses its driver, it does warn you.
 3. **If it is the first time**: it offers to open the information with a notification (a *View information*
-   button), or opens the window directly if that was chosen in "Interface".
+   button), or opens the window directly if that was chosen in "Settings".
 4. **If it is a storage drive**: it waits for the system to mount it and opens it with the default application for
    drives (the file manager, or the one for its content type if configured in GNOME). If GNOME already opens it by
    itself (*Settings › Removable Media*), confusb does not open it again.
@@ -124,7 +124,7 @@ What has been offered and is still pending also appears inside the application, 
 main window (with *View information* and *Dismiss*). Opening the window withdraws the system notifications, and
 with them the icon counter; a notice expires by itself if the device is disconnected.
 
-The last two rules can be changed in "Interface", which also has a button to forget the known devices. For storage
+The last two rules can be changed in "Settings", which also has a button to forget the known devices. For storage
 drives it shows the **capacity**, the model, the partition table and, per partition, the file system, the label,
 the free space and where it is mounted.
 
@@ -224,7 +224,7 @@ does **not open any port until you enable the web access**. While it is off it o
     sudo confusb --web url                    # the address with the password, to open in the browser
     ssh -L 8420:127.0.0.1:8420 server         # from your computer, then open http://localhost:8420/
 
-It can also be enabled from the **Interface** dialog of the window (section *Web access*), which asks for
+It can also be enabled from the **Settings** dialog of the window (section *Web access*), which asks for
 administrator rights. The page shows the connected devices and their full details (with the full `lsusb -v` as the
 service runs as root), the USB ports and the tips about them, the activity of each device in real time, the
 processor and the RAM, a log of connections and disconnections (also kept when nobody has the page open) and the

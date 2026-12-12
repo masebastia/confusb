@@ -1,5 +1,5 @@
 /* Estilo de confusb: el de Contabilizando (theme.py) llevado a GTK.
-   Los colores @cx_* los define ajustes.py según el tema del sistema (claro/oscuro) y la «Interfaz» elegida.
+   Los colores @cx_* los define ajustes.py según el tema del sistema (claro/oscuro) y la «Configuración» elegida.
    Los botones de acción usan el color de acento del sistema (@accent_bg_color / suggested-action). */
 
 window.confusb { background-color: @cx_bg; color: @cx_text; font-size: 13px; }

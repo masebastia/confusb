@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 20:28+0100\n"
+"POT-Creation-Date: 2026-12-12 20:52+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Română\n"
@@ -326,8 +326,8 @@ msgid "Close the notice"
 msgstr "Închide avizul"
 
 #: confusb/componentes.py:581 confusb/ui.py:101
-msgid "Interface"
-msgstr "Interfață"
+msgid "Settings"
+msgstr "Setări"
 
 #: confusb/componentes.py:585
 msgid "Cards"
@@ -369,7 +369,7 @@ msgstr "Afișează «Vezi informațiile →» pe carduri"
 msgid "Show the device activity graph"
 msgstr "Afișează graficul de activitate al dispozitivelor"
 
-#: confusb/componentes.py:623 confusb/panelinferior.py:29
+#: confusb/componentes.py:623 confusb/panelinferior.py:30
 msgid "Show the USB ports"
 msgstr "Arată porturile USB"
 
@@ -784,7 +784,7 @@ msgstr "{n} cereri/s"
 msgid "Computer"
 msgstr "Calculator"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:29
 msgid "Device activity"
 msgstr "Activitatea dispozitivelor"
 
@@ -1114,19 +1114,19 @@ msgstr "Afișează camera și îi ajustează controalele de imagine."
 msgid "Open guvcview"
 msgstr "Deschide guvcview"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the device activity"
 msgstr "Ascunde activitatea dispozitivelor"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Show the device activity"
 msgstr "Arată activitatea dispozitivelor"
 
-#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62 confusb/web.py:60
+#: confusb/panelinferior.py:30 confusb/vistapuertos.py:62 confusb/web.py:60
 msgid "USB ports"
 msgstr "Porturi USB"
 
-#: confusb/panelinferior.py:29
+#: confusb/panelinferior.py:30
 msgid "Hide the USB ports"
 msgstr "Ascunde porturile USB"
 

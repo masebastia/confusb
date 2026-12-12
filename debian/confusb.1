@@ -56,7 +56,7 @@ slide it up or fold it away. It is
 measured without special permissions: real bytes for disks, network adapters and
 Bluetooth, the nominal rate of running audio streams and, for the rest of the
 devices, only how busy they are (requests per second). It can be hidden from the
-.B Interface
+.B Settings
 button.
 .PP
 A second card in the same bottom panel, with its own tab, lists the USB ports of the computer (and of the hubs
@@ -65,7 +65,7 @@ and their type (USB 2.0, USB 3.0, USB 3.1 or USB 3.2) from the speed they suppor
 could be better connected (a drive that looks like USB 3 working at USB 2.0 speed, or a drive
 or camera working at USB 1.1 speed) another card says so and suggests a port or a cable.
 The
-.B Interface
+.B Settings
 button also has a glass effect for the cards (they show the blurred background behind them).
 .PP
 For cameras, the drivers and applications tab starts with a camera check: the kernel
@@ -79,7 +79,7 @@ offers a button to fix what fails: start the session services, restart WirePlumb
 PipeWire as well. Restarting WirePlumber interrupts the sound for about a second; it
 resumes by itself. No administrator rights are needed.
 .PP
-Optionally (\fBInterface\fR, "Check cameras and fix them when they do not work", off by
+Optionally (\fBSettings\fR, "Check cameras and fix them when they do not work", off by
 default) the service does the same check when the session starts and when a camera is
 connected. If everything is fine it says nothing; if it had to start the session services
 or restart WirePlumber it says so in a notification; if it cannot fix the problem, or sound
@@ -172,7 +172,7 @@ Show a short help and exit.
 .I ~/.config/confusb/ajustes.json
 User settings (appearance of the cards, window background, language and what to do when a device is
 connected). They can be changed from the
-.B Interface
+.B Settings
 button of the application.
 .TP
 .I ~/.local/share/confusb/dispositivos.json
@@ -201,7 +201,7 @@ The package
 .BR confusb\-web.service ,
 which does not open any port until the web access is enabled with
 .B confusb \-\-web enable
-(or from the Interface dialog of the window). It shows in the browser the devices and their details, the USB ports,
+(or from the Settings dialog of the window). It shows in the browser the devices and their details, the USB ports,
 their activity, the processor and RAM, a log of connections and the suggestions of drivers and applications, and
 can also install the suggested packages and run the diagnostics.
 .PP

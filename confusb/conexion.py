@@ -167,4 +167,4 @@ def decidir(info: DeviceInfo, *, activa: bool, previo: dict | None, modo: str, s
     return Decision("nada", "ya conocido")
 
 
-REGISTRO = Registro()   # el del usuario; el servicio y la ventana «Interfaz» comparten esta instancia
+REGISTRO = Registro()   # el del usuario; el servicio y la ventana «Configuración» comparten esta instancia

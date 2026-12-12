@@ -1,3 +1,13 @@
+confusb (0.2.13-1) UNRELEASED; urgency=medium
+
+  * The cards of the bottom panel (device activity and USB ports) now have the
+    same shadow as the device cards: it was cut off by the container that
+    holds them. The tabs now sit over the lower edge of the shadow.
+  * The "Interface" button and dialog are now called "Settings" (in Spanish,
+    "Configuración"), translated in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 20:53:59 +0100
+
 confusb (0.2.12-1) unstable; urgency=medium
 
   * The web access is now a package of its own, confusb-web, to be installed

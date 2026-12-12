@@ -54,7 +54,7 @@ def emoji_de(info: DeviceInfo) -> str:
 
 class VentanaBase(Gtk.ApplicationWindow):
     """Estructura común: barra de título del sistema y, encima del fondo, cabecera + contenido + barra
-    inferior. Los diálogos de cristal («Interfaz», «Acerca de») flotan encima de todo."""
+    inferior. Los diálogos de cristal («Configuración», «Acerca de») flotan encima de todo."""
 
     CON_FONDO = False        # solo la ventana principal lleva la imagen de fondo
 
@@ -98,7 +98,7 @@ class VentanaBase(Gtk.ApplicationWindow):
 
     # ---- botones de ajustes globales (solo en la ventana principal)
     def botones_comunes(self):
-        self.cabecera.boton("🎨  " + _("Interface"), lambda: self.alternar_dialogo(InterfazDialogo),
+        self.cabecera.boton("🎨  " + _("Settings"), lambda: self.alternar_dialogo(InterfazDialogo),
                             _("Look of the application and what to do when a device is connected"))
         self.cabecera.boton(_("About"), lambda: self.alternar_dialogo(AcercaDeDialogo))
         self.cabecera.derecha.append(SelectorIdioma(lambda codigo: self.get_application().cambiar_idioma(codigo)))
@@ -385,7 +385,7 @@ class DeviceWindow(VentanaBase):
         self.disconnected = False
         self.gen = 0
 
-        # ---- cabecera: solo lo propio de esta ventana, a la derecha y juntos (volver y copiar). «Interfaz», «Acerca
+        # ---- cabecera: solo lo propio de esta ventana, a la derecha y juntos (volver y copiar). «Configuración», «Acerca
         # de» y el idioma son globales: están en la ventana principal, y repetirlos aquí hacía parecer esta ventana
         # una copia de aquella.
         self.cabecera.boton("←  " + _("Back"), self.volver, _("Back to the list of devices"))

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Tema y ajustes de «Interfaz» de confusb, con la estética de Contabilizando: azul azabache con
+"""Tema y ajustes de «Configuración» de confusb, con la estética de Contabilizando: azul azabache con
 degradado, tarjetas translúcidas y cristal difuminado. Claro u oscuro según el sistema.
 
 Los ajustes (los mismos de la «Interfaz» de Contabilizando, menos el rastro del ratón y el orden de
@@ -136,7 +136,7 @@ class Ajustes(Preferencias):
 @define-color cx_glass_input {p["glass_input"]};
 @define-color cx_icono {p["icono"]};
 """
-        # Reglas que se añaden al final, según «Interfaz» (como en Contabilizando)
+        # Reglas que se añaden al final, según «Configuración» (como en Contabilizando)
         extra = [f".card, .modcard {{ border-radius: {v['esquinas']}px; }}"]
         if v["cristal"]:       # el cristal esmerilado: borde claro y una sombra suave (lo demás lo pinta cristal.py)
             extra.append(".card, .modcard { border-color: @cx_glass_border; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.26); }")

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 20:28+0100\n"
+"POT-Creation-Date: 2026-12-12 20:52+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Malti\n"
@@ -329,8 +329,8 @@ msgid "Close the notice"
 msgstr "Agħlaq in-notifika"
 
 #: confusb/componentes.py:581 confusb/ui.py:101
-msgid "Interface"
-msgstr "Interfaċċja"
+msgid "Settings"
+msgstr "Issettjar"
 
 #: confusb/componentes.py:585
 msgid "Cards"
@@ -372,7 +372,7 @@ msgstr "Uri «Ara l-informazzjoni →» fuq il-karti"
 msgid "Show the device activity graph"
 msgstr "Uri l-grafiku tal-attività tal-apparati"
 
-#: confusb/componentes.py:623 confusb/panelinferior.py:29
+#: confusb/componentes.py:623 confusb/panelinferior.py:30
 msgid "Show the USB ports"
 msgstr "Uri l-portijiet USB"
 
@@ -786,7 +786,7 @@ msgstr "{n} talbiet/s"
 msgid "Computer"
 msgstr "Kompjuter"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:28
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:29
 msgid "Device activity"
 msgstr "Attività tal-apparati"
 
@@ -1112,19 +1112,19 @@ msgstr "Juri l-kamera u jaġġusta l-kontrolli tal-immaġni tagħha."
 msgid "Open guvcview"
 msgstr "Iftaħ guvcview"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Hide the device activity"
 msgstr "Aħbi l-attività tal-apparati"
 
-#: confusb/panelinferior.py:28
+#: confusb/panelinferior.py:29
 msgid "Show the device activity"
 msgstr "Uri l-attività tal-apparati"
 
-#: confusb/panelinferior.py:29 confusb/vistapuertos.py:62 confusb/web.py:60
+#: confusb/panelinferior.py:30 confusb/vistapuertos.py:62 confusb/web.py:60
 msgid "USB ports"
 msgstr "Portijiet USB"
 
-#: confusb/panelinferior.py:29
+#: confusb/panelinferior.py:30
 msgid "Hide the USB ports"
 msgstr "Aħbi l-portijiet USB"
 

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Al purgar (no al simplemente desinstalar) se borran el acceso web que creó el propio programa: su configuración, la
+# contraseña y el registro de dispositivos y conexiones del servicio.
+set -e
+
+#DEBHELPER#
+
+if [ "$1" = "purge" ]; then
+    rm -f /etc/confusb/web.json /etc/confusb/web.json.tmp /etc/confusb/web.token /etc/confusb/web.token.tmp
+    rmdir --ignore-fail-on-non-empty /etc/confusb 2>/dev/null || true
+    rm -rf /var/lib/confusb
+fi
+
+exit 0

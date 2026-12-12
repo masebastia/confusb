@@ -207,12 +207,50 @@ has desactivado con `systemctl --user disable`, no lo toca).
 Tras actualizar el paquete, reinicia el servicio para que use la versión nueva:
 `systemctl --user restart confusb.service` (o cierra la sesión y vuelve a abrirla).
 
+## Acceso web para servidores
+
+En un servidor sin pantalla, confusb se puede usar desde un navegador. El paquete instala y activa un servicio **de
+sistema**, `confusb-web.service` (distinto del del escritorio, `confusb.service`, que es de usuario), pero **no abre
+ningún puerto hasta que habilitas el acceso web**. Mientras está apagado solo vigila `/etc/confusb/web.json` y ocupa
+unos 20 MB.
+
+    sudo confusb --web enable                 # solo este equipo (127.0.0.1:8420)
+    sudo confusb --web url                    # la dirección con la contraseña, para abrirla en el navegador
+    ssh -L 8420:127.0.0.1:8420 servidor       # desde tu equipo; después abre http://localhost:8420/
+
+También se habilita desde el diálogo **Interfaz** de la ventana (sección *Acceso web*), que pide permisos de
+administrador. La página enseña los dispositivos conectados y todo su detalle (con la salida completa de `lsusb -v`,
+porque el servicio corre como root), los puertos USB y sus consejos, la actividad de cada dispositivo en directo, el
+procesador y la RAM, un registro de conexiones y desconexiones (que se apunta aunque nadie tenga la página abierta) y
+las mismas sugerencias de controladores y aplicaciones que la ventana.
+
+- **Solo el usuario con privilegios puede usarlo.** Todo pide una contraseña (un token aleatorio en
+  `/etc/confusb/web.token`, modo `0600`, que solo lee root), también cuando se usa en local. `sudo confusb --web
+  token` la enseña; `sudo confusb --web new-token` la cambia y cierra todas las sesiones abiertas. Tras cinco
+  contraseñas erróneas, esa dirección tiene que esperar un minuto.
+- **En local por defecto.** Para escuchar en la red: `sudo confusb --web enable --listen 0.0.0.0 --port 8420`
+  (`--listen ::` para IPv6, o una de las direcciones del servidor). Sin certificado el tráfico **no va cifrado** (la
+  contraseña viaja en claro): usa un túnel SSH, un proxy inverso con TLS o pon `"certificado"` y `"clave"` (rutas del
+  certificado y su clave) en `/etc/confusb/web.json` para tener HTTPS.
+- **Lectura y acciones.** La página también puede instalar lo que confusb sugiere (paquetes de apt, aplicaciones
+  Flatpak) y lanzar sus diagnósticos de solo lectura, **como root**. Eso es administración remota: trata la
+  contraseña como la de root. El navegador nunca manda una orden: solo el identificador de una acción que el
+  servidor le ofreció (paquetes que salieron de la búsqueda), se ejecutan de una en una y quedan en el registro
+  (`journalctl -u confusb-web`). Para que la página sea de solo lectura: `sudo confusb --web actions-off` (se
+  vuelve a permitir con `actions-on`).
+- `sudo confusb --web disable` vuelve a cerrar el puerto (sin reiniciar nada). `confusb --web status` dice cómo está.
+  El estado está en `/etc/confusb/` y `/var/lib/confusb/`; ambos se borran al purgar el paquete.
+
+Solo se ha probado en Debian 13 con el navegador en el mismo equipo; las secciones de la página que dependen de
+herramientas del sistema (apt, Flatpak, fwupd) solo aparecen si existen.
+
 ## Uso desde la terminal
 
     python3 -m confusb --devices         # ventana con los dispositivos conectados
     python3 -m confusb --show 058f:9540  # detalle de uno (1-5, VID:PID o ruta sysfs)
     python3 -m confusb --list            # listar dispositivos
     python3 -m confusb --dump 1-5        # volcado completo en texto
+    python3 -m confusb --web status      # acceso web para servidores (ver arriba)
 
 La base de conocimiento (qué paquetes y aplicaciones corresponden a cada clase USB o fabricante) está en
 `confusb/kb.py`; añadir un dispositivo es añadir una entrada. Las listas de dispositivos soportados por libratbag,

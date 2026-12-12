@@ -48,13 +48,13 @@ def metodo() -> list[str] | None:
     return None
 
 
-def programa() -> list[str]:
-    """Cómo se arranca la ventana de confusb («--devices»; sin argumentos arrancaría el servicio): el ejecutable
-    instalado o, en una copia de trabajo, «python3 -m confusb»."""
+def programa(argumentos: tuple[str, ...] = ("--devices",)) -> list[str]:
+    """Cómo se arranca confusb con esos argumentos (por defecto la ventana, «--devices»; sin argumentos arrancaría el
+    servicio): el ejecutable instalado o, en una copia de trabajo, «python3 -m confusb»."""
     instalado = shutil.which("confusb")
     if instalado and os.path.basename(sys.argv[0]) == "confusb":
-        return [os.path.realpath(sys.argv[0]) if os.path.exists(sys.argv[0]) else instalado, "--devices"]
-    return [sys.executable, "-m", "confusb", "--devices"]
+        return [os.path.realpath(sys.argv[0]) if os.path.exists(sys.argv[0]) else instalado, *argumentos]
+    return [sys.executable, "-m", "confusb", *argumentos]
 
 
 def _pythonpath() -> str | None:
@@ -81,6 +81,38 @@ def orden(prefijo: list[str], ajustes_usuario: str, entorno: dict[str, str] | No
         valores["PYTHONPATH"] = ruta
     cmd += [f"{n}={v}" for n, v in sorted(valores.items())]
     return cmd + programa()
+
+
+def orden_web(prefijo: list[str], argumentos: list[str]) -> list[str]:
+    """El comando para ejecutar «confusb --web …» como administrador (ver webconf.py): sin nada del usuario ni de su
+    sesión, solo lo que hace falta para encontrar el código."""
+    cmd = [*prefijo, shutil.which("env") or "/usr/bin/env"]
+    for nombre in _CARPETAS_USUARIO:
+        cmd += ["-u", nombre]
+    valores = {"HOME": pwd.getpwuid(0).pw_dir, "PYTHONDONTWRITEBYTECODE": "1"}
+    ruta = _pythonpath()
+    if ruta:
+        valores["PYTHONPATH"] = ruta
+    cmd += [f"{n}={v}" for n, v in sorted(valores.items())]
+    return cmd + programa(("--web", *argumentos))
+
+
+def ejecutar_web(argumentos: list[str], cmd: list[str] | None = None, espera: float = 180.0) -> tuple[int, str, str] | None:
+    """Ejecuta «confusb --web ARGUMENTOS» como administrador y espera a que termine: (código, salida, errores).
+    None si no hay manera de pedir permisos. Con pkexec esto espera a que el usuario teclee su contraseña en el
+    diálogo: hay que llamarlo desde un hilo. «cmd» solo es para las pruebas."""
+    if cmd is None:
+        prefijo = metodo()
+        if prefijo is None:
+            return None
+        cmd = orden_web(prefijo, argumentos)
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=espera, stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return 124, "", ""
+    except OSError as e:
+        return 127, "", str(e)
+    return r.returncode, r.stdout.strip(), r.stderr.strip()
 
 
 def lanzar(al_listo: Callable[[], None], al_fallar: Callable[[int, str], None], ajustes_usuario: str = "",

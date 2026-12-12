@@ -1,0 +1,633 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""El acceso web: configuración y token, sesiones, vigilante de conexiones, acciones y el servidor HTTP de verdad."""
+import http.client
+import json
+import os
+import socket
+import stat
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from unittest import mock
+
+from confusb import i18n, resolver, usbinfo, web, webconf, webservicio
+
+
+def libre() -> int:
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    puerto = s.getsockname()[1]
+    s.close()
+    return puerto
+
+
+def dispositivo(nombre="1-5", vid="058f", pid="9540", titulo="Lector de prueba", hub=False):
+    info = usbinfo.DeviceInfo(syspath=f"/sys/devices/x/{nombre}", vid=vid, pid=pid, product=titulo)
+    info.dev_class = 0x09 if hub else 0x00
+    info.drivers = ["usbhid"]
+    info.velocidad = 480
+    return info
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        i18n.activar("en")
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.conf_dir = os.path.join(self.tmp.name, "conf")
+        self.estado_dir = os.path.join(self.tmp.name, "estado")
+        self.conf = webconf.Configuracion(self.conf_dir)
+
+
+class PruebasConfiguracion(Base):
+    def test_por_defecto_esta_apagado_y_solo_en_local(self):
+        self.assertFalse(self.conf.habilitado)
+        self.assertEqual(self.conf.direccion, "127.0.0.1")
+        self.assertTrue(self.conf.local)
+        self.assertTrue(self.conf.acciones)
+
+    def test_guardar_y_volver_a_leer(self):
+        self.conf.guardar(habilitado=True, puerto=9000, idioma="es")
+        otra = webconf.Configuracion(self.conf_dir)
+        self.assertEqual((otra.habilitado, otra.puerto, otra.idioma), (True, 9000, "es"))
+        self.assertEqual(stat.S_IMODE(os.stat(self.conf.ruta).st_mode), 0o644)    # sin secretos: se puede leer
+
+    def test_valores_raros_se_ignoran(self):
+        os.makedirs(self.conf_dir)
+        with open(self.conf.ruta, "w") as f:
+            json.dump({"habilitado": "si", "puerto": 99999, "direccion": "no-es-una-ip", "acciones": 1}, f)
+        v = self.conf.cargar()
+        self.assertEqual(v, webconf.DEFECTOS)
+
+    def test_archivo_roto_vale_los_defectos(self):
+        os.makedirs(self.conf_dir)
+        with open(self.conf.ruta, "w") as f:
+            f.write("{no es json")
+        self.assertEqual(self.conf.cargar(), webconf.DEFECTOS)
+
+    def test_el_token_se_crea_una_vez_y_solo_lo_lee_el_dueno(self):
+        t = self.conf.token()
+        self.assertGreaterEqual(len(t), 30)
+        self.assertEqual(self.conf.token(), t)
+        self.assertEqual(stat.S_IMODE(os.stat(self.conf.ruta_token).st_mode), 0o600)
+
+    def test_token_nuevo_invalida_el_anterior(self):
+        antes = self.conf.token()
+        despues = self.conf.nuevo_token()
+        self.assertNotEqual(antes, despues)
+        self.assertEqual(self.conf.token(), despues)
+        self.assertEqual(stat.S_IMODE(os.stat(self.conf.ruta_token).st_mode), 0o600)
+
+    def test_sin_crear_no_inventa_el_token(self):
+        self.assertIsNone(self.conf.token(crear=False))
+        self.assertFalse(os.path.exists(self.conf.ruta_token))
+
+    def test_la_firma_cambia_al_escribir(self):
+        antes = self.conf.firma()
+        self.conf.guardar(puerto=8500)
+        self.assertNotEqual(self.conf.firma(), antes)
+
+    def test_url_en_local_y_en_la_red(self):
+        self.assertEqual(self.conf.url(), "http://localhost:8420/")
+        self.conf.guardar(direccion="192.168.1.5", puerto=9000)
+        self.assertEqual(self.conf.url(), "http://192.168.1.5:9000/")
+        self.assertFalse(self.conf.local)
+        self.conf.guardar(direccion="::1")
+        self.assertTrue(self.conf.local)
+
+    def test_la_url_lleva_el_token_tras_la_almohadilla(self):
+        t = self.conf.token()
+        self.assertTrue(self.conf.url(con_token=True).endswith("/#token=" + t))
+
+    def test_https_si_hay_certificado_y_clave(self):
+        self.conf.guardar(certificado="/a.pem", clave="/a.key")
+        self.assertTrue(self.conf.https)
+        self.assertTrue(self.conf.url().startswith("https://"))
+
+    def test_es_local(self):
+        self.assertTrue(webconf.es_local("127.0.0.1"))
+        self.assertFalse(webconf.es_local("0.0.0.0"))
+        self.assertFalse(webconf.es_local("::"))
+
+
+class PruebasOrdenes(Base):
+    def ejecutar(self, *args, root=True, **kw):
+        with mock.patch("os.geteuid", return_value=0 if root else 1000), \
+                mock.patch("confusb.webconf.servicio_activo", return_value="active"), \
+                mock.patch("builtins.print") as p:
+            codigo = webconf.orden(*args, carpeta=self.conf_dir, **kw)
+        return codigo, "\n".join(str(c.args[0]) for c in p.call_args_list if c.args)
+
+    def test_habilitar_y_deshabilitar(self):
+        self.assertEqual(self.ejecutar("enable")[0], 0)
+        self.assertTrue(webconf.Configuracion(self.conf_dir).habilitado)
+        self.assertTrue(os.path.exists(self.conf.ruta_token))     # el token existe antes de la primera entrada
+        self.assertEqual(self.ejecutar("disable")[0], 0)
+        self.assertFalse(webconf.Configuracion(self.conf_dir).habilitado)
+
+    def test_habilitar_con_direccion_puerto_e_idioma(self):
+        self.assertEqual(self.ejecutar("enable", "0.0.0.0", 9100, "es")[0], 0)
+        c = webconf.Configuracion(self.conf_dir)
+        self.assertEqual((c.direccion, c.puerto, c.idioma), ("0.0.0.0", 9100, "es"))
+
+    def test_rechaza_direccion_y_puerto_malos(self):
+        self.assertEqual(self.ejecutar("enable", "no-es-ip")[0], 2)
+        self.assertEqual(self.ejecutar("enable", None, 70000)[0], 2)
+        self.assertFalse(webconf.Configuracion(self.conf_dir).habilitado)
+
+    def test_cambiar_hace_falta_ser_administrador(self):
+        codigo, _s = self.ejecutar("enable", root=False)
+        self.assertEqual(codigo, 1)
+        self.assertFalse(os.path.exists(self.conf.ruta))
+        self.assertFalse(os.path.exists(self.conf.ruta_token))
+
+    def test_el_token_solo_se_ve_siendo_administrador(self):
+        self.assertEqual(self.ejecutar("token", root=False)[0], 1)
+        codigo, salida = self.ejecutar("token")
+        self.assertEqual((codigo, salida), (0, self.conf.token()))
+
+    def test_estado_lo_puede_ver_cualquiera(self):
+        codigo, salida = self.ejecutar("status", root=False)
+        self.assertEqual(codigo, 0)
+        self.assertIn("disabled", salida)
+
+    def test_acciones_sí_o_no(self):
+        self.ejecutar("actions-off")
+        self.assertFalse(webconf.Configuracion(self.conf_dir).acciones)
+        self.ejecutar("actions-on")
+        self.assertTrue(webconf.Configuracion(self.conf_dir).acciones)
+
+    def test_la_url_con_token(self):
+        codigo, salida = self.ejecutar("url")
+        self.assertEqual(codigo, 0)
+        self.assertIn("#token=" + self.conf.token(), salida)
+
+
+class PruebasAcciones(unittest.TestCase):
+    def test_apt_solo_con_nombres_de_paquete(self):
+        self.assertEqual(web.comando_de("apt", ["pcscd", "libccid"]),
+                         (["apt-get", "install", "-y", "--", "pcscd", "libccid"], 900))
+        for malo in (["; rm -rf /"], ["-o=APT::Foo"], ["a b"], ["../x"], [], "pcscd", ["Pcscd"], [""], ["a", 3]):
+            self.assertIsNone(web.comando_de("apt", malo), malo)
+
+    def test_flatpak_solo_con_identificador_de_aplicacion(self):
+        self.assertEqual(web.comando_de("flatpak", "org.gnome.Foo")[0][-1], "org.gnome.Foo")
+        for malo in ("--user", "foo", "a b.c", "org.x; ls", ["org.x.y"], ""):
+            self.assertIsNone(web.comando_de("flatpak", malo), malo)
+
+    def test_capture_y_lo_demas(self):
+        self.assertEqual(web.comando_de("capture", ["opensc-tool", "--atr"]), (["opensc-tool", "--atr"], 40))
+        self.assertIsNone(web.comando_de("capture", []))
+        self.assertIsNone(web.comando_de("terminal", ["bash"]))
+        self.assertIsNone(web.comando_de("launch", ["bash"]))
+
+    def test_las_sugerencias_solo_ofrecen_lo_ejecutable(self):
+        Acc = resolver.Action
+        grupo = resolver.Group("G", [resolver.Item("T", "d", "Installed", [
+            Acc("Instalar", "apt", ["pcscd"]), Acc("Abrir", "launch", ["gimp"]), Acc("Term", "terminal", ["htop"]),
+            Acc("Web", "url", "https://example.org/"), Acc("Mala", "url", "javascript:alert(1)"),
+            Acc("Sin la herramienta", "capture", ["nada"], enabled=False), Acc("Ver", "capture", ["lsusb"])])])
+        acciones: dict = {}
+        d = web.datos_software(grupo, acciones)
+        botones = d["items"][0]["acciones"]
+        self.assertEqual([b["etiqueta"] for b in botones], ["Instalar", "Web", "Ver"])
+        self.assertEqual(d["items"][0]["nivel"], "ok")
+        ident = botones[0]["id"]
+        self.assertEqual(acciones[ident][:2], ("apt", ["pcscd"]))
+        self.assertNotIn("url", botones[0])
+
+
+class PruebasSesiones(unittest.TestCase):
+    def setUp(self):
+        self.t = [1000.0]
+        self.s = web.Sesiones(lambda: "secreto", reloj=lambda: self.t[0])
+
+    def test_con_el_token_se_entra(self):
+        sid = self.s.entrar("1.2.3.4", "secreto")
+        self.assertTrue(self.s.valida(sid))
+        self.assertFalse(self.s.valida("otra"))
+        self.assertFalse(self.s.valida(None))
+
+    def test_con_otro_no(self):
+        for dado in ("Secreto", "", None, 5, "secreto2"):
+            self.assertIsNone(self.s.entrar("1.2.3.4", dado), dado)
+
+    def test_sin_token_configurado_nadie_entra(self):
+        s = web.Sesiones(lambda: "")
+        self.assertIsNone(s.entrar("1.2.3.4", ""))
+
+    def test_tras_cinco_fallos_se_bloquea_la_direccion_un_minuto(self):
+        for _i in range(web.INTENTOS):
+            self.assertIsNone(self.s.entrar("1.2.3.4", "mal"))
+        self.assertTrue(self.s.bloqueado("1.2.3.4"))
+        self.assertIsNone(self.s.entrar("1.2.3.4", "secreto"))      # ni con la buena
+        self.assertIsNotNone(self.s.entrar("5.6.7.8", "secreto"))   # otra dirección sí
+        self.t[0] += 61
+        self.assertFalse(self.s.bloqueado("1.2.3.4"))
+        self.assertIsNotNone(self.s.entrar("1.2.3.4", "secreto"))
+
+    def test_las_sesiones_caducan(self):
+        sid = self.s.entrar("1.2.3.4", "secreto")
+        self.t[0] += web.SESION_S + 1
+        self.assertFalse(self.s.valida(sid))
+
+    def test_salir_y_cerrar_todas(self):
+        a, b = self.s.entrar("x", "secreto"), self.s.entrar("x", "secreto")
+        self.s.salir(a)
+        self.assertFalse(self.s.valida(a))
+        self.assertTrue(self.s.valida(b))
+        self.s.cerrar_todas()
+        self.assertFalse(self.s.valida(b))
+
+    def test_si_cambia_el_token_ninguna_sesion_vale(self):
+        token = ["secreto"]
+        s = web.Sesiones(lambda: token[0])
+        sid = s.entrar("x", "secreto")
+        self.assertTrue(s.valida(sid))
+        token[0] = "otro"
+        self.assertFalse(s.valida(sid))
+        self.assertFalse(s.valida(sid))
+
+    def test_comprobar_no_crea_sesiones(self):
+        self.assertTrue(self.s.comprobar("x", "secreto"))
+        self.assertEqual(self.s.activas, {})
+
+
+class PruebasVigilante(Base):
+    def setUp(self):
+        super().setUp()
+        self.reloj = [1000.0]
+        self.v = web.Vigilante(self.estado_dir, reloj=lambda: self.reloj[0])
+        self.presentes = {"1-1": dispositivo("1-1", "046d", "c31c", "Teclado")}
+        self.v.seguimiento.leer = lambda info: __import__("confusb.actividad", fromlist=["x"]).Lectura(urbs=0)
+        self.v.puertos = []
+
+    def ciclo(self):
+        with mock.patch("confusb.puertos.leer_puertos", return_value=[]):
+            self.v.ciclo(listar=lambda: [f"/sys/devices/x/{n}" for n in self.presentes],
+                         leer_info=lambda ruta, with_lsusb=False: self.presentes[os.path.basename(ruta)])
+
+    def avanzar(self, s=2.0):
+        self.reloj[0] += s
+
+    def test_lo_que_ya_estaba_no_es_un_evento_y_cuenta_como_conocido(self):
+        self.ciclo()
+        self.assertEqual(list(self.v.eventos), [])
+        self.assertIn("1-1", self.v.infos)
+        self.assertTrue(self.v.registro.existe)
+
+    def test_un_dispositivo_nuevo_se_apunta_cuando_se_asienta(self):
+        self.ciclo()
+        self.presentes["1-5"] = dispositivo("1-5", titulo="Lector")
+        self.ciclo()                                  # se ve: se espera un ciclo
+        self.assertEqual(list(self.v.eventos), [])
+        self.avanzar()
+        self.ciclo()
+        (e,) = self.v.eventos
+        self.assertEqual((e["tipo"], e["ruta"], e["id"], e["titulo"], e["nuevo"]), ("conectado", "1-5", "058f:9540", "Lector", True))
+
+    def test_uno_conocido_no_es_nuevo_la_segunda_vez(self):
+        self.ciclo()
+        self.presentes["1-5"] = dispositivo("1-5")
+        for _i in range(3):
+            self.ciclo()
+            self.avanzar()
+        del self.presentes["1-5"]
+        self.ciclo()
+        self.presentes["1-5"] = dispositivo("1-5")
+        for _i in range(3):
+            self.ciclo()
+            self.avanzar()
+        tipos = [(e["tipo"], e["nuevo"]) for e in self.v.eventos]
+        self.assertEqual(tipos, [("conectado", True), ("desconectado", False), ("conectado", False)])
+
+    def test_los_hubs_raiz_no_cuentan(self):
+        self.ciclo()
+        self.presentes["usb9"] = dispositivo("usb9", vid="1d6b", pid="0002", titulo="root hub", hub=True)
+        for _i in range(3):
+            self.ciclo()
+            self.avanzar()
+        self.assertEqual(list(self.v.eventos), [])
+        self.assertIn("usb9", self.v.infos)       # pero sí se ve en la lista
+
+    def test_si_se_va_antes_de_asentarse_no_hay_evento(self):
+        self.ciclo()
+        self.presentes["1-7"] = dispositivo("1-7")
+        self.ciclo()
+        del self.presentes["1-7"]
+        self.avanzar()
+        self.ciclo()
+        self.assertEqual(list(self.v.eventos), [])
+        self.assertNotIn("1-7", self.v.pendientes)
+
+    def test_los_eventos_se_guardan_y_se_recuperan(self):
+        self.ciclo()
+        self.presentes["1-5"] = dispositivo("1-5")
+        for _i in range(2):
+            self.ciclo()
+            self.avanzar()
+        otro = web.Vigilante(self.estado_dir)
+        self.assertEqual([e["id"] for e in otro.eventos], ["058f:9540"])
+
+    def test_estado_para_el_navegador(self):
+        self.ciclo()
+        d = self.v.estado()["dispositivos"][0]
+        self.assertEqual((d["ruta"], d["titulo"], d["velocidad"]), ("1-1", "Teclado", "USB 2.0 · 480 Mb/s"))
+        self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "hub", "clases", "drivers", "controlador",
+                                  "capacidad", "velocidad", "puerto", "actividad", "historial"})
+        self.assertEqual(len(d["historial"]), 1)
+
+
+class PruebasTrabajos(unittest.TestCase):
+    def esperar(self, t, s=10):
+        fin = time.time() + s
+        while t.estado == "ejecutando" and time.time() < fin:
+            time.sleep(0.02)
+
+    def test_ejecuta_y_guarda_la_salida(self):
+        ts = web.Trabajos()
+        t = ts.lanzar("eco", [sys.executable, "-c", "print('hola')"], 10)
+        self.esperar(t)
+        self.assertEqual((t.estado, t.codigo, t.salida.strip()), ("hecho", 0, "hola"))
+
+    def test_un_fallo_se_ve(self):
+        t = web.Trabajos().lanzar("mal", [sys.executable, "-c", "import sys; print('x'); sys.exit(3)"], 10)
+        self.esperar(t)
+        self.assertEqual((t.estado, t.codigo), ("error", 3))
+
+    def test_programa_que_no_existe(self):
+        t = web.Trabajos().lanzar("nada", ["/no/existe/seguro"], 10)
+        self.esperar(t)
+        self.assertEqual((t.estado, t.codigo), ("error", 127))
+
+    def test_de_uno_en_uno(self):
+        ts = web.Trabajos()
+        primero = ts.lanzar("largo", [sys.executable, "-c", "import time; time.sleep(2)"], 10)
+        self.assertIsNone(ts.lanzar("otro", ["true"], 10))
+        primero.estado = "hecho"                                             # se da por terminado para seguir
+        self.assertIsNotNone(ts.lanzar("otro", ["true"], 10))
+
+    def test_el_tiempo_maximo_mata_la_orden(self):
+        t = web.Trabajos().lanzar("eterno", [sys.executable, "-c", "import time; time.sleep(30)"], 0.3)
+        self.esperar(t)
+        self.assertEqual(t.estado, "error")
+
+
+class PruebasServidor(Base):
+    """El servidor HTTP de verdad, en un puerto libre, con dispositivos inventados."""
+
+    def setUp(self):
+        super().setUp()
+        self.conf.guardar(habilitado=True)
+        self.token = self.conf.token()
+        self.vig = web.Vigilante(self.estado_dir)
+        self.vig.infos["1-5"] = dispositivo("1-5", titulo="<img src=x onerror=alert(1)>")
+        self.vig.historial["1-5"] = web.deque([[1, 2, 3.0]], maxlen=60)
+        self.app = web.Aplicacion(self.conf, self.vig)
+        self.http = web._HTTP("127.0.0.1", 0, self.app)
+        self.puerto = self.http.server_address[1]
+        threading.Thread(target=self.http.serve_forever, daemon=True).start()
+        self.addCleanup(self.cerrar)
+
+    def cerrar(self):
+        self.http.shutdown()
+        self.http.server_close()
+
+    def pedir(self, metodo, ruta, cuerpo=None, cabeceras=None, host=None):
+        c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+        h = dict(cabeceras or {})
+        if cuerpo is not None:
+            h.setdefault("Content-Type", "application/json")
+            h.setdefault("X-Confusb", "1")
+            cuerpo = json.dumps(cuerpo)
+        if host:
+            c.putrequest(metodo, ruta, skip_host=True)
+            c.putheader("Host", host)
+            for k, v in h.items():
+                c.putheader(k, v)
+            c.putheader("Content-Length", str(len(cuerpo or "")))
+            c.endheaders(cuerpo.encode() if cuerpo else None)
+        else:
+            c.request(metodo, ruta, body=cuerpo, headers=h)
+        r = c.getresponse()
+        datos = r.read()
+        c.close()
+        try:
+            return r.status, r, json.loads(datos)
+        except ValueError:
+            return r.status, r, datos
+
+    def entrar(self) -> dict:
+        estado, r, _d = self.pedir("POST", "/api/entrar", {"token": self.token})
+        self.assertEqual(estado, 200)
+        cookie = r.getheader("Set-Cookie")
+        self.assertIn("HttpOnly", cookie)
+        self.assertIn("SameSite=Strict", cookie)
+        return {"Cookie": cookie.split(";")[0]}
+
+    def test_la_pagina_y_los_textos_son_publicos_y_la_api_no(self):
+        for ruta in ("/", "/app.js", "/estilo.css", "/logo.svg", "/icono.svg", "/api/textos"):
+            self.assertEqual(self.pedir("GET", ruta)[0], 200, ruta)
+        for ruta in ("/api/estado", "/api/dispositivo?ruta=1-5", "/api/software?ruta=1-5", "/api/sesion",
+                     "/api/trabajo?id=x"):
+            self.assertEqual(self.pedir("GET", ruta)[0], 401, ruta)
+
+    def test_cabeceras_de_seguridad(self):
+        _e, r, _d = self.pedir("GET", "/")
+        self.assertIn("script-src 'self'", r.getheader("Content-Security-Policy"))
+        self.assertEqual(r.getheader("X-Frame-Options"), "DENY")
+        self.assertEqual(r.getheader("X-Content-Type-Options"), "nosniff")
+        self.assertEqual(r.getheader("Referrer-Policy"), "no-referrer")
+        self.assertEqual(r.getheader("Server"), "confusb")
+
+    def test_entrar_con_la_contrasena_mala(self):
+        estado, r, _d = self.pedir("POST", "/api/entrar", {"token": "no"})
+        self.assertEqual(estado, 401)
+        self.assertIsNone(r.getheader("Set-Cookie"))
+
+    def test_con_la_cookie_se_ve_el_estado_y_el_html_viene_como_dato(self):
+        cookie = self.entrar()
+        estado, _r, d = self.pedir("GET", "/api/estado", cabeceras=cookie)
+        self.assertEqual(estado, 200)
+        self.assertEqual(d["dispositivos"][0]["titulo"], "<img src=x onerror=alert(1)>")   # lo pinta textContent
+        self.assertEqual(d["version"], web.__version__)
+        self.assertIn("cpu", d)
+
+    def test_tambien_vale_el_token_como_bearer(self):
+        estado, _r, _d = self.pedir("GET", "/api/estado", cabeceras={"Authorization": "Bearer " + self.token})
+        self.assertEqual(estado, 200)
+        self.assertEqual(self.app.sesiones.activas, {})
+        estado, _r, _d = self.pedir("GET", "/api/estado", cabeceras={"Authorization": "Bearer mal"})
+        self.assertEqual(estado, 401)
+
+    def test_salir_cierra_la_sesion(self):
+        cookie = self.entrar()
+        self.assertEqual(self.pedir("POST", "/api/salir", {}, cookie)[0], 200)
+        self.assertEqual(self.pedir("GET", "/api/estado", cabeceras=cookie)[0], 401)
+
+    def test_los_post_exigen_json_y_la_cabecera(self):
+        c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+        c.request("POST", "/api/entrar", body=json.dumps({"token": self.token}), headers={"Content-Type": "application/json"})
+        self.assertEqual(c.getresponse().status, 400)        # sin X-Confusb: un formulario de otra web no vale
+        c = http.client.HTTPConnection("127.0.0.1", self.puerto, timeout=10)
+        c.request("POST", "/api/entrar", body="token=" + self.token, headers={"X-Confusb": "1"})
+        self.assertEqual(c.getresponse().status, 400)
+
+    def test_un_origen_ajeno_se_rechaza(self):
+        estado, _r, _d = self.pedir("POST", "/api/entrar", {"token": self.token}, {"Origin": "http://evil.example"})
+        self.assertEqual(estado, 400)
+
+    def test_nombre_de_host_ajeno_se_rechaza_en_local(self):
+        self.assertEqual(self.pedir("GET", "/", host="evil.example:80")[0], 421)
+        self.assertEqual(self.pedir("GET", "/", host=f"localhost:{self.puerto}")[0], 200)
+
+    def test_ruta_de_dispositivo_inventada(self):
+        cookie = self.entrar()
+        for ruta in ("../../etc", "9-9", "", "1-5/../../x"):
+            self.assertEqual(self.pedir("GET", "/api/dispositivo?ruta=" + ruta, cabeceras=cookie)[0], 404, ruta)
+
+    def test_bloqueo_tras_demasiados_fallos(self):
+        for _i in range(web.INTENTOS):
+            with mock.patch("time.sleep"):
+                self.pedir("POST", "/api/entrar", {"token": "no"})
+        self.assertEqual(self.pedir("POST", "/api/entrar", {"token": self.token})[0], 429)
+
+    def test_acciones_desactivadas(self):
+        cookie = self.entrar()
+        self.conf.guardar(acciones=False)
+        estado, _r, _d = self.pedir("POST", "/api/accion", {"ruta": "1-5", "id": "x"}, cookie)
+        self.assertEqual(estado, 403)
+
+    def test_solo_se_ejecuta_lo_que_el_servidor_ofrecio(self):
+        cookie = self.entrar()
+        self.assertEqual(self.pedir("POST", "/api/accion", {"ruta": "1-5", "id": "inventado"}, cookie)[0], 404)
+        self.assertEqual(self.pedir("POST", "/api/accion", {"ruta": 5, "id": []}, cookie)[0], 400)
+        self.assertEqual(self.pedir("POST", "/api/accion", {"ruta": "1-5", "cmd": ["id"]}, cookie)[0], 400)
+        self.app.busquedas.por_ruta["1-5"] = {"acciones": {"abc": ("capture", [sys.executable, "-c", "print('ok')"], "Eco")},
+                                              "grupos": [], "listo": True, "inicio": time.time()}
+        estado, _r, d = self.pedir("POST", "/api/accion", {"ruta": "1-5", "id": "abc"}, cookie)
+        self.assertEqual(estado, 200)
+        fin = time.time() + 10
+        while time.time() < fin:
+            _e, _r, t = self.pedir("GET", "/api/trabajo?id=" + d["trabajo"], cabeceras=cookie)
+            if t["estado"] != "ejecutando":
+                break
+            time.sleep(0.05)
+        self.assertEqual((t["estado"], t["salida"].strip()), ("hecho", "ok"))
+
+    def test_una_accion_que_el_servidor_no_admite_no_se_ejecuta(self):
+        cookie = self.entrar()
+        self.app.busquedas.por_ruta["1-5"] = {"acciones": {"zzz": ("apt", ["; reboot"], "Mala")},
+                                              "grupos": [], "listo": True, "inicio": time.time()}
+        self.assertEqual(self.pedir("POST", "/api/accion", {"ruta": "1-5", "id": "zzz"}, cookie)[0], 400)
+
+    def test_textos_traducidos(self):
+        _e, _r, en = self.pedir("GET", "/api/textos")
+        self.assertEqual(en["salir"], "Sign out")
+        i18n.activar("es")
+        _e, _r, es = self.pedir("GET", "/api/textos")
+        self.assertEqual(set(en), set(web.TEXTOS))
+        self.assertEqual(es["dispositivos"], "Dispositivos USB conectados")
+
+
+class PruebasServicio(Base):
+    def setUp(self):
+        super().setUp()
+        self.t = [1000.0]
+        self.s = webservicio.Servicio(self.conf, self.estado_dir, reloj=lambda: self.t[0])
+        self.addCleanup(self.parar)
+
+    def parar(self):
+        self.s._cerrar()
+        if self.s.vigilante:
+            self.s.vigilante.parar.set()
+
+    def abierto(self, puerto: int) -> bool:
+        try:
+            socket.create_connection(("127.0.0.1", puerto), timeout=1).close()
+            return True
+        except OSError:
+            return False
+
+    def test_sin_habilitar_no_abre_ningun_puerto_ni_vigila(self):
+        self.s.aplicar()
+        self.assertIsNone(self.s.http)
+        self.assertIsNone(self.s.vigilante)
+
+    def test_habilitar_abre_el_puerto_y_deshabilitar_lo_cierra(self):
+        puerto = libre()
+        self.conf.guardar(habilitado=True, puerto=puerto)
+        self.s.aplicar()
+        self.assertTrue(self.abierto(puerto))
+        self.assertEqual(self.s.direccion, ("127.0.0.1", puerto))
+        self.conf.guardar(habilitado=False)
+        self.s.aplicar()
+        self.assertFalse(self.abierto(puerto))
+
+    def test_cambiar_de_puerto(self):
+        a, b = libre(), libre()
+        self.conf.guardar(habilitado=True, puerto=a)
+        self.s.aplicar()
+        self.conf.guardar(puerto=b)
+        self.s.aplicar()
+        self.assertFalse(self.abierto(a))
+        self.assertTrue(self.abierto(b))
+
+    def test_puerto_ocupado_no_tumba_el_servicio(self):
+        ocupado = socket.socket()
+        ocupado.bind(("127.0.0.1", 0))
+        ocupado.listen()
+        self.addCleanup(ocupado.close)
+        self.conf.guardar(habilitado=True, puerto=ocupado.getsockname()[1])
+        self.s.aplicar()
+        self.assertIsNone(self.s.http)
+        self.s.aplicar()                      # no insiste en cada vuelta
+        self.assertIsNone(self.s.http)
+
+    def test_si_no_puede_abrir_el_puerto_lo_vuelve_a_intentar(self):
+        """P. ej. al arrancar el servidor, antes de que la red tenga puesta la dirección en la que debe escuchar."""
+        ocupado = socket.socket()
+        ocupado.bind(("127.0.0.1", 0))
+        ocupado.listen()
+        puerto = ocupado.getsockname()[1]
+        self.conf.guardar(habilitado=True, puerto=puerto)
+        self.s.aplicar()
+        self.assertIsNone(self.s.http)
+        ocupado.close()                       # ya está libre
+        self.t[0] += webservicio.REINTENTO - 1
+        self.s.aplicar()
+        self.assertIsNone(self.s.http)        # todavía no toca
+        self.t[0] += 2
+        self.s.aplicar()
+        self.assertTrue(self.abierto(puerto))
+
+    def test_un_token_nuevo_cierra_las_sesiones(self):
+        self.conf.guardar(habilitado=True, puerto=libre())
+        self.s.aplicar()
+        sid = self.s.app.sesiones.entrar("x", self.conf.token())
+        self.assertTrue(self.s.app.sesiones.valida(sid))
+        self.conf.nuevo_token()
+        self.assertFalse(self.s.app.sesiones.valida(sid))       # en el acto, sin esperar a que el servicio relea
+
+    def test_el_idioma_sale_de_la_configuracion(self):
+        self.conf.guardar(habilitado=True, puerto=libre(), idioma="es")
+        self.s.aplicar()
+        self.assertEqual(i18n.activo(), "es")
+        self.conf.guardar(idioma="fr")                # un cambio de idioma se aplica sin cerrar el puerto
+        self.s.aplicar()
+        self.assertEqual(i18n.activo(), "fr")
+        self.assertIsNotNone(self.s.http)
+
+    def test_en_reposo_no_trae_el_servidor(self):
+        import subprocess
+        codigo = ("import sys; from confusb import webservicio, webconf; s = webservicio.Servicio(webconf.Configuracion(sys.argv[1])); "
+                  "s.aplicar(); print('confusb.web' in sys.modules, 'gi' in sys.modules)")
+        r = subprocess.run([sys.executable, "-c", codigo, self.conf_dir], capture_output=True, text=True,
+                           cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        self.assertEqual(r.stdout.strip(), "False False", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

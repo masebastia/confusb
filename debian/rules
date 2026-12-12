@@ -19,6 +19,11 @@ ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	PYTHONPATH=$(CURDIR) python3 -m unittest discover -s tests -v
 endif
 
+# La unidad de sistema del acceso web (debian/confusb.confusb-web.service): se instala, se activa y se arranca con el
+# paquete, pero no abre ningún puerto hasta que se habilita el acceso web (ver confusb --web)
+override_dh_installsystemd:
+	dh_installsystemd --name=confusb-web
+
 # El icono se instala en el tema hicolor con el nombre de la aplicación
 override_dh_auto_install:
 	dh_auto_install

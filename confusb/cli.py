@@ -5,6 +5,8 @@
   confusb --devices          la ventana con los dispositivos conectados
   confusb --show DEV         la ventana de un dispositivo
   confusb --list / --dump    listados por la terminal (sin ventana)
+  confusb --web [ACCIÓN]     el acceso web para servidores (ver web.py y webconf.py): sin acción, el servicio que
+                             arranca confusb-web.service; con ella, lo configura (status, enable, disable, token…)
 
 La ventana y el servicio son procesos distintos: GTK solo se carga cuando se pide una ventana.
 """
@@ -14,12 +16,15 @@ import argparse
 import os
 import sys
 
-from . import __version__, configuracion, sondas, usbinfo
+from . import __version__, webconf
 from .i18n import _
-from .preferencias import Preferencias
 
 
 def main(argv: list[str]) -> int:
+    if argv[1:] == ["--web"]:       # el servicio de sistema (confusb-web.service): en reposo no necesita nada más
+        from . import webservicio
+        return webservicio.servir()
+    from .preferencias import Preferencias      # trae GLib: el servicio de sistema en reposo no lo carga
     Preferencias()      # fija el idioma (el elegido o el del sistema) antes de generar la ayuda
     ap = argparse.ArgumentParser(
         prog="confusb",
@@ -31,11 +36,25 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--list", action="store_true", help=_("list the USB devices and exit"))
     ap.add_argument("--dump", metavar="DEV",
                     help=_("print all the information of a device and exit (1-5, VID:PID or sysfs path)"))
+    ap.add_argument("--web", nargs="?", const="serve", metavar="ACTION", choices=("serve", *webconf.ACCIONES),
+                    help=_("web access for servers: without an action it runs the service; the actions are "
+                           "{actions}").format(actions=", ".join(webconf.ACCIONES)))
+    ap.add_argument("--listen", metavar="ADDRESS", help=_("with «--web enable»: the IP address to listen on "
+                                                         "(default 127.0.0.1, only this computer)"))
+    ap.add_argument("--port", metavar="PORT", type=int, help=_("with «--web enable»: the port (default 8420)"))
+    ap.add_argument("--lang", metavar="CODE", help=_("with «--web enable»: the language of the web page (es, en…)"))
     ap.add_argument("--version", action="store_true", help=_("show the version and exit"))
     args, rest = ap.parse_known_args(argv[1:])
     if args.version:
         print(f"confusb {__version__}")
         return 0
+    if args.web:
+        if args.web == "serve":
+            from . import webservicio
+            return webservicio.servir()
+        return webconf.orden(args.web, args.listen, args.port, args.lang)
+    if args.list or args.dump:
+        from . import configuracion, sondas, usbinfo
     if args.list:
         for p in usbinfo.list_usb_devices():
             i = usbinfo.collect(p, with_lsusb=False)

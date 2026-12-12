@@ -1,0 +1,22 @@
+[Unit]
+Description=confusb - USB devices in the web browser (for servers)
+Documentation=man:confusb(1) https://github.com/masebastia/confusb
+After=network.target
+
+[Service]
+Type=simple
+# En reposo no abre ningún puerto: solo vigila /etc/confusb/web.json hasta que se habilita con «confusb --web enable»
+# (o desde los ajustes de la ventana). Entonces sirve la interfaz web, siempre con la contraseña de /etc/confusb/web.token.
+ExecStart=/usr/bin/confusb --web
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+StateDirectory=confusb
+StateDirectoryMode=0700
+PrivateTmp=true
+ProtectHome=true
+LockPersonality=true
+RestrictRealtime=true
+
+[Install]
+WantedBy=multi-user.target

@@ -157,6 +157,28 @@ class PruebasElevar(Base):
         cmd = elevar.orden(["pkexec"], "/x", self.ENTORNO)
         self.assertEqual(cmd[-1], "--devices")          # sin argumentos, confusb arranca el servicio, no la ventana
 
+    def test_el_acceso_web_se_ejecuta_como_administrador_sin_nada_del_usuario(self):
+        cmd = elevar.orden_web(["sudo", "-n"], ["enable", "--lang", "es"])
+        self.assertEqual(cmd[:2], ["sudo", "-n"])
+        self.assertEqual(cmd[-4:], ["--web", "enable", "--lang", "es"])
+        resto = cmd[2:]
+        for nombre in ("XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_STATE_HOME"):
+            self.assertEqual(resto[resto.index(nombre) - 1], "-u")
+        self.assertIn("PYTHONDONTWRITEBYTECODE=1", resto)
+        self.assertTrue([x for x in resto if x.startswith("HOME=/")])
+        self.assertNotIn("--devices", cmd)          # no es la ventana
+
+    def test_ejecutar_web_devuelve_codigo_salida_y_errores(self):
+        cmd = [sys.executable, "-c", "import sys; print('http://x/#token=abc'); sys.stderr.write('aviso'); sys.exit(0)"]
+        self.assertEqual(elevar.ejecutar_web([], cmd=cmd), (0, "http://x/#token=abc", "aviso"))
+        cmd = [sys.executable, "-c", "import sys; sys.stderr.write('Not authorized'); sys.exit(126)"]
+        self.assertEqual(elevar.ejecutar_web([], cmd=cmd), (126, "", "Not authorized"))
+        self.assertEqual(elevar.ejecutar_web([], cmd=["/no/existe/seguro"])[0], 127)
+
+    def test_ejecutar_web_sin_manera_de_pedir_permisos(self):
+        with mock.patch.object(elevar, "metodo", return_value=None):
+            self.assertIsNone(elevar.ejecutar_web(["enable"]))
+
     def test_primero_sudo_sin_contrasena_y_si_no_pkexec(self):
         quien = {"sudo": "/usr/bin/sudo", "pkexec": "/usr/bin/pkexec"}
         with mock.patch.object(elevar.shutil, "which", side_effect=quien.get), \
@@ -205,6 +227,29 @@ class PruebasElevar(Base):
         finally:
             actual, sys.stdout = sys.stdout, antes
             actual.close()
+
+
+class PruebasAjustesWeb(Base):
+    """El texto de error que enseña la sección «Acceso web» del diálogo de ajustes."""
+
+    def setUp(self):
+        super().setUp()
+        from confusb import componentes
+        self.error = componentes.InterfazDialogo._error_web
+        i18n.activar("en")
+
+    def test_todo_bien_no_dice_nada(self):
+        self.assertEqual(self.error((0, "", "")), "")
+
+    def test_el_error_del_proceso(self):
+        self.assertEqual(self.error((126, "", "Not authorized")), "Error: Not authorized")
+        self.assertEqual(self.error((1, "", "")), "Error: 1")
+
+    def test_sin_manera_de_pedir_permisos_dice_que_hacer(self):
+        self.assertIn("sudo confusb --web enable", self.error(None))
+
+    def test_una_excepcion(self):
+        self.assertEqual(self.error(OSError("boom")), "Error: boom")
 
 
 class PruebasAjustesComoAdministrador(Base):

@@ -1,0 +1,261 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Configuración del acceso web de confusb (para servidores) y órdenes «confusb --web …». Sin GTK.
+
+El servicio de sistema «confusb-web.service» queda instalado y activado con el paquete, pero NO abre ningún puerto
+hasta que alguien con permisos de administrador habilita el acceso web (aquí, o desde los ajustes de la ventana). Se
+guarda en dos archivos de /etc/confusb (la carpeta se puede cambiar con CONFUSB_WEB_CARPETA, para las pruebas):
+
+  web.json    lo que se ve: si está habilitado, en qué dirección y puerto escucha, si se permiten acciones…
+              (lo puede leer cualquiera: no lleva secretos)
+  web.token   la contraseña de acceso. Solo la lee root (0600): quien puede leerla puede usar el acceso web, y esa es
+              la forma de que «solo el usuario con privilegios» lo use. Se exige también en local.
+
+El servicio vuelve a leer web.json cada pocos segundos: habilitar o deshabilitar no necesita reiniciarlo.
+"""
+from __future__ import annotations
+
+import ipaddress
+import json
+import os
+import secrets
+import socket
+import subprocess
+import sys
+
+from .i18n import _
+
+CARPETA = os.environ.get("CONFUSB_WEB_CARPETA") or "/etc/confusb"
+UNIDAD = "confusb-web.service"
+PUERTO = 8420
+LOCAL = "127.0.0.1"
+DEFECTOS = {
+    "habilitado": False,    # el acceso web está apagado hasta que se habilita
+    "direccion": LOCAL,     # solo este equipo; para la red, una dirección suya o «0.0.0.0» / «::» (todas)
+    "puerto": PUERTO,
+    "acciones": True,       # además de ver, instalar lo que confusb sugiere
+    "idioma": "",           # "" = el del sistema
+    "certificado": "",      # con certificado y clave el acceso es HTTPS; sin ellos, HTTP
+    "clave": "",
+}
+
+
+def ruta_conf(carpeta: str | None = None) -> str:
+    return os.path.join(carpeta or CARPETA, "web.json")
+
+
+def ruta_token(carpeta: str | None = None) -> str:
+    return os.path.join(carpeta or CARPETA, "web.token")
+
+
+def es_direccion(texto) -> bool:
+    if not isinstance(texto, str):
+        return False
+    try:
+        ipaddress.ip_address(texto)
+        return True
+    except ValueError:
+        return False
+
+
+def es_local(direccion: str) -> bool:
+    """¿Solo se puede llegar desde el propio equipo?"""
+    try:
+        return ipaddress.ip_address(direccion).is_loopback
+    except ValueError:
+        return False
+
+
+class Configuracion:
+    def __init__(self, carpeta: str | None = None):
+        self.carpeta = carpeta or CARPETA
+        self.valores = dict(DEFECTOS)
+        self.cargar()
+
+    # ------------------------------------------------------------ lectura
+    @property
+    def ruta(self) -> str:
+        return ruta_conf(self.carpeta)
+
+    @property
+    def ruta_token(self) -> str:
+        return ruta_token(self.carpeta)
+
+    def firma(self) -> tuple:
+        """Cambia cuando cambia el archivo: el servicio la compara para saber si tiene que volver a leerlo."""
+        try:
+            e = os.stat(self.ruta)
+            return (e.st_mtime_ns, e.st_size)
+        except OSError:
+            return (0, 0)
+
+    def cargar(self) -> dict:
+        v = dict(DEFECTOS)
+        try:
+            with open(self.ruta, encoding="utf-8") as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            d = {}
+        if isinstance(d, dict):
+            if isinstance(d.get("habilitado"), bool):
+                v["habilitado"] = d["habilitado"]
+            if isinstance(d.get("acciones"), bool):
+                v["acciones"] = d["acciones"]
+            if es_direccion(d.get("direccion")):
+                v["direccion"] = d["direccion"]
+            p = d.get("puerto")
+            if isinstance(p, int) and not isinstance(p, bool) and 1 <= p <= 65535:
+                v["puerto"] = p
+            for k in ("idioma", "certificado", "clave"):
+                if isinstance(d.get(k), str):
+                    v[k] = d[k]
+        self.valores = v
+        return v
+
+    def __getattr__(self, nombre):
+        valores = self.__dict__.get("valores", {})
+        if nombre in valores:
+            return valores[nombre]
+        raise AttributeError(nombre)
+
+    @property
+    def local(self) -> bool:
+        return es_local(self.valores["direccion"])
+
+    @property
+    def https(self) -> bool:
+        return bool(self.valores["certificado"] and self.valores["clave"])
+
+    # ---------------------------------------------------------- escritura
+    def guardar(self, **cambios):
+        """Cambia valores y los escribe (hace falta ser administrador para escribir en /etc/confusb)."""
+        nuevo = {**self.valores, **cambios}
+        os.makedirs(self.carpeta, mode=0o755, exist_ok=True)
+        tmp = self.ruta + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(nuevo, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, self.ruta)
+        self.cargar()
+
+    # -------------------------------------------------------------- token
+    def token(self, crear: bool = True) -> str | None:
+        """La contraseña de acceso. La primera vez se genera; solo la puede leer root."""
+        try:
+            with open(self.ruta_token, encoding="utf-8") as f:
+                t = f.read().strip()
+            if t:
+                return t
+        except OSError:
+            pass
+        return self.nuevo_token() if crear else None
+
+    def nuevo_token(self) -> str:
+        t = secrets.token_urlsafe(24)
+        os.makedirs(self.carpeta, mode=0o755, exist_ok=True)
+        tmp = self.ruta_token + ".tmp"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # nace 0600: nunca es legible para otros
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(t + "\n")
+        os.replace(tmp, self.ruta_token)
+        return t
+
+    # ---------------------------------------------------------------- URL
+    def url(self, con_token: bool = False) -> str:
+        """Dónde escribir en el navegador. El token va tras «#»: el navegador no lo envía al servidor ni lo deja en
+        los registros ni en el encabezado Referer."""
+        direccion = self.valores["direccion"]
+        if es_local(direccion):
+            host = "localhost"
+        elif direccion in ("0.0.0.0", "::"):
+            host = socket.gethostname()
+        else:
+            host = f"[{direccion}]" if ":" in direccion else direccion
+        url = f"{'https' if self.https else 'http'}://{host}:{self.valores['puerto']}/"
+        if con_token:
+            url += "#token=" + (self.token() or "")
+        return url
+
+
+def servicio_instalado() -> bool:
+    """¿Está instalada la unidad de systemd del acceso web (el paquete la trae)?"""
+    return any(os.path.exists(os.path.join(c, UNIDAD)) for c in ("/usr/lib/systemd/system", "/lib/systemd/system",
+                                                                  "/etc/systemd/system"))
+
+
+def servicio_activo() -> str:
+    """«active», «inactive»… según systemd; «» si no se puede preguntar."""
+    try:
+        r = subprocess.run(["systemctl", "is-active", UNIDAD], capture_output=True, text=True, timeout=5)
+        return r.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def _hace_falta_root() -> int:
+    print(_("This needs administrator rights: run it with sudo."), file=sys.stderr)
+    return 1
+
+
+def orden(accion: str, direccion: str | None = None, puerto: int | None = None, idioma: str | None = None,
+          carpeta: str | None = None) -> int:
+    """«confusb --web ACCION»: devuelve el código de salida."""
+    c = Configuracion(carpeta)
+    if accion == "status":
+        v = c.valores
+        print(_("Web access: {state}").format(state=_("enabled") if v["habilitado"] else _("disabled")))
+        print(_("Address: {url}").format(url=c.url()))
+        if not c.local:
+            print(_("It listens on the network: {how}.").format(
+                how=_("encrypted (HTTPS)") if c.https else _("not encrypted (HTTP): use an SSH tunnel or a "
+                                                            "certificate")))
+        print(_("Actions (install what confusb suggests): {state}").format(
+            state=_("allowed") if v["acciones"] else _("not allowed")))
+        estado = servicio_activo()
+        if estado:
+            print(_("Service {unit}: {state}").format(unit=UNIDAD, state=estado))
+        return 0
+    if os.geteuid() != 0:
+        return _hace_falta_root()
+    cambios: dict = {}
+    if direccion is not None:
+        if not es_direccion(direccion):
+            print(_("«{value}» is not an IP address.").format(value=direccion), file=sys.stderr)
+            return 2
+        cambios["direccion"] = direccion
+    if puerto is not None:
+        if not 1 <= puerto <= 65535:
+            print(_("The port must be between 1 and 65535."), file=sys.stderr)
+            return 2
+        cambios["puerto"] = puerto
+    if idioma is not None:
+        cambios["idioma"] = idioma
+    try:
+        if accion in ("enable", "disable"):
+            c.token()                      # que ya exista cuando se entre por primera vez
+            c.guardar(habilitado=accion == "enable", **cambios)
+            print(_("Web access enabled.") if accion == "enable" else _("Web access disabled."))
+            if accion == "enable":
+                print(_("Open {url} and use the password from «confusb --web token».").format(url=c.url()))
+            return 0
+        if accion == "actions-on" or accion == "actions-off":
+            c.guardar(acciones=accion == "actions-on", **cambios)
+            print(_("Actions allowed.") if accion == "actions-on" else _("Actions not allowed: read only."))
+            return 0
+        if accion == "token":
+            print(c.token())
+            return 0
+        if accion == "new-token":
+            print(c.nuevo_token())
+            return 0
+        if accion == "url":
+            print(c.url(con_token=True))
+            return 0
+    except OSError as e:
+        print(_("Error: {error}").format(error=e), file=sys.stderr)
+        return 1
+    print(f"confusb: unknown web action {accion}", file=sys.stderr)       # no llega: argparse ya la rechaza
+    return 2
+
+
+ACCIONES = ("status", "enable", "disable", "actions-on", "actions-off", "token", "new-token", "url")

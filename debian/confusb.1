@@ -9,6 +9,14 @@ confusb \- USB device information and driver finder
 .RB [ \-\-list ]
 .RB [ \-\-dump
 .IR DEV ]
+.RB [ \-\-web
+.RI [ ACTION ]
+.RB [ \-\-listen
+.IR ADDRESS ]
+.RB [ \-\-port
+.IR PORT ]
+.RB [ \-\-lang
+.IR CODE ]]
 .RB [ \-\-version ]
 .SH DESCRIPTION
 .B confusb
@@ -115,6 +123,45 @@ List the USB devices and exit.
 .BI \-\-dump " DEV"
 Print all the information of a device as text and exit.
 .TP
+.BR \-\-web " [" \fIACTION\fR ]
+Web access for servers. Without an action it runs the service (this is what
+.B confusb\-web.service
+does). The actions need administrator rights, except
+.BR status :
+.RS
+.TP
+.B enable
+Allow the web access and start listening. With
+.BI \-\-listen " ADDRESS"
+(an IP address; default 127.0.0.1, only this computer;
+.B 0.0.0.0
+or
+.B ::
+for every interface),
+.BI \-\-port " PORT"
+(default 8420) and
+.BI \-\-lang " CODE"
+(the language of the page).
+.TP
+.B disable
+Stop listening. It takes effect in a couple of seconds, without restarting the service.
+.TP
+.B status
+Show whether it is enabled, where and the state of the service.
+.TP
+.B token
+Print the access password (root only).
+.TP
+.B new\-token
+Generate a new password; every open session stops being valid.
+.TP
+.B url
+Print the address with the password, to open it in the browser.
+.TP
+.BR actions\-on ", " actions\-off
+Allow or forbid installing what confusb suggests from the browser (read only).
+.RE
+.TP
 .B \-\-version
 Show the version and exit.
 .TP
@@ -133,6 +180,36 @@ Devices that have already been connected (so that they are not offered again).
 .TP
 .I ~/.local/share/confusb/avisos.json
 Pending offers, passed from the service to the window.
+.TP
+.I /etc/confusb/web.json
+Configuration of the web access: whether it is enabled, the address and port it listens on, whether actions are
+allowed, the language and, optionally, the paths
+.B certificado
+and
+.B clave
+of a certificate and its key (HTTPS). It is read again every few seconds.
+.TP
+.I /etc/confusb/web.token
+The access password, readable only by root. The browser always asks for it, also on 127.0.0.1.
+.TP
+.I /var/lib/confusb/
+State of the web service: devices already seen and the log of connections.
+.SH WEB ACCESS
+The package installs and enables the system service
+.BR confusb\-web.service ,
+which does not open any port until the web access is enabled with
+.B confusb \-\-web enable
+(or from the Interface dialog of the window). It shows in the browser the devices and their details, the USB ports,
+their activity, the processor and RAM, a log of connections and the suggestions of drivers and applications, and
+can also install the suggested packages and run the diagnostics.
+.PP
+Only a privileged user can use it: it needs the password of
+.IR /etc/confusb/web.token .
+Since the service runs as root, the actions are remote administration: treat the password like the root one.
+The browser never sends a command, only the identifier of an action that the server offered; the actions run one at a
+time and are recorded in the journal. Without a certificate the traffic is not encrypted: when it listens on the
+network, use an SSH tunnel, a reverse proxy with TLS, or a certificate and key in
+.IR web.json .
 .SH ENVIRONMENT
 The interface language is chosen in the application (language drop-down); by
 default it follows the language of the desktop.

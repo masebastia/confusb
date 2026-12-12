@@ -16,23 +16,15 @@ gi.require_version("Graphene", "1.0")
 gi.require_version("Gsk", "4.0")
 from gi.repository import Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
-from . import __version__, conexion, fondo, sistema  # noqa: E402
+from . import __version__, conexion, elevar, fondo, sistema, webconf  # noqa: E402
 from .ajustes import AJUSTES, AL_CONECTAR, COLORES, DEFECTOS, FONDOS, MARCOS  # noqa: E402
 from .cristal import Tarjeta  # noqa: E402
 from .i18n import IDIOMAS, N_, _, etiqueta, mayusculas  # noqa: E402
+from .resolver import STATUS_CLASS  # noqa: E402
 from .usbinfo import ENV  # noqa: E402
 
 HUECO = 8
 REPO_URL = "https://github.com/masebastia/confusb"
-
-STATUS_CLASS = {
-    # los estados se identifican por su texto fuente (inglés) y se traducen al mostrarlos
-    "ok": {N_("Installed"), N_("Active driver"), N_("User space"), N_("OK"), N_("Supported"), N_("Has driver"),
-           N_("Configurable")},
-    "aviso": {N_("Needs installing"), N_("Not bound"), N_("Maybe configurable"), N_("Could not check")},
-    "error": {N_("No driver"), N_("Not in the repositories"), N_("Problem")},
-}
-
 
 # ------------------------------------------------------------------ hilos
 
@@ -666,7 +658,89 @@ class InterfazDialogo(CristalDialogo):
         olvidar.connect("clicked", self._olvidar)
         c.append(olvidar)
 
+        c.append(rubrica(_("Web access (for servers)")))
+        self._seccion_web(c)
+
         self.anadir_botones([(_("Reset"), self._restablecer), (_("Close"), al_cerrar)])
+
+    # ---- acceso web (confusb-web.service): lo cambia un administrador, así que cada cambio pide permisos
+    def _seccion_web(self, c: Gtk.Box):
+        self.web = webconf.Configuracion()
+        self.web_instalado = webconf.servicio_instalado()
+        self.web_activar = Gtk.CheckButton(
+            label=_("Allow access from a web browser"), active=self.web.habilitado,
+            tooltip_text=_("Needs administrator rights. The browser always asks for a password that only an "
+                           "administrator can read."))
+        self.web_activar.connect("toggled", lambda w: not self._ignorar and self._cambiar_web(
+            ["enable" if w.get_active() else "disable", "--lang", AJUSTES.idioma_efectivo]))
+        self.web_acciones = Gtk.CheckButton(label=_("Let the browser install what confusb suggests"),
+                                            active=self.web.acciones)
+        self.web_acciones.connect("toggled", lambda w: not self._ignorar and self._cambiar_web(
+            ["actions-on" if w.get_active() else "actions-off"]))
+        self.web_enlace = boton(_("Copy access link"),
+                                tip=_("Copies the address with the password. It asks for administrator rights."))
+        self.web_enlace.set_halign(Gtk.Align.START)
+        self.web_enlace.connect("clicked", self._copiar_enlace_web)
+        self.web_estado = label("", "dim")
+        for w in (self.web_activar, self.web_acciones, self.web_enlace, self.web_estado):
+            c.append(w)
+        self._pintar_web()
+
+    def _pintar_web(self, texto: str = ""):
+        """Pone los controles como está la configuración (que cualquiera puede leer) y el texto de estado."""
+        self.web.cargar()
+        usable = self.web_instalado
+        self._ignorar = True
+        self.web_activar.set_active(self.web.habilitado)
+        self.web_acciones.set_active(self.web.acciones)
+        self._ignorar = False
+        self.web_activar.set_sensitive(usable)
+        self.web_acciones.set_sensitive(usable and self.web.habilitado)
+        self.web_enlace.set_sensitive(usable and self.web.habilitado)
+        if not texto:
+            if not usable:
+                texto = _("The confusb-web service is not installed.")
+            elif self.web.habilitado:
+                texto = _("Web access is on: {url}").format(url=self.web.url())
+            else:
+                texto = _("Web access is off.")
+        self.web_estado.set_label(texto)
+
+    def _web_ocupado(self):
+        for w in (self.web_activar, self.web_acciones, self.web_enlace):
+            w.set_sensitive(False)
+        self.web_estado.set_label(_("Working…"))
+
+    def _cambiar_web(self, argumentos: list[str]):
+        self._web_ocupado()
+
+        def hecho(res):
+            self._pintar_web(self._error_web(res))
+
+        in_thread(lambda: elevar.ejecutar_web(argumentos), hecho)
+
+    @staticmethod
+    def _error_web(res) -> str:
+        """El texto de lo que ha fallado, o «» si todo ha ido bien."""
+        if isinstance(res, Exception):
+            return _("Error: {error}").format(error=res)
+        if res is None:
+            return _("Administrator rights cannot be requested from here: run «sudo confusb --web enable» in a "
+                     "terminal.")
+        codigo, _salida, errores = res
+        return "" if codigo == 0 else _("Error: {error}").format(error=errores or codigo)
+
+    def _copiar_enlace_web(self, _boton):
+        self._web_ocupado()
+
+        def hecho(res):
+            error = self._error_web(res)
+            if not error:
+                self.get_display().get_clipboard().set(res[1])
+                error = _("Access link copied.")
+            self._pintar_web(error)
+
+        in_thread(lambda: elevar.ejecutar_web(["url"]), hecho)
 
     @staticmethod
     def _radios(opciones: dict, actual: str, al_elegir, destino: Gtk.Box) -> dict[str, Gtk.CheckButton]:

@@ -29,7 +29,7 @@ confusb = "confusb.cli:cli"
 packages = ["confusb"]
 
 [tool.setuptools.package-data]
-confusb = ["recursos/*"]
+confusb = ["recursos/*", "recursos/web/*"]
 
 [tool.setuptools.dynamic]
 version = {attr = "confusb.__version__"}

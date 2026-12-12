@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:58+0100\n"
+"POT-Creation-Date: 2026-12-12 08:01+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Bosanski\n"
@@ -308,100 +308,100 @@ msgstr "Jezik"
 msgid "Not running as administrator"
 msgstr "Ne radi kao administrator"
 
-#: confusb/componentes.py:305
+#: confusb/componentes.py:307
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
-"Preporučljivo je pokrenuti ga kao administrator: tako se može pročitati "
-"više podataka."
+"Preporučljivo je pokrenuti ga kao administrator: tako se može pročitati više "
+"podataka."
 
-#: confusb/componentes.py:307
+#: confusb/componentes.py:309
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
 "start confusb as administrator (for example with sudo from a terminal)."
 msgstr ""
 "Bez administratorskih prava neki se podaci ne mogu pročitati, na primjer "
-"cijeli izlaz naredbe lsusb -v (svi USB deskriptori svakog uređaja). Da "
-"biste ih pročitali, pokrenite confusb kao administrator (na primjer "
-"pomoću sudo iz terminala)."
+"cijeli izlaz naredbe lsusb -v (svi USB deskriptori svakog uređaja). Da biste "
+"ih pročitali, pokrenite confusb kao administrator (na primjer pomoću sudo iz "
+"terminala)."
 
-#: confusb/componentes.py:379
+#: confusb/componentes.py:381
 msgid "Close the notice"
 msgstr "Zatvori obavijest"
 
-#: confusb/componentes.py:564 confusb/ui.py:95
+#: confusb/componentes.py:566 confusb/ui.py:95
 msgid "Interface"
 msgstr "Sučelje"
 
-#: confusb/componentes.py:568
+#: confusb/componentes.py:570
 msgid "Cards"
 msgstr "Kartice"
 
-#: confusb/componentes.py:569
+#: confusb/componentes.py:571
 msgid "Card opacity"
 msgstr "Neprozirnost kartica"
 
-#: confusb/componentes.py:572
+#: confusb/componentes.py:574
 msgid "Corners"
 msgstr "Kutovi"
 
-#: confusb/componentes.py:575
+#: confusb/componentes.py:577
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Efekat stakla (kartice prikazuju zamućenu pozadinu)"
 
-#: confusb/componentes.py:579
+#: confusb/componentes.py:581
 msgid "Blur"
 msgstr "Zamućenje"
 
-#: confusb/componentes.py:585
+#: confusb/componentes.py:587
 msgid "Title color"
 msgstr "Boja naslova"
 
-#: confusb/componentes.py:595
+#: confusb/componentes.py:597
 msgid "Frame"
 msgstr "Okvir"
 
-#: confusb/componentes.py:597
+#: confusb/componentes.py:599
 msgid "Shadow under the cards"
 msgstr "Sjena ispod kartica"
 
-#: confusb/componentes.py:600
+#: confusb/componentes.py:602
 msgid "Show «View information →» on the cards"
 msgstr "Prikaži «Prikaži informacije →» na karticama"
 
-#: confusb/componentes.py:603
+#: confusb/componentes.py:605
 msgid "Show the device activity graph"
 msgstr "Prikaži grafikon aktivnosti uređaja"
 
-#: confusb/componentes.py:606 confusb/panelinferior.py:29
+#: confusb/componentes.py:608 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Prikaži USB priključke"
 
-#: confusb/componentes.py:610
+#: confusb/componentes.py:612
 msgid "Main window background"
 msgstr "Pozadina glavnog prozora"
 
-#: confusb/componentes.py:613 confusb/componentes.py:615
+#: confusb/componentes.py:615 confusb/componentes.py:617
 msgid "Background color"
 msgstr "Boja pozadine"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:624
 msgid "When a device is connected"
 msgstr "Kad se spoji uređaj"
 
-#: confusb/componentes.py:624
+#: confusb/componentes.py:626
 msgid "Only for devices not seen before"
 msgstr "Samo za uređaje koji nisu ranije viđeni"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:629
 msgid "Open storage drives with the default application"
 msgstr "Otvaraj uređaje za pohranu zadanom aplikacijom"
 
-#: confusb/componentes.py:632
+#: confusb/componentes.py:634
 msgid "Check cameras and fix them when they do not work"
 msgstr "Provjeravaj kamere i popravi ih kada ne rade"
 
-#: confusb/componentes.py:634
+#: confusb/componentes.py:636
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -409,32 +409,32 @@ msgstr ""
 "Pri pokretanju sesije i pri povezivanju kamere. Može ponovo pokrenuti "
 "WirePlumber, što prekida zvuk otprilike sekundu"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "Forget known devices"
 msgstr "Zaboravi poznate uređaje"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "The next time they are connected they will count as new"
 msgstr "Sljedeći put kada budu priključeni, smatrat će se novim"
 
-#: confusb/componentes.py:644
+#: confusb/componentes.py:646
 msgid "Reset"
 msgstr "Vrati zadano"
 
-#: confusb/componentes.py:644 confusb/componentes.py:730
+#: confusb/componentes.py:646 confusb/componentes.py:732
 msgid "Close"
 msgstr "Zatvori"
 
-#: confusb/componentes.py:714
+#: confusb/componentes.py:716
 msgid "About confusb"
 msgstr "O programu confusb"
 
-#: confusb/componentes.py:721
+#: confusb/componentes.py:723
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Verzija {version}"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:724
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -442,11 +442,11 @@ msgstr ""
 "Obavještava kad se spoji USB uređaj, prikazuje njegove informacije te traži "
 "njegov upravljački program i aplikacije za njegovo korištenje."
 
-#: confusb/componentes.py:726
+#: confusb/componentes.py:728
 msgid "License GPL-3.0-or-later"
 msgstr "Licencija GPL-3.0-or-later"
 
-#: confusb/componentes.py:727
+#: confusb/componentes.py:729
 msgid "Source code on GitHub"
 msgstr "Izvorni kod na GitHubu"
 

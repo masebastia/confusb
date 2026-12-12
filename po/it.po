@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:58+0100\n"
+"POT-Creation-Date: 2026-12-12 08:01+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Italiano\n"
@@ -310,100 +310,99 @@ msgstr "Lingua"
 msgid "Not running as administrator"
 msgstr "Non in esecuzione come amministratore"
 
-#: confusb/componentes.py:305
+#: confusb/componentes.py:307
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
-"È consigliabile eseguirlo come amministratore: si possono leggere più "
-"dati."
+"È consigliabile eseguirlo come amministratore: si possono leggere più dati."
 
-#: confusb/componentes.py:307
+#: confusb/componentes.py:309
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
 "start confusb as administrator (for example with sudo from a terminal)."
 msgstr ""
-"Senza i permessi di amministratore alcuni dati non si possono leggere, "
-"come l’output completo di lsusb -v (tutti i descrittori USB di ogni "
-"dispositivo). Per leggerli, avviate confusb come amministratore (per "
-"esempio con sudo da un terminale)."
+"Senza i permessi di amministratore alcuni dati non si possono leggere, come "
+"l’output completo di lsusb -v (tutti i descrittori USB di ogni dispositivo). "
+"Per leggerli, avviate confusb come amministratore (per esempio con sudo da "
+"un terminale)."
 
-#: confusb/componentes.py:379
+#: confusb/componentes.py:381
 msgid "Close the notice"
 msgstr "Chiudi l'avviso"
 
-#: confusb/componentes.py:564 confusb/ui.py:95
+#: confusb/componentes.py:566 confusb/ui.py:95
 msgid "Interface"
 msgstr "Interfaccia"
 
-#: confusb/componentes.py:568
+#: confusb/componentes.py:570
 msgid "Cards"
 msgstr "Schede"
 
-#: confusb/componentes.py:569
+#: confusb/componentes.py:571
 msgid "Card opacity"
 msgstr "Opacità delle schede"
 
-#: confusb/componentes.py:572
+#: confusb/componentes.py:574
 msgid "Corners"
 msgstr "Angoli"
 
-#: confusb/componentes.py:575
+#: confusb/componentes.py:577
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Effetto vetro (le schede mostrano lo sfondo sfocato)"
 
-#: confusb/componentes.py:579
+#: confusb/componentes.py:581
 msgid "Blur"
 msgstr "Sfocatura"
 
-#: confusb/componentes.py:585
+#: confusb/componentes.py:587
 msgid "Title color"
 msgstr "Colore dei titoli"
 
-#: confusb/componentes.py:595
+#: confusb/componentes.py:597
 msgid "Frame"
 msgstr "Cornice"
 
-#: confusb/componentes.py:597
+#: confusb/componentes.py:599
 msgid "Shadow under the cards"
 msgstr "Ombra sotto le schede"
 
-#: confusb/componentes.py:600
+#: confusb/componentes.py:602
 msgid "Show «View information →» on the cards"
 msgstr "Mostra «Vedi informazioni →» sulle schede"
 
-#: confusb/componentes.py:603
+#: confusb/componentes.py:605
 msgid "Show the device activity graph"
 msgstr "Mostra il grafico dell'attività dei dispositivi"
 
-#: confusb/componentes.py:606 confusb/panelinferior.py:29
+#: confusb/componentes.py:608 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Mostra le porte USB"
 
-#: confusb/componentes.py:610
+#: confusb/componentes.py:612
 msgid "Main window background"
 msgstr "Sfondo della finestra principale"
 
-#: confusb/componentes.py:613 confusb/componentes.py:615
+#: confusb/componentes.py:615 confusb/componentes.py:617
 msgid "Background color"
 msgstr "Colore di sfondo"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:624
 msgid "When a device is connected"
 msgstr "Quando si collega un dispositivo"
 
-#: confusb/componentes.py:624
+#: confusb/componentes.py:626
 msgid "Only for devices not seen before"
 msgstr "Solo per i dispositivi mai visti prima"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:629
 msgid "Open storage drives with the default application"
 msgstr "Apri le unità di archiviazione con l'applicazione predefinita"
 
-#: confusb/componentes.py:632
+#: confusb/componentes.py:634
 msgid "Check cameras and fix them when they do not work"
 msgstr "Controlla le fotocamere e ripara quelle che non funzionano"
 
-#: confusb/componentes.py:634
+#: confusb/componentes.py:636
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -411,32 +410,32 @@ msgstr ""
 "All'avvio della sessione e quando si collega una fotocamera. Può riavviare "
 "WirePlumber, il che interrompe l'audio per circa un secondo"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "Forget known devices"
 msgstr "Dimentica i dispositivi noti"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "The next time they are connected they will count as new"
 msgstr "Alla prossima connessione verranno considerati nuovi"
 
-#: confusb/componentes.py:644
+#: confusb/componentes.py:646
 msgid "Reset"
 msgstr "Ripristina"
 
-#: confusb/componentes.py:644 confusb/componentes.py:730
+#: confusb/componentes.py:646 confusb/componentes.py:732
 msgid "Close"
 msgstr "Chiudi"
 
-#: confusb/componentes.py:714
+#: confusb/componentes.py:716
 msgid "About confusb"
 msgstr "Informazioni su confusb"
 
-#: confusb/componentes.py:721
+#: confusb/componentes.py:723
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versione {version}"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:724
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -444,11 +443,11 @@ msgstr ""
 "Avvisa quando si collega un dispositivo USB, mostra le sue informazioni e "
 "cerca il suo driver e le applicazioni per usarlo."
 
-#: confusb/componentes.py:726
+#: confusb/componentes.py:728
 msgid "License GPL-3.0-or-later"
 msgstr "Licenza GPL-3.0-or-later"
 
-#: confusb/componentes.py:727
+#: confusb/componentes.py:729
 msgid "Source code on GitHub"
 msgstr "Codice sorgente su GitHub"
 

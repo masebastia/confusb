@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:58+0100\n"
+"POT-Creation-Date: 2026-12-12 08:01+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Dansk\n"
@@ -309,11 +309,11 @@ msgstr "Sprog"
 msgid "Not running as administrator"
 msgstr "Kører ikke som administrator"
 
-#: confusb/componentes.py:305
+#: confusb/componentes.py:307
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr "Det anbefales at køre det som administrator: så kan flere data læses."
 
-#: confusb/componentes.py:307
+#: confusb/componentes.py:309
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -321,86 +321,86 @@ msgid ""
 msgstr ""
 "Uden administratorrettigheder kan nogle data ikke læses, for eksempel det "
 "fulde output fra lsusb -v (alle USB-deskriptorer for hver enhed). For at "
-"læse dem skal du starte confusb som administrator (for eksempel med sudo "
-"fra en terminal)."
+"læse dem skal du starte confusb som administrator (for eksempel med sudo fra "
+"en terminal)."
 
-#: confusb/componentes.py:379
+#: confusb/componentes.py:381
 msgid "Close the notice"
 msgstr "Luk meddelelsen"
 
-#: confusb/componentes.py:564 confusb/ui.py:95
+#: confusb/componentes.py:566 confusb/ui.py:95
 msgid "Interface"
 msgstr "Grænseflade"
 
-#: confusb/componentes.py:568
+#: confusb/componentes.py:570
 msgid "Cards"
 msgstr "Kort"
 
-#: confusb/componentes.py:569
+#: confusb/componentes.py:571
 msgid "Card opacity"
 msgstr "Kortenes uigennemsigtighed"
 
-#: confusb/componentes.py:572
+#: confusb/componentes.py:574
 msgid "Corners"
 msgstr "Hjørner"
 
-#: confusb/componentes.py:575
+#: confusb/componentes.py:577
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Glaseffekt (kortene viser den slørede baggrund)"
 
-#: confusb/componentes.py:579
+#: confusb/componentes.py:581
 msgid "Blur"
 msgstr "Sløring"
 
-#: confusb/componentes.py:585
+#: confusb/componentes.py:587
 msgid "Title color"
 msgstr "Titlernes farve"
 
-#: confusb/componentes.py:595
+#: confusb/componentes.py:597
 msgid "Frame"
 msgstr "Ramme"
 
-#: confusb/componentes.py:597
+#: confusb/componentes.py:599
 msgid "Shadow under the cards"
 msgstr "Skygge under kortene"
 
-#: confusb/componentes.py:600
+#: confusb/componentes.py:602
 msgid "Show «View information →» on the cards"
 msgstr "Vis «Vis oplysninger →» på kortene"
 
-#: confusb/componentes.py:603
+#: confusb/componentes.py:605
 msgid "Show the device activity graph"
 msgstr "Vis aktivitetsgrafen for enheder"
 
-#: confusb/componentes.py:606 confusb/panelinferior.py:29
+#: confusb/componentes.py:608 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "Vis USB-portene"
 
-#: confusb/componentes.py:610
+#: confusb/componentes.py:612
 msgid "Main window background"
 msgstr "Baggrund i hovedvinduet"
 
-#: confusb/componentes.py:613 confusb/componentes.py:615
+#: confusb/componentes.py:615 confusb/componentes.py:617
 msgid "Background color"
 msgstr "Baggrundsfarve"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:624
 msgid "When a device is connected"
 msgstr "Når en enhed tilsluttes"
 
-#: confusb/componentes.py:624
+#: confusb/componentes.py:626
 msgid "Only for devices not seen before"
 msgstr "Kun for enheder, der ikke er set før"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:629
 msgid "Open storage drives with the default application"
 msgstr "Åbn lagerenheder med standardprogrammet"
 
-#: confusb/componentes.py:632
+#: confusb/componentes.py:634
 msgid "Check cameras and fix them when they do not work"
 msgstr "Kontrollér kameraer og ret dem, når de ikke virker"
 
-#: confusb/componentes.py:634
+#: confusb/componentes.py:636
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -408,32 +408,32 @@ msgstr ""
 "Når sessionen starter, og når et kamera tilsluttes. WirePlumber kan blive "
 "genstartet, hvilket afbryder lyden i omkring et sekund"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "Forget known devices"
 msgstr "Glem kendte enheder"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "The next time they are connected they will count as new"
 msgstr "Næste gang de tilsluttes, tæller de som nye"
 
-#: confusb/componentes.py:644
+#: confusb/componentes.py:646
 msgid "Reset"
 msgstr "Nulstil"
 
-#: confusb/componentes.py:644 confusb/componentes.py:730
+#: confusb/componentes.py:646 confusb/componentes.py:732
 msgid "Close"
 msgstr "Luk"
 
-#: confusb/componentes.py:714
+#: confusb/componentes.py:716
 msgid "About confusb"
 msgstr "Om confusb"
 
-#: confusb/componentes.py:721
+#: confusb/componentes.py:723
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Version {version}"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:724
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -441,11 +441,11 @@ msgstr ""
 "Giver besked, når en USB-enhed tilsluttes, viser dens oplysninger og finder "
 "dens driver og de programmer, der kan bruges til den."
 
-#: confusb/componentes.py:726
+#: confusb/componentes.py:728
 msgid "License GPL-3.0-or-later"
 msgstr "Licens GPL-3.0-or-later"
 
-#: confusb/componentes.py:727
+#: confusb/componentes.py:729
 msgid "Source code on GitHub"
 msgstr "Kildekode på GitHub"
 

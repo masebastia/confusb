@@ -1,3 +1,14 @@
+confusb (0.2.9-1) unstable; urgency=medium
+
+  * The top of the main window, next to the logo, shows the processor of the
+    computer and the RAM in use out of the total (updated live).
+  * When confusb is not running as administrator it says so, and that it is
+    advisable to do it: without those rights some data cannot be read, such as
+    the full output of lsusb -v (all the USB descriptors of each device).
+  * Translation of the new texts in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sat, 12 Dec 2026 08:01:50 +0100
+
 confusb (0.2.8-1) unstable; urgency=medium
 
   * The tabs of the bottom panel ("Device activity" and "USB ports") now sit

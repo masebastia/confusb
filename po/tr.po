@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:58+0100\n"
+"POT-Creation-Date: 2026-12-12 08:01+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Türkçe\n"
@@ -307,98 +307,98 @@ msgstr "Dil"
 msgid "Not running as administrator"
 msgstr "Yönetici olarak çalışmıyor"
 
-#: confusb/componentes.py:305
+#: confusb/componentes.py:307
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Yönetici olarak çalıştırmak önerilir: böylece daha fazla veri okunabilir."
 
-#: confusb/componentes.py:307
+#: confusb/componentes.py:309
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
 "start confusb as administrator (for example with sudo from a terminal)."
 msgstr ""
-"Yönetici hakları olmadan bazı veriler okunamaz; örneğin lsusb -v "
-"çıktısının tamamı (her aygıtın tüm USB tanımlayıcıları). Bunları okumak "
-"için confusb’u yönetici olarak başlatın (örneğin bir uçbirimden sudo ile)."
+"Yönetici hakları olmadan bazı veriler okunamaz; örneğin lsusb -v çıktısının "
+"tamamı (her aygıtın tüm USB tanımlayıcıları). Bunları okumak için confusb’u "
+"yönetici olarak başlatın (örneğin bir uçbirimden sudo ile)."
 
-#: confusb/componentes.py:379
+#: confusb/componentes.py:381
 msgid "Close the notice"
 msgstr "Bildirimi kapat"
 
-#: confusb/componentes.py:564 confusb/ui.py:95
+#: confusb/componentes.py:566 confusb/ui.py:95
 msgid "Interface"
 msgstr "Arayüz"
 
-#: confusb/componentes.py:568
+#: confusb/componentes.py:570
 msgid "Cards"
 msgstr "Kartlar"
 
-#: confusb/componentes.py:569
+#: confusb/componentes.py:571
 msgid "Card opacity"
 msgstr "Kartların opaklığı"
 
-#: confusb/componentes.py:572
+#: confusb/componentes.py:574
 msgid "Corners"
 msgstr "Köşeler"
 
-#: confusb/componentes.py:575
+#: confusb/componentes.py:577
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Cam efekti (kartlar bulanık arka planı gösterir)"
 
-#: confusb/componentes.py:579
+#: confusb/componentes.py:581
 msgid "Blur"
 msgstr "Bulanıklık"
 
-#: confusb/componentes.py:585
+#: confusb/componentes.py:587
 msgid "Title color"
 msgstr "Başlıkların rengi"
 
-#: confusb/componentes.py:595
+#: confusb/componentes.py:597
 msgid "Frame"
 msgstr "Çerçeve"
 
-#: confusb/componentes.py:597
+#: confusb/componentes.py:599
 msgid "Shadow under the cards"
 msgstr "Kartların altındaki gölge"
 
-#: confusb/componentes.py:600
+#: confusb/componentes.py:602
 msgid "Show «View information →» on the cards"
 msgstr "Kartlarda «Bilgileri görüntüle →» göster"
 
-#: confusb/componentes.py:603
+#: confusb/componentes.py:605
 msgid "Show the device activity graph"
 msgstr "Aygıt etkinliği grafiğini göster"
 
-#: confusb/componentes.py:606 confusb/panelinferior.py:29
+#: confusb/componentes.py:608 confusb/panelinferior.py:29
 msgid "Show the USB ports"
 msgstr "USB bağlantı noktalarını göster"
 
-#: confusb/componentes.py:610
+#: confusb/componentes.py:612
 msgid "Main window background"
 msgstr "Ana pencere arka planı"
 
-#: confusb/componentes.py:613 confusb/componentes.py:615
+#: confusb/componentes.py:615 confusb/componentes.py:617
 msgid "Background color"
 msgstr "Arka plan rengi"
 
-#: confusb/componentes.py:622
+#: confusb/componentes.py:624
 msgid "When a device is connected"
 msgstr "Bir aygıt bağlandığında"
 
-#: confusb/componentes.py:624
+#: confusb/componentes.py:626
 msgid "Only for devices not seen before"
 msgstr "Yalnızca daha önce görülmemiş aygıtlar için"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:629
 msgid "Open storage drives with the default application"
 msgstr "Depolama sürücülerini varsayılan uygulamayla aç"
 
-#: confusb/componentes.py:632
+#: confusb/componentes.py:634
 msgid "Check cameras and fix them when they do not work"
 msgstr "Kameraları denetle ve çalışmadıklarında onar"
 
-#: confusb/componentes.py:634
+#: confusb/componentes.py:636
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -406,32 +406,32 @@ msgstr ""
 "Oturum başlarken ve bir kamera bağlandığında. WirePlumber'ı yeniden "
 "başlatabilir; bu da sesi yaklaşık bir saniye keser"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "Forget known devices"
 msgstr "Bilinen aygıtları unut"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:641
 msgid "The next time they are connected they will count as new"
 msgstr "Bir dahaki bağlanışlarında yeni sayılacaklar"
 
-#: confusb/componentes.py:644
+#: confusb/componentes.py:646
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: confusb/componentes.py:644 confusb/componentes.py:730
+#: confusb/componentes.py:646 confusb/componentes.py:732
 msgid "Close"
 msgstr "Kapat"
 
-#: confusb/componentes.py:714
+#: confusb/componentes.py:716
 msgid "About confusb"
 msgstr "confusb hakkında"
 
-#: confusb/componentes.py:721
+#: confusb/componentes.py:723
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Sürüm {version}"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:724
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -439,11 +439,11 @@ msgstr ""
 "Bir USB aygıtı bağlandığında haber verir, bilgilerini gösterir ve sürücüsünü "
 "ve kullanmak için uygulamaları arar."
 
-#: confusb/componentes.py:726
+#: confusb/componentes.py:728
 msgid "License GPL-3.0-or-later"
 msgstr "Lisans GPL-3.0-or-later"
 
-#: confusb/componentes.py:727
+#: confusb/componentes.py:729
 msgid "Source code on GitHub"
 msgstr "GitHub'daki kaynak kodu"
 

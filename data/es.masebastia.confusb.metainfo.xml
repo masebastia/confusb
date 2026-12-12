@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.9" date="2026-12-12">
+      <description>
+        <p>The top of the main window, next to the logo, now shows the processor and the RAM in use out of the total, and a notice when confusb is not running as administrator (it is advisable to run it as one: more data can be read, such as the full output of lsusb -v).</p>
+        <p xml:lang="es">La parte superior de la ventana principal, junto al logo, enseña ahora el procesador y la RAM usada sobre el total, y un aviso cuando confusb no se ejecuta como administrador (es aconsejable hacerlo: se pueden leer más datos, como la salida completa de lsusb -v).</p>
+      </description>
+    </release>
     <release version="0.2.8" date="2026-12-12">
       <description>
         <p>The tabs of the bottom panel now sit under the card, fixed to the bottom edge of the window, like the sheets of a spreadsheet: they never move, and pressing one slides its card up or folds it away.</p>

@@ -16,9 +16,9 @@ Estado del empaquetado y pasos para llevarlo al archivo oficial de Debian.
 
 Herramientas (una vez): `sudo apt install debhelper dh-python pybuild-plugin-pyproject devscripts lintian python3-all python3-setuptools gettext`
 
-    git archive --prefix=confusb-0.2.8/ -o ../confusb_0.2.8.orig.tar.gz v0.2.8   # el tarball «orig» sin debian/
-    dpkg-buildpackage -us -uc -b                                                  # genera ../confusb_0.2.8-1_all.deb
-    lintian -I --pedantic ../confusb_0.2.8-1_all.deb
+    git archive --prefix=confusb-0.2.9/ -o ../confusb_0.2.9.orig.tar.gz v0.2.9   # el tarball «orig» sin debian/
+    dpkg-buildpackage -us -uc -b                                                  # genera ../confusb_0.2.9-1_all.deb
+    lintian -I --pedantic ../confusb_0.2.9-1_all.deb
 
 `debian/` está en el mismo repositorio; `.gitattributes` lo excluye del tarball (`export-ignore`).
 
@@ -28,11 +28,11 @@ Herramientas (una vez): `sudo apt install debhelper dh-python pybuild-plugin-pyp
 - [x] El nombre «confusb» está libre en Debian (`rmadison -u debian confusb` no devuelve nada).
 - [x] `lintian -I --pedantic` sin errores sobre el `.deb` y sobre el paquete fuente.
 - [ ] Abrir el ITP (abajo) y poner su número en el changelog: `* Initial release. (Closes: #NNNNNN)`.
-- [ ] Versión para Debian: **0.2.8-1** (la 0.2.5-1 ya está en mentors, y la 0.2.5-1, la 0.2.6-1 y la 0.2.7-1 en el repositorio APT; no se reutilizan).
+- [ ] Versión para Debian: **0.2.9-1** (la 0.2.5-1 ya está en mentors, y de la 0.2.5-1 a la 0.2.8-1 en el repositorio APT; no se reutilizan).
       La entrada nueva del changelog va firmada por el mantenedor (si no, lintian avisa de «NMU»).
 - [ ] Cambiar `UNRELEASED` por `unstable` en la primera línea del changelog.
 - [ ] Compilar en un entorno limpio: `sudo apt install sbuild mmdebstrap` y
-      `sbuild --chroot-mode=unshare -d unstable ../confusb_0.2.8-1.dsc` (o `--no-run-lintian` si molesta).
+      `sbuild --chroot-mode=unshare -d unstable ../confusb_0.2.9-1.dsc` (o `--no-run-lintian` si molesta).
 - [ ] Clave GPG personal con contraseña (no la del repositorio APT, que no la tiene) y cuenta en mentors.
 
 ## 1. ITP (Intent To Package)
@@ -56,7 +56,7 @@ Owner: Marcos Sebastiá <msebastia@protonmail.com>
 X-Debbugs-CC: debian-devel@lists.debian.org
 
 * Package name    : confusb
-  Version         : 0.2.8
+  Version         : 0.2.9
   Upstream Contact: Marcos Sebastiá <msebastia@protonmail.com>
 * URL             : https://github.com/masebastia/confusb
 * License         : GPL-3+
@@ -93,7 +93,7 @@ I plan to maintain it myself and I am looking for a sponsor.
         allowed_distributions = .*
 
 4. Construir el paquete fuente y firmarlo con esa clave: `dpkg-buildpackage -S` (o `debsign` sobre el `.changes`).
-5. Subirlo: `dput mentors ../confusb_0.2.8-1_source.changes`.
+5. Subirlo: `dput mentors ../confusb_0.2.9-1_source.changes`.
 6. Abrir un *RFS* (Request For Sponsorship) contra el pseudopaquete `sponsorship-requests` con la plantilla que
    da mentors (`reportbug sponsorship-requests` o por correo), con el enlace del paquete y el del ITP.
 

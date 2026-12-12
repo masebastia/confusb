@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.14" date="2026-12-12">
+      <description>
+        <p>A hub now shows, as a tree inside its card, everything plugged into it, and its details list what it carries inside: Ethernet, video outputs (HDMI, DisplayPort, VGA…) with the monitor connected, audio and storage. Docks with DisplayLink video say which driver they need and offer it. Devices are no longer shown with a generic name when they say what they are.</p>
+        <p xml:lang="es">Un hub enseña ahora, en árbol dentro de su tarjeta, todo lo que hay enchufado en él, y su detalle lista lo que lleva dentro: Ethernet, salidas de vídeo (HDMI, DisplayPort, VGA…) con el monitor conectado, audio y almacenamiento. Las bases con vídeo DisplayLink dicen qué controlador necesitan y lo ofrecen. Los dispositivos ya no salen con un nombre genérico cuando dicen qué son.</p>
+      </description>
+    </release>
     <release version="0.2.13" date="2026-12-12">
       <description>
         <p>The cards of the bottom panel now have a shadow like the device cards, and both (device activity and USB ports) are the same size; the activity graph adapts to it by bringing its rows closer together. The bottom panel never takes more than 40% of the window height, so the device cards keep their room. The "Interface" button is now called "Settings".</p>

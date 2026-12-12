@@ -68,6 +68,11 @@ def label(text: str, *classes: str, selectable=False, xalign=0.0, wrap=True) -> 
     return lb
 
 
+def icono(emoji: str) -> Gtk.Label:
+    """El icono de un dispositivo (un emoji) sobre su insignia; centrado, para que la insignia no se estire."""
+    return Gtk.Label(label=emoji, css_classes=["mod-icon"], valign=Gtk.Align.CENTER)
+
+
 def pila(spacing: int = HUECO) -> Gtk.Box:
     return Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=spacing)
 

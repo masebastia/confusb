@@ -224,6 +224,7 @@ class Lienzo(Gtk.Widget):
             return
         texto, tenue = rgba(p["text"]), rgba(p["dim"])
         borde, panel = rgba(p["border"]), rgba(p["panel"])
+        icono = panel if AJUSTES.oscuro else rgba(p["icono"])       # el fondo de los nodos: pizarra en el tema claro
         a_equipo = rgba(azul())          # del equipo al dispositivo
         a_disp = rgba(verde())           # del dispositivo al equipo
         hx, hy = RADIO_EQUIPO + 24, alto / 2
@@ -254,11 +255,11 @@ class Lienzo(Gtk.Widget):
                     self._circulo(snap, x, y, 3.3, con_alfa(color, desvanece))
 
         # nodos
-        self._nodo(snap, hx, hy, RADIO_EQUIPO, "🖥️", borde, panel)
+        self._nodo(snap, hx, hy, RADIO_EQUIPO, "🖥️", borde, icono)
         self._texto(snap, _("Computer"), hx, hy + RADIO_EQUIPO + 11, tenue, escala=0.8, centrado=True)
         for i, f in enumerate(self.filas):
             ry = RELLENO + FILA * i + FILA / 2
-            self._nodo(snap, dx, ry, RADIO_NODO, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, panel)
+            self._nodo(snap, dx, ry, RADIO_NODO, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, icono)
             ancho_txt = max(40, int(ancho - dx - RADIO_NODO - 16))
             self._texto(snap, f.nombre, dx + RADIO_NODO + 12, ry - 9, texto, negrita=True, ancho=ancho_txt)
             self._texto(snap, texto_tasa(f.tasa), dx + RADIO_NODO + 12, ry + 9, tenue, escala=0.85, ancho=ancho_txt)

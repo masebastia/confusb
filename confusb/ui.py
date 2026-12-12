@@ -22,7 +22,7 @@ from .grafica import TarjetaActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InterfazDialogo, Masonry, SelectorIdioma,  # noqa: E402
-                          boton, bruto, datos, desplazable, estado, in_thread, label, pastillas, pila, rubrica,
+                          boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas, pila, rubrica,
                           run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
 
@@ -223,7 +223,7 @@ class DevicesWindow(VentanaBase):
         c.append(cab)
         for a in avisos:
             fila = Gtk.Box(spacing=10)
-            fila.append(Gtk.Label(label="🔔", css_classes=["mod-icon"]))
+            fila.append(icono("🔔"))
             txt = pila(2)
             txt.set_hexpand(True)
             txt.append(label(f"{a.titulo} · {a.usb_id}", "mod-name"))
@@ -289,7 +289,7 @@ class DevicesWindow(VentanaBase):
         """Tarjeta de módulo: icono, nombre, VID:PID grande y «Ver información →». Toda ella es pulsable."""
         c = tarjeta(clase="modcard")
         cab = Gtk.Box(spacing=10)
-        cab.append(Gtk.Label(label=emoji_de(info), css_classes=["mod-icon"]))
+        cab.append(icono(emoji_de(info)))
         nombre = label(info.title, "mod-name")
         nombre.set_hexpand(True)
         cab.append(nombre)
@@ -388,7 +388,7 @@ class DeviceWindow(VentanaBase):
 
         cab = tarjeta()
         fila = Gtk.Box(spacing=12)
-        fila.append(Gtk.Label(label=emoji_de(info), css_classes=["mod-icon"]))
+        fila.append(icono(emoji_de(info)))
         txt = pila(2)
         txt.set_hexpand(True)
         txt.append(label(info.title, "mod-name"))

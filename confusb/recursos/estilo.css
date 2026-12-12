@@ -17,7 +17,9 @@ window.confusb headerbar label.title { font-weight: 600; }
 .card, .modcard { background-color: @cx_card_bg; border: 1px solid @cx_border; border-radius: 12px; padding: 14px 16px; }
 .modcard:hover { background-color: @cx_card_hover; }
 .card-title { color: @cx_dim; font-size: 11px; font-weight: 600; letter-spacing: 1px; }
-.mod-icon { font-size: 22px; }
+/* El icono (un emoji) lleva debajo una insignia: en el tema claro los emojis pálidos (ratón, teclado) se perdían
+   sobre el blanco de la tarjeta; sobre pizarra se ven todos. En el oscuro la insignia es transparente. */
+.mod-icon { font-size: 22px; background-color: @cx_icono; border-radius: 10px; padding: 3px 6px; }
 .mod-name { font-size: 15px; font-weight: 700; }
 .mod-big { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-size: 19px; font-weight: 700; color: @accent_color; }
 .mod-pie { color: @accent_color; font-size: 12px; font-weight: 600; }

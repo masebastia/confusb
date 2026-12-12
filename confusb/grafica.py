@@ -32,6 +32,7 @@ RADIO_NODO = 15
 RADIO_EQUIPO = 22
 VELOCIDAD = 0.30          # fracción del hilo que recorre una partícula por segundo
 MAX_PARTICULAS = 24       # por sentido y dispositivo
+ALTO_MAX = 280            # alto máximo del dibujo: con más dispositivos se desplaza
 MUESTREO_MS = 500
 SUAVIZADO = 0.5           # peso de la muestra nueva: los caudales no dan saltos bruscos
 
@@ -286,7 +287,8 @@ class TarjetaActividad(Gtk.Box):
         self.append(cab)
         self.lienzo = Lienzo()
         self.lienzo.update_property([Gtk.AccessibleProperty.LABEL], [_("Device activity")])
-        self.append(self.lienzo)
+        self.append(Gtk.ScrolledWindow(child=self.lienzo, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                       propagate_natural_height=True, max_content_height=ALTO_MAX))
         self._leyenda()
         self.connect("map", lambda *_: self._empezar())
         self.connect("unmap", lambda *_: self._parar())
@@ -318,9 +320,53 @@ class TarjetaActividad(Gtk.Box):
 
     def _empezar(self):
         if not self._temporizador:
+            if self.infos:
+                self.seguimiento.actualizar(self.infos)     # nuevo punto de partida: no se promedia el rato que no se veía
             self._temporizador = GLib.timeout_add(MUESTREO_MS, self._muestrear)
 
     def _parar(self):
         if self._temporizador:
             GLib.source_remove(self._temporizador)
             self._temporizador = 0
+
+
+class PanelActividad(Gtk.Box):
+    """La tarjeta de actividad en la parte baja de la ventana, con una lengüeta a la izquierda que la recoge y la
+    despliega (se recuerda). Recogida, solo queda la lengüeta; y, como entonces nadie la ve, deja de muestrear."""
+
+    def __init__(self, emoji_de: Callable[[DeviceInfo], str]):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        self.tarjeta = TarjetaActividad(emoji_de)
+        for lado in ("start", "end", "bottom"):
+            getattr(self.tarjeta, f"set_margin_{lado}")(20 if lado != "bottom" else 8)
+        self.revelador = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP, transition_duration=220,
+                                      reveal_child=not AJUSTES.actividad_plegada, child=self.tarjeta)
+        self.lengueta = Gtk.Button(has_frame=False, halign=Gtk.Align.START, margin_start=20)
+        self.lengueta.add_css_class("lengueta")
+        self.lengueta.set_cursor_from_name("pointer")
+        self.lengueta.connect("clicked", self._alternar)
+        self.append(self.lengueta)
+        self.append(self.revelador)
+        self._rotular()
+
+    def _alternar(self, *_):
+        self.revelador.set_reveal_child(not self.revelador.get_reveal_child())
+        AJUSTES.cambiar(actividad_plegada=not self.revelador.get_reveal_child())
+        self._rotular()
+
+    def _rotular(self):
+        abierta = self.revelador.get_reveal_child()
+        self.lengueta.set_label(("▾  " if abierta else "▴  ") + _("Device activity"))
+        self.lengueta.set_tooltip_text(_("Hide the device activity") if abierta else _("Show the device activity"))
+
+    # lo que usa la ventana: lo mismo que la tarjeta
+    @property
+    def hay(self) -> bool:
+        return self.tarjeta.hay
+
+    def poner(self, infos: list[DeviceInfo]):
+        self.tarjeta.poner(infos)
+
+    def refrescar(self):
+        self.tarjeta.refrescar()
+        self._rotular()

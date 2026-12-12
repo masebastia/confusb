@@ -18,7 +18,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import almacenamiento, camara, configuracion, fondo, puertos, resolver, sondas, usbinfo, vistapuertos  # noqa: E402
-from .grafica import TarjetaActividad  # noqa: E402
+from .grafica import PanelActividad  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InterfazDialogo, Masonry, SelectorIdioma,  # noqa: E402
@@ -124,21 +124,6 @@ class VentanaBase(Gtk.ApplicationWindow):
         if self.dialogo is not None and not self._recaptura:   # el cristal vuelve a desenfocar lo de detrás
             self._recaptura = GLib.timeout_add(150, self._recapturar)
 
-    def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
-        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído."""
-        for caja in (self.caja_mejoras, self.caja_puertos):
-            while (hijo := caja.get_first_child()) is not None:
-                caja.remove(hijo)
-        mejoras = puertos.mejoras(lista, lista_puertos)
-        if mejoras:
-            self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
-        self.caja_mejoras.set_visible(bool(mejoras))
-        self.hay_puertos = any(not p.interno for p in lista_puertos)
-        if self.hay_puertos:
-            titulos = {os.path.basename(i.syspath): i.title for i in lista}
-            self.caja_puertos.append(vistapuertos.tarjeta_puertos(lista_puertos, titulos))
-        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
-
     def al_cambiar_ajustes(self):
         """Las ventanas lo redefinen (p. ej. mostrar u ocultar el pie de las tarjetas)."""
 
@@ -205,10 +190,7 @@ class DevicesWindow(VentanaBase):
         self.caja_avisos.set_margin_start(20)
         self.caja_avisos.set_margin_end(20)
         self.caja_avisos.set_margin_top(8)
-        self.actividad = TarjetaActividad(emoji_de)        # el movimiento de datos de cada dispositivo, en vivo
-        self.actividad.set_margin_start(20)
-        self.actividad.set_margin_end(20)
-        self.actividad.set_margin_top(8)
+        self.actividad = PanelActividad(emoji_de)          # el movimiento de datos de cada dispositivo, en vivo
         self.actividad.set_visible(False)
         self.caja_mejoras = pila(0)         # tarjeta «Podrían ir mejor conectados» (solo si hay algo que decir)
         self.caja_puertos = pila(0)         # tarjeta «Puertos USB»
@@ -221,11 +203,11 @@ class DevicesWindow(VentanaBase):
         self.hay_puertos = False
         contenido = pila(0)
         contenido.append(self.caja_avisos)
-        contenido.append(self.actividad)
         contenido.append(self.caja_mejoras)
         contenido.append(self.grid)
         contenido.append(self.caja_puertos)
         self.cuerpo.append(desplazable(contenido))
+        self.cuerpo.append(self.actividad)                 # abajo, fuera del desplazamiento, con su lengüeta
         self.pintar_avisos()
         self.refresh()
 
@@ -263,6 +245,21 @@ class DevicesWindow(VentanaBase):
             fila.append(descartar)
             c.append(fila)
         self.caja_avisos.append(c)
+
+    def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
+        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído."""
+        for caja in (self.caja_mejoras, self.caja_puertos):
+            while (hijo := caja.get_first_child()) is not None:
+                caja.remove(hijo)
+        mejoras = puertos.mejoras(lista, lista_puertos)
+        if mejoras:
+            self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
+        self.caja_mejoras.set_visible(bool(mejoras))
+        self.hay_puertos = any(not p.interno for p in lista_puertos)
+        if self.hay_puertos:
+            titulos = {os.path.basename(i.syspath): i.title for i in lista}
+            self.caja_puertos.append(vistapuertos.tarjeta_puertos(lista_puertos, titulos))
+        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
 
     def al_cambiar_ajustes(self):
         for p in self.pies:

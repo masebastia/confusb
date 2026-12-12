@@ -9,7 +9,7 @@ from unittest import mock
 
 from gi.repository import GLib
 
-from confusb import actividad, grafica, i18n, preferencias
+from confusb import actividad, ajustes, grafica, i18n, preferencias
 from confusb.actividad import Lectura, Seguimiento, Tasa
 from confusb.usbinfo import DeviceInfo
 
@@ -245,6 +245,46 @@ class PruebasTarjeta(unittest.TestCase):
         self.assertEqual(lienzo.filas[0].tasa.entrada, 0.0)               # ya no queda rastro
 
 
+@unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"), "necesita una pantalla")
+class PruebasPanel(unittest.TestCase):
+    """La tarjeta de actividad con su lengüeta: se recoge, se despliega y se acuerda de cómo se dejó."""
+
+    def setUp(self):
+        i18n.activar("en")
+        from gi.repository import Gtk
+        Gtk.init()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        parche = mock.patch.object(GLib, "get_user_config_dir", return_value=self.tmp.name)
+        parche.start()
+        self.addCleanup(parche.stop)
+        # los ajustes de la ventana (AJUSTES) apuntan a la carpeta temporal y no regeneran el CSS de la pantalla
+        ruta, valores = ajustes.AJUSTES.ruta, ajustes.AJUSTES.valores
+        ajustes.AJUSTES.ruta = os.path.join(self.tmp.name, "confusb", "ajustes.json")
+        ajustes.AJUSTES.valores = dict(preferencias.DEFECTOS)
+        self.addCleanup(lambda: (setattr(ajustes.AJUSTES, "ruta", ruta), setattr(ajustes.AJUSTES, "valores", valores)))
+        parche = mock.patch.object(ajustes.AJUSTES, "_regenerar")
+        parche.start()
+        self.addCleanup(parche.stop)
+
+    def test_la_lengueta_recoge_y_despliega_la_tarjeta_y_lo_recuerda(self):
+        panel = grafica.PanelActividad(lambda _i: "🔌")
+        self.assertTrue(panel.revelador.get_reveal_child())
+        self.assertIn("Device activity", panel.lengueta.get_label())
+        panel.lengueta.emit("clicked")
+        self.assertFalse(panel.revelador.get_reveal_child())
+        self.assertTrue(preferencias.Preferencias().actividad_plegada)
+        panel.lengueta.emit("clicked")
+        self.assertTrue(panel.revelador.get_reveal_child())
+        self.assertFalse(preferencias.Preferencias().actividad_plegada)
+
+    def test_arranca_recogida_si_asi_se_dejo(self):
+        ajustes.AJUSTES.cambiar(actividad_plegada=True)
+        panel = grafica.PanelActividad(lambda _i: "🔌")
+        self.assertFalse(panel.revelador.get_reveal_child())
+        self.assertIn("▴", panel.lengueta.get_label())
+
+
 class BaseAjustes(unittest.TestCase):
     def setUp(self):
         i18n.activar("en")
@@ -277,6 +317,17 @@ class PruebasAjusteActividad(BaseAjustes):
         p.cambiar(actividad=False)
         p.restablecer()
         self.assertTrue(p.actividad)
+
+
+class PruebasAjusteActividadPlegada(BaseAjustes):
+    def test_por_defecto_esta_desplegada_y_se_recuerda_si_se_recoge(self):
+        self.assertFalse(preferencias.Preferencias().actividad_plegada)
+        preferencias.Preferencias().cambiar(actividad_plegada=True)
+        self.assertTrue(preferencias.Preferencias().actividad_plegada)
+
+    def test_un_valor_que_no_es_booleano_se_ignora(self):
+        self.escribir({"actividad_plegada": 1, "esquema": 2})
+        self.assertFalse(preferencias.Preferencias().actividad_plegada)
 
 
 class PruebasAjusteCamaraAuto(BaseAjustes):

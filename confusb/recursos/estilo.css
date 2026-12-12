@@ -29,6 +29,12 @@ window.confusb headerbar label.title { font-weight: 600; }
 .datos-valor { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-size: 12px; font-feature-settings: "tnum"; }
 .caja { border-radius: 8px; padding: 8px 10px; background-color: alpha(@cx_text, 0.06); }
 
+/* ---- Lengüeta que recoge y despliega la tarjeta de actividad (abajo a la izquierda) ---- */
+button.lengueta { background-image: none; background-color: @cx_card_bg; color: @cx_dim; box-shadow: none; min-height: 0;
+  border: 1px solid @cx_border; border-bottom: none; border-radius: 10px 10px 0 0; padding: 3px 14px 3px 12px;
+  font-size: 12px; font-weight: 600; }
+button.lengueta:hover { background-color: @cx_card_hover; color: @cx_text; }
+
 /* ---- Puertos USB: una casilla por conector; verde si está libre ---- */
 .puerto { border: 1px solid @cx_border; border-radius: 10px; padding: 8px 10px; background-color: alpha(@cx_text, 0.05); }
 .puerto.libre { border-color: alpha(@cx_ok, 0.65); background-color: alpha(@cx_ok, 0.10); }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 20:52+0100\n"
+"POT-Creation-Date: 2026-12-12 21:30+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Svenska\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:357 confusb/ui.py:450
+#: confusb/ui.py:356 confusb/ui.py:449
 msgid "Capacity"
 msgstr "Kapacitet"
 
@@ -368,7 +368,7 @@ msgstr "Visa «Visa information →» på korten"
 msgid "Show the device activity graph"
 msgstr "Visa aktivitetsdiagrammet för enheter"
 
-#: confusb/componentes.py:623 confusb/panelinferior.py:30
+#: confusb/componentes.py:623 confusb/panelinferior.py:34
 msgid "Show the USB ports"
 msgstr "Visa USB-portarna"
 
@@ -461,13 +461,13 @@ msgstr "Webbåtkomst är påslagen: {url}"
 msgid "Web access is off."
 msgstr "Webbåtkomst är avstängd."
 
-#: confusb/componentes.py:712 confusb/ui.py:691 confusb/ui.py:725
+#: confusb/componentes.py:712 confusb/ui.py:690 confusb/ui.py:724
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Arbetar…"
 
-#: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:697
-#: confusb/ui.py:731 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:696
+#: confusb/ui.py:730 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fel: {error}"
@@ -762,32 +762,32 @@ msgstr "Be libratbag stödja den"
 msgid "Configuration tools"
 msgstr "Konfigurationsverktyg"
 
-#: confusb/configuracion.py:523 confusb/ui.py:361 confusb/ui.py:402
+#: confusb/configuracion.py:523 confusb/ui.py:360 confusb/ui.py:401
 msgid "Configuration"
 msgstr "Konfiguration"
 
-#: confusb/configuracion.py:523 confusb/ui.py:517
+#: confusb/configuracion.py:523 confusb/ui.py:516
 msgid "Can it be configured?"
 msgstr "Kan den konfigureras?"
 
-#: confusb/grafica.py:94
+#: confusb/grafica.py:96
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} förfrågningar/s"
 
-#: confusb/grafica.py:261
+#: confusb/grafica.py:270
 msgid "Computer"
 msgstr "Dator"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:29
+#: confusb/grafica.py:298 confusb/grafica.py:306 confusb/panelinferior.py:33
 msgid "Device activity"
 msgstr "Enhetsaktivitet"
 
-#: confusb/grafica.py:307
+#: confusb/grafica.py:330
 msgid "To the device"
 msgstr "Till enheten"
 
-#: confusb/grafica.py:308
+#: confusb/grafica.py:331
 msgid "From the device"
 msgstr "Från enheten"
 
@@ -1104,19 +1104,19 @@ msgstr "Visar kameran och justerar dess bildreglage."
 msgid "Open guvcview"
 msgstr "Öppna guvcview"
 
-#: confusb/panelinferior.py:29
+#: confusb/panelinferior.py:33
 msgid "Hide the device activity"
 msgstr "Dölj enhetsaktiviteten"
 
-#: confusb/panelinferior.py:29
+#: confusb/panelinferior.py:33
 msgid "Show the device activity"
 msgstr "Visa enhetsaktiviteten"
 
-#: confusb/panelinferior.py:30 confusb/vistapuertos.py:62 confusb/web.py:60
+#: confusb/panelinferior.py:34 confusb/vistapuertos.py:62 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB-portar"
 
-#: confusb/panelinferior.py:30
+#: confusb/panelinferior.py:34
 msgid "Hide the USB ports"
 msgstr "Dölj USB-portarna"
 
@@ -1375,12 +1375,12 @@ msgstr "USB-hubb"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Hanteras av kärnans «hub»-drivrutin."
 
-#: confusb/resolver.py:220 confusb/ui.py:465
+#: confusb/resolver.py:220 confusb/ui.py:464
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Gränssnitt {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:470
+#: confusb/resolver.py:221 confusb/ui.py:469
 msgid "none found"
 msgstr "inga hittades"
 
@@ -1541,7 +1541,7 @@ msgstr "Fel vid förfrågan"
 msgid "USB device connected"
 msgstr "USB-enhet ansluten"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:267
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:266
 msgid "View information"
 msgstr "Visa information"
 
@@ -1808,11 +1808,11 @@ msgstr "Uppdatera"
 msgid "Read the connected devices again"
 msgstr "Läs de anslutna enheterna igen"
 
-#: confusb/ui.py:233
+#: confusb/ui.py:232
 msgid "Could not reopen as administrator."
 msgstr "Det gick inte att öppna igen som administratör."
 
-#: confusb/ui.py:238
+#: confusb/ui.py:237
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1820,174 +1820,174 @@ msgstr ""
 "pkexec är inte installerat, så administratörsrättigheter kan inte begäras "
 "härifrån. Starta confusb med sudo från en terminal."
 
-#: confusb/ui.py:251
+#: confusb/ui.py:250
 msgid "Notices"
 msgstr "Aviseringar"
 
-#: confusb/ui.py:255
+#: confusb/ui.py:254
 msgid "Dismiss all"
 msgstr "Avfärda alla"
 
-#: confusb/ui.py:265
+#: confusb/ui.py:264
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Ansluten kl. {time}"
 
-#: confusb/ui.py:269
+#: confusb/ui.py:268
 msgid "Dismiss"
 msgstr "Avfärda"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:301
 msgid "Reading devices…"
 msgstr "Läser enheter…"
 
-#: confusb/ui.py:322
+#: confusb/ui.py:321
 msgid "Could not read the devices"
 msgstr "Enheterna kunde inte läsas"
 
-#: confusb/ui.py:323
+#: confusb/ui.py:322
 msgid "Error reading the devices"
 msgstr "Fel vid läsning av enheterna"
 
-#: confusb/ui.py:331 confusb/web.py:64
+#: confusb/ui.py:330 confusb/web.py:64
 msgid "No USB devices connected"
 msgstr "Inga USB-enheter anslutna"
 
-#: confusb/ui.py:332
+#: confusb/ui.py:331
 msgid "Connect one and it will appear here automatically."
 msgstr "Anslut en så visas den här automatiskt."
 
-#: confusb/ui.py:335
+#: confusb/ui.py:334
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Anslutna USB-enheter: {n}"
 
-#: confusb/ui.py:352 confusb/ui.py:406 confusb/ui.py:448
+#: confusb/ui.py:351 confusb/ui.py:405 confusb/ui.py:447
 msgid "Unknown manufacturer"
 msgstr "Okänd tillverkare"
 
-#: confusb/ui.py:355
+#: confusb/ui.py:354
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:358
+#: confusb/ui.py:357
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:359
+#: confusb/ui.py:358
 msgid "Driver"
 msgstr "Drivrutin"
 
-#: confusb/ui.py:359 confusb/ui.py:469
+#: confusb/ui.py:358 confusb/ui.py:468
 msgid "none"
 msgstr "ingen"
 
-#: confusb/ui.py:363
+#: confusb/ui.py:362
 msgid "View information →"
 msgstr "Visa information →"
 
-#: confusb/ui.py:391 confusb/web.py:61
+#: confusb/ui.py:390 confusb/web.py:61
 msgid "Back"
 msgstr "Tillbaka"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:390
 msgid "Back to the list of devices"
 msgstr "Tillbaka till enhetslistan"
 
-#: confusb/ui.py:392
+#: confusb/ui.py:391
 msgid "Copy"
 msgstr "Kopiera"
 
-#: confusb/ui.py:392
+#: confusb/ui.py:391
 msgid "Copy all the information to the clipboard"
 msgstr "Kopiera all information till urklipp"
 
-#: confusb/ui.py:401
+#: confusb/ui.py:400
 msgid "Information"
 msgstr "Information"
 
-#: confusb/ui.py:401 confusb/web.py:61
+#: confusb/ui.py:400 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Drivrutiner och program"
 
-#: confusb/ui.py:410 confusb/web.py:64
+#: confusb/ui.py:409 confusb/web.py:64
 msgid "Connected"
 msgstr "Ansluten"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:433
 msgid "Information copied to the clipboard"
 msgstr "Informationen har kopierats till urklipp"
 
-#: confusb/ui.py:463 confusb/web.py:71
+#: confusb/ui.py:462 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Gränssnitt"
 
-#: confusb/ui.py:463
+#: confusb/ui.py:462
 msgid "Each interface can have its own driver"
 msgstr "Varje gränssnitt kan ha sin egen drivrutin"
 
-#: confusb/ui.py:467
+#: confusb/ui.py:466
 msgid "Class"
 msgstr "Klass"
 
-#: confusb/ui.py:468
+#: confusb/ui.py:467
 msgid "Subclass / protocol"
 msgstr "Underklass / protokoll"
 
-#: confusb/ui.py:469
+#: confusb/ui.py:468
 msgid "Bound driver"
 msgstr "Bunden drivrutin"
 
-#: confusb/ui.py:470
+#: confusb/ui.py:469
 msgid "Kernel modules"
 msgstr "Kärnmoduler"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:476
 msgid "Nodes created in the system"
 msgstr "Noder som skapats i systemet"
 
-#: confusb/ui.py:481
+#: confusb/ui.py:480
 msgid "Raw data"
 msgstr "Rådata"
 
-#: confusb/ui.py:482
+#: confusb/ui.py:481
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-egenskaper ({n})"
 
-#: confusb/ui.py:488 confusb/web.py:70
+#: confusb/ui.py:487 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Utdata från lsusb -v (fullständiga USB-deskriptorer)"
 
-#: confusb/ui.py:503
+#: confusb/ui.py:502
 msgid "Checking what can be configured…"
 msgstr "Kontrollerar vad som kan konfigureras…"
 
-#: confusb/ui.py:543
+#: confusb/ui.py:542
 msgid "Reading more information from the device…"
 msgstr "Läser mer information från enheten…"
 
-#: confusb/ui.py:561
+#: confusb/ui.py:560
 msgid "Tips"
 msgstr "Tips"
 
-#: confusb/ui.py:586
+#: confusb/ui.py:585
 msgid "Looking for drivers and applications…"
 msgstr "Söker efter drivrutiner och program…"
 
-#: confusb/ui.py:609
+#: confusb/ui.py:608
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kontrollerar att kameran når programmen…"
 
-#: confusb/ui.py:623
+#: confusb/ui.py:622
 msgid "Camera check"
 msgstr "Kamerakontroll"
 
-#: confusb/ui.py:623
+#: confusb/ui.py:622
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Kontrollerar steg för steg att kameran når programmen"
 
-#: confusb/ui.py:624
+#: confusb/ui.py:623
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1995,61 +1995,61 @@ msgstr ""
 "Allt är bra. Om ett program som redan var öppet inte visar kameran, stäng "
 "det och öppna det igen."
 
-#: confusb/ui.py:626
+#: confusb/ui.py:625
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Ett problem hittades. Använd knappen bredvid för att åtgärda det."
 
-#: confusb/ui.py:627
+#: confusb/ui.py:626
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Inget problem hittades, men vissa steg kunde inte kontrolleras."
 
-#: confusb/ui.py:635 confusb/ui.py:641
+#: confusb/ui.py:634 confusb/ui.py:640
 msgid "Check again"
 msgstr "Kontrollera igen"
 
-#: confusb/ui.py:638
+#: confusb/ui.py:637
 msgid "Still not working?"
 msgstr "Fungerar det fortfarande inte?"
 
-#: confusb/ui.py:638
+#: confusb/ui.py:637
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr "Försök starta om WirePlumber. Ljudet avbryts i ungefär en sekund."
 
-#: confusb/ui.py:701
+#: confusb/ui.py:700
 msgid "Done. Checking the camera again…"
 msgstr "Klart. Kontrollerar kameran igen…"
 
-#: confusb/ui.py:703
+#: confusb/ui.py:702
 msgid "The camera could not be fixed"
 msgstr "Kameran kunde inte repareras"
 
-#: confusb/ui.py:712
+#: confusb/ui.py:711
 msgid "No terminal emulator found"
 msgstr "Ingen terminalemulator hittades"
 
-#: confusb/ui.py:714
+#: confusb/ui.py:713
 msgid "Press Enter to close…"
 msgstr "Tryck på Enter för att stänga…"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:733
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(slutkod {code})"
 
-#: confusb/ui.py:738 confusb/web.py:71
+#: confusb/ui.py:737 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Installationen är klar"
 
-#: confusb/ui.py:742 confusb/web.py:71
+#: confusb/ui.py:741 confusb/web.py:71
 msgid "The installation failed"
 msgstr "Installationen misslyckades"
 
-#: confusb/ui.py:751 confusb/web.py:65
+#: confusb/ui.py:750 confusb/web.py:65
 msgid "Disconnected"
 msgstr "Frånkopplad"
 
-#: confusb/ui.py:752 confusb/web.py:70
+#: confusb/ui.py:751 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Enheten har kopplats från"
 

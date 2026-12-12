@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.13" date="2026-12-12">
+      <description>
+        <p>The cards of the bottom panel now have a shadow like the device cards, and both (device activity and USB ports) are the same size; the activity graph adapts to it by bringing its rows closer together. The bottom panel never takes more than 40% of the window height, so the device cards keep their room. The "Interface" button is now called "Settings".</p>
+        <p xml:lang="es">Las tarjetas del panel de abajo tienen ahora sombra como las de los dispositivos, y las dos (actividad de los dispositivos y puertos USB) miden lo mismo; el gráfico de actividad se adapta acercando sus filas. El panel de abajo nunca ocupa más del 40 % de la altura de la ventana, así que las tarjetas de dispositivos conservan su sitio. El botón «Interfaz» pasa a llamarse «Configuración».</p>
+      </description>
+    </release>
     <release version="0.2.12" date="2026-12-12">
       <description>
         <p>The web access for servers is now a package of its own, confusb-web, so a desktop no longer installs a system service that nobody will connect to: install confusb-web only on a server. The parts that do not need a graphical toolkit are in confusb-common, which confusb-web needs instead of GTK.</p>

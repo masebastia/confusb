@@ -28,13 +28,13 @@ interfaz en inglés.*
 - **Actividad de los dispositivos** (tarjeta de la ventana principal): el equipo a la izquierda, cada dispositivo a la
   derecha y, entre ellos, un hilo por el que viajan partículas en el sentido real del dato: azul, del equipo al
   dispositivo; verde, del dispositivo al equipo. Cuantas más partículas, más caudal (en escala logarítmica, para que se vea
-  tanto 1 KB/s como 100 MB/s). La tarjeta está en la parte baja de la ventana, con una **lengüeta a su izquierda**
-  que la recoge y la vuelve a desplegar (se recuerda). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
+  tanto 1 KB/s como 100 MB/s). La tarjeta está en un **panel de la parte baja** de la ventana cuyas lengüetas, una junto a otra como los separadores de un
+  cuaderno, la recogen y la vuelven a desplegar (se recuerda; solo hay una tarjeta abierta a la vez). Sin permisos especiales se mide lo que el kernel deja leer: los **bytes reales** con su
   dirección en discos, adaptadores de red y Bluetooth; el caudal de un flujo de **audio** mientras suena o graba; y, en
   el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
   dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
   *Interfaz*.
-- **Puertos USB** (tarjeta al final de la ventana principal): todos los puertos del equipo y de los hubs enchufados a él,
+- **Puertos USB** (tarjeta del mismo panel de abajo, con su propia lengüeta junto a la de actividad): todos los puertos del equipo y de los hubs enchufados a él,
   cuáles están **libres** y cuáles en uso (y con qué, y a qué velocidad funciona), y de **qué tipo** es cada uno: USB 2.0
   (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… Las mitades USB 2 y USB 3 de un mismo conector se enseñan como un
   solo puerto. Si el firmware dice dónde está un puerto (trasero, frontal, izquierda…) también se muestra. Lee

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:11+0100\n"
+"POT-Creation-Date: 2026-12-12 07:33+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Suomi\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:338 confusb/ui.py:431
+#: confusb/ui.py:330 confusb/ui.py:423
 msgid "Capacity"
 msgstr "Kapasiteetti"
 
@@ -353,7 +353,7 @@ msgstr "Näytä «Näytä tiedot →» korteilla"
 msgid "Show the device activity graph"
 msgstr "Näytä laitteiden toimintakaavio"
 
-#: confusb/componentes.py:550
+#: confusb/componentes.py:550 confusb/panelinferior.py:28
 msgid "Show the USB ports"
 msgstr "Näytä USB-portit"
 
@@ -675,11 +675,11 @@ msgstr "Pyydä libratbagia tukemaan sitä"
 msgid "Configuration tools"
 msgstr "Määritystyökalut"
 
-#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
+#: confusb/configuracion.py:523 confusb/ui.py:334 confusb/ui.py:375
 msgid "Configuration"
 msgstr "Määritys"
 
-#: confusb/configuracion.py:523 confusb/ui.py:498
+#: confusb/configuracion.py:523 confusb/ui.py:490
 msgid "Can it be configured?"
 msgstr "Voiko sen määrittää?"
 
@@ -692,7 +692,7 @@ msgstr "{n} pyyntöä/s"
 msgid "Computer"
 msgstr "Tietokone"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
 msgid "Device activity"
 msgstr "Laitteiden toiminta"
 
@@ -703,14 +703,6 @@ msgstr "Laitteeseen"
 #: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Laitteesta"
-
-#: confusb/grafica.py:361
-msgid "Hide the device activity"
-msgstr "Piilota laitteiden toiminta"
-
-#: confusb/grafica.py:361
-msgid "Show the device activity"
-msgstr "Näytä laitteiden toiminta"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1028,6 +1020,22 @@ msgstr "Näyttää kameran ja säätää sen kuvansäätimiä."
 msgid "Open guvcview"
 msgstr "Avaa guvcview"
 
+#: confusb/panelinferior.py:27
+msgid "Hide the device activity"
+msgstr "Piilota laitteiden toiminta"
+
+#: confusb/panelinferior.py:27
+msgid "Show the device activity"
+msgstr "Näytä laitteiden toiminta"
+
+#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB-portit"
+
+#: confusb/panelinferior.py:28
+msgid "Hide the USB ports"
+msgstr "Piilota USB-portit"
+
 #: confusb/preferencias.py:17
 msgid "Like the theme"
 msgstr "Kuten teema"
@@ -1080,15 +1088,15 @@ msgstr "Kuva (piirilevy ja logo)"
 msgid "Solid color"
 msgstr "Yksivärinen"
 
-#: confusb/preferencias.py:36
+#: confusb/preferencias.py:37
 msgid "Open a window with the information"
 msgstr "Avaa ikkuna tietoineen"
 
-#: confusb/preferencias.py:37
+#: confusb/preferencias.py:38
 msgid "Show a notification"
 msgstr "Näytä ilmoitus"
 
-#: confusb/preferencias.py:38
+#: confusb/preferencias.py:39
 msgid "Do nothing"
 msgstr "Älä tee mitään"
 
@@ -1138,8 +1146,8 @@ msgid ""
 msgstr ""
 "Se toimii nopeudella {speed}, paljon hitaammin kuin USB 2.0 (480 Mb/s). "
 "Syynä voi olla vaurioitunut tai hyvin pitkä kaapeli, keskitin tai kulunut "
-"portti (tai laite on yksinkertaisesti niin vanha). Kokeile toista "
-"kaapelia tai suoraan tietokoneessa olevaa porttia."
+"portti (tai laite on yksinkertaisesti niin vanha). Kokeile toista kaapelia "
+"tai suoraan tietokoneessa olevaa porttia."
 
 #: confusb/puertos.py:310
 msgid ""
@@ -1147,8 +1155,8 @@ msgid ""
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
 "charging cables, limit it): try another one."
 msgstr ""
-"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) USB "
-"3:a tukevassa portissa. Syynä voi olla kaapeli (USB 2.0 -kaapelit, kuten "
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) USB 3:a "
+"tukevassa portissa. Syynä voi olla kaapeli (USB 2.0 -kaapelit, kuten "
 "useimmat latauskaapelit, rajoittavat nopeutta): kokeile toista."
 
 #: confusb/puertos.py:315
@@ -1158,9 +1166,9 @@ msgid ""
 "connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
 "free: {ports}."
 msgstr ""
-"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s), "
-"koska se on kytketty porttiin tai keskittimeen, joka tukee vain USB "
-"2.0:aa. Nämä USB 3 -portit ovat vapaina: {ports}."
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s), koska "
+"se on kytketty porttiin tai keskittimeen, joka tukee vain USB 2.0:aa. Nämä "
+"USB 3 -portit ovat vapaina: {ports}."
 
 #: confusb/puertos.py:320
 msgid ""
@@ -1168,9 +1176,9 @@ msgid ""
 "port it is in. All the USB 3 ports are in use: if another device does not "
 "need the speed, swap them."
 msgstr ""
-"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) "
-"portin takia, johon se on kytketty. Kaikki USB 3 -portit ovat käytössä: "
-"jos jokin toinen laite ei tarvitse nopeutta, vaihda niiden paikkaa."
+"Se voi olla USB 3 -laite, joka toimii USB 2.0 -nopeudella (480 Mb/s) portin "
+"takia, johon se on kytketty. Kaikki USB 3 -portit ovat käytössä: jos jokin "
+"toinen laite ei tarvitse nopeutta, vaihda niiden paikkaa."
 
 #: confusb/resolver.py:146
 #, python-brace-format
@@ -1247,12 +1255,12 @@ msgstr "USB-keskitin"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Ytimen «hub»-ohjain hallitsee."
 
-#: confusb/resolver.py:206 confusb/ui.py:446
+#: confusb/resolver.py:206 confusb/ui.py:438
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liitäntä {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:451
+#: confusb/resolver.py:207 confusb/ui.py:443
 msgid "none found"
 msgstr "ei löytynyt yhtään"
 
@@ -1413,7 +1421,7 @@ msgstr "Kyselyvirhe"
 msgid "USB device connected"
 msgstr "USB-laite liitetty"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:240
 msgid "View information"
 msgstr "Näytä tiedot"
 
@@ -1682,174 +1690,174 @@ msgstr "Päivitä"
 msgid "Read the connected devices again"
 msgstr "Lue liitetyt laitteet uudelleen"
 
-#: confusb/ui.py:228
+#: confusb/ui.py:224
 msgid "Notices"
 msgstr "Ilmoitukset"
 
-#: confusb/ui.py:232
+#: confusb/ui.py:228
 msgid "Dismiss all"
 msgstr "Hylkää kaikki"
 
-#: confusb/ui.py:242
+#: confusb/ui.py:238
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Kytketty klo {time}"
 
-#: confusb/ui.py:246
+#: confusb/ui.py:242
 msgid "Dismiss"
 msgstr "Hylkää"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:275
 msgid "Reading devices…"
 msgstr "Luetaan laitteita…"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:295
 msgid "Could not read the devices"
 msgstr "Laitteita ei voitu lukea"
 
-#: confusb/ui.py:303
+#: confusb/ui.py:296
 msgid "Error reading the devices"
 msgstr "Virhe laitteiden lukemisessa"
 
-#: confusb/ui.py:312
+#: confusb/ui.py:304
 msgid "No USB devices connected"
 msgstr "Ei liitettyjä USB-laitteita"
 
-#: confusb/ui.py:313
+#: confusb/ui.py:305
 msgid "Connect one and it will appear here automatically."
 msgstr "Liitä yksi, ja se ilmestyy tähän automaattisesti."
 
-#: confusb/ui.py:316
+#: confusb/ui.py:308
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Liitetyt USB-laitteet: {n}"
 
-#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
+#: confusb/ui.py:325 confusb/ui.py:379 confusb/ui.py:421
 msgid "Unknown manufacturer"
 msgstr "Tuntematon valmistaja"
 
-#: confusb/ui.py:336
+#: confusb/ui.py:328
 msgid "Type"
 msgstr "Tyyppi"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:331
 msgid "Port"
 msgstr "Portti"
 
-#: confusb/ui.py:340
+#: confusb/ui.py:332
 msgid "Driver"
 msgstr "Ohjain"
 
-#: confusb/ui.py:340 confusb/ui.py:450
+#: confusb/ui.py:332 confusb/ui.py:442
 msgid "none"
 msgstr "ei mitään"
 
-#: confusb/ui.py:344
+#: confusb/ui.py:336
 msgid "View information →"
 msgstr "Näytä tiedot →"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back"
 msgstr "Takaisin"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back to the list of devices"
 msgstr "Takaisin laiteluetteloon"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy"
 msgstr "Kopioi"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy all the information to the clipboard"
 msgstr "Kopioi kaikki tiedot leikepöydälle"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Information"
 msgstr "Tiedot"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Drivers and applications"
 msgstr "Ohjaimet ja sovellukset"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:383
 msgid "Connected"
 msgstr "Liitetty"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:407
 msgid "Information copied to the clipboard"
 msgstr "Tiedot kopioitu leikepöydälle"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Interfaces"
 msgstr "Liitännät"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Each interface can have its own driver"
 msgstr "Jokaisella liitännällä voi olla oma ohjain"
 
-#: confusb/ui.py:448
+#: confusb/ui.py:440
 msgid "Class"
 msgstr "Luokka"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:441
 msgid "Subclass / protocol"
 msgstr "Aliluokka / protokolla"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:442
 msgid "Bound driver"
 msgstr "Sidottu ohjain"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:443
 msgid "Kernel modules"
 msgstr "Ytimen moduulit"
 
-#: confusb/ui.py:458
+#: confusb/ui.py:450
 msgid "Nodes created in the system"
 msgstr "Järjestelmään luodut solmut"
 
-#: confusb/ui.py:462
+#: confusb/ui.py:454
 msgid "Raw data"
 msgstr "Raakadata"
 
-#: confusb/ui.py:463
+#: confusb/ui.py:455
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-ominaisuudet ({n})"
 
-#: confusb/ui.py:469
+#: confusb/ui.py:461
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v:n tuloste (täydelliset USB-kuvaajat)"
 
-#: confusb/ui.py:484
+#: confusb/ui.py:476
 msgid "Checking what can be configured…"
 msgstr "Tarkistetaan, mitä voidaan määrittää…"
 
-#: confusb/ui.py:524
+#: confusb/ui.py:516
 msgid "Reading more information from the device…"
 msgstr "Luetaan lisää tietoja laitteesta…"
 
-#: confusb/ui.py:542
+#: confusb/ui.py:534
 msgid "Tips"
 msgstr "Vinkit"
 
-#: confusb/ui.py:567
+#: confusb/ui.py:559
 msgid "Looking for drivers and applications…"
 msgstr "Etsitään ohjaimia ja sovelluksia…"
 
-#: confusb/ui.py:590
+#: confusb/ui.py:582
 msgid "Checking that the camera reaches the applications…"
 msgstr "Tarkistetaan, että kamera tavoittaa sovellukset…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Camera check"
 msgstr "Kameran tarkistus"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Tarkistaa vaihe vaiheelta, että kamera tavoittaa sovellukset"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:597
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1857,71 +1865,71 @@ msgstr ""
 "Kaikki on kunnossa. Jos jo avoinna ollut sovellus ei näytä kameraa, sulje se "
 "ja avaa uudelleen."
 
-#: confusb/ui.py:607
+#: confusb/ui.py:599
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Ongelma löytyi. Korjaa se vieressä olevalla painikkeella."
 
-#: confusb/ui.py:608
+#: confusb/ui.py:600
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Ongelmia ei löytynyt, mutta joitakin vaiheita ei voitu tarkistaa."
 
-#: confusb/ui.py:616 confusb/ui.py:622
+#: confusb/ui.py:608 confusb/ui.py:614
 msgid "Check again"
 msgstr "Tarkista uudelleen"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid "Still not working?"
 msgstr "Eikö vieläkään toimi?"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Yritä käynnistää WirePlumber uudelleen. Ääni keskeytyy noin sekunniksi."
 
-#: confusb/ui.py:672 confusb/ui.py:706
+#: confusb/ui.py:664 confusb/ui.py:698
 msgid "Working…"
 msgstr "Työskennellään…"
 
-#: confusb/ui.py:678 confusb/ui.py:712
+#: confusb/ui.py:670 confusb/ui.py:704
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Virhe: {error}"
 
-#: confusb/ui.py:682
+#: confusb/ui.py:674
 msgid "Done. Checking the camera again…"
 msgstr "Valmis. Tarkistetaan kamera uudelleen…"
 
-#: confusb/ui.py:684
+#: confusb/ui.py:676
 msgid "The camera could not be fixed"
 msgstr "Kameraa ei voitu korjata"
 
-#: confusb/ui.py:693
+#: confusb/ui.py:685
 msgid "No terminal emulator found"
 msgstr "Päätteen emulaattoria ei löytynyt"
 
-#: confusb/ui.py:695
+#: confusb/ui.py:687
 msgid "Press Enter to close…"
 msgstr "Sulje painamalla Enter…"
 
-#: confusb/ui.py:715
+#: confusb/ui.py:707
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(paluukoodi {code})"
 
-#: confusb/ui.py:719
+#: confusb/ui.py:711
 msgid "Installation completed"
 msgstr "Asennus valmis"
 
-#: confusb/ui.py:723
+#: confusb/ui.py:715
 msgid "The installation failed"
 msgstr "Asennus epäonnistui"
 
-#: confusb/ui.py:732
+#: confusb/ui.py:724
 msgid "Disconnected"
 msgstr "Irrotettu"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:725
 msgid "The device has been disconnected"
 msgstr "Laite on irrotettu"
 
@@ -2244,10 +2252,6 @@ msgstr "Vapaa"
 msgid "Running at {speed}"
 msgstr "Toimii nopeudella {speed}"
 
-#: confusb/vistapuertos.py:62
-msgid "USB ports"
-msgstr "USB-portit"
-
 #: confusb/vistapuertos.py:65
 #, python-brace-format
 msgid "{free} free of {total}"
@@ -2268,8 +2272,8 @@ msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
 msgstr ""
-"Tyyppi on nopeus, jota portti tukee. Tietokone ei kerro, onko liitin A- "
-"vai C-tyyppinen."
+"Tyyppi on nopeus, jota portti tukee. Tietokone ei kerro, onko liitin A- vai "
+"C-tyyppinen."
 
 #: confusb/vistapuertos.py:88
 msgid "Could be better connected"
@@ -2280,5 +2284,5 @@ msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."
 msgstr ""
-"Nämä laitteet voivat toimia nopeammin tai luotettavammin toisessa "
-"portissa tai toisella kaapelilla."
+"Nämä laitteet voivat toimia nopeammin tai luotettavammin toisessa portissa "
+"tai toisella kaapelilla."

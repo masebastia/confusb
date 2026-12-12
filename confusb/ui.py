@@ -19,7 +19,7 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import almacenamiento, camara, configuracion, fondo, puertos, resolver, sondas, usbinfo, vistapuertos  # noqa: E402
 from .cristal import FuenteCristal  # noqa: E402
-from .grafica import PanelActividad  # noqa: E402
+from .panelinferior import PanelInferior  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InterfazDialogo, Masonry, SelectorIdioma,  # noqa: E402
@@ -194,24 +194,20 @@ class DevicesWindow(VentanaBase):
         self.caja_avisos.set_margin_start(20)
         self.caja_avisos.set_margin_end(20)
         self.caja_avisos.set_margin_top(8)
-        self.actividad = PanelActividad(emoji_de)          # el movimiento de datos de cada dispositivo, en vivo
-        self.actividad.set_visible(False)
+        # abajo, fuera del desplazamiento: lengüetas contiguas y, debajo, la tarjeta elegida (la actividad de los
+        # dispositivos en vivo o los puertos USB)
+        self.panel = PanelInferior(emoji_de)
         self.caja_mejoras = pila(0)         # tarjeta «Podrían ir mejor conectados» (solo si hay algo que decir)
-        self.caja_puertos = pila(0)         # tarjeta «Puertos USB»
-        for caja in (self.caja_mejoras, self.caja_puertos):
-            caja.set_margin_start(20)
-            caja.set_margin_end(20)
-            caja.set_margin_top(8)
-            caja.set_visible(False)
-        self.caja_puertos.set_margin_bottom(16)
-        self.hay_puertos = False
+        self.caja_mejoras.set_margin_start(20)
+        self.caja_mejoras.set_margin_end(20)
+        self.caja_mejoras.set_margin_top(8)
+        self.caja_mejoras.set_visible(False)
         contenido = pila(0)
         contenido.append(self.caja_avisos)
         contenido.append(self.caja_mejoras)
         contenido.append(self.grid)
-        contenido.append(self.caja_puertos)
         self.cuerpo.append(desplazable(contenido))
-        self.cuerpo.append(self.actividad)                 # abajo, fuera del desplazamiento, con su lengüeta
+        self.cuerpo.append(self.panel)
         self.pintar_avisos()
         self.refresh()
 
@@ -252,25 +248,22 @@ class DevicesWindow(VentanaBase):
 
     def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
         """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído."""
-        for caja in (self.caja_mejoras, self.caja_puertos):
-            while (hijo := caja.get_first_child()) is not None:
-                caja.remove(hijo)
+        while (hijo := self.caja_mejoras.get_first_child()) is not None:
+            self.caja_mejoras.remove(hijo)
         mejoras = puertos.mejoras(lista, lista_puertos)
         if mejoras:
             self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
         self.caja_mejoras.set_visible(bool(mejoras))
-        self.hay_puertos = any(not p.interno for p in lista_puertos)
-        if self.hay_puertos:
+        tarjeta_puertos = None
+        if any(not p.interno for p in lista_puertos):
             titulos = {os.path.basename(i.syspath): i.title for i in lista}
-            self.caja_puertos.append(vistapuertos.tarjeta_puertos(lista_puertos, titulos))
-        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
+            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos)
+        self.panel.poner_puertos(tarjeta_puertos)
 
     def al_cambiar_ajustes(self):
         for p in self.pies:
             p.set_visible(AJUSTES.pie)
-        self.actividad.set_visible(AJUSTES.actividad and self.actividad.hay)
-        self.actividad.refrescar()
-        self.caja_puertos.set_visible(AJUSTES.puertos and self.hay_puertos)
+        self.panel.refrescar()
 
     def refresh(self, aviso: str | None = None):
         self.gen += 1
@@ -304,8 +297,7 @@ class DevicesWindow(VentanaBase):
                 return
             res, lista_puertos = res
             lista = [i for i in res if i.vid != "1d6b"]  # sin los root hubs del kernel
-            self.actividad.poner(lista)
-            self.actividad.set_visible(AJUSTES.actividad and bool(lista))
+            self.panel.poner(lista)
             for info in lista:
                 self.grid.add(self.tarjeta_dispositivo(info))
             if not lista:

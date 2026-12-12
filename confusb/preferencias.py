@@ -32,6 +32,7 @@ FONDOS = {
     "imagen": N_("Image (circuit board and logo)"),
     "color": N_("Solid color"),
 }
+PANELES = ("actividad", "puertos", "ninguno")     # lo que puede mostrar el panel de abajo de la ventana principal
 AL_CONECTAR = {
     "ventana": N_("Open a window with the information"),
     "notificar": N_("Show a notification"),
@@ -43,7 +44,7 @@ DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": 
             "actividad": True,   # la tarjeta «Actividad de los dispositivos» de la ventana principal
             "cristal": False,            # las tarjetas como cristal esmerilado: enseñan el fondo desenfocado
             "cristal_desenfoque": 18,    # cuánto se desenfoca (px)
-            "actividad_plegada": False,   # la tarjeta de actividad, recogida: solo se ve su lengüeta
+            "panel_abajo": "actividad",   # qué tarjeta enseña el panel de abajo: «actividad», «puertos» o «ninguno»
             "puertos": True,     # la tarjeta «Puertos USB» (libres, ocupados y de qué tipo)
             "camara_auto": False,   # el servicio comprueba las cámaras y arregla lo que pueda (ver camara.py)
             "fondo": "imagen", "color_fondo": "#0a1120",   # color del fondo cuando «fondo» es «color»
@@ -80,6 +81,10 @@ class Preferencias:
             v["esquinas"] = max(0, min(24, d["esquinas"]))
         if isinstance(d.get("cristal_desenfoque"), int) and not isinstance(d["cristal_desenfoque"], bool):
             v["cristal_desenfoque"] = max(2, min(40, d["cristal_desenfoque"]))
+        if d.get("panel_abajo") in PANELES:
+            v["panel_abajo"] = d["panel_abajo"]
+        elif d.get("actividad_plegada") is True:        # el ajuste de la 0.2.6: la actividad recogida
+            v["panel_abajo"] = "ninguno"
         if d.get("titulo") in COLORES:
             v["titulo"] = d["titulo"]
         if d.get("marco") in MARCOS:
@@ -93,7 +98,7 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
-        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "actividad_plegada", "cristal", "puertos", "camara_auto"):
+        for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "cristal", "puertos", "camara_auto"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
 

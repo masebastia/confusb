@@ -267,22 +267,83 @@ class PruebasPanel(unittest.TestCase):
         parche.start()
         self.addCleanup(parche.stop)
 
-    def test_la_lengueta_recoge_y_despliega_la_tarjeta_y_lo_recuerda(self):
-        panel = grafica.PanelActividad(lambda _i: "🔌")
-        self.assertTrue(panel.revelador.get_reveal_child())
-        self.assertIn("Device activity", panel.lengueta.get_label())
-        panel.lengueta.emit("clicked")
-        self.assertFalse(panel.revelador.get_reveal_child())
-        self.assertTrue(preferencias.Preferencias().actividad_plegada)
-        panel.lengueta.emit("clicked")
-        self.assertTrue(panel.revelador.get_reveal_child())
-        self.assertFalse(preferencias.Preferencias().actividad_plegada)
+    def panel(self, con_actividad=True, con_puertos=True):
+        from gi.repository import Gtk
 
-    def test_arranca_recogida_si_asi_se_dejo(self):
-        ajustes.AJUSTES.cambiar(actividad_plegada=True)
-        panel = grafica.PanelActividad(lambda _i: "🔌")
-        self.assertFalse(panel.revelador.get_reveal_child())
-        self.assertIn("▴", panel.lengueta.get_label())
+        from confusb.panelinferior import PanelInferior
+        panel = PanelInferior(lambda _i: "🔌")
+        if con_actividad:
+            d = DeviceInfo("/a")
+            d.vid = "093a"
+            panel.poner([d])
+        if con_puertos:
+            panel.poner_puertos(Gtk.Label(label="puertos"))
+        return panel
+
+    def elegida(self, panel):
+        return panel.pila.get_visible_child_name() if panel.revelador.get_reveal_child() else None
+
+    def test_las_lenguetas_son_contiguas_y_cada_una_lleva_su_titulo(self):
+        panel = self.panel()
+        self.assertEqual(panel.lenguetas.get_spacing(), 0)
+        etiquetas = []
+        b = panel.lenguetas.get_first_child()
+        while b is not None:
+            etiquetas.append(b.get_label())
+            b = b.get_next_sibling()
+        self.assertEqual(len(etiquetas), 2)
+        self.assertIn("Device activity", etiquetas[0])
+        self.assertIn("USB ports", etiquetas[1])
+
+    def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
+        panel = self.panel()
+        self.assertTrue(panel.get_visible())
+        self.assertEqual(self.elegida(panel), "actividad")
+        self.assertTrue(panel.botones["puertos"].get_visible())
+        self.assertIn("▾", panel.botones["actividad"].get_label())
+        self.assertIn("▴", panel.botones["puertos"].get_label())
+
+    def test_pulsar_otra_lengueta_cambia_de_tarjeta_y_pulsar_la_abierta_recoge_el_panel(self):
+        panel = self.panel()
+        panel.botones["puertos"].emit("clicked")
+        self.assertEqual(self.elegida(panel), "puertos")              # una sola tarjeta abierta a la vez
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "puertos")
+        panel.botones["puertos"].emit("clicked")
+        self.assertIsNone(self.elegida(panel))
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "ninguno")
+        self.assertTrue(panel.botones["actividad"].get_visible())     # las lengüetas siguen ahí
+        panel.botones["actividad"].emit("clicked")
+        self.assertEqual(self.elegida(panel), "actividad")
+
+    def test_arranca_como_se_dejo(self):
+        ajustes.AJUSTES.cambiar(panel_abajo="puertos")
+        self.assertEqual(self.elegida(self.panel()), "puertos")
+        ajustes.AJUSTES.cambiar(panel_abajo="ninguno")
+        self.assertIsNone(self.elegida(self.panel()))
+
+    def test_sin_puertos_no_hay_lengueta_de_puertos_pero_no_se_pierde_lo_elegido(self):
+        ajustes.AJUSTES.cambiar(panel_abajo="puertos")
+        from gi.repository import Gtk
+        panel = self.panel(con_puertos=False)
+        self.assertFalse(panel.botones["puertos"].get_visible())
+        self.assertIsNone(self.elegida(panel))                       # lo elegido no se puede mostrar ahora…
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "puertos")   # …pero se recuerda
+        panel.poner_puertos(Gtk.Label(label="x"))
+        self.assertEqual(self.elegida(panel), "puertos")
+
+    def test_los_ajustes_ocultan_las_lenguetas(self):
+        panel = self.panel()
+        ajustes.AJUSTES.cambiar(puertos=False)
+        panel.refrescar()
+        self.assertFalse(panel.botones["puertos"].get_visible())
+        ajustes.AJUSTES.cambiar(actividad=False)
+        panel.refrescar()
+        self.assertFalse(panel.get_visible())                         # sin ninguna lengüeta no queda panel
+        self.assertFalse(panel.hay)
+
+    def test_sin_dispositivos_no_hay_actividad_que_enseñar(self):
+        panel = self.panel(con_actividad=False, con_puertos=False)
+        self.assertFalse(panel.get_visible())
 
 
 class BaseAjustes(unittest.TestCase):
@@ -295,7 +356,7 @@ class BaseAjustes(unittest.TestCase):
         self.addCleanup(parche.stop)
 
     def escribir(self, datos: dict):
-        os.makedirs(os.path.join(self.tmp.name, "confusb"))
+        os.makedirs(os.path.join(self.tmp.name, "confusb"), exist_ok=True)
         with open(os.path.join(self.tmp.name, "confusb", "ajustes.json"), "w") as f:
             json.dump(datos, f)
 
@@ -319,15 +380,30 @@ class PruebasAjusteActividad(BaseAjustes):
         self.assertTrue(p.actividad)
 
 
-class PruebasAjusteActividadPlegada(BaseAjustes):
-    def test_por_defecto_esta_desplegada_y_se_recuerda_si_se_recoge(self):
-        self.assertFalse(preferencias.Preferencias().actividad_plegada)
-        preferencias.Preferencias().cambiar(actividad_plegada=True)
-        self.assertTrue(preferencias.Preferencias().actividad_plegada)
+class PruebasAjustePanelAbajo(BaseAjustes):
+    def test_por_defecto_se_ve_la_actividad_y_se_recuerda_lo_que_se_elige(self):
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "actividad")
+        for clave in ("puertos", "ninguno", "actividad"):
+            preferencias.Preferencias().cambiar(panel_abajo=clave)
+            self.assertEqual(preferencias.Preferencias().panel_abajo, clave)
 
-    def test_un_valor_que_no_es_booleano_se_ignora(self):
-        self.escribir({"actividad_plegada": 1, "esquema": 2})
-        self.assertFalse(preferencias.Preferencias().actividad_plegada)
+    def test_un_valor_que_no_vale_se_ignora(self):
+        self.escribir({"panel_abajo": "otra", "esquema": 2})
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "actividad")
+
+    def test_el_ajuste_de_la_0_2_6_se_conserva(self):
+        self.escribir({"actividad_plegada": True, "esquema": 2})         # la actividad recogida pasa a «ninguno»
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "ninguno")
+        self.escribir({"actividad_plegada": False, "esquema": 2})
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "actividad")
+        self.escribir({"actividad_plegada": True, "panel_abajo": "puertos", "esquema": 2})   # el nuevo manda
+        self.assertEqual(preferencias.Preferencias().panel_abajo, "puertos")
+
+    def test_restablecer_vuelve_a_la_actividad(self):
+        p = preferencias.Preferencias()
+        p.cambiar(panel_abajo="puertos")
+        p.restablecer()
+        self.assertEqual(p.panel_abajo, "actividad")
 
 
 class PruebasAjusteCamaraAuto(BaseAjustes):

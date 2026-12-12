@@ -27,13 +27,13 @@ confusb detects that and offers to install it.
 - **Device activity** (a card in the main window): the computer on the left, each device on the right and, between
   them, a thread along which particles travel in the real direction of the data: blue from the computer to the
   device, green from the device to the computer. The more particles, the higher the flow (on a logarithmic scale, so
-  that both 1 KB/s and 100 MB/s are visible). The card sits at the bottom of the window, with a **tab on its left**
-  that folds it away or brings it back (the choice is remembered). Without special permissions it measures what the kernel lets
+  that both 1 KB/s and 100 MB/s are visible). The card sits in a **bottom panel** whose tabs, side by side like the dividers of a notebook, fold it away or
+  bring it back (the choice is remembered; only one card is open at a time). Without special permissions it measures what the kernel lets
   user space read: the **real bytes**, with their direction, for disks, network adapters and Bluetooth; the
   throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
   cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels
   towards the device (blue) and its response comes back (green). It can be hidden in *Interface*.
-- **USB ports** (a card at the end of the main window): every port of the computer and of the hubs plugged into it,
+- **USB ports** (a card in the same bottom panel, with its own tab next to the activity one): every port of the computer and of the hubs plugged into it,
   which are **free** and which are in use (and by what, and at what speed it is running), and of **what type** each
   one is: USB 2.0 (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… The USB 2 and USB 3 halves of one connector are
   shown as a single port. Where the firmware says where a port is (rear, front, left…) that is shown too. It reads

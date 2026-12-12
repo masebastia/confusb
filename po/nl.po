@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:11+0100\n"
+"POT-Creation-Date: 2026-12-12 07:33+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Nederlands\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:338 confusb/ui.py:431
+#: confusb/ui.py:330 confusb/ui.py:423
 msgid "Capacity"
 msgstr "Capaciteit"
 
@@ -355,7 +355,7 @@ msgstr "«Informatie bekijken →» op de kaarten tonen"
 msgid "Show the device activity graph"
 msgstr "Activiteitsgrafiek van apparaten tonen"
 
-#: confusb/componentes.py:550
+#: confusb/componentes.py:550 confusb/panelinferior.py:28
 msgid "Show the USB ports"
 msgstr "USB-poorten tonen"
 
@@ -683,11 +683,11 @@ msgstr "Vraag libratbag het te ondersteunen"
 msgid "Configuration tools"
 msgstr "Configuratiehulpmiddelen"
 
-#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
+#: confusb/configuracion.py:523 confusb/ui.py:334 confusb/ui.py:375
 msgid "Configuration"
 msgstr "Configuratie"
 
-#: confusb/configuracion.py:523 confusb/ui.py:498
+#: confusb/configuracion.py:523 confusb/ui.py:490
 msgid "Can it be configured?"
 msgstr "Kan het worden geconfigureerd?"
 
@@ -700,7 +700,7 @@ msgstr "{n} verzoeken/s"
 msgid "Computer"
 msgstr "Computer"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
 msgid "Device activity"
 msgstr "Apparaatactiviteit"
 
@@ -711,14 +711,6 @@ msgstr "Naar het apparaat"
 #: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Van het apparaat"
-
-#: confusb/grafica.py:361
-msgid "Hide the device activity"
-msgstr "Apparaatactiviteit verbergen"
-
-#: confusb/grafica.py:361
-msgid "Show the device activity"
-msgstr "Apparaatactiviteit tonen"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1038,6 +1030,22 @@ msgstr "Toont de camera en past de beeldregelaars aan."
 msgid "Open guvcview"
 msgstr "guvcview openen"
 
+#: confusb/panelinferior.py:27
+msgid "Hide the device activity"
+msgstr "Apparaatactiviteit verbergen"
+
+#: confusb/panelinferior.py:27
+msgid "Show the device activity"
+msgstr "Apparaatactiviteit tonen"
+
+#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB-poorten"
+
+#: confusb/panelinferior.py:28
+msgid "Hide the USB ports"
+msgstr "USB-poorten verbergen"
+
 #: confusb/preferencias.py:17
 msgid "Like the theme"
 msgstr "Zoals het thema"
@@ -1090,15 +1098,15 @@ msgstr "Afbeelding (printplaat en logo)"
 msgid "Solid color"
 msgstr "Effen kleur"
 
-#: confusb/preferencias.py:36
+#: confusb/preferencias.py:37
 msgid "Open a window with the information"
 msgstr "Een venster met de informatie openen"
 
-#: confusb/preferencias.py:37
+#: confusb/preferencias.py:38
 msgid "Show a notification"
 msgstr "Een melding tonen"
 
-#: confusb/preferencias.py:38
+#: confusb/preferencias.py:39
 msgid "Do nothing"
 msgstr "Niets doen"
 
@@ -1146,9 +1154,9 @@ msgid ""
 "long cable, a hub or a worn port can cause it (or the device may simply be "
 "that old). Try another cable or a port directly on the computer."
 msgstr ""
-"Werkt op {speed}, veel langzamer dan USB 2.0 (480 Mb/s). Een beschadigde "
-"of erg lange kabel, een hub of een versleten poort kan de oorzaak zijn "
-"(of het apparaat is gewoon zo oud). Probeer een andere kabel of een poort "
+"Werkt op {speed}, veel langzamer dan USB 2.0 (480 Mb/s). Een beschadigde of "
+"erg lange kabel, een hub of een versleten poort kan de oorzaak zijn (of het "
+"apparaat is gewoon zo oud). Probeer een andere kabel of een poort "
 "rechtstreeks op de computer."
 
 #: confusb/puertos.py:310
@@ -1157,10 +1165,10 @@ msgid ""
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
 "charging cables, limit it): try another one."
 msgstr ""
-"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) "
-"werkt in een poort die USB 3 ondersteunt. De kabel kan de oorzaak zijn "
-"(USB 2.0-kabels, zoals de meeste oplaadkabels, beperken de snelheid): "
-"probeer een andere."
+"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) werkt "
+"in een poort die USB 3 ondersteunt. De kabel kan de oorzaak zijn (USB 2.0-"
+"kabels, zoals de meeste oplaadkabels, beperken de snelheid): probeer een "
+"andere."
 
 #: confusb/puertos.py:315
 #, python-brace-format
@@ -1169,9 +1177,9 @@ msgid ""
 "connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
 "free: {ports}."
 msgstr ""
-"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) "
-"werkt omdat het is aangesloten op een poort of hub die alleen USB 2.0 "
-"ondersteunt. Deze USB 3-poorten zijn vrij: {ports}."
+"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) werkt "
+"omdat het is aangesloten op een poort of hub die alleen USB 2.0 ondersteunt. "
+"Deze USB 3-poorten zijn vrij: {ports}."
 
 #: confusb/puertos.py:320
 msgid ""
@@ -1179,10 +1187,9 @@ msgid ""
 "port it is in. All the USB 3 ports are in use: if another device does not "
 "need the speed, swap them."
 msgstr ""
-"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) "
-"werkt vanwege de poort waarin het zit. Alle USB 3-poorten zijn in "
-"gebruik: als een ander apparaat de snelheid niet nodig heeft, wissel ze "
-"dan om."
+"Mogelijk is dit een USB 3-apparaat dat op USB 2.0-snelheid (480 Mb/s) werkt "
+"vanwege de poort waarin het zit. Alle USB 3-poorten zijn in gebruik: als een "
+"ander apparaat de snelheid niet nodig heeft, wissel ze dan om."
 
 #: confusb/resolver.py:146
 #, python-brace-format
@@ -1259,12 +1266,12 @@ msgstr "USB-hub"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Beheerd door het «hub»-stuurprogramma van de kernel."
 
-#: confusb/resolver.py:206 confusb/ui.py:446
+#: confusb/resolver.py:206 confusb/ui.py:438
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:451
+#: confusb/resolver.py:207 confusb/ui.py:443
 msgid "none found"
 msgstr "geen gevonden"
 
@@ -1428,7 +1435,7 @@ msgstr "Fout bij het opvragen"
 msgid "USB device connected"
 msgstr "USB-apparaat verbonden"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:240
 msgid "View information"
 msgstr "Informatie tonen"
 
@@ -1701,174 +1708,174 @@ msgstr "Vernieuwen"
 msgid "Read the connected devices again"
 msgstr "De verbonden apparaten opnieuw lezen"
 
-#: confusb/ui.py:228
+#: confusb/ui.py:224
 msgid "Notices"
 msgstr "Meldingen"
 
-#: confusb/ui.py:232
+#: confusb/ui.py:228
 msgid "Dismiss all"
 msgstr "Alles negeren"
 
-#: confusb/ui.py:242
+#: confusb/ui.py:238
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Aangesloten om {time}"
 
-#: confusb/ui.py:246
+#: confusb/ui.py:242
 msgid "Dismiss"
 msgstr "Negeren"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:275
 msgid "Reading devices…"
 msgstr "Apparaten worden gelezen…"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:295
 msgid "Could not read the devices"
 msgstr "De apparaten konden niet worden gelezen"
 
-#: confusb/ui.py:303
+#: confusb/ui.py:296
 msgid "Error reading the devices"
 msgstr "Fout bij het lezen van de apparaten"
 
-#: confusb/ui.py:312
+#: confusb/ui.py:304
 msgid "No USB devices connected"
 msgstr "Geen USB-apparaten verbonden"
 
-#: confusb/ui.py:313
+#: confusb/ui.py:305
 msgid "Connect one and it will appear here automatically."
 msgstr "Sluit er een aan en het verschijnt hier automatisch."
 
-#: confusb/ui.py:316
+#: confusb/ui.py:308
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Verbonden USB-apparaten: {n}"
 
-#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
+#: confusb/ui.py:325 confusb/ui.py:379 confusb/ui.py:421
 msgid "Unknown manufacturer"
 msgstr "Onbekende fabrikant"
 
-#: confusb/ui.py:336
+#: confusb/ui.py:328
 msgid "Type"
 msgstr "Type"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:331
 msgid "Port"
 msgstr "Poort"
 
-#: confusb/ui.py:340
+#: confusb/ui.py:332
 msgid "Driver"
 msgstr "Stuurprogramma"
 
-#: confusb/ui.py:340 confusb/ui.py:450
+#: confusb/ui.py:332 confusb/ui.py:442
 msgid "none"
 msgstr "geen"
 
-#: confusb/ui.py:344
+#: confusb/ui.py:336
 msgid "View information →"
 msgstr "Informatie bekijken →"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back"
 msgstr "Terug"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back to the list of devices"
 msgstr "Terug naar de lijst met apparaten"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy all the information to the clipboard"
 msgstr "Alle informatie naar het klembord kopiëren"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Information"
 msgstr "Informatie"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Drivers and applications"
 msgstr "Stuurprogramma's en toepassingen"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:383
 msgid "Connected"
 msgstr "Verbonden"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:407
 msgid "Information copied to the clipboard"
 msgstr "Informatie naar het klembord gekopieerd"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Each interface can have its own driver"
 msgstr "Elke interface kan zijn eigen stuurprogramma hebben"
 
-#: confusb/ui.py:448
+#: confusb/ui.py:440
 msgid "Class"
 msgstr "Klasse"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:441
 msgid "Subclass / protocol"
 msgstr "Subklasse / protocol"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:442
 msgid "Bound driver"
 msgstr "Gekoppeld stuurprogramma"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:443
 msgid "Kernel modules"
 msgstr "Kernelmodules"
 
-#: confusb/ui.py:458
+#: confusb/ui.py:450
 msgid "Nodes created in the system"
 msgstr "In het systeem aangemaakte nodes"
 
-#: confusb/ui.py:462
+#: confusb/ui.py:454
 msgid "Raw data"
 msgstr "Ruwe gegevens"
 
-#: confusb/ui.py:463
+#: confusb/ui.py:455
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-eigenschappen ({n})"
 
-#: confusb/ui.py:469
+#: confusb/ui.py:461
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Uitvoer van lsusb -v (volledige USB-descriptors)"
 
-#: confusb/ui.py:484
+#: confusb/ui.py:476
 msgid "Checking what can be configured…"
 msgstr "Controleren wat er kan worden geconfigureerd…"
 
-#: confusb/ui.py:524
+#: confusb/ui.py:516
 msgid "Reading more information from the device…"
 msgstr "Meer informatie van het apparaat lezen…"
 
-#: confusb/ui.py:542
+#: confusb/ui.py:534
 msgid "Tips"
 msgstr "Tips"
 
-#: confusb/ui.py:567
+#: confusb/ui.py:559
 msgid "Looking for drivers and applications…"
 msgstr "Zoeken naar stuurprogramma's en toepassingen…"
 
-#: confusb/ui.py:590
+#: confusb/ui.py:582
 msgid "Checking that the camera reaches the applications…"
 msgstr "Controleren of de camera de toepassingen bereikt…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Camera check"
 msgstr "Cameracontrole"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Controleert stap voor stap of de camera de toepassingen bereikt"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:597
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1876,75 +1883,75 @@ msgstr ""
 "Alles is in orde. Toont een al geopende toepassing de camera niet, sluit "
 "haar dan en open haar opnieuw."
 
-#: confusb/ui.py:607
+#: confusb/ui.py:599
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr ""
 "Er is een probleem gevonden. Gebruik de knop ernaast om het op te lossen."
 
-#: confusb/ui.py:608
+#: confusb/ui.py:600
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Er is geen probleem gevonden, maar sommige stappen konden niet worden "
 "gecontroleerd."
 
-#: confusb/ui.py:616 confusb/ui.py:622
+#: confusb/ui.py:608 confusb/ui.py:614
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid "Still not working?"
 msgstr "Werkt het nog steeds niet?"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Probeer WirePlumber te herstarten. Het geluid wordt ongeveer een seconde "
 "onderbroken."
 
-#: confusb/ui.py:672 confusb/ui.py:706
+#: confusb/ui.py:664 confusb/ui.py:698
 msgid "Working…"
 msgstr "Bezig…"
 
-#: confusb/ui.py:678 confusb/ui.py:712
+#: confusb/ui.py:670 confusb/ui.py:704
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fout: {error}"
 
-#: confusb/ui.py:682
+#: confusb/ui.py:674
 msgid "Done. Checking the camera again…"
 msgstr "Klaar. De camera wordt opnieuw gecontroleerd…"
 
-#: confusb/ui.py:684
+#: confusb/ui.py:676
 msgid "The camera could not be fixed"
 msgstr "De camera kon niet worden hersteld"
 
-#: confusb/ui.py:693
+#: confusb/ui.py:685
 msgid "No terminal emulator found"
 msgstr "Geen terminalemulator gevonden"
 
-#: confusb/ui.py:695
+#: confusb/ui.py:687
 msgid "Press Enter to close…"
 msgstr "Druk op Enter om te sluiten…"
 
-#: confusb/ui.py:715
+#: confusb/ui.py:707
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(afsluitcode {code})"
 
-#: confusb/ui.py:719
+#: confusb/ui.py:711
 msgid "Installation completed"
 msgstr "Installatie voltooid"
 
-#: confusb/ui.py:723
+#: confusb/ui.py:715
 msgid "The installation failed"
 msgstr "De installatie is mislukt"
 
-#: confusb/ui.py:732
+#: confusb/ui.py:724
 msgid "Disconnected"
 msgstr "Losgekoppeld"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:725
 msgid "The device has been disconnected"
 msgstr "Het apparaat is losgekoppeld"
 
@@ -2267,10 +2274,6 @@ msgstr "Vrij"
 msgid "Running at {speed}"
 msgstr "Werkt op {speed}"
 
-#: confusb/vistapuertos.py:62
-msgid "USB ports"
-msgstr "USB-poorten"
-
 #: confusb/vistapuertos.py:65
 #, python-brace-format
 msgid "{free} free of {total}"
@@ -2291,8 +2294,8 @@ msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
 msgstr ""
-"Het type is de snelheid die de poort ondersteunt. De computer geeft niet "
-"aan of de connector A of C is."
+"Het type is de snelheid die de poort ondersteunt. De computer geeft niet aan "
+"of de connector A of C is."
 
 #: confusb/vistapuertos.py:88
 msgid "Could be better connected"

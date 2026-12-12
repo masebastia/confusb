@@ -6,6 +6,7 @@ confusb/componentes.py
 confusb/configuracion.py
 confusb/grafica.py
 confusb/kb.py
+confusb/panelinferior.py
 confusb/preferencias.py
 confusb/puertos.py
 confusb/resolver.py

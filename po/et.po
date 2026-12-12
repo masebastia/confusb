@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 07:11+0100\n"
+"POT-Creation-Date: 2026-12-12 07:33+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Eesti\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/ui.py:338 confusb/ui.py:431
+#: confusb/ui.py:330 confusb/ui.py:423
 msgid "Capacity"
 msgstr "Maht"
 
@@ -352,7 +352,7 @@ msgstr "Kuva kaartidel «Vaata teavet →»"
 msgid "Show the device activity graph"
 msgstr "Näita seadmete tegevusgraafikut"
 
-#: confusb/componentes.py:550
+#: confusb/componentes.py:550 confusb/panelinferior.py:28
 msgid "Show the USB ports"
 msgstr "Näita USB-porte"
 
@@ -673,11 +673,11 @@ msgstr "Palu libratbagil seda toetada"
 msgid "Configuration tools"
 msgstr "Seadistustööriistad"
 
-#: confusb/configuracion.py:523 confusb/ui.py:342 confusb/ui.py:383
+#: confusb/configuracion.py:523 confusb/ui.py:334 confusb/ui.py:375
 msgid "Configuration"
 msgstr "Seadistus"
 
-#: confusb/configuracion.py:523 confusb/ui.py:498
+#: confusb/configuracion.py:523 confusb/ui.py:490
 msgid "Can it be configured?"
 msgstr "Kas seda saab seadistada?"
 
@@ -690,7 +690,7 @@ msgstr "{n} päringut/s"
 msgid "Computer"
 msgstr "Arvuti"
 
-#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/grafica.py:360
+#: confusb/grafica.py:282 confusb/grafica.py:290 confusb/panelinferior.py:27
 msgid "Device activity"
 msgstr "Seadmete tegevus"
 
@@ -701,14 +701,6 @@ msgstr "Seadmesse"
 #: confusb/grafica.py:308
 msgid "From the device"
 msgstr "Seadmest"
-
-#: confusb/grafica.py:361
-msgid "Hide the device activity"
-msgstr "Peida seadmete tegevus"
-
-#: confusb/grafica.py:361
-msgid "Show the device activity"
-msgstr "Näita seadmete tegevust"
 
 #: confusb/kb.py:17
 msgid "PC/SC service and CCID drivers"
@@ -1026,6 +1018,22 @@ msgstr "Näitab kaamerat ja kohandab selle pildiregulaatoreid."
 msgid "Open guvcview"
 msgstr "Ava guvcview"
 
+#: confusb/panelinferior.py:27
+msgid "Hide the device activity"
+msgstr "Peida seadmete tegevus"
+
+#: confusb/panelinferior.py:27
+msgid "Show the device activity"
+msgstr "Näita seadmete tegevust"
+
+#: confusb/panelinferior.py:28 confusb/vistapuertos.py:62
+msgid "USB ports"
+msgstr "USB-pordid"
+
+#: confusb/panelinferior.py:28
+msgid "Hide the USB ports"
+msgstr "Peida USB-pordid"
+
 #: confusb/preferencias.py:17
 msgid "Like the theme"
 msgstr "Nagu teema"
@@ -1078,15 +1086,15 @@ msgstr "Pilt (trükkplaat ja logo)"
 msgid "Solid color"
 msgstr "Ühtlane värv"
 
-#: confusb/preferencias.py:36
+#: confusb/preferencias.py:37
 msgid "Open a window with the information"
 msgstr "Ava aken koos teabega"
 
-#: confusb/preferencias.py:37
+#: confusb/preferencias.py:38
 msgid "Show a notification"
 msgstr "Kuva teavitus"
 
-#: confusb/preferencias.py:38
+#: confusb/preferencias.py:39
 msgid "Do nothing"
 msgstr "Ära tee midagi"
 
@@ -1136,8 +1144,8 @@ msgid ""
 msgstr ""
 "See töötab kiirusel {speed}, palju aeglasemalt kui USB 2.0 (480 Mb/s). "
 "Põhjuseks võib olla kahjustatud või väga pikk kaabel, jaotur või kulunud "
-"port (või on seade lihtsalt nii vana). Proovi teist kaablit või porti "
-"otse arvutil."
+"port (või on seade lihtsalt nii vana). Proovi teist kaablit või porti otse "
+"arvutil."
 
 #: confusb/puertos.py:310
 msgid ""
@@ -1156,9 +1164,9 @@ msgid ""
 "connected to a port or hub that only supports USB 2.0. These USB 3 ports are "
 "free: {ports}."
 msgstr ""
-"See võib olla USB 3 seade, mis töötab USB 2.0 kiirusel (480 Mb/s), sest "
-"see on ühendatud porti või jaoturisse, mis toetab ainult USB 2.0. Need "
-"USB 3 pordid on vabad: {ports}."
+"See võib olla USB 3 seade, mis töötab USB 2.0 kiirusel (480 Mb/s), sest see "
+"on ühendatud porti või jaoturisse, mis toetab ainult USB 2.0. Need USB 3 "
+"pordid on vabad: {ports}."
 
 #: confusb/puertos.py:320
 msgid ""
@@ -1167,8 +1175,8 @@ msgid ""
 "need the speed, swap them."
 msgstr ""
 "See võib olla USB 3 seade, mis töötab USB 2.0 kiirusel (480 Mb/s) pordi "
-"tõttu, milles see on. Kõik USB 3 pordid on kasutuses: kui mõni teine "
-"seade seda kiirust ei vaja, vaheta need ära."
+"tõttu, milles see on. Kõik USB 3 pordid on kasutuses: kui mõni teine seade "
+"seda kiirust ei vaja, vaheta need ära."
 
 #: confusb/resolver.py:146
 #, python-brace-format
@@ -1245,12 +1253,12 @@ msgstr "USB-jaotur"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Haldab tuuma «hub»-draiver."
 
-#: confusb/resolver.py:206 confusb/ui.py:446
+#: confusb/resolver.py:206 confusb/ui.py:438
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liides {number} · {label}"
 
-#: confusb/resolver.py:207 confusb/ui.py:451
+#: confusb/resolver.py:207 confusb/ui.py:443
 msgid "none found"
 msgstr "ühtegi ei leitud"
 
@@ -1410,7 +1418,7 @@ msgstr "Päringu viga"
 msgid "USB device connected"
 msgstr "USB-seade ühendatud"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:244
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:240
 msgid "View information"
 msgstr "Näita teavet"
 
@@ -1678,174 +1686,174 @@ msgstr "Värskenda"
 msgid "Read the connected devices again"
 msgstr "Loe ühendatud seadmed uuesti"
 
-#: confusb/ui.py:228
+#: confusb/ui.py:224
 msgid "Notices"
 msgstr "Teavitused"
 
-#: confusb/ui.py:232
+#: confusb/ui.py:228
 msgid "Dismiss all"
 msgstr "Loobu kõigist"
 
-#: confusb/ui.py:242
+#: confusb/ui.py:238
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Ühendatud kell {time}"
 
-#: confusb/ui.py:246
+#: confusb/ui.py:242
 msgid "Dismiss"
 msgstr "Loobu"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:275
 msgid "Reading devices…"
 msgstr "Seadmete lugemine…"
 
-#: confusb/ui.py:302
+#: confusb/ui.py:295
 msgid "Could not read the devices"
 msgstr "Seadmeid ei õnnestunud lugeda"
 
-#: confusb/ui.py:303
+#: confusb/ui.py:296
 msgid "Error reading the devices"
 msgstr "Viga seadmete lugemisel"
 
-#: confusb/ui.py:312
+#: confusb/ui.py:304
 msgid "No USB devices connected"
 msgstr "Ühtegi USB-seadet pole ühendatud"
 
-#: confusb/ui.py:313
+#: confusb/ui.py:305
 msgid "Connect one and it will appear here automatically."
 msgstr "Ühenda üks ja see ilmub siia automaatselt."
 
-#: confusb/ui.py:316
+#: confusb/ui.py:308
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Ühendatud USB-seadmed: {n}"
 
-#: confusb/ui.py:333 confusb/ui.py:387 confusb/ui.py:429
+#: confusb/ui.py:325 confusb/ui.py:379 confusb/ui.py:421
 msgid "Unknown manufacturer"
 msgstr "Tundmatu tootja"
 
-#: confusb/ui.py:336
+#: confusb/ui.py:328
 msgid "Type"
 msgstr "Tüüp"
 
-#: confusb/ui.py:339
+#: confusb/ui.py:331
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:340
+#: confusb/ui.py:332
 msgid "Driver"
 msgstr "Draiver"
 
-#: confusb/ui.py:340 confusb/ui.py:450
+#: confusb/ui.py:332 confusb/ui.py:442
 msgid "none"
 msgstr "puudub"
 
-#: confusb/ui.py:344
+#: confusb/ui.py:336
 msgid "View information →"
 msgstr "Vaata teavet →"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back"
 msgstr "Tagasi"
 
-#: confusb/ui.py:372
+#: confusb/ui.py:364
 msgid "Back to the list of devices"
 msgstr "Tagasi seadmete loendisse"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy"
 msgstr "Kopeeri"
 
-#: confusb/ui.py:373
+#: confusb/ui.py:365
 msgid "Copy all the information to the clipboard"
 msgstr "Kopeeri kogu teave lõikelauale"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Information"
 msgstr "Teave"
 
-#: confusb/ui.py:382
+#: confusb/ui.py:374
 msgid "Drivers and applications"
 msgstr "Draiverid ja rakendused"
 
-#: confusb/ui.py:391
+#: confusb/ui.py:383
 msgid "Connected"
 msgstr "Ühendatud"
 
-#: confusb/ui.py:415
+#: confusb/ui.py:407
 msgid "Information copied to the clipboard"
 msgstr "Teave kopeeriti lõikelauale"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Interfaces"
 msgstr "Liidesed"
 
-#: confusb/ui.py:444
+#: confusb/ui.py:436
 msgid "Each interface can have its own driver"
 msgstr "Igal liidesel võib olla oma draiver"
 
-#: confusb/ui.py:448
+#: confusb/ui.py:440
 msgid "Class"
 msgstr "Klass"
 
-#: confusb/ui.py:449
+#: confusb/ui.py:441
 msgid "Subclass / protocol"
 msgstr "Alamklass / protokoll"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:442
 msgid "Bound driver"
 msgstr "Seotud draiver"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:443
 msgid "Kernel modules"
 msgstr "Tuumamoodulid"
 
-#: confusb/ui.py:458
+#: confusb/ui.py:450
 msgid "Nodes created in the system"
 msgstr "Süsteemis loodud sõlmed"
 
-#: confusb/ui.py:462
+#: confusb/ui.py:454
 msgid "Raw data"
 msgstr "Töötlemata andmed"
 
-#: confusb/ui.py:463
+#: confusb/ui.py:455
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udevi atribuudid ({n})"
 
-#: confusb/ui.py:469
+#: confusb/ui.py:461
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v väljund (täielikud USB-deskriptorid)"
 
-#: confusb/ui.py:484
+#: confusb/ui.py:476
 msgid "Checking what can be configured…"
 msgstr "Kontrollitakse, mida saab seadistada…"
 
-#: confusb/ui.py:524
+#: confusb/ui.py:516
 msgid "Reading more information from the device…"
 msgstr "Seadmelt loetakse rohkem teavet…"
 
-#: confusb/ui.py:542
+#: confusb/ui.py:534
 msgid "Tips"
 msgstr "Vihjed"
 
-#: confusb/ui.py:567
+#: confusb/ui.py:559
 msgid "Looking for drivers and applications…"
 msgstr "Draiverite ja rakenduste otsimine…"
 
-#: confusb/ui.py:590
+#: confusb/ui.py:582
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kontrollin, kas kaamera jõuab rakendusteni…"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Camera check"
 msgstr "Kaamera kontroll"
 
-#: confusb/ui.py:604
+#: confusb/ui.py:596
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Kontrollib samm-sammult, kas kaamera jõuab rakendusteni"
 
-#: confusb/ui.py:605
+#: confusb/ui.py:597
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -1853,70 +1861,70 @@ msgstr ""
 "Kõik on korras. Kui juba avatud rakendus kaamerat ei näita, sulge see ja ava "
 "uuesti."
 
-#: confusb/ui.py:607
+#: confusb/ui.py:599
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Leiti probleem. Paranda see kõrval oleva nupuga."
 
-#: confusb/ui.py:608
+#: confusb/ui.py:600
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Probleeme ei leitud, kuid mõnda sammu ei õnnestunud kontrollida."
 
-#: confusb/ui.py:616 confusb/ui.py:622
+#: confusb/ui.py:608 confusb/ui.py:614
 msgid "Check again"
 msgstr "Kontrolli uuesti"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid "Still not working?"
 msgstr "Ikka ei tööta?"
 
-#: confusb/ui.py:619
+#: confusb/ui.py:611
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr "Proovige WirePlumber taaskäivitada. Heli katkeb umbes üheks sekundiks."
 
-#: confusb/ui.py:672 confusb/ui.py:706
+#: confusb/ui.py:664 confusb/ui.py:698
 msgid "Working…"
 msgstr "Töötan…"
 
-#: confusb/ui.py:678 confusb/ui.py:712
+#: confusb/ui.py:670 confusb/ui.py:704
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Viga: {error}"
 
-#: confusb/ui.py:682
+#: confusb/ui.py:674
 msgid "Done. Checking the camera again…"
 msgstr "Valmis. Kontrollin kaamerat uuesti…"
 
-#: confusb/ui.py:684
+#: confusb/ui.py:676
 msgid "The camera could not be fixed"
 msgstr "Kaamerat ei õnnestunud parandada"
 
-#: confusb/ui.py:693
+#: confusb/ui.py:685
 msgid "No terminal emulator found"
 msgstr "Terminaliemulaatorit ei leitud"
 
-#: confusb/ui.py:695
+#: confusb/ui.py:687
 msgid "Press Enter to close…"
 msgstr "Sulgemiseks vajuta Enter…"
 
-#: confusb/ui.py:715
+#: confusb/ui.py:707
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(väljumiskood {code})"
 
-#: confusb/ui.py:719
+#: confusb/ui.py:711
 msgid "Installation completed"
 msgstr "Installimine lõpetatud"
 
-#: confusb/ui.py:723
+#: confusb/ui.py:715
 msgid "The installation failed"
 msgstr "Installimine ebaõnnestus"
 
-#: confusb/ui.py:732
+#: confusb/ui.py:724
 msgid "Disconnected"
 msgstr "Lahti ühendatud"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:725
 msgid "The device has been disconnected"
 msgstr "Seade on lahti ühendatud"
 
@@ -2239,10 +2247,6 @@ msgstr "Vaba"
 msgid "Running at {speed}"
 msgstr "Töötab kiirusel {speed}"
 
-#: confusb/vistapuertos.py:62
-msgid "USB ports"
-msgstr "USB-pordid"
-
 #: confusb/vistapuertos.py:65
 #, python-brace-format
 msgid "{free} free of {total}"
@@ -2274,5 +2278,5 @@ msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."
 msgstr ""
-"Need seadmed võiksid teises pordis või teise kaabliga töötada kiiremini "
-"või töökindlamalt."
+"Need seadmed võiksid teises pordis või teise kaabliga töötada kiiremini või "
+"töökindlamalt."

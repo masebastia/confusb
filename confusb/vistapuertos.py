@@ -64,10 +64,6 @@ def _casilla(p: pt.Puerto, al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
     c.append(label(p.nombre_completo, "dim"))
     if al_cambiar is not None and pt.es_editable(p):
         c.append(_controles(p, al_cambiar))
-    # el clic en la casilla (el desplegable y su lista) no es un clic en la tarjeta del dispositivo, que la abriría
-    reclamar = Gtk.GestureClick()
-    reclamar.connect("pressed", lambda g, *_a: g.set_state(Gtk.EventSequenceState.CLAIMED))
-    c.add_controller(reclamar)
     return c
 
 

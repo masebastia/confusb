@@ -539,6 +539,8 @@ class PruebasVentana(GtkBase):
             _cambiar_puerto = ui.DevicesWindow._cambiar_puerto
             tarjeta_dispositivo = ui.DevicesWindow.tarjeta_dispositivo
             arbol_en_tarjeta = ui.DevicesWindow.arbol_en_tarjeta
+            pulsado_dentro = staticmethod(ui.DevicesWindow.pulsado_dentro)
+            clic_en_emergente = staticmethod(ui.DevicesWindow.clic_en_emergente)
             _ultima_lectura = None
             al_abrir = staticmethod(lambda ruta: None)
         self.ventana = Ventana()
@@ -657,6 +659,47 @@ class PruebasVentana(GtkBase):
         self.assertEqual(self.datos()[P3], {"fisico": True, "lugar": "front"})
         self.assertIn("Front (Bus 1, port 3)", self.textos(self.de("Portable SSD")))   # las tarjetas se han rehecho
         self.assertEqual(len(self.ventana.fila.items), 2)
+
+    @staticmethod
+    def clics(w):
+        """Los gestos de clic de un widget."""
+        from gi.repository import Gtk
+        controles = w.observe_controllers()
+        return [controles.get_item(i) for i in range(controles.get_n_items())
+                if isinstance(controles.get_item(i), Gtk.GestureClick)]
+
+    def test_el_clic_en_el_desplegable_de_la_tarjeta_no_abre_el_dispositivo_ni_se_le_quita(self):
+        """El desplegable de la ubicación (y su lista, que es un menú emergente) vive dentro de la tarjeta, que se abre
+        al pulsarla. Un gesto que reclamara el clic en el bloque cancelaría el del propio desplegable (no se podía
+        elegir «Frontal»): la tarjeta, en cambio, comprueba de dónde viene el clic y no se abre si es de un emergente."""
+        from gi.repository import Gtk
+        abiertos = []
+        self.ventana.al_abrir = abiertos.append
+        ventana = Gtk.Window(default_width=1400, default_height=600, child=self.ventana.fila)
+        ventana.present()
+        self.addCleanup(ventana.destroy)
+        self.pintar()
+        bucle = GLib.MainLoop()
+        GLib.timeout_add(300, bucle.quit)
+        bucle.run()
+        tarjeta = self.de("Portable SSD")
+        for casilla in casillas(tarjeta):                     # ni la casilla ni su bloque reclaman el clic por su cuenta
+            self.assertEqual(self.clics(casilla), [])
+            self.assertEqual(self.clics(casilla.get_parent()), [])
+        (abre,) = self.clics(tarjeta)
+        abre.emit("released", 1, 5.0, 5.0)                    # un clic en la tarjeta la abre
+        self.assertEqual(abiertos, ["/sys/bus/usb/devices/1-3"])
+
+        superficie = tarjeta.get_native().get_surface()
+        del_mismo_sitio = SimpleNamespace(get_current_event=lambda: SimpleNamespace(get_surface=lambda: superficie))
+        de_un_emergente = SimpleNamespace(get_current_event=lambda: SimpleNamespace(get_surface=lambda: object()))
+        self.assertFalse(self.ventana.clic_en_emergente(del_mismo_sitio, tarjeta, 5.0, 5.0))
+        self.assertTrue(self.ventana.clic_en_emergente(de_un_emergente, tarjeta, 5.0, 5.0))      # otra superficie
+        # el que cae sobre el desplegable (un emergente sin superficie propia) tampoco es de la tarjeta
+        ok, caja = ubicacion_de(tarjeta).compute_bounds(tarjeta)
+        self.assertTrue(ok)
+        self.assertTrue(self.ventana.clic_en_emergente(
+            del_mismo_sitio, tarjeta, caja.get_x() + caja.get_width() / 2, caja.get_y() + caja.get_height() / 2))
 
     def test_si_los_puertos_no_se_pueden_guardar_las_tarjetas_salen_igual(self):
         with mock.patch.object(preferencias.Preferencias, "_escribir_puertos", lambda *a: None):

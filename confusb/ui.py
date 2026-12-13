@@ -370,16 +370,37 @@ class DevicesWindow(VentanaBase):
 
         in_thread(trabajo, hecho)
 
+    @staticmethod
+    def pulsado_dentro(c: Gtk.Widget):
+        """Algo de dentro de la tarjeta ha recibido el clic (una fila del árbol, el desplegable de la ubicación): no es
+        también un clic en la tarjeta, que abriría el dispositivo. La tarjeta mira esta marca, que se quita en cuanto
+        acaba de repartirse el evento."""
+        c.hijo_pulsado = True
+        GLib.idle_add(lambda: setattr(c, "hijo_pulsado", False) or False)
+
+    @staticmethod
+    def clic_en_emergente(gesto: Gtk.Gesture, c: Gtk.Widget, x: float, y: float) -> bool:
+        """¿Ha caído el clic en un menú emergente de la tarjeta (la lista del desplegable de la ubicación)? Esos clics
+        también suben por la tarjeta, pero no son un clic en ella. Un gesto que los reclamara (para que la tarjeta no
+        los vea) cancelaría la elección en la propia lista, así que se mira de dónde vienen: de otra superficie (un
+        emergente tiene la suya) o, si el emergente está dentro de la ventana, de qué widget cae bajo el clic."""
+        evento, nativo = gesto.get_current_event(), c.get_native()
+        if evento is not None and nativo is not None and evento.get_surface() is not nativo.get_surface():
+            return True
+        w = c.pick(x, y, Gtk.PickFlags.DEFAULT)
+        while w is not None and w is not c:
+            if isinstance(w, (Gtk.Popover, Gtk.DropDown)):
+                return True
+            w = w.get_parent()
+        return False
+
     def arbol_en_tarjeta(self, c: Gtk.Box, nodo: jerarquia.Nodo):
         """Debajo de los datos de un hub: cuántos puertos usa y lo que hay enchufado, en árbol."""
         c.append(label(_("Connected to this hub"), "section"))
         if nodo.hijos:
             c.append(label(vistaarbol.cuenta(nodo, nodo.info.n_puertos), "dim"))
             def abrir_hijo(ruta: str):
-                # el clic en una fila no es también un clic en la tarjeta del hub (que abriría el hub): la tarjeta
-                # mira esta marca, que se quita en cuanto acaba de repartirse el evento
-                c.hijo_pulsado = True
-                GLib.idle_add(lambda: setattr(c, "hijo_pulsado", False) or False)
+                self.pulsado_dentro(c)      # el clic en una fila no es también un clic en la tarjeta del hub
                 self.al_abrir(ruta)
 
             c.append(vistaarbol.arbol(nodo, emoji_de, abrir_hijo))
@@ -425,8 +446,12 @@ class DevicesWindow(VentanaBase):
         self.pies.append(pie)
         c.append(pie)
 
+        def pulsada(gesto, _n, x, y):
+            if not getattr(c, "hijo_pulsado", False) and not self.clic_en_emergente(gesto, c, x, y):
+                self.al_abrir(info.syspath)
+
         clic = Gtk.GestureClick()
-        clic.connect("released", lambda *_: None if getattr(c, "hijo_pulsado", False) else self.al_abrir(info.syspath))
+        clic.connect("released", pulsada)
         c.add_controller(clic)
         c.set_cursor_from_name("pointer")
         return c

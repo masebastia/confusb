@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:07+0100\n"
+"POT-Creation-Date: 2026-12-13 08:28+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Dansk\n"
@@ -417,8 +417,8 @@ msgstr "Glem kendte enheder"
 msgid "The next time they are connected they will count as new"
 msgstr "Næste gang de tilsluttes, tæller de som nye"
 
-#: confusb/componentes.py:664 confusb/panelinferior.py:34
-#: confusb/vistapuertos.py:63 confusb/web.py:60
+#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB-porte"
 
@@ -426,41 +426,30 @@ msgstr "USB-porte"
 msgid "Web access (for servers)"
 msgstr "Webadgang (til servere)"
 
-#: confusb/componentes.py:670
+#: confusb/componentes.py:670 confusb/editorpuertos.py:57
 msgid "Reset"
 msgstr "Nulstil"
 
-#: confusb/componentes.py:670 confusb/componentes.py:861
-#: confusb/vistadeteccion.py:100 confusb/vistadeteccion.py:131
-#: confusb/vistadeteccion.py:178
+#: confusb/componentes.py:670 confusb/componentes.py:845
+#: confusb/editorpuertos.py:57
 msgid "Close"
 msgstr "Luk"
 
 #: confusb/componentes.py:674
 msgid ""
-"The computer reports every USB line its chips have, even those with no "
-"connector on the board. Confusb can find out which ports are real and stop "
-"offering the others."
-msgstr "Computeren melder alle USB-linjer, som dens chips har, også dem uden stik på bundkortet. Confusb kan finde ud af, hvilke porte der er rigtige, og holde op med at tilbyde de andre."
+"Say which ports are physical connectors that you can use and where they are, "
+"front or rear. The ports that are not physical are not shown."
+msgstr "Angiv, hvilke porte der er fysiske stik, du kan bruge, og hvor de sidder: foran eller bagpå. Porte, der ikke er fysiske, vises ikke."
 
-#: confusb/componentes.py:679
-msgid "Detect the real ports…"
-msgstr "Find de rigtige porte…"
+#: confusb/componentes.py:676
+msgid "Describe the ports…"
+msgstr "Beskriv portene…"
 
-#: confusb/componentes.py:682
-msgid "Show all the ports again"
-msgstr "Vis alle porte igen"
-
-#: confusb/componentes.py:691 confusb/vistapuertos.py:85
-#, python-brace-format
-msgid "Hidden ports: {n}"
-msgstr "Skjulte porte: {n}"
-
-#: confusb/componentes.py:703
+#: confusb/componentes.py:687
 msgid "Allow access from a web browser"
 msgstr "Tillad adgang fra en webbrowser"
 
-#: confusb/componentes.py:704
+#: confusb/componentes.py:688
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -468,43 +457,43 @@ msgstr ""
 "Kræver administratorrettigheder. Browseren beder altid om en adgangskode, "
 "som kun en administrator kan læse."
 
-#: confusb/componentes.py:708
+#: confusb/componentes.py:692
 msgid "Let the browser install what confusb suggests"
 msgstr "Lad browseren installere det, confusb foreslår"
 
-#: confusb/componentes.py:712
+#: confusb/componentes.py:696
 msgid "Copy access link"
 msgstr "Kopiér adgangslinket"
 
-#: confusb/componentes.py:713
+#: confusb/componentes.py:697
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopierer adressen med adgangskoden. Kræver administratorrettigheder."
 
-#: confusb/componentes.py:734 confusb/webconf.py:222
+#: confusb/componentes.py:718 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "Tjenesten confusb-web er ikke installeret."
 
-#: confusb/componentes.py:736
+#: confusb/componentes.py:720
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Webadgang er slået til: {url}"
 
-#: confusb/componentes.py:738
+#: confusb/componentes.py:722
 msgid "Web access is off."
 msgstr "Webadgang er slået fra."
 
-#: confusb/componentes.py:744 confusb/ui.py:796 confusb/ui.py:830
+#: confusb/componentes.py:728 confusb/ui.py:796 confusb/ui.py:830
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Arbejder…"
 
-#: confusb/componentes.py:758 confusb/componentes.py:763 confusb/ui.py:802
+#: confusb/componentes.py:742 confusb/componentes.py:747 confusb/ui.py:802
 #: confusb/ui.py:836 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fejl: {error}"
 
-#: confusb/componentes.py:760
+#: confusb/componentes.py:744
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -512,20 +501,20 @@ msgstr ""
 "Administratorrettigheder kan ikke anmodes herfra: kør «sudo confusb --web "
 "enable» i en terminal."
 
-#: confusb/componentes.py:772
+#: confusb/componentes.py:756
 msgid "Access link copied."
 msgstr "Adgangslinket er kopieret."
 
-#: confusb/componentes.py:845
+#: confusb/componentes.py:829
 msgid "About confusb"
 msgstr "Om confusb"
 
-#: confusb/componentes.py:852
+#: confusb/componentes.py:836
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Version {version}"
 
-#: confusb/componentes.py:853
+#: confusb/componentes.py:837
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -533,11 +522,11 @@ msgstr ""
 "Giver besked, når en USB-enhed tilsluttes, viser dens oplysninger og finder "
 "dens driver og de programmer, der kan bruges til den."
 
-#: confusb/componentes.py:857
+#: confusb/componentes.py:841
 msgid "License GPL-3.0-or-later"
 msgstr "Licens GPL-3.0-or-later"
 
-#: confusb/componentes.py:858
+#: confusb/componentes.py:842
 msgid "Source code on GitHub"
 msgstr "Kildekode på GitHub"
 
@@ -799,6 +788,38 @@ msgstr "Konfiguration"
 #: confusb/configuracion.py:523 confusb/ui.py:622
 msgid "Can it be configured?"
 msgstr "Kan den konfigureres?"
+
+#: confusb/editorpuertos.py:50
+msgid ""
+"The computer lists every USB line its chips have, even those with no "
+"connector on the board or that are only used inside the computer. Untick "
+"«Physical port» for the ones you cannot plug anything into: they will not be "
+"shown. Plug a device in to see which port it is."
+msgstr "Computeren viser alle USB-linjer, som dens chips har, også dem uden stik på bundkortet eller som kun bruges inde i computeren. Fjern markeringen ved «Fysisk port» for dem, du ikke kan sætte noget i: de bliver ikke vist. Sæt en enhed i for at se, hvilken port det er."
+
+#: confusb/editorpuertos.py:79
+msgid "Physical port"
+msgstr "Fysisk port"
+
+#: confusb/editorpuertos.py:83
+msgid "Location"
+msgstr "Placering"
+
+#: confusb/editorpuertos.py:84
+msgid "Not set"
+msgstr "Ikke angivet"
+
+#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+msgid "Front"
+msgstr "Forside"
+
+#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+msgid "Rear"
+msgstr "Bagside"
+
+#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+msgid "Free"
+msgstr "Ledig"
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64
@@ -1227,108 +1248,100 @@ msgstr "Vis enhedsaktiviteten"
 msgid "Hide the USB ports"
 msgstr "Skjul USB-portene"
 
-#: confusb/preferencias.py:17
+#: confusb/preferencias.py:18
 msgid "Like the theme"
 msgstr "Som temaet"
 
-#: confusb/preferencias.py:18
+#: confusb/preferencias.py:19
 msgid "Blue"
 msgstr "Blå"
 
-#: confusb/preferencias.py:19
+#: confusb/preferencias.py:20
 msgid "Green"
 msgstr "Grøn"
 
-#: confusb/preferencias.py:20
+#: confusb/preferencias.py:21
 msgid "Cyan"
 msgstr "Cyan"
 
-#: confusb/preferencias.py:21
+#: confusb/preferencias.py:22
 msgid "Violet"
 msgstr "Violet"
 
-#: confusb/preferencias.py:22
+#: confusb/preferencias.py:23
 msgid "Pink"
 msgstr "Lyserød"
 
-#: confusb/preferencias.py:23
+#: confusb/preferencias.py:24
 msgid "Amber"
 msgstr "Rav"
 
-#: confusb/preferencias.py:24
+#: confusb/preferencias.py:25
 msgid "Light gray"
 msgstr "Lysegrå"
 
-#: confusb/preferencias.py:27
+#: confusb/preferencias.py:28
 msgid "Highlighted (border and glow on hover)"
 msgstr "Fremhævet (kant og glød ved hold over)"
 
-#: confusb/preferencias.py:28
+#: confusb/preferencias.py:29
 msgid "Subtle (discreet border, no glow)"
 msgstr "Dæmpet (diskret kant, ingen glød)"
 
-#: confusb/preferencias.py:29
+#: confusb/preferencias.py:30
 msgid "No frame"
 msgstr "Ingen ramme"
 
-#: confusb/preferencias.py:32
+#: confusb/preferencias.py:33
 msgid "Image (circuit board and logo)"
 msgstr "Billede (printkort og logo)"
 
-#: confusb/preferencias.py:33
+#: confusb/preferencias.py:34
 msgid "Solid color"
 msgstr "Ensfarvet"
 
-#: confusb/preferencias.py:37
+#: confusb/preferencias.py:38
 msgid "Open a window with the information"
 msgstr "Åbn et vindue med oplysningerne"
 
-#: confusb/preferencias.py:38
+#: confusb/preferencias.py:39
 msgid "Show a notification"
 msgstr "Vis en notifikation"
 
-#: confusb/preferencias.py:39
+#: confusb/preferencias.py:40
 msgid "Do nothing"
 msgstr "Gør ingenting"
 
-#: confusb/puertos.py:29
-msgid "Rear"
-msgstr "Bagside"
-
-#: confusb/puertos.py:29
-msgid "Front"
-msgstr "Forside"
-
-#: confusb/puertos.py:29
+#: confusb/puertos.py:30
 msgid "Top"
 msgstr "Top"
 
-#: confusb/puertos.py:29
+#: confusb/puertos.py:30
 msgid "Bottom"
 msgstr "Bund"
 
-#: confusb/puertos.py:30 confusb/puertos.py:32
+#: confusb/puertos.py:31 confusb/puertos.py:33
 msgid "Left"
 msgstr "Venstre"
 
-#: confusb/puertos.py:30 confusb/puertos.py:32
+#: confusb/puertos.py:31 confusb/puertos.py:33
 msgid "Right"
 msgstr "Højre"
 
-#: confusb/puertos.py:32
+#: confusb/puertos.py:33
 msgid "Upper"
 msgstr "Øvre"
 
-#: confusb/puertos.py:32
+#: confusb/puertos.py:33
 msgid "Lower"
 msgstr "Nedre"
 
-#: confusb/puertos.py:139
+#: confusb/puertos.py:147
 #, python-brace-format
 msgid "Bus {bus}, port {n}"
 msgstr "Bus {bus}, port {n}"
 
-#: confusb/puertos.py:326
+#: confusb/puertos.py:372
 #, python-brace-format
 msgid ""
 "It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
@@ -1340,7 +1353,7 @@ msgstr ""
 "årsagen (eller enheden er simpelthen så gammel). Prøv et andet kabel eller "
 "en port direkte på computeren."
 
-#: confusb/puertos.py:332
+#: confusb/puertos.py:378
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
@@ -1350,7 +1363,7 @@ msgstr ""
 "port, der understøtter USB 3. Kablet kan være årsagen (USB 2.0-kabler, som "
 "de fleste opladningskabler, begrænser hastigheden): prøv et andet."
 
-#: confusb/puertos.py:337
+#: confusb/puertos.py:383
 #, python-brace-format
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
@@ -1361,7 +1374,7 @@ msgstr ""
 "fordi den er tilsluttet en port eller hub, der kun understøtter USB 2.0. "
 "Disse USB 3-porte er ledige: {ports}."
 
-#: confusb/puertos.py:342
+#: confusb/puertos.py:388
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
 "port it is in. All the USB 3 ports are in use: if another device does not "
@@ -2009,7 +2022,7 @@ msgstr "ingen"
 msgid "View information →"
 msgstr "Vis oplysninger →"
 
-#: confusb/ui.py:445 confusb/vistadeteccion.py:175 confusb/web.py:61
+#: confusb/ui.py:445 confusb/web.py:61
 msgid "Back"
 msgstr "Tilbage"
 
@@ -2488,109 +2501,27 @@ msgstr "Indbygget i hubben"
 msgid "{used} of {total} ports in use"
 msgstr "{used} af {total} porte i brug"
 
-#: confusb/vistadeteccion.py:37
-msgid "Detect the real USB ports"
-msgstr "Find de rigtige USB-porte"
-
-#: confusb/vistadeteccion.py:79
-msgid ""
-"Plug devices into the connectors of your computer. The ports where nothing "
-"can be plugged in are not real: confusb will hide them."
-msgstr "Sæt enheder i computerens stik. De porte, hvor man ikke kan sætte noget i, er ikke rigtige: confusb skjuler dem."
-
-#: confusb/vistadeteccion.py:83
-msgid "Test the ports one by one"
-msgstr "Prøv portene én ad gangen"
-
-#: confusb/vistadeteccion.py:84
-msgid ""
-"Plug a device into a connector, wait until it is recognised, unplug it and "
-"go on with the next connector."
-msgstr "Sæt en enhed i et stik, vent til den er genkendt, tag den ud og fortsæt med det næste stik."
-
-#: confusb/vistadeteccion.py:86
-msgid "Fill all the free ports"
-msgstr "Fyld alle de ledige porte"
-
-#: confusb/vistadeteccion.py:87
-msgid ""
-"Plug a device into every free connector at once. The ports that stay free "
-"are the ones that do not exist."
-msgstr "Sæt en enhed i hvert ledigt stik på én gang. De porte, der forbliver ledige, er dem, der ikke findes."
-
-#: confusb/vistadeteccion.py:100
-msgid "Start"
-msgstr "Start"
-
-#: confusb/vistadeteccion.py:110
-msgid ""
-"Plug a device into a connector you have not tried yet and leave it there "
-"until its port is ticked."
-msgstr "Sæt en enhed i et stik, du endnu ikke har prøvet, og lad den sidde, til dens port er markeret."
-
-#: confusb/vistadeteccion.py:112
-msgid ""
-"Plug a device into every free connector. Each port is ticked when something "
-"is recognised in it."
-msgstr "Sæt en enhed i hvert ledigt stik. Hver port markeres, når der genkendes noget i den."
-
-#: confusb/vistadeteccion.py:131
-msgid "Finish"
-msgstr "Afslut"
-
-#: confusb/vistadeteccion.py:141 confusb/vistapuertos.py:29 confusb/web.py:65
-msgid "Free"
-msgstr "Ledig"
-
-#: confusb/vistadeteccion.py:142
-#, python-brace-format
-msgid "{done} of {total} ports have something connected."
-msgstr "{done} af {total} porte har noget tilsluttet."
-
-#: confusb/vistadeteccion.py:146
-#, python-brace-format
-msgid "Recognised in {port}: {device}. Unplug it and try another connector."
-msgstr "Genkendt i {port}: {device}. Tag den ud og prøv et andet stik."
-
-#: confusb/vistadeteccion.py:168
-msgid "Nothing was connected to these ports, so they are not real connectors:"
-msgstr "Der var intet tilsluttet disse porte, så de er ikke rigtige stik:"
-
-#: confusb/vistadeteccion.py:173
-msgid ""
-"If you have a connector you could not try, go back and try it: its port "
-"would be hidden by mistake."
-msgstr "Hvis du har et stik, du ikke kunne prøve, så gå tilbage og prøv det: ellers bliver dets port skjult ved en fejl."
-
-#: confusb/vistadeteccion.py:175
-msgid "Hide them"
-msgstr "Skjul dem"
-
-#: confusb/vistadeteccion.py:177
-msgid "Every port had something connected: all of them are real."
-msgstr "Der var noget tilsluttet hver port: de er alle rigtige."
-
 #: confusb/vistapuertos.py:33 confusb/web.py:72
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "Kører med {speed}"
 
-#: confusb/vistapuertos.py:66 confusb/web.py:93
+#: confusb/vistapuertos.py:67 confusb/web.py:93
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{free} ledige af {total}"
 
-#: confusb/vistapuertos.py:68 confusb/web.py:95
+#: confusb/vistapuertos.py:69 confusb/web.py:95
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {free} ledige af {total}"
 
-#: confusb/vistapuertos.py:80
+#: confusb/vistapuertos.py:81
 #, python-brace-format
 msgid "On the hub «{name}»"
 msgstr "På hubben “{name}”"
 
-#: confusb/vistapuertos.py:82
+#: confusb/vistapuertos.py:83
 msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
@@ -2598,11 +2529,16 @@ msgstr ""
 "Typen er den hastighed, porten understøtter. Computeren oplyser ikke, om "
 "stikket er A eller C."
 
-#: confusb/vistapuertos.py:91 confusb/web.py:72
+#: confusb/vistapuertos.py:86
+#, python-brace-format
+msgid "Hidden ports: {n}"
+msgstr "Skjulte porte: {n}"
+
+#: confusb/vistapuertos.py:92 confusb/web.py:72
 msgid "Could be better connected"
 msgstr "Kunne være bedre tilsluttet"
 
-#: confusb/vistapuertos.py:92
+#: confusb/vistapuertos.py:93
 msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."

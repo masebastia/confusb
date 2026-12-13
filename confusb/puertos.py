@@ -14,6 +14,7 @@ Sin GTK: se prueba con un árbol de sysfs falso (ver tests/test_puertos.py).
 """
 from __future__ import annotations
 
+import dataclasses
 import glob
 import os
 import re
@@ -87,6 +88,7 @@ class Puerto:
     nombre_hub: str = ""         # el nombre del hub, si es externo
     clave: str = ""              # «0000:02:00.0#4»: el controlador y el puerto, igual de un arranque a otro (solo en el equipo);
                                  # con una «s» al final si es un puerto solo USB 3 (sin pareja USB 2), para no confundirlo con el USB 2 del mismo número
+    fisico: bool = True          # ¿hay un conector de verdad en la placa? Lo dice el usuario (ver «ajustar»): el equipo no lo sabe
 
     @property
     def velocidad_max(self) -> float:
@@ -126,8 +128,13 @@ class Puerto:
         return next((e.velocidad for e in self.enlaces if e.ocupante), 0.0)
 
     @property
+    def usable(self) -> bool:
+        """Un conector de verdad que se puede usar: ni cableado por dentro ni marcado por el usuario como no físico."""
+        return self.fisico and not self.interno
+
+    @property
     def libre(self) -> bool:
-        return not self.ocupante and not self.interno
+        return not self.ocupante and self.usable
 
     @property
     def ubicacion(self) -> str:
@@ -255,14 +262,50 @@ def leer_puertos(raiz: str = RAIZ) -> list[Puerto]:
     return puertos
 
 
-def reales(puertos: list[Puerto], no_reales) -> list[Puerto]:
-    """Los puertos menos los que el usuario ha marcado como «no reales» (líneas del controlador sin conector en la
-    placa; ver conectores.py). A lo que haya enchufado en uno de ellos no le afecta: sigue en la lista de dispositivos."""
-    return [p for p in puertos if p.clave not in no_reales]
+# ------------------------------------------------- lo que dice el usuario de sus puertos
+LUGARES_USUARIO = ("front", "back")       # dónde puede decir el usuario que está un puerto (palabras de LUGARES)
 
 
-def ocultos(puertos: list[Puerto], no_reales) -> list[Puerto]:
-    return [p for p in puertos if p.clave in no_reales]
+def editables(puertos: list[Puerto]) -> list[Puerto]:
+    """Los puertos de los que el usuario puede decir algo: los conectores del propio equipo (los de un hub externo
+    existen porque el hub los tiene) que no están cableados por dentro."""
+    return [p for p in puertos if p.clave and not p.externo and not p.interno]
+
+
+def ajustar(puertos: list[Puerto], datos: dict) -> list[Puerto]:
+    """Los puertos con lo que el usuario ha dicho de ellos (ajuste «puertos_usuario»: clave → {«fisico», «lugar»}): si
+    uno no es un conector de verdad y dónde está. Todos siguen en la lista: lo que cambia es que los no físicos no se
+    cuentan como libres ni se ofrecen en los consejos. La ubicación del usuario sustituye a la del firmware."""
+    salida = []
+    for p in puertos:
+        d = datos.get(p.clave) if p.clave else None
+        cambios: dict = {}
+        if isinstance(d, dict):
+            if d.get("fisico") is False:
+                cambios["fisico"] = False
+            if d.get("lugar") in LUGARES_USUARIO:
+                cambios["lugar"] = (LUGARES[d["lugar"]],)        # las palabras de LUGARES (se traducen al mostrarlas)
+        salida.append(dataclasses.replace(p, **cambios) if cambios else p)
+    return salida
+
+
+def anotar(datos: dict, clave: str, fisico: bool | None = None, lugar: str | None = None) -> dict:
+    """Los datos del usuario con un cambio más, en un diccionario nuevo (el que se guarda en los ajustes): `fisico`
+    es si el puerto es un conector de verdad y `lugar` dónde está («» = sin indicar); `None` deja lo que había. Solo se
+    guarda lo que se aparta de lo normal (un puerto físico y sin ubicación no ocupa nada)."""
+    nuevos = {k: dict(v) for k, v in datos.items() if isinstance(v, dict)}
+    d = nuevos.setdefault(clave, {})
+    if fisico is not None:
+        d["fisico"] = bool(fisico)
+    if lugar is not None:
+        d["lugar"] = lugar
+    if d.get("fisico", True):
+        d.pop("fisico", None)
+    if d.get("lugar") not in LUGARES_USUARIO:
+        d.pop("lugar", None)
+    if not d:
+        del nuevos[clave]
+    return nuevos
 
 
 @dataclass
@@ -277,7 +320,7 @@ def resumir(puertos: list[Puerto]) -> Resumen:
     """Cuántos puertos de enchufar hay, cuántos están libres y cuántos de ellos son USB 3."""
     r = Resumen()
     for p in puertos:
-        if p.interno:
+        if not p.usable:
             continue
         r.total += 1
         r.total_usb3 += p.es_usb3
@@ -315,12 +358,14 @@ def mejoras(dispositivos: list[DeviceInfo], puertos: list[Puerto]) -> list[Mejor
     cámaras de vídeo; no un ratón ni un teclado) y con redacción cauta: no se puede comprobar del todo sin permisos."""
     en = _por_ocupante(puertos)
     libres_usb3 = [p for p in puertos if p.libre and p.es_usb3]
-    hay_usb3 = any(p.es_usb3 and not p.interno for p in puertos)
+    hay_usb3 = any(p.es_usb3 and p.usable for p in puertos)
     lista: list[Mejora] = []
     for d in dispositivos:
         if d.is_hub or not d.velocidad:
             continue
         puerto = en.get(os.path.basename(d.syspath))
+        if puerto is not None and not puerto.usable:
+            continue          # lo que va en un puerto que no es para el usuario (cableado por dentro o no físico) no se cambia de sitio
         v = d.velocidad
         if v <= 12 and (d.es_almacenamiento or 0x0E in d.classes):
             lista.append(Mejora(d.syspath, d.title, _(

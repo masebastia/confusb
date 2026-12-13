@@ -12,6 +12,7 @@ from gi.repository import GLib
 
 from . import color, i18n
 from .i18n import N_
+from .puertos import LUGARES_USUARIO
 
 COLORES = {
     "normal": (N_("Like the theme"), None),
@@ -46,7 +47,7 @@ DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": 
             "cristal_desenfoque": 18,    # cuánto se desenfoca (px)
             "panel_abajo": "actividad",   # qué tarjeta enseña el panel de abajo: «actividad», «puertos» o «ninguno»
             "puertos": True,     # la tarjeta «Puertos USB» (libres, ocupados y de qué tipo)
-            "puertos_no_reales": (),   # las claves de los puertos sin conector en la placa (ver conectores.py): no se ofrecen
+            "puertos_usuario": {},   # lo que el usuario dice de sus puertos: clave → {"fisico": False, "lugar": "front"|"back"} (ver puertos.ajustar)
             "camara_auto": False,   # el servicio comprueba las cámaras y arregla lo que pueda (ver camara.py)
             "fondo": "imagen", "color_fondo": "#0a1120",   # color del fondo cuando «fondo» es «color»
             "idioma": "", "esquema": ESQUEMA}   # idioma "" = el del sistema
@@ -115,12 +116,27 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
-        if isinstance(d.get("puertos_no_reales"), list):
-            claves = sorted({c for c in d["puertos_no_reales"] if isinstance(c, str) and 0 < len(c) <= 120})
-            v["puertos_no_reales"] = tuple(claves[:256])
+        if isinstance(d.get("puertos_usuario"), dict):
+            v["puertos_usuario"] = self._puertos_usuario(d["puertos_usuario"])
         for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "cristal", "puertos", "camara_auto"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
+
+    @staticmethod
+    def _puertos_usuario(datos: dict) -> dict:
+        """Solo lo válido de lo que hay en el fichero: claves razonables con «fisico» (False) y/o «lugar» conocido."""
+        salida = {}
+        for clave, d in list(datos.items())[:256]:
+            if not isinstance(clave, str) or not 0 < len(clave) <= 120 or not isinstance(d, dict):
+                continue
+            limpio = {}
+            if d.get("fisico") is False:
+                limpio["fisico"] = False
+            if d.get("lugar") in LUGARES_USUARIO:
+                limpio["lugar"] = d["lugar"]
+            if limpio:
+                salida[clave] = limpio
+        return salida
 
     def _guardar(self):
         try:
@@ -150,7 +166,7 @@ class Preferencias:
             i18n.activar(self.idioma_efectivo)
 
     def restablecer(self):
-        # El idioma elegido y los puertos que se han averiguado que no existen no son de aspecto: se conservan
-        self.valores = {**DEFECTOS, "idioma": self.valores["idioma"],
-                        "puertos_no_reales": self.valores["puertos_no_reales"]}
+        # El idioma elegido y lo que el usuario ha dicho de sus puertos (qué son físicos y dónde están) no son de
+        # aspecto: se conservan
+        self.valores = {**DEFECTOS, "idioma": self.valores["idioma"], "puertos_usuario": self.valores["puertos_usuario"]}
         self._guardar()

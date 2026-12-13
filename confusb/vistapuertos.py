@@ -54,9 +54,10 @@ def _hijos(flujo: Gtk.FlowBox):
 
 def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], ocultos: int = 0) -> Gtk.Widget:
     """«Puertos USB»: cuántos hay libres y, de cada uno, su tipo y lo que tiene enchufado. Los del equipo van juntos; los
-    de cada hub externo, aparte. Los cableados por dentro (una cámara integrada…) no se enseñan: no se pueden usar. Los
-    que el usuario ha marcado como no reales ya vienen quitados de `puertos`; `ocultos` es cuántos son, para decirlo."""
-    usables = [p for p in puertos if not p.interno]
+    de cada hub externo, aparte. No se enseñan los que no se pueden usar: los cableados por dentro (una cámara integrada…)
+    y los que el usuario ha dicho que no son físicos, aunque algo les llegue por dentro. De estos últimos se dice cuántos
+    hay (`ocultos`) para que se sepa dónde mirar si falta alguno."""
+    usables = [p for p in puertos if p.usable]
     r = pt.resumir(puertos)
     c = tarjeta()
     cab = Gtk.Box(spacing=10)

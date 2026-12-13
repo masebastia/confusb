@@ -579,11 +579,11 @@ class InterfazDialogo(CristalDialogo):
     """«🎨 Configuración»: los ajustes de aspecto de Contabilizando y qué hacer al conectar un dispositivo.
     Los cambios se ven al momento."""
 
-    def __init__(self, anfitrion, al_cerrar, al_detectar: Callable[[], None] | None = None):
+    def __init__(self, anfitrion, al_cerrar, al_describir: Callable[[], None] | None = None):
         super().__init__(anfitrion, "🎨  " + _("Settings"), al_cerrar, derecha=True)
         self.cuerpo.set_size_request(380, -1)
         self._ignorar = False
-        self.al_detectar = al_detectar
+        self.al_describir = al_describir
         c = self.cuerpo
         c.append(rubrica(_("Cards")))
         self.opacidad = _con_valor(_("Card opacity"), 20, 100, AJUSTES.opacidad, " %",
@@ -669,31 +669,15 @@ class InterfazDialogo(CristalDialogo):
 
         self.anadir_botones([(_("Reset"), self._restablecer), (_("Close"), al_cerrar)])
 
-    # ---- puertos que no existen (ver conectores.py): se averiguan con el asistente y se pueden volver a mostrar
+    # ---- los puertos: cuáles son conectores de verdad y dónde están (lo dice el usuario en su propio diálogo)
     def _seccion_puertos(self, c: Gtk.Box):
-        c.append(label(_("The computer reports every USB line its chips have, even those with no connector on the "
-                         "board. Confusb can find out which ports are real and stop offering the others."), "dim"))
-        self.puertos_ocultos = label("", "dim", wrap=False)
-        c.append(self.puertos_ocultos)
-        fila = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, halign=Gtk.Align.START)   # en vertical: en otros idiomas el texto es más largo
-        self.detectar = boton(_("Detect the real ports…"))
-        self.detectar.set_sensitive(self.al_detectar is not None)
-        self.detectar.connect("clicked", lambda *_: self.al_detectar and self.al_detectar())
-        self.mostrar_todos = boton(_("Show all the ports again"))
-        self.mostrar_todos.connect("clicked", self._mostrar_todos)
-        fila.append(self.detectar)
-        fila.append(self.mostrar_todos)
-        c.append(fila)
-        self._pintar_ocultos()
-
-    def _pintar_ocultos(self):
-        n = len(AJUSTES.puertos_no_reales)
-        self.puertos_ocultos.set_label(_("Hidden ports: {n}").format(n=n))
-        self.mostrar_todos.set_sensitive(n > 0)
-
-    def _mostrar_todos(self, _boton):
-        AJUSTES.cambiar(puertos_no_reales=())
-        self._pintar_ocultos()
+        c.append(label(_("Say which ports are physical connectors that you can use and where they are, front or rear. "
+                         "The ports that are not physical are not shown."), "dim"))
+        describir = boton(_("Describe the ports…"))
+        describir.set_halign(Gtk.Align.START)
+        describir.set_sensitive(self.al_describir is not None)
+        describir.connect("clicked", lambda *_: self.al_describir and self.al_describir())
+        c.append(describir)
 
     # ---- acceso web (confusb-web.service): lo cambia un administrador, así que cada cambio pide permisos
     def _seccion_web(self, c: Gtk.Box):

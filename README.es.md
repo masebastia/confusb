@@ -50,11 +50,13 @@ interfaz en inglés.*
   `/sys/bus/usb/devices`, sin permisos especiales. La forma del conector (A o C) no la da el equipo, así que el tipo es
   la velocidad que admite el puerto. Los puertos cableados por dentro (una cámara o un Bluetooth integrados) no se
   muestran, porque no se pueden usar. Tampoco puede decir el equipo cuáles de sus puertos tienen un conector de verdad
-  en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables), así que el
-  total puede incluir puertos que no existen. **Configuración → Puertos USB → Detectar los puertos reales** lo averigua:
-  se enchufan dispositivos en los conectores que se tienen, uno a uno (confusb confirma cada puerto según lo reconoce) o
-  en todos los libres a la vez, y los puertos donde nunca ha aparecido nada se ocultan (tras confirmarlo) de la
-  tarjeta, de las cuentas y de los consejos. Se pueden volver a mostrar cuando se quiera.
+  en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables, y algunas son solo
+  de uso interno), así que el total puede incluir puertos que no existen. **Configuración → Puertos USB → Describir los
+  puertos** enseña todos los puertos que lee la aplicación, cada uno con una casilla **Puerto físico** (marcada por
+  defecto) y una **Ubicación** (frontal o trasera). Si enchufas algo, ves en qué fila cae. Los puertos que desmarques no
+  se muestran en la tarjeta, no cuentan como libres ni salen en los consejos, aunque algo interno del equipo se comunique
+  con ellos (no están para que los uses); la tarjeta dice cuántos hay ocultos y el mismo diálogo los devuelve. Lo que
+  se enchufe en ellos sigue saliendo como dispositivo.
 - **Podrían ir mejor conectados** (tarjeta que solo aparece si hay algo que decir): dispositivos que funcionan por
   debajo de lo que podrían. Sin permisos de administrador no se puede leer si un dispositivo es de verdad USB 3, así que
   se guía por indicios (la versión USB 2.1 de su descriptor, su nombre, ser una unidad de almacenamiento) y lo dice con

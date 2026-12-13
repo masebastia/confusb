@@ -4,6 +4,7 @@ usr/lib/python3*/dist-packages/confusb/avisos.py
 usr/lib/python3*/dist-packages/confusb/camara.py
 usr/lib/python3*/dist-packages/confusb/componentes.py
 usr/lib/python3*/dist-packages/confusb/cristal.py
+usr/lib/python3*/dist-packages/confusb/editorpuertos.py
 usr/lib/python3*/dist-packages/confusb/elevar.py
 usr/lib/python3*/dist-packages/confusb/fondo.py
 usr/lib/python3*/dist-packages/confusb/grafica.py
@@ -11,7 +12,6 @@ usr/lib/python3*/dist-packages/confusb/panelinferior.py
 usr/lib/python3*/dist-packages/confusb/servicio.py
 usr/lib/python3*/dist-packages/confusb/ui.py
 usr/lib/python3*/dist-packages/confusb/vistaarbol.py
-usr/lib/python3*/dist-packages/confusb/vistadeteccion.py
 usr/lib/python3*/dist-packages/confusb/vistapuertos.py
 usr/lib/python3*/dist-packages/confusb/recursos/estilo.css
 data/es.masebastia.confusb.desktop usr/share/applications/

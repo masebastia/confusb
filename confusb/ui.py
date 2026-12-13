@@ -27,7 +27,7 @@ from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSis
                           SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
                           pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
-from .vistadeteccion import DeteccionDialogo  # noqa: E402
+from .editorpuertos import PuertosDialogo  # noqa: E402
 
 
 # Lo que no se puede ver desde USB (ver funciones.py): se dice en la tarjeta de un hub que lleva cosas dentro
@@ -160,10 +160,10 @@ class VentanaBase(Gtk.ApplicationWindow):
         al acabar, se vuelve a ella."""
         if solo_abrir and isinstance(self.dialogo, InterfazDialogo):
             return
-        self.alternar_dialogo(InterfazDialogo, al_detectar=self.detectar_puertos)
+        self.alternar_dialogo(InterfazDialogo, al_describir=self.describir_puertos)
 
-    def detectar_puertos(self):
-        self.alternar_dialogo(DeteccionDialogo, al_terminar=lambda: self.abrir_ajustes(solo_abrir=True))
+    def describir_puertos(self):
+        self.alternar_dialogo(PuertosDialogo, al_terminar=lambda: self.abrir_ajustes(solo_abrir=True))
 
     def alternar_dialogo(self, clase, **opciones):
         abierto = self.dialogo
@@ -202,7 +202,7 @@ class DevicesWindow(VentanaBase):
 
     CON_FONDO = True
     _ultima_lectura = None      # (dispositivos, puertos) de la última lectura, para rehacer las tarjetas sin volver a leer
-    _marcas_pintadas = ()       # los puertos no reales con los que se pintaron
+    _marcas_pintadas = {}       # lo que el usuario decía de sus puertos cuando se pintaron
 
     def __init__(self, app, al_abrir):
         super().__init__(app, titulo_ventana(_("Connected USB devices")), _("USB devices"), 1280, 800)
@@ -297,12 +297,12 @@ class DevicesWindow(VentanaBase):
 
     def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
         """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído. Los puertos que el
-        usuario ha marcado como no reales (conectores.py) no se ofrecen ni se cuentan."""
+        usuario ha dicho que no son físicos no se enseñan, ni se cuentan, ni se ofrecen (aunque algo les llegue por
+        dentro: no son para que él interactúe con ellos); la ubicación (delante o detrás) es la que él indicó."""
         self._ultima_lectura = (lista, lista_puertos)
-        self._marcas_pintadas = AJUSTES.puertos_no_reales
-        no_reales = set(self._marcas_pintadas)
-        ocultos = len(puertos.ocultos(lista_puertos, no_reales))
-        lista_puertos = puertos.reales(lista_puertos, no_reales)
+        self._marcas_pintadas = AJUSTES.puertos_usuario
+        lista_puertos = puertos.ajustar(lista_puertos, self._marcas_pintadas)
+        ocultos = sum(1 for p in lista_puertos if not p.fisico and not p.interno)
         while (hijo := self.caja_mejoras.get_first_child()) is not None:
             self.caja_mejoras.remove(hijo)
         mejoras = puertos.mejoras(lista, lista_puertos)
@@ -310,7 +310,7 @@ class DevicesWindow(VentanaBase):
             self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
         self.caja_mejoras.set_visible(bool(mejoras))
         tarjeta_puertos = None
-        if any(not p.interno for p in lista_puertos):
+        if any(p.usable for p in lista_puertos):
             titulos = {os.path.basename(i.syspath): i.title for i in lista}
             tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos, ocultos)
         self.panel.poner_puertos(tarjeta_puertos)
@@ -318,8 +318,8 @@ class DevicesWindow(VentanaBase):
     def al_cambiar_ajustes(self):
         for p in self.pies:
             p.set_visible(AJUSTES.pie)
-        if self._ultima_lectura is not None and AJUSTES.puertos_no_reales != self._marcas_pintadas:
-            self.pintar_puertos(*self._ultima_lectura)      # se han marcado o desmarcado puertos: se rehacen las tarjetas
+        if self._ultima_lectura is not None and AJUSTES.puertos_usuario != self._marcas_pintadas:
+            self.pintar_puertos(*self._ultima_lectura)      # el usuario ha cambiado algo de sus puertos: se rehacen las tarjetas
         self.panel.refrescar()
 
     def refresh(self, aviso: str | None = None):

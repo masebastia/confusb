@@ -68,11 +68,13 @@ or camera working at USB 1.1 speed) another card says so and suggests a port or 
 The computer cannot say which of its USB ports have a real connector on the board, so the count can include
 ports that do not exist.
 .B Settings
-has a section for the USB ports: the assistant
-.B Detect the real ports
-asks to plug devices into the connectors, one by one or into all the free ones at once, and hides (after
-confirmation) the ports where nothing ever appeared, so they are no longer counted or suggested. They can be shown
-again from the same section.
+has a section for the USB ports: the dialog
+.B Describe the ports
+lists every port the application reads, with a
+.B Physical port
+box and a location (front or rear) for each. The ports that are not ticked are not shown in the card, not counted
+and not suggested in the tips (even if something inside the computer talks to them); the card says how many are
+hidden, and the same dialog shows them again.
 .PP
 A hub shows, as a tree inside its card, everything plugged into it (a USB 3 hub, which the system sees as two
 hubs, is shown as one). Its details list what it carries inside: Ethernet (link, speed, MAC address and driver),

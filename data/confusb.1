@@ -234,7 +234,11 @@ Only a privileged user can use it: it needs the password of
 .IR /etc/confusb/web.token .
 Since the service runs as root, the actions are remote administration: treat the password like the root one.
 The browser never sends a command, only the identifier of an action that the server offered; the actions run one at a
-time and are recorded in the journal. Without a certificate the traffic is not encrypted: when it listens on the
+time and are recorded in the journal. The same permission covers where each USB port is (front or rear), which the page
+records in
+.IR /var/lib/confusb/puertos.json ,
+together with the ports that have had something plugged into them (only those are listed as free, as in the window).
+Without a certificate the traffic is not encrypted: when it listens on the
 network, use an SSH tunnel, a reverse proxy with TLS, or a certificate and key in
 .IR web.json .
 .PP

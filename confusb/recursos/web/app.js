@@ -36,7 +36,7 @@ function texto(plantilla, valores) {
 }
 
 function tam(bytes) {
-  const unidades = ["B", "KB", "MB", "GB", "TB"];
+  const unidades = ["B", "kB", "MB", "GB", "TB"];
   let i = 0, n = bytes;
   while (n >= 1000 && i < unidades.length - 1) { n /= 1000; i++; }
   return (i === 0 || n >= 100 ? Math.round(n) : n.toFixed(1)) + " " + unidades[i];
@@ -139,14 +139,13 @@ function barraEstado() {
 
 function actualizarBarra() {
   if (!barra || !estado) return;
-  barra.texto.textContent = texto(T.conectados_n, { n: estado.dispositivos.filter((d) => !d.hub).length });
+  barra.texto.textContent = texto(T.conectados_n, { n: estado.dispositivos.filter((d) => !d.raiz).length });
   barra.servidor.textContent = estado.equipo + " · confusb " + estado.version;
 }
 
 // ------------------------------------------------------------------------------------------------ la lista
 let lista = null;
 const tarjetas = new Map();
-const filasActividad = new Map();
 const PAGINAS = [["actividad", () => T.actividad], ["puertos", () => T.puertos_libres], ["registro", () => T.registro]];
 
 function flecha(signo, ayuda, sentido) {
@@ -173,16 +172,18 @@ function elegirPagina(clave) {
 function pintarPanel() {
   lista.tarjetaPanel.hidden = !lista.pagina;
   lista.tarjetaPanel.replaceChildren();
-  filasActividad.clear();
+  lista.lienzo = null;
+  lista.firmaPuertos = null;
   if (lista.pagina === "actividad") {
-    lista.filas = h("div");
-    lista.tarjetaPanel.append(h("div", { class: "leyenda" },
-      h("span", { class: "hacia" }, h("i"), T.al_dispositivo), h("span", { class: "desde" }, h("i"), T.del_dispositivo)),
-      h("div", { class: "seccion" }, T.actividad), lista.filas);
+    lista.lienzo = crearLienzo();
+    lista.tarjetaPanel.append(
+      h("div", { class: "cab-tarjeta" }, h("div", { class: "seccion" }, T.actividad),
+        h("div", { class: "leyenda" }, h("span", { class: "hacia" }, h("i"), T.al_dispositivo), h("span", { class: "desde" }, h("i"), T.del_dispositivo))),
+      lista.lienzo.caja, lista.lienzo.lectores);
   } else if (lista.pagina === "puertos") {
-    lista.rejillaPuertos = h("div", { class: "puertos" });
-    lista.mejoras = h("div");
-    lista.tarjetaPanel.append(h("div", { class: "seccion" }, T.puertos_libres), lista.rejillaPuertos, lista.mejoras);
+    lista.cuentaPuertos = h("span", { class: "dim" });
+    lista.cuerpoPuertos = h("div", { class: "cuerpo-puertos" });
+    lista.tarjetaPanel.append(h("div", { class: "cab-tarjeta" }, h("div", { class: "seccion" }, T.puertos_libres), lista.cuentaPuertos), lista.cuerpoPuertos);
   } else if (lista.pagina === "registro") {        // solo en la web: lo que se conectó y desconectó aunque nadie mirase
     lista.eventos = h("div", { class: "lista" });
     lista.tarjetaPanel.append(h("div", { class: "seccion" }, T.registro), lista.eventos);
@@ -195,7 +196,7 @@ function pintarLista() {
   const mostrarHubs = h("input", { type: "checkbox", id: "hubs", onchange: () => { localStorage.setItem("confusb.hubs", mostrarHubs.checked ? "1" : ""); actualizarLista(); } });
   mostrarHubs.checked = localStorage.getItem("confusb.hubs") === "1";
   const guardada = localStorage.getItem("confusb.panel");
-  lista = { carril: h("div", { class: "carril", onscroll: () => actualizarFlechas() }), vacio: h("p", { class: "tenue vacio" }, T.ninguno), hubs: mostrarHubs,
+  lista = { mejoras: h("div", { class: "card mejoras", hidden: true }), carril: h("div", { class: "carril", onscroll: () => actualizarFlechas() }), vacio: h("p", { class: "tenue vacio" }, T.ninguno), hubs: mostrarHubs,
             izquierda: flecha("‹", T.izquierda, -1), derecha: flecha("›", T.derecha, 1),
             pagina: guardada === null ? "actividad" : guardada, tarjetaPanel: h("div", { class: "card tarjeta-panel" }), lenguetas: new Map() };
   for (const [clave, titulo] of PAGINAS) {
@@ -205,6 +206,7 @@ function pintarLista() {
   raiz.replaceChildren(ventana(cabecera(),
     h("div", { class: "cuerpo" },
       h("div", { class: "barra-hubs" }, h("label", { for: "hubs" }, mostrarHubs, " ", T.ver_hubs)),
+      lista.mejoras,
       h("div", { class: "fila-tarjetas" }, lista.izquierda, lista.carril, lista.derecha), lista.vacio),
     h("div", { class: "panel" }, lista.tarjetaPanel, h("div", { class: "lenguetas" }, [...lista.lenguetas.values()])),
     barraEstado()));
@@ -215,10 +217,12 @@ function pintarLista() {
 function tarjetaDe(d) {
   const e = { el: null, icono: h("span", { class: "mod-icon" }), titulo: h("span", { class: "mod-name" }), driver: h("span", { class: "estado ok" }, T.con_driver),
               fabricante: h("div", { class: "dim" }), id: h("div", { class: "mod-big" }), datos: h("dl", { class: "datos" }),
-              pie: h("div", { class: "mod-pie" }, T.ver_info) };
-  e.el = h("div", { class: "modcard", role: "link", tabindex: "0", onclick: () => { location.hash = "#/d/" + d.ruta; },
-                    onkeydown: (ev) => { if (ev.key === "Enter") location.hash = "#/d/" + d.ruta; } },
-    h("div", { class: "cab" }, e.icono, e.titulo, e.driver), e.fabricante, e.id, e.datos, e.pie);
+              puerto: h("div", { class: "conectado-a", hidden: true }), firmaPuerto: null, pie: h("div", { class: "mod-pie" }, T.ver_info) };
+  const abrir = () => { location.hash = "#/d/" + d.ruta; };
+  e.el = h("div", { class: "modcard", role: "link", tabindex: "0",
+                    onclick: (ev) => { if (!ev.target.closest(".no-abrir")) abrir(); },      // el desplegable de la ubicación no abre la tarjeta
+                    onkeydown: (ev) => { if (ev.key === "Enter" && ev.target === ev.currentTarget) abrir(); } },
+    h("div", { class: "cab" }, e.icono, e.titulo, e.driver), e.fabricante, e.id, e.datos, e.puerto, e.pie);
   return e;
 }
 
@@ -237,24 +241,130 @@ function actualizarTarjeta(e, d) {
   e.fabricante.textContent = d.fabricante || T.fabricante_desconocido;
   e.id.textContent = d.id;
   e.datos.replaceChildren(...filasDe(d).flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
+  const firma = JSON.stringify([d.puerto, estado.acciones]);      // el bloque solo se rehace si cambia (si no, se cerraría el desplegable)
+  if (e.firmaPuerto !== firma) {
+    e.firmaPuerto = firma;
+    e.puerto.hidden = !d.puerto;
+    poner(e.puerto, d.puerto ? [h("div", { class: "seccion" }, T.conectado_a), casillaPuerto(d.puerto)] : null);
+  }
 }
 
-function filaPuerto(p) {
-  return h("div", { class: "puerto libre" + (p.usb3 ? " usb3" : "") },
-    h("span", { class: "puerto-tipo" }, p.tipo),
-    h("span", { class: "dim" }, p.etiqueta + (p.hub ? " · " + p.hub : "")),
-    h("span", { class: "puerto-libre" }, T.libre));
+// ------------------------------------------------------------------------------------------------ los puertos
+// Un puerto: su tipo y la velocidad que admite, si está libre o a qué velocidad funciona lo que tiene enchufado, dónde
+// está (y, si se puede, elegir dónde).
+function casillaPuerto(p) {
+  return h("div", { class: "puerto " + (p.libre ? "libre" : "ocupado") + (p.usb3 ? " usb3" : " usb2") },
+    h("div", { class: "puerto-cab" }, h("span", { class: "puerto-tipo" }, p.tipo), h("span", { class: "dim" }, p.velocidad)),
+    p.libre ? h("span", { class: "puerto-libre" }, T.libre) : (p.funciona_a ? h("span", { class: "dim" }, texto(T.funciona_a, { speed: p.funciona_a })) : null),
+    h("span", { class: "dim" }, p.etiqueta),
+    p.editable ? controlUbicacion(p) : null);
 }
 
-function filaActividad(d) {
-  const e = { canvas: h("canvas", { class: "actividad" }), tasa: h("span", { class: "tasa" }) };
-  e.el = h("div", { class: "actividad-fila" }, h("div", { class: "quien" }, h("span", { class: "mod-icon" }, d.emoji), h("span", null, d.titulo)), e.canvas, e.tasa);
-  return e;
+const UBICACIONES = [["", () => T.sin_indicar], ["front", () => T.delante], ["back", () => T.detras]];
+
+function controlUbicacion(p) {
+  const permitido = !!estado.acciones;
+  const aviso = h("span", { class: "mal", role: "alert" });
+  const desplegable = h("select", { "aria-label": T.ubicacion, disabled: !permitido, title: permitido ? null : T.solo_lectura,
+                                    onchange: () => cambiarUbicacion(p.clave, desplegable, aviso) },
+    UBICACIONES.map(([valor, nombre]) => h("option", { value: valor, selected: valor === p.ubicacion }, nombre())));
+  return h("div", { class: "ubicacion no-abrir" }, h("label", { class: "dim" }, T.ubicacion + " ", desplegable), aviso);
 }
 
-function tasaTexto(a) {
-  if (a.bytes) return "↓ " + tam(a.entrada) + "/s   ↑ " + tam(a.salida) + "/s";
-  return a.urbs > 0 ? texto(T.peticiones, { n: Math.round(a.urbs) }) : "—";
+async function cambiarUbicacion(clave, desplegable, aviso) {
+  desplegable.disabled = true;
+  aviso.textContent = "";
+  try {
+    await api("/api/puerto", { clave, lugar: desplegable.value });
+    await refrescar();
+  } catch (e) {
+    if (e.sesion) return pintarEntrada();
+    aviso.textContent = texto(T.error, { error: e.message });
+    desplegable.disabled = false;
+  }
+}
+
+function pintarPuertos() {
+  const pu = estado.puertos;
+  const firma = JSON.stringify([pu, estado.acciones]);
+  if (firma === lista.firmaPuertos) return;                       // sin cambios: no se toca nada (un desplegable abierto seguiría abierto)
+  lista.firmaPuertos = firma;
+  lista.cuentaPuertos.textContent = pu.resumen;
+  const rejilla = (ps) => h("div", { class: "puertos" }, ps.map(casillaPuerto));
+  const propios = pu.libres.filter((p) => !p.id_hub);
+  const hubs = new Map();
+  for (const p of pu.libres.filter((q) => q.id_hub)) hubs.set(p.id_hub, [...(hubs.get(p.id_hub) || []), p]);
+  poner(lista.cuerpoPuertos,
+    pu.libres.length ? null : h("p", null, T.todos_ocupados),
+    propios.length ? rejilla(propios) : null,
+    [...hubs.values()].map((ps) => [h("div", { class: "seccion" }, texto(T.en_el_hub, { name: ps[0].hub })), rejilla(ps)]),
+    h("p", { class: "dim" }, T.nota_tipo),
+    pu.hay_ubicables ? h("p", { class: "dim" }, T.nota_uso + (pu.sin_usar ? " " + texto(T.sin_usar, { n: pu.sin_usar }) : "")) : null);
+}
+
+// «Podrían ir mejor conectados»: una tarjeta aparte, encima de las de los dispositivos, solo si hay algo que decir
+function pintarMejoras() {
+  const m = estado.puertos.mejoras;
+  lista.mejoras.hidden = !m.length;
+  poner(lista.mejoras, m.length ? [h("div", { class: "seccion" }, T.mejoras), h("div", { class: "dim" }, T.mejoras_texto),
+    m.map((x) => h("div", { class: "mejora" }, h("span", { class: "mod-icon" }, "💡"),
+                   h("div", null, h("div", { class: "mod-name" }, x.titulo), h("div", { class: "dim" }, x.texto))))] : null);
+}
+
+// -------------------------------------------------------------------------------------------- la actividad en vivo
+// Los colores del dibujo salen de la hoja de estilos (la paleta de la ventana, clara u oscura según el sistema).
+let coloresCache = null;
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { coloresCache = null; });
+function colores() {
+  if (!coloresCache) {
+    const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim();
+    coloresCache = { texto: v("--texto"), tenue: v("--tenue"), borde: v("--borde"), nodo: v("--nodo"), entrada: v("--entrada"), salida: v("--salida") };
+  }
+  return coloresCache;
+}
+
+function crearLienzo() {
+  const canvas = h("canvas", { class: "lienzo", role: "img", "aria-label": T.actividad });
+  const l = { canvas, caja: h("div", { class: "lienzo-caja" }, canvas), lectores: h("ul", { class: "solo-lectores" }), ultimo: 0, ultimaMuestra: 0,
+              ancho: 0, alto: 0,
+              dibujo: new Lienzo({ colores, tam, peticiones: (n) => texto(T.peticiones, { n }),
+                                   quieto: matchMedia("(prefers-reduced-motion: reduce)").matches }) };
+  requestAnimationFrame((ahora) => animar(l, ahora));
+  return l;
+}
+
+// Cada fotograma: avanza las partículas y, si algo se movió o cambió, dibuja. Se para solo cuando el dibujo ya no está en la página.
+function animar(l, ahora) {
+  if (!l.canvas.isConnected) return;
+  const dt = l.ultimo ? Math.min(0.1, (ahora - l.ultimo) / 1000) : 0;
+  l.ultimo = ahora;
+  const movido = dt > 0 ? l.dibujo.mover(dt) : false;
+  const ancho = Math.floor(l.caja.clientWidth);
+  const disponible = Math.min(ACT.ALTO_MAX, Math.max(110, innerHeight * 0.4 - 90));       // lo que da el panel de abajo
+  const alto = Math.round(l.dibujo.alto(disponible));
+  const escala = window.devicePixelRatio || 1;
+  const cambio = ancho !== l.ancho || alto !== l.alto || escala !== l.escala;
+  if (cambio && ancho > 0) {
+    Object.assign(l, { ancho, alto, escala });
+    l.canvas.width = Math.round(ancho * escala);
+    l.canvas.height = Math.round(alto * escala);
+    l.canvas.style.height = alto + "px";
+  }
+  if (ancho > 0 && (movido || l.dibujo.sucio || cambio)) {
+    const g = l.canvas.getContext("2d");
+    g.setTransform(escala, 0, 0, escala, 0, 0);
+    l.dibujo.pintar(g, ancho, alto, T.equipo);
+  }
+  requestAnimationFrame((t) => animar(l, t));
+}
+
+function alimentarLienzo(dispositivos) {
+  const l = lista.lienzo, ahora = performance.now() / 1000;
+  l.dibujo.poner(dispositivos);
+  l.dibujo.aplicar(Object.fromEntries(dispositivos.map((d) => [d.ruta, d.actividad])), l.ultimaMuestra ? ahora - l.ultimaMuestra : ACT.MUESTREO_MS / 1000);
+  l.ultimaMuestra = ahora;
+  // el mismo dato, como texto, para quien no ve el dibujo
+  poner(l.lectores, dispositivos.map((d) => h("li", null, d.titulo + ": " + l.dibujo.textoTasa(l.dibujo.filas.find((f) => f.ruta === d.ruta).tasa))));
 }
 
 function filaEvento(e) {
@@ -281,24 +391,17 @@ function actualizarLista() {
     actualizarTarjeta(e, d);
   });
   lista.vacio.hidden = visibles.length > 0;
+  pintarMejoras();
   actualizarFlechas();
-  if (lista.pagina === "actividad") {
-    for (const [ruta, e] of filasActividad) if (!claves.has(ruta)) { e.el.remove(); filasActividad.delete(ruta); }
-    visibles.forEach((d, i) => {
-      let e = filasActividad.get(d.ruta);
-      if (!e) { e = filaActividad(d); filasActividad.set(d.ruta, e); }
-      if (lista.filas.children[i] !== e.el) lista.filas.insertBefore(e.el, lista.filas.children[i] || null);
-      e.tasa.textContent = tasaTexto(d.actividad);
-      dibujar(e.canvas, d.historial, d.actividad.bytes);
-    });
-  } else if (lista.pagina === "puertos") {
-    const libres = estado.puertos.lista.filter((p) => p.libre && !p.interno);
-    poner(lista.rejillaPuertos, libres.length ? libres.map(filaPuerto) : h("span", { class: "tenue" }, T.todos_ocupados));
-    const mejoras = estado.puertos.mejoras.map((m) => h("div", { class: "consejo" }, h("b", null, m.titulo), h("div", { class: "tenue pequeno" }, m.texto)));
-    poner(lista.mejoras, mejoras.length ? h("div", null, h("div", { class: "pequeno tenue" }, T.mejoras), mejoras) : null);
-  } else if (lista.pagina === "registro") {
-    poner(lista.eventos, estado.eventos.length ? estado.eventos.map(filaEvento) : h("span", { class: "tenue" }, "—"));
-  }
+  // como en la ventana, una lengüeta sin nada que enseñar no se ofrece (el registro es solo de la web y siempre está)
+  const conectados = estado.dispositivos.filter((d) => !d.raiz);
+  const hay = { actividad: conectados.length > 0, puertos: estado.puertos.hay, registro: true };
+  for (const [clave, boton] of lista.lenguetas) boton.hidden = !hay[clave];
+  if (lista.pagina && !hay[lista.pagina]) { lista.tarjetaPanel.hidden = true; return; }
+  lista.tarjetaPanel.hidden = !lista.pagina;
+  if (lista.pagina === "actividad") alimentarLienzo(conectados);
+  else if (lista.pagina === "puertos") pintarPuertos();
+  else if (lista.pagina === "registro") poner(lista.eventos, estado.eventos.length ? estado.eventos.map(filaEvento) : h("span", { class: "tenue" }, "—"));
 }
 
 // ----------------------------------------------------------------------------------------------- el detalle

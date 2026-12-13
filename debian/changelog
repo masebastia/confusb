@@ -17,6 +17,21 @@ confusb (0.2.17-1) UNRELEASED; urgency=medium
     web, the connection log) and the status bar. The palette, the background
     and the icon of each device are shared with the window, in modules that
     need no GTK.
+  * Web access for servers, second step: the "Device activity" panel is now
+    the drawing of the window (the computer on the left, a thread to each
+    device with particles that travel in the real direction of the data, blue
+    towards the device and green from it, more of them the more it moves; the
+    rate written next to each device), animated in the browser. The card of
+    each device says which port it is plugged into (type, speed it works at,
+    where it is) with the "Location" selector, and the "Free USB ports" panel
+    lists the free ports in groups, with the note on how many have not been
+    used. As in the window, a port counts once something has been plugged
+    into it: the service learns them and keeps them in
+    /var/lib/confusb/puertos.json (a server that has just been installed
+    starts with none and fills the list as devices come and go). The
+    "Location" of a port is recorded from the page unless the server is
+    read only ("actions-off"). "Could be better connected" is a card of its
+    own above the devices, as in the window.
   * New text translated in all the languages.
 
  -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 20:40:00 +0100

@@ -10,6 +10,7 @@
 </head>
 <body>
 <div id="raiz"></div>
+<script src="/lienzo.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

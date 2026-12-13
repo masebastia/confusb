@@ -405,7 +405,13 @@ abierta) y las mismas sugerencias de controladores y aplicaciones que la ventana
   contraseña como la de root. El navegador nunca manda una orden: solo el identificador de una acción que el
   servidor le ofreció (paquetes que salieron de la búsqueda), se ejecutan de una en una y quedan en el registro
   (`journalctl -u confusb-web`). Para que la página sea de solo lectura: `sudo confusb --web actions-off` (se
-  vuelve a permitir con `actions-on`).
+  vuelve a permitir con `actions-on`). El mismo interruptor cubre lo único que la página apunta sobre el propio
+  servidor: dónde está cada puerto USB (delante o detrás), que se elige en el desplegable «Ubicación».
+- **Puertos USB.** Como en la ventana, el panel «Puertos USB libres» enseña los puertos que han tenido algo enchufado
+  alguna vez: el equipo declara líneas USB que no llevan conector y solo se ve cuáles son usándolas. El servicio los
+  aprende solo y los recuerda en `/var/lib/confusb/puertos.json`, así que en un servidor recién instalado la lista se
+  va llenando según se enchufan y desenchufan dispositivos (el panel dice cuántos puertos aún no se han usado). La
+  tarjeta de cada dispositivo dice a qué puerto está enchufado, a qué velocidad funciona y dónde está el puerto.
 - `sudo confusb --web disable` vuelve a cerrar el puerto (sin reiniciar nada). `confusb --web status` dice cómo está.
   El estado está en `/etc/confusb/` y `/var/lib/confusb/`; ambos se borran al purgar el paquete.
 - Al actualizar el paquete, el servicio se reinicia solo y conserva la configuración.

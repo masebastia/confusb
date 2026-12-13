@@ -491,9 +491,16 @@ class PruebasVigilante(Base):
         self.ciclo()
         d = self.v.estado()["dispositivos"][0]
         self.assertEqual((d["ruta"], d["titulo"], d["velocidad"]), ("1-1", "Teclado", "USB 2.0 · 480 Mb/s"))
-        self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "emoji", "configuracion", "hub", "clases",
+        self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "emoji", "raiz", "configuracion", "hub", "clases",
                                   "drivers", "controlador", "capacidad", "velocidad", "puerto", "actividad", "historial"})
         self.assertEqual(len(d["historial"]), 1)
+        self.assertIsNone(d["puerto"])          # sin puertos que leer no se sabe dónde está enchufado
+
+    def test_los_hubs_raiz_del_sistema_se_marcan_para_que_la_pagina_no_los_cuente(self):
+        self.presentes["usb1"] = dispositivo("usb1", vid="1d6b", pid="0002", titulo="xHCI Host Controller", hub=True)
+        self.ciclo()
+        raices = {d["ruta"]: d["raiz"] for d in self.v.estado()["dispositivos"]}
+        self.assertEqual(raices, {"1-1": False, "usb1": True})
 
     def test_cada_dispositivo_lleva_el_icono_que_le_pone_la_ventana(self):
         self.ciclo()
@@ -526,17 +533,51 @@ class PruebasPagina(unittest.TestCase):
 
     def test_todos_los_textos_que_pide_el_javascript_los_ofrece_el_servidor(self):
         import re
-        pedidos = set(re.findall(r"\bT\.([a-z_]+)", self.leer("app.js")))
+        pedidos = set(re.findall(r"\bT\.([a-z_]+)", self.leer("app.js") + self.leer("lienzo.js")))
         self.assertTrue(pedidos)
         self.assertEqual(sorted(pedidos - set(web.TEXTOS)), [])
 
     def test_la_pagina_no_usa_innerhtml_ni_estilos_en_linea(self):
         import re
-        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.leer("app.js"), flags=re.S)       # sin los comentarios
-        for peligroso in (".innerHTML", ".outerHTML", "insertAdjacentHTML", "document.write", "eval("):
-            self.assertNotIn(peligroso, js)            # lo que dicta un aparato USB nunca se interpreta como HTML
-        self.assertNotIn('setAttribute("style"', js)
+        for archivo in ("app.js", "lienzo.js"):
+            js = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.leer(archivo), flags=re.S)       # sin los comentarios
+            for peligroso in (".innerHTML", ".outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+                self.assertNotIn(peligroso, js, archivo)       # lo que dicta un aparato USB nunca se interpreta como HTML
+            self.assertNotIn('setAttribute("style"', js)
         self.assertNotIn("style=", self.leer("pagina.plantilla"))      # la política de contenido (CSP) los bloquea
+
+    def test_la_pagina_carga_el_dibujo_antes_que_la_aplicacion_y_el_servidor_lo_ofrece(self):
+        pagina = self.leer("pagina.plantilla")
+        self.assertLess(pagina.index('src="/lienzo.js"'), pagina.index('src="/app.js"'))
+        self.assertIn("/lienzo.js", web.ESTATICOS)
+        self.assertTrue(os.path.exists(os.path.join(web.RECURSOS, web.ESTATICOS["/lienzo.js"][0])))
+
+    def test_los_colores_que_lee_el_dibujo_estan_en_la_hoja_de_estilos(self):
+        import re
+        css = self.leer("estilo.css")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        pedidos = set(re.findall(r'v\("(--[a-z]+)"\)', self.leer("app.js")))
+        self.assertEqual(pedidos, {"--texto", "--tenue", "--borde", "--nodo", "--entrada", "--salida"})
+        for variable in pedidos:
+            self.assertIn(f"{variable}:", oscuro, variable)
+            self.assertIn(f"{variable}:", claro, variable)
+
+    def test_el_atributo_hidden_gana_siempre(self):
+        """Una tarjeta oculta con «hidden» que lleva un «display: flex» en el CSS saldría vacía en pantalla."""
+        self.assertIn("[hidden] { display: none !important; }", self.leer("estilo.css"))
+
+    def test_el_dibujo_usa_los_colores_del_escritorio(self):
+        import re
+        css = self.leer("estilo.css")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        with open(os.path.join(os.path.dirname(web.RECURSOS), "grafica.py"), encoding="utf-8") as f:
+            azul_oscuro, azul_claro = re.search(r'return "(#[0-9a-f]{6})" if AJUSTES.oscuro else "(#[0-9a-f]{6})"', f.read()).groups()
+        self.assertIn(f"--entrada: {azul_oscuro};", oscuro)           # hacia el dispositivo: el azul de la ventana
+        self.assertIn(f"--entrada: {azul_claro};", claro)
+        self.assertIn(f"--salida: {paleta.OSCURO['ok']};", oscuro)      # desde el dispositivo: el verde «ok» de la paleta
+        self.assertIn(f"--salida: {paleta.CLARO['ok']};", claro)
+        self.assertIn(f"--nodo: {paleta.CLARO['icono']};", claro)       # el fondo de los nodos: pizarra en el tema claro
+        self.assertIn("--nodo: var(--panel);", oscuro)
 
     def test_la_paleta_de_la_web_es_la_de_la_ventana(self):
         css = self.leer("estilo.css")

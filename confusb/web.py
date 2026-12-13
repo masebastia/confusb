@@ -45,6 +45,7 @@ SALIDA_MAX = 256 * 1024
 IGNORADOS = {"1d6b"}       # los hubs raíz de Linux Foundation no cuentan como conexiones
 RECURSOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recursos")
 ESTATICOS = {"/": ("web/pagina.plantilla", "text/html; charset=utf-8"), "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
+             "/lienzo.js": ("web/lienzo.js", "text/javascript; charset=utf-8"),
              "/estilo.css": ("web/estilo.css", "text/css; charset=utf-8"), "/logo.svg": ("logo.svg", "image/svg+xml"),
              "/icono.svg": ("icono.svg", "image/svg+xml")}
 FONDOS = {"/fondo-oscuro.svg": True, "/fondo-claro.svg": False}       # el mismo fondo que la ventana, generado al pedirlo
@@ -82,6 +83,13 @@ TEXTOS = {
     "conectados_n": N_("Connected USB devices: {n}"), "izquierda": N_("Scroll left"), "derecha": N_("Scroll right"),
     "al_dispositivo": N_("To the device"), "del_dispositivo": N_("From the device"), "equipo": N_("Computer"),
     "todos_ocupados": N_("Every port is in use."), "peticiones": N_("{n} requests/s"),
+    "conectado_a": N_("Plugged into"), "ubicacion": N_("Location"), "sin_indicar": N_("Not set"), "delante": N_("Front"),
+    "detras": N_("Rear"), "en_el_hub": N_("On the hub «{name}»"), "mejoras_texto": N_(
+        "These devices may work faster or more reliably with another port or another cable."),
+    "nota_tipo": N_("The type is the speed the port supports. The computer does not report whether the connector "
+                    "is A or C."),
+    "nota_uso": N_("A port is shown once something has been plugged into it."),
+    "sin_usar": N_("Ports not used yet: {n}"),
 }
 
 
@@ -93,18 +101,24 @@ def nombre_clases(info: usbinfo.DeviceInfo) -> list[str]:
 
 
 def _de_puerto(p: puertos.Puerto) -> dict:
+    """Lo que la página cuenta de un puerto (lo mismo que la ventana: tipo, velocidad, dónde está y si se puede situar)."""
     return {"etiqueta": p.nombre_completo, "tipo": p.tipo, "velocidad": p.velocidad_texto, "libre": p.libre,
-            "interno": p.interno, "dispositivo": p.producto, "usb3": p.es_usb3,
-            "funciona_a": puertos.nombre_velocidad(p.velocidad) if p.velocidad else "",
-            "hub": (p.nombre_hub or p.hub) if p.externo else ""}
+            "usb3": p.es_usb3, "funciona_a": puertos.nombre_velocidad(p.velocidad) if p.velocidad else "",
+            "hub": (p.nombre_hub or p.hub) if p.externo else "", "id_hub": p.hub if p.externo else "",
+            "clave": p.clave, "editable": puertos.es_editable(p), "ubicacion": puertos.lugar_elegido(p)}
 
 
 def datos_puertos(lista: list[puertos.Puerto], infos: list[usbinfo.DeviceInfo]) -> dict:
+    """La tarjeta «Puertos USB libres»: los libres que se pueden usar (los ocupados van en la tarjeta de su dispositivo)
+    y cuántos hay; solo cuentan los que se han visto en uso (ver puertos.ajustar) y de los demás solo se dice cuántos
+    son. Sin ningún puerto usable («hay» falso) no se ofrece la tarjeta."""
     r = puertos.resumir(lista)
     texto = _("{free} free of {total}").format(free=r.libres, total=r.total)
     if r.total_usb3:
         texto += " · " + _("USB 3: {free} free of {total}").format(free=r.libres_usb3, total=r.total_usb3)
-    return {"resumen": texto, "lista": [_de_puerto(p) for p in lista],
+    return {"resumen": texto, "hay": r.total > 0, "libres": [_de_puerto(p) for p in lista if p.libre],
+            "hay_ubicables": any(puertos.es_editable(p) for p in lista),
+            "sin_usar": sum(1 for p in lista if puertos.es_editable(p) and not p.fisico),
             "mejoras": [{"titulo": m.titulo, "texto": m.texto} for m in puertos.mejoras(infos, lista)]}
 
 
@@ -169,7 +183,9 @@ class Vigilante:
         self.pendientes: dict[str, float] = {}     # enchufados hace menos de un ciclo: se espera a que se asienten
         self.historial: dict[str, deque] = {}
         self.tasas: dict[str, actividad.Tasa] = {}
-        self.puertos: list[puertos.Puerto] = []
+        self.puertos: list[puertos.Puerto] = []          # con lo que se sabe de ellos (puertos.ajustar)
+        self.puertos_crudos: list[puertos.Puerto] = []   # tal como los lee el sistema
+        self.ruta_puertos = os.path.join(carpeta, "puertos.json")       # los que han tenido algo enchufado y dónde están
         self.seguimiento = actividad.Seguimiento()
         self.arrancado = False
         self.ruta_eventos = os.path.join(carpeta, "eventos.json")
@@ -274,10 +290,37 @@ class Vigilante:
                 if t is not None and nombre in self.historial:
                     self.historial[nombre].append([round(t.entrada), round(t.salida), round(t.urbs, 1)])
         try:
-            self.puertos = puertos.leer_puertos()
+            crudos = puertos.leer_puertos()
         except OSError:
-            self.puertos = []
+            crudos = []
+        self.poner_puertos(crudos)
         self.arrancado = True
+
+    def poner_puertos(self, crudos: list[puertos.Puerto]):
+        """Los puertos que se acaban de leer. Un puerto con algo enchufado es un conector de verdad y se apunta (lo seguirá
+        siendo al desenchufar: el equipo declara líneas USB que no llevan conector y solo se ven usándolas)."""
+        with self.bloqueo:
+            datos = puertos.leer_datos(self.ruta_puertos)
+            aprendidos = puertos.aprender(crudos, datos)
+            if aprendidos != datos:
+                puertos.escribir_datos(self.ruta_puertos, aprendidos)
+            self.puertos_crudos = crudos
+            self.puertos = puertos.ajustar(crudos, aprendidos)
+
+    def situar_puerto(self, clave: str, lugar: str) -> bool:
+        """Apunta dónde está un puerto del equipo: «front», «back» o «» (sin indicar). Falso si no es uno de los puertos
+        que se pueden situar o si el lugar no es de los admitidos."""
+        if lugar not in ("", *puertos.LUGARES_USUARIO):
+            return False
+        with self.bloqueo:
+            if not any(p.clave == clave for p in puertos.editables(self.puertos_crudos)):
+                return False
+            datos = puertos.leer_datos(self.ruta_puertos)
+            nuevos = puertos.limpiar(puertos.situar(datos, clave, lugar))
+            if nuevos != datos:
+                puertos.escribir_datos(self.ruta_puertos, nuevos)
+            self.puertos = puertos.ajustar(self.puertos_crudos, puertos.aprender(self.puertos_crudos, nuevos))
+        return True
 
     def correr(self):
         while not self.parar.is_set():
@@ -308,12 +351,12 @@ class Vigilante:
                 p = en.get(nombre)
                 dispositivos.append({
                     "ruta": nombre, "id": info.usb_id, "titulo": info.title, "fabricante": info.vendor,
-                    "emoji": iconos.emoji_de(info),
+                    "emoji": iconos.emoji_de(info), "raiz": info.vid in IGNORADOS,
                     "configuracion": _(configuracion.NIVELES[info.nivel_config]) if info.nivel_config in configuracion.NIVELES else "",
                     "hub": info.is_hub, "clases": nombre_clases(info), "drivers": info.drivers,
                     "controlador": usbinfo.tiene_controlador(info), "capacidad": info.capacidad,
                     "velocidad": puertos.nombre_velocidad(info.velocidad) if info.velocidad else "",
-                    "puerto": p.nombre_completo if p else "",
+                    "puerto": _de_puerto(p) if p is not None and p.usable else None,
                     "actividad": {"entrada": round(t.entrada), "salida": round(t.salida), "urbs": round(t.urbs, 1),
                                   "bytes": t.con_bytes},
                     "historial": list(self.historial.get(nombre, ())),
@@ -687,6 +730,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
             return self.json({"ok": True}, extra={"Set-Cookie": "confusb=; Max-Age=0; Path=/; HttpOnly; SameSite=Strict"})
         if url.path == "/api/accion":
             return self.post_accion(datos)
+        if url.path == "/api/puerto":
+            return self.post_puerto(datos)
         self.error(404)
 
     def post_entrar(self, datos: dict):
@@ -703,6 +748,19 @@ class Manejador(http.server.BaseHTTPRequestHandler):
         if self.app.conf.https:
             cookie += "; Secure"
         self.json({"ok": True}, extra={"Set-Cookie": cookie})
+
+    def post_puerto(self, datos: dict):
+        """Dónde está un puerto del equipo (delante, detrás). Es un apunte de confusb, no toca el equipo; con el servidor en
+        solo lectura (actions-off) tampoco se permite."""
+        if not self.app.conf.acciones:
+            return self.error(403, "Actions are not allowed")
+        clave, lugar = datos.get("clave"), datos.get("lugar")
+        if not isinstance(clave, str) or not isinstance(lugar, str):
+            return self.error(400)
+        if not self.app.vigilante.situar_puerto(clave, lugar):
+            return self.error(404)
+        self.auditar(f"port location: {clave} = {lugar or '-'}")
+        self.json({"ok": True})
 
     def post_accion(self, datos: dict):
         if not self.app.conf.acciones:

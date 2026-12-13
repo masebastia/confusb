@@ -25,20 +25,12 @@ UBICACIONES = ("", *pt.LUGARES_USUARIO)        # lo que se elige en el desplegab
 AlCambiar = Callable[[str, str], None]          # (clave del puerto, ubicación: «», «front» o «back»)
 
 
-def _ubicacion_de(p: pt.Puerto) -> str:
-    """Dónde está, para el desplegable: la palabra «delante» o «detrás» entre las que lleva (la del usuario o la del firmware)."""
-    for clave in pt.LUGARES_USUARIO:
-        if pt.LUGARES[clave] in p.lugar:
-            return clave
-    return ""
-
-
 def _controles(p: pt.Puerto, al_cambiar: AlCambiar) -> Gtk.Widget:
     """El desplegable «Ubicación» de un puerto. Cada cambio se guarda al momento."""
     fila = Gtk.Box(spacing=10, margin_top=4)
     fila.append(label(_("Location"), "dim", wrap=False))
     ubicacion = Gtk.DropDown.new_from_strings([_("Not set"), _("Front"), _("Rear")])
-    ubicacion.set_selected(UBICACIONES.index(_ubicacion_de(p)))
+    ubicacion.set_selected(UBICACIONES.index(pt.lugar_elegido(p)))
     ubicacion.connect("notify::selected", lambda d, *_a, k=p.clave: al_cambiar(k, UBICACIONES[d.get_selected()]))
     fila.append(ubicacion)
     return fila

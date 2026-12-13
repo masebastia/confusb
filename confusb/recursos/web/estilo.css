@@ -6,7 +6,7 @@
   --texto: #e6edf3; --tenue: #8b9bb0; --ok: #3fb950; --aviso: #e3b341; --error: #f85149;
   --tarjeta: rgba(17, 28, 46, 0.80); --tarjeta-hover: rgba(22, 36, 58, 0.88); --icono: transparent;
   --acento-bg: #3584e4; --acento-fg: #ffffff; --acento: #78aeed;
-  --entrada: #4fa3ff; --salida: #3fb950;
+  --entrada: #4da3ff; --salida: #3fb950; --nodo: var(--panel);
   --fondo: url(/fondo-oscuro.svg);
   --mono: "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace;
 }
@@ -15,7 +15,7 @@
     --bg: #f6f8fa; --bg2: #e8f0fb; --panel: #ffffff; --panel-hover: #f3f8ff; --borde: #d0d7de;
     --texto: #1f2328; --tenue: #656d76; --ok: #1a7f37; --aviso: #9a6700; --error: #cf222e;
     --tarjeta: rgba(255, 255, 255, 0.80); --tarjeta-hover: rgba(243, 248, 255, 0.88); --icono: #3d4b61;
-    --acento: #1c71d8; --entrada: #1c71d8; --salida: #1a7f37;
+    --acento: #1c71d8; --entrada: #1c6fe0; --salida: #1a7f37; --nodo: #3d4b61;
     --fondo: url(/fondo-claro.svg);
   }
 }
@@ -24,6 +24,7 @@ html, body { margin: 0; height: 100%; color: var(--texto); background-color: var
   font: 13px/1.4 system-ui, "Noto Sans", "Segoe UI", Roboto, sans-serif; }
 body { background-image: var(--fondo); background-size: cover; background-position: center; background-attachment: fixed; }
 a { color: var(--acento); }
+[hidden] { display: none !important; }       /* un «display» de más abajo no debe deshacer el atributo hidden */
 h1, h2, h3 { margin: 0; font-weight: 700; }
 h2 { font-size: 15px; margin: 22px 0 10px; }
 h3 { font-size: 15px; margin: 0 0 8px; }
@@ -100,27 +101,43 @@ button.lengueta + button.lengueta { border-left-width: 0; }
 button.lengueta:hover { background: var(--tarjeta-hover); color: var(--texto); filter: none; }
 button.lengueta.activa { background: var(--tarjeta); color: var(--texto); border-bottom: 2px solid var(--acento-bg); padding-bottom: 3px; }
 
-/* actividad: una fila por dispositivo con su gráfica */
-.leyenda { display: flex; justify-content: flex-end; gap: 14px; font-size: 12px; color: var(--tenue); }
+/* los títulos de las tarjetas del panel: el nombre a la izquierda y, a la derecha, la leyenda o la cuenta */
+.cab-tarjeta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.cab-tarjeta .seccion { margin-bottom: 0; }
+
+/* actividad: el equipo a la izquierda, cada dispositivo a la derecha y, entre ellos, un hilo con partículas (lienzo.js) */
+.leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--tenue); }
 .leyenda i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
 .leyenda .hacia i { background: var(--entrada); } .leyenda .desde i { background: var(--salida); }
-.actividad-fila { display: grid; grid-template-columns: minmax(160px, 260px) 1fr minmax(110px, auto); gap: 12px; align-items: center;
-  padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--texto) 10%, transparent); }
-.actividad-fila:first-of-type { border-top: 0; }
-.actividad-fila .quien { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.actividad-fila .quien span:last-child { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.actividad-fila .tasa { text-align: right; color: var(--tenue); font-size: 12px; }
-canvas.actividad { width: 100%; height: 34px; display: block; }
+.lienzo-caja { width: 100%; }
+canvas.lienzo { display: block; width: 100%; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; list-style: none; }
+canvas.actividad { width: 100%; height: 34px; display: block; }       /* la gráfica de la página de detalle */
 
-/* puertos: una casilla por conector; verde si está libre */
-.puertos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+/* puertos: una casilla por conector (la misma en la tarjeta del dispositivo y en la de puertos libres); verde si está libre */
+.puertos { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
 .puerto { border: 1px solid var(--borde); border-radius: 10px; padding: 8px 10px; background: color-mix(in srgb, var(--texto) 5%, transparent);
   display: flex; flex-direction: column; gap: 2px; }
 .puerto.libre { border-color: color-mix(in srgb, var(--ok) 65%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.puerto-cab { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .puerto-tipo { font-family: var(--mono); font-weight: 700; font-size: 13px; }
 .puerto.usb3 .puerto-tipo { color: var(--acento); }
 .puerto-libre { color: var(--ok); font-weight: 700; }
+.ubicacion { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
+.ubicacion select { font: inherit; font-size: 12px; color: var(--texto); background: var(--panel); border: 1px solid var(--borde);
+  border-radius: 6px; padding: 2px 6px; margin-left: 4px; }
+.ubicacion select:disabled { opacity: .6; }
+.ubicacion .mal { color: var(--error); font-size: 12px; }
+.conectado-a { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+.conectado-a .seccion, .modcard .seccion { margin-bottom: 0; }
+.cuerpo-puertos p { margin: 0 0 6px; }
 .seccion { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+
+/* «Podrían ir mejor conectados»: una tarjeta propia encima de las de los dispositivos */
+.mejoras { margin: 8px 20px 0; display: flex; flex-direction: column; gap: 6px; }
+.mejoras .seccion { margin-bottom: 0; }
+.mejora { display: flex; gap: 10px; align-items: flex-start; padding-top: 6px; }
+.mejora .mod-icon { padding: 0 2px; background: none; }
 
 /* registro de conexiones: una fila por evento */
 .lista { display: flex; flex-direction: column; }
@@ -175,6 +192,5 @@ pre { background: color-mix(in srgb, var(--texto) 6%, transparent); border: 1px 
   .fila-tarjetas .modcard { flex-basis: 82vw; }
   button.flecha { display: none; }
   .panel { padding: 0 8px; }
-  .actividad-fila { grid-template-columns: 1fr; gap: 2px; }
-  .actividad-fila .tasa { text-align: left; }
+  .mejoras { margin: 8px 8px 0; }
 }

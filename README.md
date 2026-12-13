@@ -402,7 +402,13 @@ suggestions of drivers and applications as the window.
   run its read-only diagnostics, **as root**. That is remote administration: treat the password as root's. The browser
   never sends a command: only the identifier of an action that the server offered it (packages that came out of the
   search); they run one at a time and are recorded in the log (`journalctl -u confusb-web`). To make the page read-only:
-  `sudo confusb --web actions-off` (allowed again with `actions-on`).
+  `sudo confusb --web actions-off` (allowed again with `actions-on`). The same switch covers the one thing the page
+  writes about the server itself: where each USB port is (front or rear), chosen in the "Location" selector.
+- **USB ports.** As in the window, the "Free USB ports" panel lists the ports that something has been plugged into at
+  least once: the computer declares USB lines that have no connector, and they only show by being used. The service
+  learns them by itself and remembers them in `/var/lib/confusb/puertos.json`, so on a server that has just been
+  installed the list fills up as devices are plugged in and out (the panel says how many ports have not been used yet).
+  The card of each device says which port it is plugged into, at what speed it works and where the port is.
 - `sudo confusb --web disable` closes the port again (without restarting anything). `confusb --web status` says how it
   is. The state is in `/etc/confusb/` and `/var/lib/confusb/`; both are removed when the package is purged.
 - When the package is upgraded, the service restarts by itself and keeps its configuration.

@@ -139,11 +139,7 @@ class Preferencias:
     def datos_puertos(self) -> dict:
         """Lo que se sabe de los puertos (clave → {«fisico», «lugar»}; ver «puertos.ajustar»), tal como está en el
         fichero ahora: lo escriben la ventana y el servicio, que son procesos distintos, así que no se guarda en memoria."""
-        try:
-            with open(self.ruta_puertos, encoding="utf-8") as f:
-                return pt.limpiar(json.load(f))
-        except (OSError, ValueError):
-            return {}
+        return pt.leer_datos(self.ruta_puertos)
 
     def modificar_puertos(self, cambio) -> dict:
         """Aplica `cambio` (una función de los datos de los puertos a unos nuevos) leyendo antes el fichero y guardándolo
@@ -162,14 +158,7 @@ class Preferencias:
         return self.modificar_puertos(lambda d: pt.aprender(lista, d))
 
     def _escribir_puertos(self, datos: dict):
-        try:
-            os.makedirs(os.path.dirname(self.ruta_puertos), exist_ok=True)
-            temporal = f"{self.ruta_puertos}.{os.getpid()}.tmp"
-            with open(temporal, "w", encoding="utf-8") as f:
-                json.dump(datos, f, indent=2)
-            os.replace(temporal, self.ruta_puertos)
-        except OSError:
-            pass  # lo aprendido vale para esta sesión aunque no se pueda guardar
+        pt.escribir_datos(self.ruta_puertos, datos)       # si no se puede, lo aprendido vale para esta sesión
 
     def _migrar_puertos(self, antiguos: dict):
         """Lo que se dijo de los puertos en «ajustes.json» (la 0.2.15 en desarrollo) pasa a su fichero, si este no existe."""

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import dataclasses
 import glob
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -265,6 +266,39 @@ def leer_puertos(raiz: str = RAIZ) -> list[Puerto]:
 # ------------------------------------------- lo que se sabe de los puertos del usuario
 LUGARES_USUARIO = ("front", "back")       # dónde puede decir el usuario que está un puerto (palabras de LUGARES)
 _MAX_PUERTOS = 256                        # cuántos puertos se guardan como mucho (un fichero raro no crece sin límite)
+
+
+def lugar_elegido(p: Puerto) -> str:
+    """Dónde está el puerto, para el desplegable «Ubicación»: «front» o «back» si lleva esa palabra (la del usuario o la
+    del firmware) y «» si no se sabe o es otra («arriba», «a la izquierda»…)."""
+    for clave in LUGARES_USUARIO:
+        if LUGARES[clave] in p.lugar:
+            return clave
+    return ""
+
+
+def leer_datos(ruta: str) -> dict:
+    """Lo que se sabe de los puertos, tal como está ahora en su fichero (``puertos.json``), ya limpio. Quien lo escribe puede
+    ser otro proceso, así que no se guarda en memoria. Sin fichero o con un fichero roto, nada."""
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return limpiar(json.load(f))
+    except (OSError, ValueError):
+        return {}
+
+
+def escribir_datos(ruta: str, datos: dict) -> bool:
+    """Guarda los datos de los puertos entero y de golpe (se escribe aparte y se renombra: nadie lee un fichero a medias).
+    ``False`` si no se ha podido; lo aprendido vale entonces para esta sesión."""
+    try:
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+        temporal = f"{ruta}.{os.getpid()}.tmp"
+        with open(temporal, "w", encoding="utf-8") as f:
+            json.dump(datos, f, indent=2)
+        os.replace(temporal, ruta)
+        return True
+    except OSError:
+        return False
 
 
 def es_editable(p: Puerto) -> bool:

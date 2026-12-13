@@ -1,3 +1,24 @@
+confusb (0.2.15-1) unstable; urgency=medium
+
+  * The USB ports card no longer counts ports that do not exist. The computer
+    declares every USB line its chips have, even those with no connector on
+    the board, and cannot say which are real: a port is now shown, and counted,
+    once something has been seen plugged into it, and from then on it stays,
+    free or not. The service notes it even with the window closed. The card
+    says how many ports have not been used yet. Ports wired inside the
+    computer were already left out.
+  * Each port of the card has a "Location" selector (not set, front or rear):
+    the one the firmware declares when it does (many boards only do it for
+    some ports) or the one you choose. What is known about the ports is saved
+    in ~/.config/confusb/puertos.json.
+  * The activity card shrinks its rows, icons and text when many devices are
+    connected, so that it keeps the size of the other cards instead of
+    cutting rows.
+  * The tests no longer read or write the configuration of whoever runs them.
+  * New texts translated in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 09:42:29 +0100
+
 confusb (0.2.14-1) unstable; urgency=medium
 
   * A hub now shows, as a tree inside its card, everything plugged into it

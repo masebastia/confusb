@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.15" date="2026-12-13">
+      <description>
+        <p>The USB ports card only shows, and counts, the ports where something has been plugged in: the computer lists USB lines that have no connector on the board and cannot say which are real, so a port that has been used is a port and one that has never been used is left out (the card says how many). Each port has a Location selector (front or rear). The activity card shrinks its rows and text when many devices are connected.</p>
+        <p xml:lang="es">La tarjeta de puertos USB solo enseña, y cuenta, los puertos donde se ha enchufado algo: el equipo lista líneas USB que no tienen conector en la placa y no puede decir cuáles son reales, así que un puerto que se ha usado es un puerto y uno que nunca se ha usado queda fuera (la tarjeta dice cuántos). Cada puerto tiene un selector de ubicación (frontal o trasera). La tarjeta de actividad encoge sus filas y su texto cuando hay muchos dispositivos conectados.</p>
+      </description>
+    </release>
     <release version="0.2.14" date="2026-12-12">
       <description>
         <p>A hub now shows, as a tree inside its card, everything plugged into it, and its details list what it carries inside: Ethernet, video outputs (HDMI, DisplayPort, VGA…) with the monitor connected, audio and storage. Docks with DisplayLink video say which driver they need and offer it. Devices are no longer shown with a generic name when they say what they are.</p>

@@ -175,13 +175,23 @@ class VentanaBase(Gtk.ApplicationWindow):
             self.dialogo = None
 
 
+def subventana(ventana: Gtk.Window, principal: Gtk.Window | None):
+    """Lo que tienen en común todas las subventanas (el detalle de un dispositivo, la salida de una orden): siempre encima
+    de la que las abre, que no se puede tocar mientras tanto, y sin logo. De una en una lo cuida quien las abre."""
+    if principal is not None:
+        ventana.set_transient_for(principal)
+        ventana.set_modal(True)
+
+
 class OutputWindow(Gtk.Window):
-    """La salida de una orden: una subventana más (siempre encima de la que la abre, que queda quieta mientras tanto)."""
+    """La salida de una orden: una subventana más."""
 
     def __init__(self, parent, titulo: str, texto: str):
         AJUSTES.instalar()
-        super().__init__(transient_for=parent, modal=True, default_width=640, default_height=440, title=titulo)
+        super().__init__(default_width=640, default_height=440, title=titulo, destroy_with_parent=True)
+        subventana(self, parent)
         self.add_css_class("confusb")
+        self.add_css_class("secundaria")      # el mismo fondo liso que las demás subventanas
         card = tarjeta(titulo)
         card.append(bruto(texto or _("(no output)"), 300))
         card.set_margin_top(12)
@@ -471,9 +481,8 @@ class DeviceWindow(VentanaBase):
 
     def __init__(self, app, info: DeviceInfo, principal: Gtk.Window | None = None):
         super().__init__(app, titulo_ventana(info.title), f"{info.title} · {info.usb_id}", 1100, 780)
-        if principal is not None:       # una subventana: siempre encima de la principal, que no se toca mientras está abierta
-            self.set_transient_for(principal)
-            self.set_modal(True)
+        subventana(self, principal)
+        self.salida: OutputWindow | None = None
         self.info = info
         self.disconnected = False
         self.gen = 0
@@ -516,6 +525,14 @@ class DeviceWindow(VentanaBase):
         w.set_margin_end(20)
         w.set_margin_bottom(12)
         return w
+
+    def mostrar_salida(self, titulo: str, texto: str):
+        """La salida de una orden en su subventana: solo una a la vez, la nueva sustituye a la anterior."""
+        if self.salida is not None:
+            self.salida.close()
+        ventana = self.salida = OutputWindow(self, titulo, texto)
+        ventana.connect("close-request", lambda w: setattr(self, "salida", None) if self.salida is w else None)
+        ventana.present()
 
     def volver(self):
         self.close()
@@ -843,7 +860,7 @@ class DeviceWindow(VentanaBase):
                     if ok:
                         self.toasts.add_toast(Adw.Toast(title=_("Done. Checking the camera again…")))
                     else:
-                        OutputWindow(self, _("The camera could not be fixed"), salida).present()
+                        self.mostrar_salida(_("The camera could not be fixed"), salida)
                 self.cargar_camara()
 
             in_thread(lambda: camara.reparar(p, self.info), reparado)
@@ -880,13 +897,13 @@ class DeviceWindow(VentanaBase):
                 rc, out = res
                 cuerpo = f"$ {shlex.join(cmd)}\n" + _("(exit code {code})").format(code=rc) + f"\n\n{out}"
                 if k == "capture":
-                    OutputWindow(self, " ".join(cmd), cuerpo).present()
+                    self.mostrar_salida(" ".join(cmd), cuerpo)
                 elif rc == 0:
                     self.toasts.add_toast(Adw.Toast(title=_("Installation completed")))
                     self.cargar_software()
                     self.cargar_configuracion()
                 else:
-                    OutputWindow(self, _("The installation failed"), cuerpo).present()
+                    self.mostrar_salida(_("The installation failed"), cuerpo)
 
             in_thread(run_capture(cmd, timeout), hecho)
 

@@ -149,14 +149,15 @@ class PruebasModalidad(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         Gtk.init()
+        cls.app = Adw.Application(application_id="es.masebastia.confusb.pruebas")
+        cls.app.register(None)
 
     def test_la_ventana_de_detalle_es_modal_y_transitoria_de_la_principal(self):
         from confusb import usbinfo
         rutas = usbinfo.list_usb_devices()
         if not rutas:
             self.skipTest("sin dispositivos USB que leer")
-        app = Adw.Application(application_id="es.masebastia.confusb.pruebas")
-        app.register(None)
+        app = self.app
         principal = Gtk.Window()
         self.addCleanup(principal.destroy)
         info = usbinfo.collect(rutas[0], with_lsusb=False)
@@ -168,13 +169,40 @@ class PruebasModalidad(unittest.TestCase):
         self.assertTrue(encima.get_modal())
         self.assertIs(encima.get_transient_for(), principal)
 
-    def test_la_salida_de_una_orden_es_modal(self):
+    def test_la_salida_de_una_orden_es_una_subventana_como_las_demas(self):
         padre = Gtk.Window()
         self.addCleanup(padre.destroy)
         salida = ui.OutputWindow(padre, "Título", "texto")
         self.addCleanup(salida.destroy)
         self.assertTrue(salida.get_modal())
         self.assertIs(salida.get_transient_for(), padre)
+        self.assertTrue(salida.get_destroy_with_parent())       # se va con la ventana que la abrió
+        self.assertTrue(salida.has_css_class("secundaria"))     # el mismo fondo que el detalle
+        self.assertEqual([w.get_label() for w in descendientes(salida) if isinstance(w, Gtk.Label) and w.get_label() == "CONFUSB"], [])
+
+    def test_la_salida_de_una_orden_sustituye_a_la_anterior(self):
+        from unittest import mock
+
+        from confusb import usbinfo
+        rutas = usbinfo.list_usb_devices()
+        if not rutas:
+            self.skipTest("sin dispositivos USB que leer")
+        ventana = ui.DeviceWindow(self.app, usbinfo.collect(rutas[0], with_lsusb=False), Gtk.Window())
+        self.addCleanup(ventana.destroy)
+        # sin mostrarlas de verdad (esto corre en la pantalla del usuario): se anotan las órdenes de mostrar y cerrar
+        with mock.patch.object(ui.OutputWindow, "present"), mock.patch.object(ui.OutputWindow, "close") as cerrar:
+            ventana.mostrar_salida("primera", "uno")
+            primera = ventana.salida
+            cerrar.assert_not_called()
+            ventana.mostrar_salida("segunda", "dos")
+            cerrar.assert_called_once_with()
+            self.assertIsNot(ventana.salida, primera)
+            self.assertEqual(ventana.salida.get_title(), "segunda")
+            segunda = ventana.salida
+            segunda.emit("close-request")           # el usuario la cierra
+            self.assertIsNone(ventana.salida)
+        for w in (primera, segunda):
+            w.destroy()
 
 
 class PruebasTema(unittest.TestCase):

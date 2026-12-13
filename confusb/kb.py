@@ -136,11 +136,46 @@ CKB_NEXT = {"title": "ckb-next",
 GUVCVIEW = {"title": "guvcview", "desc": N_("Shows the camera and adjusts its image controls."),
             "packages": ["guvcview"], "apps": [{"label": N_("Open guvcview"), "cmd": ["guvcview"], "needs": "guvcview"}]}
 
-# Palabras demasiado genéricas para buscar paquetes por nombre
-GENERIC_WORDS = {
-    "usb", "device", "reader", "controller", "adapter", "adaptor", "composite", "hub", "mouse", "keyboard",
-    "camera", "wireless", "receiver", "dongle", "interface", "card", "smartcard", "technology", "corp",
-    "inc", "ltd", "co", "corporation", "international", "electronics", "gaming", "audio", "storage",
-    "drive", "flash", "disk", "mass", "bluetooth", "hci", "mode", "microelectronics", "systems", "the", "micro", "radio", "silicon", "cambridge", "generic", "emv", "smart", "digital", "tech", "group", "limited",
-    "semiconductor", "semiconductors", "industrial", "computer", "computers", "products", "optical",
+# Las aplicaciones que sirven para cada función de un dispositivo (las usa aplicaciones.py; no se buscan por el nombre del
+# dispositivo, sino por lo que es). Cada función lleva:
+#   clases      clases USB que tienen esa función (teclado y ratón se reconocen por su interfaz HID)
+#   conocidas   aplicaciones que se sabe que sirven, por orden de preferencia: el id de su .desktop o de AppStream, o
+#               {"id", "vid"} si solo valen para un fabricante (esas no se sugieren: solo se enseñan si ya están instaladas)
+#   palabras    palabras clave que una aplicación instalada declara en su .desktop para decir que sirve para esto
+#   sugerir     False si no hay una aplicación «de siempre» que recomendar (se enseñan las instaladas, pero no se ofrece nada)
+#   buscar      qué se busca en «Software» cuando no hay ninguna instalada
+# Los paneles de Configuración del escritorio («gnome-bluetooth-panel»…) cuentan: son lo que se abre para usar ese aparato.
+APLICACIONES: dict[str, dict] = {
+    "webcam": {
+        "clases": {0x0E}, "palabras": {"webcam"}, "buscar": "webcam",
+        "conocidas": ["org.gnome.Snapshot", "org.gnome.Cheese", "guvcview", "io.github.webcamoid.Webcamoid",
+                      "org.kde.kamoso"],
+    },
+    "tarjetas": {
+        "clases": {0x0B}, "palabras": {"smartcard", "smart card", "pcsc"}, "buscar": "smartcard",
+        "conocidas": ["afirma", "autofirma", "es.gob.afirma", "gscriptor"],
+    },
+    "almacenamiento": {
+        "clases": {0x08}, "palabras": set(), "buscar": "partition",
+        "conocidas": ["org.gnome.DiskUtility", "org.kde.partitionmanager", "gparted"],
+    },
+    "impresora": {
+        "clases": {0x07}, "palabras": set(), "buscar": "printer",
+        "conocidas": ["gnome-printers-panel", "system-config-printer", "kcm_printer_manager",
+                      {"id": "hplip", "vid": "03f0"}, {"id": "hplip-gui", "vid": "03f0"}],
+    },
+    "imagen": {        # cámaras de fotos y similares (clase «imagen»): no hay una sola aplicación «de siempre»
+        "clases": {0x06}, "palabras": set(), "buscar": "photos", "sugerir": False,
+        "conocidas": ["org.gnome.Shotwell", "org.kde.digikam", "org.gnome.gThumb"],
+    },
+    "audio": {
+        "clases": {0x01}, "palabras": set(), "buscar": "audio mixer",
+        "conocidas": ["gnome-sound-panel", "kcm_pulseaudio", "org.pulseaudio.pavucontrol", "com.github.wwmm.easyeffects"],
+    },
+    "bluetooth": {
+        "clases": {0xE0}, "palabras": set(), "buscar": "bluetooth",
+        "conocidas": ["gnome-bluetooth-panel", "kcm_bluetooth", "blueman-manager", "org.blueman.Manager"],
+    },
+    "teclado": {"clases": set(), "palabras": set(), "sugerir": False, "conocidas": ["gnome-keyboard-panel", "kcm_keyboard"]},
+    "raton": {"clases": set(), "palabras": set(), "sugerir": False, "conocidas": ["gnome-mouse-panel", "kcm_mouse"]},
 }

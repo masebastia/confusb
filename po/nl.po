@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 10:07+0100\n"
+"POT-Creation-Date: 2026-12-13 12:21+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Nederlands\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:408 confusb/ui.py:509
+#: confusb/funciones.py:175 confusb/ui.py:429 confusb/ui.py:534
 msgid "Capacity"
 msgstr "Capaciteit"
 
@@ -96,15 +96,15 @@ msgstr "Losgekoppeld: {name}"
 msgid "Connected: {name}"
 msgstr "Verbonden: {name}"
 
-#: confusb/camara.py:35 confusb/resolver.py:55
+#: confusb/camara.py:35 confusb/resolver.py:54
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/resolver.py:58
+#: confusb/camara.py:35 confusb/resolver.py:57
 msgid "Problem"
 msgstr "Probleem"
 
-#: confusb/camara.py:35 confusb/resolver.py:57
+#: confusb/camara.py:35 confusb/resolver.py:56
 msgid "Could not check"
 msgstr "Kon niet worden gecontroleerd"
 
@@ -300,19 +300,19 @@ msgstr "Naar links scrollen"
 msgid "Scroll right"
 msgstr "Naar rechts scrollen"
 
-#: confusb/componentes.py:431
+#: confusb/componentes.py:432
 msgid "Running as administrator"
 msgstr "Draait als beheerder"
 
-#: confusb/componentes.py:435
+#: confusb/componentes.py:436
 msgid "Not running as administrator"
 msgstr "Draait niet als beheerder"
 
-#: confusb/componentes.py:439
+#: confusb/componentes.py:440
 msgid "Reopen as administrator"
 msgstr "Opnieuw openen als beheerder"
 
-#: confusb/componentes.py:442
+#: confusb/componentes.py:443
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -320,13 +320,13 @@ msgstr ""
 "Sluit dit venster en opent confusb opnieuw met beheerdersrechten. Mogelijk "
 "wordt om uw wachtwoord gevraagd."
 
-#: confusb/componentes.py:447
+#: confusb/componentes.py:448
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Het is raadzaam om het als beheerder uit te voeren: dan kunnen meer gegevens "
 "worden gelezen."
 
-#: confusb/componentes.py:449
+#: confusb/componentes.py:450
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -337,83 +337,83 @@ msgstr ""
 "Start confusb als beheerder (bijvoorbeeld met sudo vanuit een terminal) om "
 "ze te lezen."
 
-#: confusb/componentes.py:530
+#: confusb/componentes.py:531
 msgid "Close the notice"
 msgstr "Melding sluiten"
 
-#: confusb/componentes.py:717 confusb/ui.py:111
+#: confusb/componentes.py:718 confusb/ui.py:111
 msgid "Settings"
 msgstr "Instellingen"
 
-#: confusb/componentes.py:721
+#: confusb/componentes.py:722
 msgid "Cards"
 msgstr "Kaarten"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:723
 msgid "Card opacity"
 msgstr "Dekking van de kaarten"
 
-#: confusb/componentes.py:725
+#: confusb/componentes.py:726
 msgid "Corners"
 msgstr "Hoeken"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:729
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Glaseffect (de kaarten tonen de vervaagde achtergrond)"
 
-#: confusb/componentes.py:732
+#: confusb/componentes.py:733
 msgid "Blur"
 msgstr "Vervaging"
 
-#: confusb/componentes.py:738
+#: confusb/componentes.py:739
 msgid "Title color"
 msgstr "Kleur van de titels"
 
-#: confusb/componentes.py:748
+#: confusb/componentes.py:749
 msgid "Frame"
 msgstr "Rand"
 
-#: confusb/componentes.py:750
+#: confusb/componentes.py:751
 msgid "Shadow under the cards"
 msgstr "Schaduw onder de kaarten"
 
-#: confusb/componentes.py:753
+#: confusb/componentes.py:754
 msgid "Show «View information →» on the cards"
 msgstr "«Informatie bekijken →» op de kaarten tonen"
 
-#: confusb/componentes.py:756
+#: confusb/componentes.py:757
 msgid "Show the device activity graph"
 msgstr "Activiteitsgrafiek van apparaten tonen"
 
-#: confusb/componentes.py:759 confusb/panelinferior.py:34
+#: confusb/componentes.py:760 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Vrije USB-poorten tonen"
 
-#: confusb/componentes.py:763
+#: confusb/componentes.py:764
 msgid "Main window background"
 msgstr "Achtergrond van het hoofdvenster"
 
-#: confusb/componentes.py:766 confusb/componentes.py:768
+#: confusb/componentes.py:767 confusb/componentes.py:769
 msgid "Background color"
 msgstr "Achtergrondkleur"
 
-#: confusb/componentes.py:775
+#: confusb/componentes.py:776
 msgid "When a device is connected"
 msgstr "Wanneer een apparaat wordt aangesloten"
 
-#: confusb/componentes.py:777
+#: confusb/componentes.py:778
 msgid "Only for devices not seen before"
 msgstr "Alleen voor apparaten die nog niet eerder zijn gezien"
 
-#: confusb/componentes.py:780
+#: confusb/componentes.py:781
 msgid "Open storage drives with the default application"
 msgstr "Opslagstations openen met de standaardtoepassing"
 
-#: confusb/componentes.py:785
+#: confusb/componentes.py:786
 msgid "Check cameras and fix them when they do not work"
 msgstr "Camera's controleren en herstellen als ze niet werken"
 
-#: confusb/componentes.py:787
+#: confusb/componentes.py:788
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -422,31 +422,31 @@ msgstr ""
 "WirePlumber kan worden herstart, wat het geluid ongeveer een seconde "
 "onderbreekt"
 
-#: confusb/componentes.py:792
+#: confusb/componentes.py:793
 msgid "Forget known devices"
 msgstr "Bekende apparaten vergeten"
 
-#: confusb/componentes.py:792
+#: confusb/componentes.py:793
 msgid "The next time they are connected they will count as new"
 msgstr "De volgende keer dat ze worden aangesloten, tellen ze als nieuw"
 
-#: confusb/componentes.py:797
+#: confusb/componentes.py:798
 msgid "Web access (for servers)"
 msgstr "Webtoegang (voor servers)"
 
-#: confusb/componentes.py:800
+#: confusb/componentes.py:801
 msgid "Reset"
 msgstr "Herstellen"
 
-#: confusb/componentes.py:800 confusb/componentes.py:965
+#: confusb/componentes.py:801 confusb/componentes.py:966
 msgid "Close"
 msgstr "Sluiten"
 
-#: confusb/componentes.py:807
+#: confusb/componentes.py:808
 msgid "Allow access from a web browser"
 msgstr "Toegang via een webbrowser toestaan"
 
-#: confusb/componentes.py:808
+#: confusb/componentes.py:809
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -454,43 +454,43 @@ msgstr ""
 "Vereist beheerdersrechten. De browser vraagt altijd om een wachtwoord dat "
 "alleen een beheerder kan lezen."
 
-#: confusb/componentes.py:812
+#: confusb/componentes.py:813
 msgid "Let the browser install what confusb suggests"
 msgstr "De browser laten installeren wat confusb voorstelt"
 
-#: confusb/componentes.py:816
+#: confusb/componentes.py:817
 msgid "Copy access link"
 msgstr "Toegangslink kopiëren"
 
-#: confusb/componentes.py:817
+#: confusb/componentes.py:818
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopieert het adres met het wachtwoord. Vraagt om beheerdersrechten."
 
-#: confusb/componentes.py:838 confusb/webconf.py:222
+#: confusb/componentes.py:839 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "De service confusb-web is niet geïnstalleerd."
 
-#: confusb/componentes.py:840
+#: confusb/componentes.py:841
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Webtoegang staat aan: {url}"
 
-#: confusb/componentes.py:842
+#: confusb/componentes.py:843
 msgid "Web access is off."
 msgstr "Webtoegang staat uit."
 
-#: confusb/componentes.py:848 confusb/ui.py:801 confusb/ui.py:835
+#: confusb/componentes.py:849 confusb/ui.py:826 confusb/ui.py:860
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Bezig…"
 
-#: confusb/componentes.py:862 confusb/componentes.py:867 confusb/ui.py:807
-#: confusb/ui.py:841 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:832
+#: confusb/ui.py:866 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fout: {error}"
 
-#: confusb/componentes.py:864
+#: confusb/componentes.py:865
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -498,20 +498,20 @@ msgstr ""
 "Beheerdersrechten kunnen hier niet worden aangevraagd: voer «sudo confusb --"
 "web enable» uit in een terminal."
 
-#: confusb/componentes.py:876
+#: confusb/componentes.py:877
 msgid "Access link copied."
 msgstr "Toegangslink gekopieerd."
 
-#: confusb/componentes.py:949
+#: confusb/componentes.py:950
 msgid "About confusb"
 msgstr "Over confusb"
 
-#: confusb/componentes.py:956
+#: confusb/componentes.py:957
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versie {version}"
 
-#: confusb/componentes.py:957
+#: confusb/componentes.py:958
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -519,19 +519,19 @@ msgstr ""
 "Meldt wanneer een USB-apparaat wordt aangesloten, toont de informatie ervan "
 "en zoekt het stuurprogramma en de toepassingen om het te gebruiken."
 
-#: confusb/componentes.py:961
+#: confusb/componentes.py:962
 msgid "License GPL-3.0-or-later"
 msgstr "Licentie GPL-3.0-or-later"
 
-#: confusb/componentes.py:962
+#: confusb/componentes.py:963
 msgid "Source code on GitHub"
 msgstr "Broncode op GitHub"
 
-#: confusb/configuracion.py:33 confusb/resolver.py:56
+#: confusb/configuracion.py:33 confusb/resolver.py:55
 msgid "Configurable"
 msgstr "Configureerbaar"
 
-#: confusb/configuracion.py:33 confusb/resolver.py:57
+#: confusb/configuracion.py:33 confusb/resolver.py:56
 msgid "Maybe configurable"
 msgstr "Mogelijk configureerbaar"
 
@@ -631,7 +631,7 @@ msgstr "Vlak"
 msgid "Adaptive"
 msgstr "Adaptief"
 
-#: confusb/configuracion.py:388 confusb/resolver.py:206
+#: confusb/configuracion.py:388 confusb/resolver.py:189
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Installeer eerst «{name}»"
@@ -785,20 +785,20 @@ msgstr "Vraag libratbag het te ondersteunen"
 msgid "Configuration tools"
 msgstr "Configuratiehulpmiddelen"
 
-#: confusb/configuracion.py:523 confusb/ui.py:414 confusb/ui.py:461
+#: confusb/configuracion.py:523 confusb/ui.py:435 confusb/ui.py:486
 msgid "Configuration"
 msgstr "Configuratie"
 
-#: confusb/configuracion.py:523 confusb/ui.py:627
+#: confusb/configuracion.py:523 confusb/ui.py:652
 msgid "Can it be configured?"
 msgstr "Kan het worden geconfigureerd?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:469
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:494
 #: confusb/web.py:64
 msgid "Connected"
 msgstr "Verbonden"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:861
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:886
 #: confusb/web.py:65
 msgid "Disconnected"
 msgstr "Losgekoppeld"
@@ -815,7 +815,7 @@ msgstr "MAC-adres"
 msgid "Speed"
 msgstr "Snelheid"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:412
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:433
 msgid "Driver"
 msgstr "Stuurprogramma"
 
@@ -839,7 +839,7 @@ msgstr ""
 msgid "Storage"
 msgstr "Opslag"
 
-#: confusb/funciones.py:188 confusb/resolver.py:223
+#: confusb/funciones.py:188 confusb/resolver.py:206
 #, python-brace-format
 msgid "Driver: {driver}"
 msgstr "Stuurprogramma: {driver}"
@@ -1220,7 +1220,7 @@ msgstr "Apparaatactiviteit verbergen"
 msgid "Show the device activity"
 msgstr "Apparaatactiviteit tonen"
 
-#: confusb/panelinferior.py:34 confusb/vistapuertos.py:112
+#: confusb/panelinferior.py:34 confusb/vistapuertos.py:108
 msgid "Free USB ports"
 msgstr "Vrije USB-poorten"
 
@@ -1373,132 +1373,132 @@ msgstr ""
 "vanwege de poort waarin het zit. Alle USB 3-poorten zijn in gebruik: als een "
 "ander apparaat de snelheid niet nodig heeft, wissel ze dan om."
 
-#: confusb/resolver.py:55
+#: confusb/resolver.py:54
 msgid "Installed"
 msgstr "Geïnstalleerd"
 
-#: confusb/resolver.py:55
+#: confusb/resolver.py:54
 msgid "Active driver"
 msgstr "Stuurprogramma actief"
 
-#: confusb/resolver.py:55
+#: confusb/resolver.py:54
 msgid "User space"
 msgstr "Gebruikersruimte"
 
-#: confusb/resolver.py:55
+#: confusb/resolver.py:54
 msgid "Supported"
 msgstr "Ondersteund"
 
-#: confusb/resolver.py:55 confusb/web.py:73
+#: confusb/resolver.py:54 confusb/web.py:73
 msgid "Has driver"
 msgstr "Heeft een stuurprogramma"
 
-#: confusb/resolver.py:57
+#: confusb/resolver.py:56
 msgid "Needs installing"
 msgstr "Moet worden geïnstalleerd"
 
-#: confusb/resolver.py:57
+#: confusb/resolver.py:56
 msgid "Not bound"
 msgstr "Niet gekoppeld"
 
-#: confusb/resolver.py:58 confusb/web.py:73
+#: confusb/resolver.py:57 confusb/web.py:73
 msgid "No driver"
 msgstr "Geen stuurprogramma"
 
-#: confusb/resolver.py:58
+#: confusb/resolver.py:57
 msgid "Not in the repositories"
 msgstr "Niet in de pakketbronnen"
 
-#: confusb/resolver.py:160
+#: confusb/resolver.py:143
 #, python-brace-format
 msgid "Packages: {list}"
 msgstr "Pakketten: {list}"
 
-#: confusb/resolver.py:162
+#: confusb/resolver.py:145
 #, python-brace-format
 msgid "Already installed: {list}"
 msgstr "Al geïnstalleerd: {list}"
 
-#: confusb/resolver.py:164
+#: confusb/resolver.py:147
 #, python-brace-format
 msgid "Not in the repositories: {list}"
 msgstr "Niet in de pakketbronnen: {list}"
 
-#: confusb/resolver.py:166
+#: confusb/resolver.py:149
 #, python-brace-format
 msgid "Install {packages}"
 msgstr "{packages} installeren"
 
-#: confusb/resolver.py:172
+#: confusb/resolver.py:155
 #, python-brace-format
 msgid ""
 "The application is already installed on your computer (version {version})."
 msgstr "De toepassing is al op uw computer geïnstalleerd (versie {version})."
 
-#: confusb/resolver.py:173
+#: confusb/resolver.py:156
 msgid "The application is already installed on your computer."
 msgstr "De toepassing is al op uw computer geïnstalleerd."
 
-#: confusb/resolver.py:176
+#: confusb/resolver.py:159
 #, python-brace-format
 msgid "Open {name}"
 msgstr "{name} openen"
 
-#: confusb/resolver.py:178
+#: confusb/resolver.py:161
 #, python-brace-format
 msgid "«{exe}» not found"
 msgstr "«{exe}» niet gevonden"
 
-#: confusb/resolver.py:181
+#: confusb/resolver.py:164
 msgid "It is not installed."
 msgstr "Ze is niet geïnstalleerd."
 
-#: confusb/resolver.py:182
+#: confusb/resolver.py:165
 #, python-brace-format
 msgid "Download {name}"
 msgstr "{name} downloaden"
 
-#: confusb/resolver.py:187
+#: confusb/resolver.py:170
 #, python-brace-format
 msgid "Already installed as a Flatpak ({id})."
 msgstr "Al geïnstalleerd als Flatpak ({id})."
 
-#: confusb/resolver.py:188
+#: confusb/resolver.py:171
 msgid "Open (Flatpak)"
 msgstr "Openen (Flatpak)"
 
-#: confusb/resolver.py:191
+#: confusb/resolver.py:174
 #, python-brace-format
 msgid "Install Flatpak {id}"
 msgstr "Flatpak {id} installeren"
 
-#: confusb/resolver.py:200
+#: confusb/resolver.py:183
 msgid "Already installed on your computer."
 msgstr "Al op uw computer geïnstalleerd."
 
-#: confusb/resolver.py:217
+#: confusb/resolver.py:200
 msgid "USB hub"
 msgstr "USB-hub"
 
-#: confusb/resolver.py:217
+#: confusb/resolver.py:200
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Beheerd door het «hub»-stuurprogramma van de kernel."
 
-#: confusb/resolver.py:220 confusb/ui.py:528
+#: confusb/resolver.py:203 confusb/ui.py:553
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:533
+#: confusb/resolver.py:204 confusb/ui.py:558
 msgid "none found"
 msgstr "geen gevonden"
 
-#: confusb/resolver.py:224
+#: confusb/resolver.py:207
 #, python-brace-format
 msgid "Candidate modules: {modules}"
 msgstr "Kandidaatmodules: {modules}"
 
-#: confusb/resolver.py:226
+#: confusb/resolver.py:209
 msgid ""
 "Normal: CCID smart card readers do not use a kernel driver; they are managed "
 "by the pcscd daemon (user space) with libccid."
@@ -1506,75 +1506,84 @@ msgstr ""
 "Normaal: CCID-smartcardlezers gebruiken geen kernelstuurprogramma; ze worden "
 "beheerd door de daemon pcscd (gebruikersruimte) met libccid."
 
-#: confusb/resolver.py:229
+#: confusb/resolver.py:212
 #, python-brace-format
 msgid "No driver bound, but there are candidate modules: {modules}."
 msgstr ""
 "Geen stuurprogramma gekoppeld, maar er zijn kandidaatmodules: {modules}."
 
-#: confusb/resolver.py:230
+#: confusb/resolver.py:213
 msgid "Try: sudo modprobe <module>"
 msgstr "Probeer: sudo modprobe <module>"
 
-#: confusb/resolver.py:232
+#: confusb/resolver.py:215
 msgid "The kernel has no module for this interface."
 msgstr "De kernel heeft geen module voor deze interface."
 
-#: confusb/resolver.py:233
+#: confusb/resolver.py:216
 msgid ""
 "It probably needs user-space software (see below) or an external driver."
 msgstr ""
 "Ze heeft waarschijnlijk software in de gebruikersruimte nodig (zie "
 "hieronder) of een extern stuurprogramma."
 
-#: confusb/resolver.py:235
+#: confusb/resolver.py:218
 msgid "No interfaces"
 msgstr "Geen interfaces"
 
-#: confusb/resolver.py:235
+#: confusb/resolver.py:218
 msgid "The device's interfaces could not be read."
 msgstr "De interfaces van het apparaat konden niet worden gelezen."
 
-#: confusb/resolver.py:236
+#: confusb/resolver.py:219
 msgid "Kernel driver status"
 msgstr "Status van het stuurprogramma in de kernel"
 
-#: confusb/resolver.py:244
+#: confusb/resolver.py:227
 #, python-brace-format
 msgid "Recommended for the «{name}» class"
 msgstr "Aanbevolen voor de klasse «{name}»"
 
-#: confusb/resolver.py:246
+#: confusb/resolver.py:229
 #, python-brace-format
 msgid "Recommended for the manufacturer ({vid})"
 msgstr "Aanbevolen voor de fabrikant ({vid})"
 
-#: confusb/resolver.py:279 confusb/resolver.py:306
-msgid "Install"
-msgstr "Installeren"
-
-#: confusb/resolver.py:281
-msgid "Debian packages whose name matches"
-msgstr "Debian-pakketten waarvan de naam overeenkomt"
-
-#: confusb/resolver.py:282 confusb/resolver.py:309
-#, python-brace-format
-msgid "Searched for: {terms}"
-msgstr "Gezocht naar: {terms}"
-
-#: confusb/resolver.py:304 confusb/resolver.py:340 confusb/resolver.py:342
+#: confusb/resolver.py:258 confusb/resolver.py:309 confusb/resolver.py:311
 msgid "Open"
 msgstr "Openen"
 
-#: confusb/resolver.py:308
-msgid "Related Flatpak applications"
-msgstr "Gerelateerde Flatpak-toepassingen"
+#: confusb/resolver.py:259 confusb/resolver.py:276
+msgid "Related applications"
+msgstr "Gerelateerde toepassingen"
 
-#: confusb/resolver.py:321
+#: confusb/resolver.py:267
+msgid "Show in Software"
+msgstr "Tonen in Software"
+
+#: confusb/resolver.py:272 confusb/resolver.py:303 confusb/resolver.py:305
+#, python-brace-format
+msgid "Search: «{query}»"
+msgstr "Zoekopdracht: «{query}»"
+
+#: confusb/resolver.py:273
+msgid "Search in Software"
+msgstr "Zoeken in Software"
+
+#: confusb/resolver.py:277
+msgid ""
+"No installed application is meant for this device. Suggestions from Software:"
+msgstr "Geen enkele geïnstalleerde toepassing is bedoeld voor dit apparaat. Suggesties uit Software:"
+
+#: confusb/resolver.py:278
+msgid "No installed application is meant for this device."
+msgstr "Geen enkele geïnstalleerde toepassing is bedoeld voor dit apparaat."
+
+#: confusb/resolver.py:290
 msgid "fwupd recognizes this device"
 msgstr "fwupd herkent dit apparaat"
 
-#: confusb/resolver.py:322
+#: confusb/resolver.py:291
 msgid ""
 "Official firmware updates from the manufacturer (LVFS) can be checked and "
 "applied."
@@ -1582,70 +1591,65 @@ msgstr ""
 "Officiële firmware-updates van de fabrikant (LVFS) kunnen worden opgevraagd "
 "en toegepast."
 
-#: confusb/resolver.py:324
+#: confusb/resolver.py:293
 msgid "Check for updates"
 msgstr "Naar updates zoeken"
 
-#: confusb/resolver.py:333
+#: confusb/resolver.py:302
 msgid "Manufacturer website and databases"
 msgstr "Website van de fabrikant en databanken"
 
-#: confusb/resolver.py:334
+#: confusb/resolver.py:303
 msgid "Search for the manufacturer's official driver"
 msgstr "Het officiële stuurprogramma van de fabrikant zoeken"
 
-#: confusb/resolver.py:334 confusb/resolver.py:336
-#, python-brace-format
-msgid "Search: «{query}»"
-msgstr "Zoekopdracht: «{query}»"
-
-#: confusb/resolver.py:335 confusb/resolver.py:337
+#: confusb/resolver.py:304 confusb/resolver.py:306
 msgid "Open search"
 msgstr "Zoekopdracht openen"
 
-#: confusb/resolver.py:336
+#: confusb/resolver.py:305
 msgid "Official site / support"
 msgstr "Officiële site / ondersteuning"
 
-#: confusb/resolver.py:339
+#: confusb/resolver.py:308
 msgid "Probes from other users with this same device and the driver they used."
 msgstr ""
 "Metingen van andere gebruikers met ditzelfde apparaat en het stuurprogramma "
 "dat ze gebruikten."
 
-#: confusb/resolver.py:341
+#: confusb/resolver.py:310
 msgid "USB ID database"
 msgstr "USB-ID-databank"
 
-#: confusb/resolver.py:341
+#: confusb/resolver.py:310
 #, python-brace-format
 msgid "Page for ID {id}."
 msgstr "Pagina voor ID {id}."
 
-#: confusb/resolver.py:350
+#: confusb/resolver.py:319
 msgid "DNIe: official portal"
 msgstr "DNIe: officieel portaal"
 
-#: confusb/resolver.py:350
+#: confusb/resolver.py:319
 msgid "Drivers, PKCS#11 module and guides for the Spanish electronic ID card."
 msgstr ""
 "Stuurprogramma's, PKCS#11-module en handleidingen voor de Spaanse "
 "elektronische identiteitskaart."
 
-#: confusb/resolver.py:351
+#: confusb/resolver.py:320
 msgid "Open the DNIe portal"
 msgstr "Het DNIe-portaal openen"
 
-#: confusb/resolver.py:364
+#: confusb/resolver.py:333
 #, python-brace-format
 msgid "Built into the hub: {name}"
 msgstr "Ingebouwd in de hub: {name}"
 
-#: confusb/resolver.py:379 confusb/web.py:332
+#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
 msgid "Search error"
 msgstr "Zoekfout"
 
-#: confusb/resolver.py:379 confusb/web.py:332
+#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
 msgid "Error while querying"
 msgstr "Fout bij het opvragen"
 
@@ -1992,141 +1996,141 @@ msgstr "Fout bij het lezen van de apparaten"
 msgid "Connected USB devices: {n}"
 msgstr "Verbonden USB-apparaten: {n}"
 
-#: confusb/ui.py:375 confusb/ui.py:573 confusb/usbinfo.py:228
+#: confusb/ui.py:399 confusb/ui.py:598 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Aangesloten op deze hub"
 
-#: confusb/ui.py:387 confusb/ui.py:579
+#: confusb/ui.py:408 confusb/ui.py:604
 msgid "Nothing is connected to this hub."
 msgstr "Er is niets aangesloten op deze hub."
 
-#: confusb/ui.py:403 confusb/ui.py:465 confusb/ui.py:507
+#: confusb/ui.py:424 confusb/ui.py:490 confusb/ui.py:532
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Onbekende fabrikant"
 
-#: confusb/ui.py:406
+#: confusb/ui.py:427
 msgid "Type"
 msgstr "Type"
 
-#: confusb/ui.py:412
+#: confusb/ui.py:433
 msgid "Port"
 msgstr "Poort"
 
-#: confusb/ui.py:412 confusb/ui.py:532
+#: confusb/ui.py:433 confusb/ui.py:557
 msgid "none"
 msgstr "geen"
 
-#: confusb/ui.py:420
+#: confusb/ui.py:441
 msgid "View information →"
 msgstr "Informatie bekijken →"
 
-#: confusb/ui.py:450 confusb/web.py:61
+#: confusb/ui.py:475 confusb/web.py:61
 msgid "Back"
 msgstr "Terug"
 
-#: confusb/ui.py:450
+#: confusb/ui.py:475
 msgid "Back to the list of devices"
 msgstr "Terug naar de lijst met apparaten"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:476
 msgid "Copy"
 msgstr "Kopiëren"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:476
 msgid "Copy all the information to the clipboard"
 msgstr "Alle informatie naar het klembord kopiëren"
 
-#: confusb/ui.py:460
+#: confusb/ui.py:485
 msgid "Information"
 msgstr "Informatie"
 
-#: confusb/ui.py:460 confusb/web.py:61
+#: confusb/ui.py:485 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Stuurprogramma's en toepassingen"
 
-#: confusb/ui.py:493
+#: confusb/ui.py:518
 msgid "Information copied to the clipboard"
 msgstr "Informatie naar het klembord gekopieerd"
 
-#: confusb/ui.py:526 confusb/web.py:71
+#: confusb/ui.py:551 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:526
+#: confusb/ui.py:551
 msgid "Each interface can have its own driver"
 msgstr "Elke interface kan zijn eigen stuurprogramma hebben"
 
-#: confusb/ui.py:530
+#: confusb/ui.py:555
 msgid "Class"
 msgstr "Klasse"
 
-#: confusb/ui.py:531
+#: confusb/ui.py:556
 msgid "Subclass / protocol"
 msgstr "Subklasse / protocol"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:557
 msgid "Bound driver"
 msgstr "Gekoppeld stuurprogramma"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:558
 msgid "Kernel modules"
 msgstr "Kernelmodules"
 
-#: confusb/ui.py:540
+#: confusb/ui.py:565
 msgid "Nodes created in the system"
 msgstr "In het systeem aangemaakte nodes"
 
-#: confusb/ui.py:544
+#: confusb/ui.py:569
 msgid "Raw data"
 msgstr "Ruwe gegevens"
 
-#: confusb/ui.py:545
+#: confusb/ui.py:570
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-eigenschappen ({n})"
 
-#: confusb/ui.py:551 confusb/web.py:70
+#: confusb/ui.py:576 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Uitvoer van lsusb -v (volledige USB-descriptors)"
 
-#: confusb/ui.py:566 confusb/usbinfo.py:222
+#: confusb/ui.py:591 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Wat deze hub biedt"
 
-#: confusb/ui.py:566 confusb/usbinfo.py:222
+#: confusb/ui.py:591 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Wat het biedt"
 
-#: confusb/ui.py:613
+#: confusb/ui.py:638
 msgid "Checking what can be configured…"
 msgstr "Controleren wat er kan worden geconfigureerd…"
 
-#: confusb/ui.py:653
+#: confusb/ui.py:678
 msgid "Reading more information from the device…"
 msgstr "Meer informatie van het apparaat lezen…"
 
-#: confusb/ui.py:671
+#: confusb/ui.py:696
 msgid "Tips"
 msgstr "Tips"
 
-#: confusb/ui.py:696
+#: confusb/ui.py:721
 msgid "Looking for drivers and applications…"
 msgstr "Zoeken naar stuurprogramma's en toepassingen…"
 
-#: confusb/ui.py:719
+#: confusb/ui.py:744
 msgid "Checking that the camera reaches the applications…"
 msgstr "Controleren of de camera de toepassingen bereikt…"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:758
 msgid "Camera check"
 msgstr "Cameracontrole"
 
-#: confusb/ui.py:733
+#: confusb/ui.py:758
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Controleert stap voor stap of de camera de toepassingen bereikt"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:759
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2134,62 +2138,62 @@ msgstr ""
 "Alles is in orde. Toont een al geopende toepassing de camera niet, sluit "
 "haar dan en open haar opnieuw."
 
-#: confusb/ui.py:736
+#: confusb/ui.py:761
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr ""
 "Er is een probleem gevonden. Gebruik de knop ernaast om het op te lossen."
 
-#: confusb/ui.py:737
+#: confusb/ui.py:762
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Er is geen probleem gevonden, maar sommige stappen konden niet worden "
 "gecontroleerd."
 
-#: confusb/ui.py:745 confusb/ui.py:751
+#: confusb/ui.py:770 confusb/ui.py:776
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
-#: confusb/ui.py:748
+#: confusb/ui.py:773
 msgid "Still not working?"
 msgstr "Werkt het nog steeds niet?"
 
-#: confusb/ui.py:748
+#: confusb/ui.py:773
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Probeer WirePlumber te herstarten. Het geluid wordt ongeveer een seconde "
 "onderbroken."
 
-#: confusb/ui.py:811
+#: confusb/ui.py:836
 msgid "Done. Checking the camera again…"
 msgstr "Klaar. De camera wordt opnieuw gecontroleerd…"
 
-#: confusb/ui.py:813
+#: confusb/ui.py:838
 msgid "The camera could not be fixed"
 msgstr "De camera kon niet worden hersteld"
 
-#: confusb/ui.py:822
+#: confusb/ui.py:847
 msgid "No terminal emulator found"
 msgstr "Geen terminalemulator gevonden"
 
-#: confusb/ui.py:824
+#: confusb/ui.py:849
 msgid "Press Enter to close…"
 msgstr "Druk op Enter om te sluiten…"
 
-#: confusb/ui.py:844
+#: confusb/ui.py:869
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(afsluitcode {code})"
 
-#: confusb/ui.py:848 confusb/web.py:71
+#: confusb/ui.py:873 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Installatie voltooid"
 
-#: confusb/ui.py:852 confusb/web.py:71
+#: confusb/ui.py:877 confusb/web.py:71
 msgid "The installation failed"
 msgstr "De installatie is mislukt"
 
-#: confusb/ui.py:862 confusb/web.py:70
+#: confusb/ui.py:887 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Het apparaat is losgekoppeld"
 
@@ -2521,30 +2525,30 @@ msgstr "Vrij"
 msgid "Running at {speed}"
 msgstr "Werkt op {speed}"
 
-#: confusb/vistapuertos.py:78
+#: confusb/vistapuertos.py:74
 msgid "Plugged into"
 msgstr "Aangesloten op"
 
-#: confusb/vistapuertos.py:115 confusb/web.py:93
+#: confusb/vistapuertos.py:111 confusb/web.py:93
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{free} vrij van {total}"
 
-#: confusb/vistapuertos.py:117 confusb/web.py:95
+#: confusb/vistapuertos.py:113 confusb/web.py:95
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {free} vrij van {total}"
 
-#: confusb/vistapuertos.py:122
+#: confusb/vistapuertos.py:118
 msgid "Every port is in use."
 msgstr "Alle poorten zijn in gebruik."
 
-#: confusb/vistapuertos.py:131
+#: confusb/vistapuertos.py:127
 #, python-brace-format
 msgid "On the hub «{name}»"
 msgstr "Op de hub ‘{name}’"
 
-#: confusb/vistapuertos.py:133
+#: confusb/vistapuertos.py:129
 msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
@@ -2552,20 +2556,20 @@ msgstr ""
 "Het type is de snelheid die de poort ondersteunt. De computer geeft niet aan "
 "of de connector A of C is."
 
-#: confusb/vistapuertos.py:136
+#: confusb/vistapuertos.py:132
 msgid "A port is shown once something has been plugged into it."
 msgstr "Een poort wordt getoond zodra er iets in is gestoken."
 
-#: confusb/vistapuertos.py:138
+#: confusb/vistapuertos.py:134
 #, python-brace-format
 msgid "Ports not used yet: {n}"
 msgstr "Nog niet gebruikte poorten: {n}"
 
-#: confusb/vistapuertos.py:145 confusb/web.py:72
+#: confusb/vistapuertos.py:141 confusb/web.py:72
 msgid "Could be better connected"
 msgstr "Kunnen beter worden aangesloten"
 
-#: confusb/vistapuertos.py:146
+#: confusb/vistapuertos.py:142
 msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."

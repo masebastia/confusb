@@ -34,8 +34,8 @@
       <li xml:lang="es">Comprobación de la cámara: encuentra por qué una cámara detectada no funciona en las aplicaciones y lo arregla</li>
       <li>Full details of each device, ready to copy and share</li>
       <li xml:lang="es">Detalle completo de cada dispositivo, listo para copiar y compartir</li>
-      <li>Recommended packages by device class and manufacturer, Debian and Flatpak packages, and firmware updates</li>
-      <li xml:lang="es">Paquetes recomendados por clase y fabricante, paquetes Debian y Flatpak y actualizaciones de firmware</li>
+      <li>Related applications chosen by what the device is (the installed ones or, if there are none, the suitable ones from Software), packages recommended by device class and manufacturer, and firmware updates</li>
+      <li xml:lang="es">Aplicaciones relacionadas elegidas por lo que es el dispositivo (las instaladas o, si no hay ninguna, las adecuadas de Software), paquetes recomendados por clase y fabricante y actualizaciones de firmware</li>
       <li>Shows what is already installed and lets you install, open or try each application</li>
       <li xml:lang="es">Indica lo que ya está instalado y permite instalar, abrir o probar cada aplicación</li>
       <li>Available in the official languages of the European countries</li>

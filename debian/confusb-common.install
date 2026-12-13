@@ -4,6 +4,7 @@ usr/lib/python3*/dist-packages/confusb/__init__.py
 usr/lib/python3*/dist-packages/confusb/__main__.py
 usr/lib/python3*/dist-packages/confusb/actividad.py
 usr/lib/python3*/dist-packages/confusb/almacenamiento.py
+usr/lib/python3*/dist-packages/confusb/aplicaciones.py
 usr/lib/python3*/dist-packages/confusb/cli.py
 usr/lib/python3*/dist-packages/confusb/color.py
 usr/lib/python3*/dist-packages/confusb/conexion.py

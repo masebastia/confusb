@@ -83,9 +83,15 @@ interfaz en inglés.*
 - **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
-  - *Controladores y aplicaciones*: estado del controlador en el kernel, paquetes recomendados por clase
-    USB y fabricante (con botón de instalar vía `pkexec apt-get`), paquetes Debian y Flatpak que coinciden
-    por nombre, soporte de fwupd y enlaces a la web del fabricante. Las aplicaciones instaladas se pueden
+  - *Controladores y aplicaciones*: estado del controlador en el kernel, las **aplicaciones relacionadas**, paquetes
+    recomendados por clase USB y fabricante (con botón de instalar vía `pkexec apt-get`), soporte de fwupd y enlaces a la
+    web del fabricante. Las aplicaciones relacionadas se eligen por lo que el dispositivo **es** (una cámara web, un
+    lector de tarjetas, una unidad, un adaptador Bluetooth…), nunca por las palabras de su nombre: primero las
+    **instaladas** en el equipo que sirven para él (Cámara o Cheese para una cámara web, la configuración de Bluetooth
+    para un adaptador Bluetooth…, cada una con su botón *Abrir*) y, si no hay ninguna, las más adecuadas que ofrece
+    **Software** (comprobadas contra el catálogo del equipo, así que no se sugiere nada que la distribución no tenga), con
+    un botón para abrir su ficha en Software y otro para buscar allí. Un dispositivo sin aplicación asociada (un teléfono,
+    un hub) no enseña ninguna: no se lista una aplicación por listar alguna. Las aplicaciones instaladas también se pueden
     lanzar o probar desde la propia ventana (p. ej. listar lectores y certificados de un lector de DNIe).
 - **Más datos del propio aparato** («sondas»): lo que no está en sysfs ni en udev se le pregunta al dispositivo.
   En un **teléfono Android** con la depuración USB activada y autorizada para este equipo se leen por `adb` el
@@ -188,8 +194,8 @@ Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar
 - **Otras distribuciones** (Fedora, Arch, openSUSE…): no hay paquete; se puede ejecutar desde el código fuente (más
   abajo) con las dependencias equivalentes, tampoco probado. Todo lo que lee el sistema (dispositivos, descriptores,
   puertos, actividad, comprobación de la cámara, configuración) no depende de la distribución; buscar e instalar
-  paquetes usa `apt` y `dpkg`, así que fuera de los sistemas basados en Debian solo funcionan las sugerencias de
-  Flatpak, fwupd y los enlaces web.
+  paquetes usa `apt` y `dpkg`, así que fuera de los sistemas basados en Debian solo funcionan las aplicaciones
+  relacionadas (usan las entradas de escritorio y el catálogo AppStream), fwupd y los enlaces web.
 - **Escritorio:** pensado para GNOME; otros escritorios no se han probado.
 
 ## Instalación

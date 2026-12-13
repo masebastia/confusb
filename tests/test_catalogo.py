@@ -54,11 +54,6 @@ class PruebasResolver(unittest.TestCase):
         item = resolver.make_item_from_kb(entrada, {"arduino-cli": "installed"}, {"cc.arduino.IDE2"})
         self.assertFalse([a for a in item.actions if a.kind == "flatpak"])
 
-    def test_palabras(self):
-        self.assertTrue(resolver.word_match("au9540", "AU9540 Smartcard Reader"))
-        self.assertFalse(resolver.word_match("micro", "microlens"))
-        self.assertEqual(resolver.tokens("AU9540 Smartcard Reader", "Alcor Micro Corp."), ["au9540", "alcor"])
-
 
 class PruebasUsbinfo(unittest.TestCase):
     def setUp(self):

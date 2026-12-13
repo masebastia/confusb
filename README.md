@@ -81,10 +81,16 @@ confusb detects that and offers to install it.
 - **Device details** (a window that is not maximized, with a *Back* button):
   - *Information*: descriptors, VID/PID, speed, power draw, interfaces and endpoints, kernel driver and modules,
     `/dev` nodes, power state, udev properties and `lsusb -v`. Everything can be copied.
-  - *Drivers and applications*: the state of the driver in the kernel, packages recommended by USB class and
-    manufacturer (with an install button through `pkexec apt-get`), Debian and Flatpak packages that match by
-    name, fwupd support and links to the manufacturer's website. Installed applications can be launched or tried
-    from the window itself (e.g. list the readers and certificates of a DNIe reader).
+  - *Drivers and applications*: the state of the driver in the kernel, the **related applications**, packages
+    recommended by USB class and manufacturer (with an install button through `pkexec apt-get`), fwupd support and
+    links to the manufacturer's website. The related applications are chosen by what the device **is** (a webcam, a
+    card reader, a drive, a Bluetooth adapter…), never by the words of its name: first the ones **installed** on the
+    computer that are meant for it (Snapshot or Cheese for a webcam, the Bluetooth settings for a Bluetooth adapter…,
+    each with an *Open* button) and, if there is none, the most suitable ones that **Software** offers (checked
+    against the catalog of the computer, so nothing the distribution does not have is suggested) with a button to
+    open their page in Software and another to search there. A device with no associated application (a phone, a hub)
+    shows none: no application is listed just to list one. Installed applications can also be launched or tried from
+    the window itself (e.g. list the readers and certificates of a DNIe reader).
 - **More data from the device itself** ("probes"): what is not in sysfs or udev is asked of the device. On an
   **Android phone** with USB debugging enabled and authorized for this computer, `adb` is used to read the commercial
   name, model, Android version and security patch, processor, RAM, screen, battery (level, status, health,
@@ -189,7 +195,8 @@ When run from the source tree the `.po` files are read directly, without compili
 - **Other distributions** (Fedora, Arch, openSUSE…): there is no package; it can be run from the source tree
   (see below) with the equivalent dependencies, also untried. Everything that reads the system (devices, descriptors,
   ports, activity, camera check, configuration) does not depend on the distribution; looking for and installing
-  packages uses `apt` and `dpkg`, so outside Debian-based systems only the Flatpak, fwupd and web-link suggestions work.
+  packages uses `apt` and `dpkg`, so outside Debian-based systems only the related applications (they use the desktop
+  entries and the AppStream catalog), fwupd and the web links work.
 - **Desktop:** designed for GNOME; other desktops have not been tried.
 
 ## Installation

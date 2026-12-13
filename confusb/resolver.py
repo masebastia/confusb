@@ -3,14 +3,13 @@
 
 Fuentes (de más rápida a más lenta; cada grupo se emite en cuanto está listo):
   1. Estado del driver del kernel (sysfs/modules.alias)
-  2. Conocimiento integrado por clase USB y fabricante (kb.py)
-  3. Paquetes Debian por nombre (apt-cache, local)
-  4. Aplicaciones Flatpak (flatpak search)
-  5. Firmware gestionado por fwupd
-  6. Enlaces web (búsqueda del fabricante, linux-hardware.org)
+  2. Aplicaciones relacionadas: las instaladas que sirven para lo que ES el dispositivo (aplicaciones.py) y, si no hay
+     ninguna, las que ofrece «Software». Nunca por las palabras del nombre del dispositivo.
+  3. Conocimiento integrado por clase USB y fabricante (kb.py)
+  4. Firmware gestionado por fwupd
+  5. Enlaces web (búsqueda del fabricante, linux-hardware.org)
 
-No se envía nada a Internet salvo que el usuario pulse un enlace o `flatpak search`
-consulte el catálogo que ya tiene configurado.
+No se envía nada a Internet salvo que el usuario pulse un enlace.
 """
 from __future__ import annotations
 
@@ -21,7 +20,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import jerarquia, kb
+from . import aplicaciones, jerarquia, kb
 from .i18n import N_, _
 from .usbinfo import CLASS_NAMES, ENV, DeviceInfo, run
 
@@ -97,22 +96,6 @@ def pkg_states(pkgs: list[str]) -> dict[str, str]:
             cand = line.split(":", 1)[1].strip()
     flush()
     return states
-
-
-def tokens(*texts: str, limit: int = 4) -> list[str]:
-    seen: list[str] = []
-    for t in texts:
-        for w in re.findall(r"[A-Za-z0-9]+", t or ""):
-            lw = w.lower()
-            if len(w) < 3 or lw in kb.GENERIC_WORDS or lw in seen or w.isdigit():
-                continue
-            seen.append(lw)
-    return seen[:limit]
-
-
-def word_match(tok: str, text: str) -> bool:
-    """El token aparece como palabra completa (separada por no alfanuméricos)."""
-    return re.search(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", text.lower()) is not None
 
 
 def terminal_cmd() -> list[str] | None:
@@ -255,58 +238,44 @@ def kb_groups(info: DeviceInfo) -> list[Group]:
     return [Group(t, items) for t, items in groups.items()]
 
 
-def apt_group(info: DeviceInfo) -> Group | None:
-    if not shutil.which("apt-cache"):
+def aplicaciones_group(info: DeviceInfo, entradas: dict[str, aplicaciones.Entrada] | None = None) -> Group | None:
+    """«Aplicaciones relacionadas»: las instaladas que sirven para este dispositivo (una cámara web, un lector de
+    tarjetas…). Si no hay ninguna, las más adecuadas que ofrece «Software», o al menos un acceso a su búsqueda. Si no se
+    sabe qué es el dispositivo, nada: no se enseña una aplicación por enseñar alguna."""
+    perfiles = aplicaciones.perfiles_de(info)
+    if not perfiles:
         return None
-    queries = tokens(info.product, info.vendor, limit=4)
-    found: dict[str, str] = {}
-    for q in queries:
-        out = run(["apt-cache", "search", "--names-only", q], timeout=15)
-        for line in out.splitlines()[:40]:
-            if " - " in line:
-                name, desc = line.split(" - ", 1)
-                if (word_match(q, name) and not name.endswith(("-dbgsym", "-doc", "-dev", "-prof", "-dbg"))
-                        and len(found) < 12):
-                    found.setdefault(name, desc)
-    if not found:
-        return None
-    states = pkg_states(list(found))
-    items = []
-    for name, desc in found.items():
-        st = states.get(name)
-        it = Item(name, desc, "Installed" if st == "installed" else "")
-        if st == "available":
-            it.actions.append(Action(_("Install"), "apt", [name]))
-        items.append(it)
-    return Group(_("Debian packages whose name matches"), items,
-                 subtitle=_("Searched for: {terms}").format(terms=", ".join(queries)))
+    entradas = entradas if entradas is not None else aplicaciones.instaladas()
+    encontradas: dict[str, aplicaciones.Entrada] = {}
+    for p in perfiles:
+        for e in aplicaciones.relacionadas(kb.APLICACIONES[p], entradas, info.vid):
+            encontradas.setdefault(e.id, e)
+    if encontradas:
+        items = []
+        for e in encontradas.values():
+            orden = aplicaciones.abrir_entrada(e)
+            items.append(Item(e.nombre, e.comentario, "Installed",
+                              [Action(_("Open"), "launch", orden, enabled=orden is not None)] if orden else []))
+        return Group(_("Related applications"), items)
 
-
-def flatpak_group(info: DeviceInfo) -> Group | None:
-    if not shutil.which("flatpak"):
-        return None
-    queries = tokens(info.vendor, info.product, limit=3)
-    installed = set(run(["flatpak", "list", "--app", "--columns=application"], timeout=10).split())
-    found: dict[str, tuple[str, str]] = {}
-    for q in queries:
-        out = run(["flatpak", "search", "--columns=application,name,description", q], timeout=25)
-        for line in out.splitlines():
-            parts = line.split("\t")
-            if (len(parts) >= 2 and "." in parts[0] and " " not in parts[0] and len(found) < 8
-                    and word_match(q, " ".join(parts[:2]))):
-                found.setdefault(parts[0], (parts[1], parts[2] if len(parts) > 2 else ""))
-    if not found:
-        return None
+    # ninguna instalada: a «Software», a buscar la que de verdad corresponde
     items = []
-    for app_id, (name, desc) in found.items():
-        it = Item(name, f"{desc}\n{app_id}", "Installed" if app_id in installed else "")
-        if app_id in installed:
-            it.actions.append(Action(_("Open"), "launch", ["flatpak", "run", app_id]))
-        else:
-            it.actions.append(Action(_("Install"), "flatpak", app_id))
-        items.append(it)
-    return Group(_("Related Flatpak applications"), items,
-                 subtitle=_("Searched for: {terms}").format(terms=", ".join(queries)))
+    for p in perfiles:
+        for c in aplicaciones.sugerencias(kb.APLICACIONES[p], info.vid, entradas):
+            orden = aplicaciones.abrir_ficha(c.id)
+            if orden and c.id not in {i.title for i in items}:
+                items.append(Item(c.nombre, c.resumen, "", [Action(_("Show in Software"), "launch", orden)]))
+    consultas = [kb.APLICACIONES[p]["buscar"] for p in perfiles if kb.APLICACIONES[p].get("buscar")
+                 and kb.APLICACIONES[p].get("sugerir", True)]
+    orden = aplicaciones.abrir_busqueda(consultas[0]) if consultas else None
+    if orden:
+        items.append(Item("Software", _("Search: «{query}»").format(query=consultas[0]), "",
+                          [Action(_("Search in Software"), "launch", orden)]))
+    if not items:
+        return None
+    return Group(_("Related applications"), items,
+                 subtitle=_("No installed application is meant for this device. Suggestions from Software:") if len(items) > 1
+                 else _("No installed application is meant for this device."))
 
 
 def fwupd_group(info: DeviceInfo) -> Group | None:
@@ -367,16 +336,21 @@ def resolve(info: DeviceInfo, emit: Callable[[Group], None]) -> None:
     emit(kernel_group(info))
     for hijo in integrados:
         emit(de_hijo(kernel_group(hijo), hijo))
+    try:
+        g = aplicaciones_group(info)
+    except Exception as e:  # una fuente fallida no debe tumbar las demás
+        g = Group(_("Search error"), [Item(_("Error while querying"), str(e))])
+    if g:
+        emit(g)
     for g in kb_groups(info):
         emit(g)
     for hijo in integrados:
         for g in kb_groups(hijo):
             emit(de_hijo(g, hijo))
-    for fn in (apt_group, flatpak_group, fwupd_group):
-        try:
-            g = fn(info)
-        except Exception as e:  # una fuente fallida no debe tumbar las demás
-            g = Group(_("Search error"), [Item(_("Error while querying"), str(e))])
-        if g:
-            emit(g)
+    try:
+        g = fwupd_group(info)
+    except Exception as e:
+        g = Group(_("Search error"), [Item(_("Error while querying"), str(e))])
+    if g:
+        emit(g)
     emit(web_group(info))

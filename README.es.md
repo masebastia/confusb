@@ -295,6 +295,11 @@ las mismas sugerencias de controladores y aplicaciones que la ventana.
   (`--listen ::` para IPv6, o una de las direcciones del servidor). Sin certificado el tráfico **no va cifrado** (la
   contraseña viaja en claro): usa un túnel SSH, un proxy inverso con TLS o pon `"certificado"` y `"clave"` (rutas del
   certificado y su clave) en `/etc/confusb/web.json` para tener HTTPS.
+- **La dirección que se escribe en el navegador.** Escuchando en todas las direcciones (`0.0.0.0` o `::`), `--web
+  enable`, `--web status` y `--web url` dan la **dirección IP del servidor**, no su nombre, que desde otro ordenador de
+  una red doméstica casi nunca se resuelve. Si el servidor tiene varias (una VPN, un puente de contenedores…), las
+  lista con su interfaz: usa la que alcance tu equipo, y recuerda cambiar el puerto si no es el 8420. La contraseña va
+  tras el `#` de la dirección y el navegador no la envía al servidor.
 - **Cortafuegos: un paso manual.** Para ver la página desde otro equipo de la red local hay que dejar pasar su puerto
   (8420/tcp, o el de `--port`) en el cortafuegos **del servidor**, si tiene uno, y **lo tiene que hacer a mano el
   administrador del servidor o de la red**. confusb **no lo abre ni lo cambia, y no lo hará**: un cortafuegos es una parte

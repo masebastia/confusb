@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:19+0100\n"
+"POT-Creation-Date: 2026-12-13 20:35+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Gaeilge\n"
@@ -467,7 +467,7 @@ msgid "Copies the address with the password. It asks for administrator rights."
 msgstr ""
 "Cóipeálann sé an seoladh agus an pasfhocal. Iarrann sé cearta riarthóra."
 
-#: confusb/componentes.py:851 confusb/webconf.py:273
+#: confusb/componentes.py:851 confusb/webconf.py:326
 msgid "The confusb-web service is not installed."
 msgstr "Níl an tseirbhís confusb-web suiteáilte."
 
@@ -486,7 +486,11 @@ msgid ""
 "It listens on the network: if this server has a firewall, the administrator "
 "has to open port {port}/tcp by hand, only for your local network. confusb "
 "does not change firewalls because they are delicate."
-msgstr "Éisteann sé ar an líonra: má tá balla dóiteáin ag an bhfreastalaí seo, ní mór don riarthóir calafort {port}/tcp a oscailt de láimh, do do líonra áitiúil amháin. Ní athraíonn confusb ballaí dóiteáin mar go bhfuil siad íogair."
+msgstr ""
+"Éisteann sé ar an líonra: má tá balla dóiteáin ag an bhfreastalaí seo, ní "
+"mór don riarthóir calafort {port}/tcp a oscailt de láimh, do do líonra "
+"áitiúil amháin. Ní athraíonn confusb ballaí dóiteáin mar go bhfuil siad "
+"íogair."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -494,7 +498,7 @@ msgid "Working…"
 msgstr "Ag obair…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:375
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Earráid: {error}"
@@ -2663,23 +2667,27 @@ msgstr ""
 msgid "Connection with the server lost"
 msgstr "Cailleadh an nasc leis an bhfreastalaí"
 
-#: confusb/webconf.py:97
+#: confusb/webconf.py:121
 #, python-brace-format
 msgid ""
 "It listens on the network, on port {port}/tcp. If this server has a "
 "firewall, that port has to be opened by hand by the administrator of the "
 "server or of the network: confusb does not change firewalls because they are "
 "delicate. Allow it only for your local network ({network})."
-msgstr "Éisteann sé ar an líonra, ar chalafort {port}/tcp. Má tá balla dóiteáin ag an bhfreastalaí seo, ní mór d'riarthóir an fhreastalaí nó an líonra an calafort sin a oscailt de láimh: ní athraíonn confusb ballaí dóiteáin mar go bhfuil siad íogair. Oscail é do do líonra áitiúil amháin ({network})."
+msgstr ""
+"Éisteann sé ar an líonra, ar chalafort {port}/tcp. Má tá balla dóiteáin ag "
+"an bhfreastalaí seo, ní mór d'riarthóir an fhreastalaí nó an líonra an "
+"calafort sin a oscailt de láimh: ní athraíonn confusb ballaí dóiteáin mar go "
+"bhfuil siad íogair. Oscail é do do líonra áitiúil amháin ({network})."
 
-#: confusb/webconf.py:102
+#: confusb/webconf.py:126
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
 msgstr ""
 "(Níl sa líonra sin ach sampla: scríobh an ceann as a nascann na riarthóirí.)"
 
-#: confusb/webconf.py:107
+#: confusb/webconf.py:131
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
@@ -2688,7 +2696,7 @@ msgstr ""
 "nftables, iptables nó ceann eile: riail a ghlacann le calafort TCP {port} ó "
 "{network}."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:284
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2696,90 +2704,95 @@ msgstr ""
 "Níl rochtain ghréasáin do fhreastalaithe ar fáil sa leagan Flatpak: úsáid "
 "pacáiste do dháilte."
 
-#: confusb/webconf.py:246
+#: confusb/webconf.py:287
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Teastaíonn an pacáiste {package} chuige seo, ach níl sé suiteáilte."
 
-#: confusb/webconf.py:252
+#: confusb/webconf.py:298
+msgid ""
+"This server has several addresses: use the one that your computer can reach:"
+msgstr "Tá níos mó ná seoladh amháin ag an bhfreastalaí seo: úsáid an ceann a bhfuil do ríomhaire in ann a shroicheadh:"
+
+#: confusb/webconf.py:303
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Teastaíonn cearta riarthóra uaidh seo: rith é le sudo."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Rochtain ghréasáin: {state}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "enabled"
 msgstr "ar siúl"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "disabled"
 msgstr "as"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:314
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Seoladh: {url}"
 
-#: confusb/webconf.py:265
+#: confusb/webconf.py:318
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Éisteann sé ar an líonra: {how}."
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "encrypted (HTTPS)"
 msgstr "criptithe (HTTPS)"
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "neamhchriptithe (HTTP): úsáid tollán SSH nó teastas"
 
-#: confusb/webconf.py:270
+#: confusb/webconf.py:323
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Gníomhartha (an méid a mholann confusb a shuiteáil): {state}"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "allowed"
 msgstr "ceadaithe"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "not allowed"
 msgstr "gan cead"
 
-#: confusb/webconf.py:277
+#: confusb/webconf.py:330
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Seirbhís {unit}: {state}"
 
-#: confusb/webconf.py:288
+#: confusb/webconf.py:341
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "Ní seoladh IP é «{value}»."
 
-#: confusb/webconf.py:293
+#: confusb/webconf.py:346
 msgid "The port must be between 1 and 65535."
 msgstr "Caithfidh an port a bheith idir 1 agus 65535."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access enabled."
 msgstr "Cuireadh an rochtain ghréasáin ar siúl."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access disabled."
 msgstr "Cuireadh an rochtain ghréasáin as."
 
-#: confusb/webconf.py:304
+#: confusb/webconf.py:357
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Oscail {url} agus úsáid an pasfhocal ó «confusb --web token»."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions allowed."
 msgstr "Gníomhartha ceadaithe."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions not allowed: read only."
 msgstr "Gníomhartha gan cead: inléite amháin."

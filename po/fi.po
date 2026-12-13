@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:19+0100\n"
+"POT-Creation-Date: 2026-12-13 20:35+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Suomi\n"
@@ -464,7 +464,7 @@ msgid "Copies the address with the password. It asks for administrator rights."
 msgstr ""
 "Kopioi osoitteen salasanan kanssa. Vaatii järjestelmänvalvojan oikeudet."
 
-#: confusb/componentes.py:851 confusb/webconf.py:273
+#: confusb/componentes.py:851 confusb/webconf.py:326
 msgid "The confusb-web service is not installed."
 msgstr "Palvelua confusb-web ei ole asennettu."
 
@@ -483,7 +483,10 @@ msgid ""
 "It listens on the network: if this server has a firewall, the administrator "
 "has to open port {port}/tcp by hand, only for your local network. confusb "
 "does not change firewalls because they are delicate."
-msgstr "Se kuuntelee verkossa: jos tällä palvelimella on palomuuri, ylläpitäjän on avattava portti {port}/tcp käsin, vain paikalliselle verkollesi. confusb ei muuta palomuureja, koska ne ovat järjestelmän herkkä osa."
+msgstr ""
+"Se kuuntelee verkossa: jos tällä palvelimella on palomuuri, ylläpitäjän on "
+"avattava portti {port}/tcp käsin, vain paikalliselle verkollesi. confusb ei "
+"muuta palomuureja, koska ne ovat järjestelmän herkkä osa."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -491,7 +494,7 @@ msgid "Working…"
 msgstr "Työskennellään…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:375
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Virhe: {error}"
@@ -2646,16 +2649,20 @@ msgstr "Tämä palvelin ei salli toimintoja: ehdotukset ovat vain luettavissa."
 msgid "Connection with the server lost"
 msgstr "Yhteys palvelimeen katkesi"
 
-#: confusb/webconf.py:97
+#: confusb/webconf.py:121
 #, python-brace-format
 msgid ""
 "It listens on the network, on port {port}/tcp. If this server has a "
 "firewall, that port has to be opened by hand by the administrator of the "
 "server or of the network: confusb does not change firewalls because they are "
 "delicate. Allow it only for your local network ({network})."
-msgstr "Se kuuntelee verkossa portissa {port}/tcp. Jos tällä palvelimella on palomuuri, palvelimen tai verkon ylläpitäjän on avattava kyseinen portti käsin: confusb ei muuta palomuureja, koska ne ovat järjestelmän herkkä osa. Avaa se vain paikalliselle verkollesi ({network})."
+msgstr ""
+"Se kuuntelee verkossa portissa {port}/tcp. Jos tällä palvelimella on "
+"palomuuri, palvelimen tai verkon ylläpitäjän on avattava kyseinen portti "
+"käsin: confusb ei muuta palomuureja, koska ne ovat järjestelmän herkkä osa. "
+"Avaa se vain paikalliselle verkollesi ({network})."
 
-#: confusb/webconf.py:102
+#: confusb/webconf.py:126
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
@@ -2663,7 +2670,7 @@ msgstr ""
 "(Tämä verkko on vain esimerkki: kirjoita se, josta järjestelmänvalvojat "
 "ottavat yhteyden.)"
 
-#: confusb/webconf.py:107
+#: confusb/webconf.py:131
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
@@ -2672,7 +2679,7 @@ msgstr ""
 "nftables, iptables tai jokin muu: sääntö, joka hyväksyy TCP-portin {port} "
 "verkosta {network}."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:284
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2680,90 +2687,95 @@ msgstr ""
 "Palvelinten verkkokäyttö ei ole käytettävissä Flatpak-versiossa: käytä "
 "jakelusi pakettia."
 
-#: confusb/webconf.py:246
+#: confusb/webconf.py:287
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Tämä vaatii paketin {package}, jota ei ole asennettu."
 
-#: confusb/webconf.py:252
+#: confusb/webconf.py:298
+msgid ""
+"This server has several addresses: use the one that your computer can reach:"
+msgstr "Tällä palvelimella on useita osoitteita: käytä sitä, johon tietokoneesi pääsee:"
+
+#: confusb/webconf.py:303
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Tämä vaatii järjestelmänvalvojan oikeudet: suorita se sudolla."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Verkkokäyttö: {state}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "enabled"
 msgstr "päällä"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "disabled"
 msgstr "pois päältä"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:314
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Osoite: {url}"
 
-#: confusb/webconf.py:265
+#: confusb/webconf.py:318
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Se kuuntelee verkossa: {how}."
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "encrypted (HTTPS)"
 msgstr "salattu (HTTPS)"
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "salaamaton (HTTP): käytä SSH-tunnelia tai varmennetta"
 
-#: confusb/webconf.py:270
+#: confusb/webconf.py:323
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Toiminnot (asenna se, mitä confusb ehdottaa): {state}"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "allowed"
 msgstr "sallittu"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "not allowed"
 msgstr "ei sallittu"
 
-#: confusb/webconf.py:277
+#: confusb/webconf.py:330
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Palvelu {unit}: {state}"
 
-#: confusb/webconf.py:288
+#: confusb/webconf.py:341
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» ei ole IP-osoite."
 
-#: confusb/webconf.py:293
+#: confusb/webconf.py:346
 msgid "The port must be between 1 and 65535."
 msgstr "Portin on oltava välillä 1–65535."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access enabled."
 msgstr "Verkkokäyttö otettu käyttöön."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access disabled."
 msgstr "Verkkokäyttö poistettu käytöstä."
 
-#: confusb/webconf.py:304
+#: confusb/webconf.py:357
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Avaa {url} ja käytä salasanaa komennosta «confusb --web token»."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions allowed."
 msgstr "Toiminnot sallittu."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions not allowed: read only."
 msgstr "Toimintoja ei sallita: vain luku."

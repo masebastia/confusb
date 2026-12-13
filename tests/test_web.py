@@ -15,6 +15,9 @@ from unittest import mock
 from confusb import i18n, paquetes, resolver, usbinfo, web, webconf, webservicio
 
 
+DIRECCIONES_REALES = webconf.direcciones_locales      # Base la sustituye en cada prueba; esta es la de verdad
+
+
 def libre() -> int:
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -39,6 +42,9 @@ class Base(unittest.TestCase):
         self.conf_dir = os.path.join(self.tmp.name, "conf")
         self.estado_dir = os.path.join(self.tmp.name, "estado")
         self.conf = webconf.Configuracion(self.conf_dir)
+        parche = mock.patch.object(webconf, "direcciones_locales", return_value=[])    # no depende de la red de quien prueba
+        self.direcciones = parche.start()
+        self.addCleanup(parche.stop)
 
 
 class PruebasConfiguracion(Base):
@@ -162,6 +168,87 @@ class PruebasOrdenes(Base):
         self.assertEqual(webconf.redes_locales("no es json"), [])
         self.assertEqual(webconf.redes_locales("[]"), [])
         self.assertEqual(webconf.redes_locales('[{"addr_info": [{"local": "x"}]}]'), [])
+
+    def test_las_direcciones_del_equipo_llevan_su_interfaz_y_las_privadas_van_primero(self):
+        ips = '[{"ifname": "eth1", "addr_info": [{"local": "93.184.216.34", "prefixlen": 24}]}, ' \
+              '{"ifname": "enp3s0", "addr_info": [{"local": "192.168.1.10", "prefixlen": 24}]}, ' \
+              '{"ifname": "wg0", "addr_info": [{"local": "10.8.0.1", "prefixlen": 24}, {"local": "192.168.1.10"}]}]'
+        self.assertEqual(DIRECCIONES_REALES(ips), [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0"),
+                                                   ("93.184.216.34", "eth1")])      # sin repetir, la pública al final
+        for raro in ("no es json", "[]", "{}", "null", '[{"addr_info": [{"local": "x"}]}]', '[{"addr_info": 3}]', "[3]"):
+            with self.subTest(raro):
+                self.assertEqual(DIRECCIONES_REALES(raro), [])
+
+    def test_leer_las_direcciones_sin_la_orden_ip_no_rompe(self):
+        with mock.patch.object(webconf.subprocess, "run", side_effect=FileNotFoundError("ip")):
+            self.assertEqual(DIRECCIONES_REALES(), [])
+
+    def test_escuchando_en_todas_la_url_lleva_la_ip_del_equipo_y_no_su_nombre(self):
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0")]
+        self.conf.guardar(direccion="0.0.0.0", puerto=9000)
+        with mock.patch.object(webconf.socket, "gethostname", return_value="servidor"):
+            self.assertEqual(self.conf.url(), "http://192.168.1.10:9000/")
+            self.assertEqual(self.conf.url(con_token=True), "http://192.168.1.10:9000/#token=" + self.conf.token())
+        self.conf.guardar(direccion="::")
+        self.assertEqual(self.conf.url(), "http://192.168.1.10:9000/")
+        self.conf.guardar(certificado="/a.pem", clave="/a.key")
+        self.assertEqual(self.conf.url(), "https://192.168.1.10:9000/")
+
+    def test_si_no_se_sabe_ninguna_direccion_la_url_usa_el_nombre_del_equipo(self):
+        self.conf.guardar(direccion="0.0.0.0")
+        with mock.patch.object(webconf.socket, "gethostname", return_value="servidor"):
+            self.assertEqual(self.conf.url(), "http://servidor:8420/")
+
+    def test_con_una_direccion_concreta_no_se_cambia_por_otra(self):
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0")]
+        self.conf.guardar(direccion="10.8.0.1")
+        self.assertEqual(self.conf.url(), "http://10.8.0.1:8420/")
+        self.assertEqual(self.conf.urls_de_la_red(), [])
+        self.direcciones.assert_not_called()
+
+    def test_las_urls_de_la_red_solo_salen_si_hay_donde_elegir(self):
+        self.conf.guardar(direccion="0.0.0.0", puerto=9000)
+        self.assertEqual(self.conf.urls_de_la_red(), [])                                     # ninguna conocida
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0")]
+        self.assertEqual(self.conf.urls_de_la_red(), [])                                     # una sola: basta url()
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0")]
+        self.assertEqual(self.conf.urls_de_la_red(), [("http://192.168.1.10:9000/", "enp3s0"),
+                                                      ("http://10.8.0.1:9000/", "wg0")])
+        self.conf.guardar(direccion="127.0.0.1")
+        self.assertEqual(self.conf.urls_de_la_red(), [])
+
+    def test_habilitar_para_la_red_da_la_ip_y_lista_las_demas_con_su_interfaz(self):
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0")]
+        codigo, texto = self.ejecutar("enable", "0.0.0.0", 9100)
+        self.assertEqual(codigo, 0)
+        self.assertIn("Open http://192.168.1.10:9100/ and use the password", texto)
+        self.assertIn("This server has several addresses", texto)
+        self.assertIn("    http://192.168.1.10:9100/   (enp3s0)", texto)
+        self.assertIn("    http://10.8.0.1:9100/   (wg0)", texto)
+        self.assertLess(texto.index("several addresses"), texto.index("9100/tcp"))     # antes del aviso del cortafuegos
+        _c, texto = self.ejecutar("status")
+        self.assertIn("Address: http://192.168.1.10:9100/", texto)
+        self.assertIn("    http://10.8.0.1:9100/   (wg0)", texto)
+        self.assertNotIn("\n\n", texto)                                    # sin líneas vacías de más
+
+    def test_con_una_sola_direccion_no_hay_lista_y_en_local_tampoco(self):
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0")]
+        _c, texto = self.ejecutar("enable", "0.0.0.0")
+        self.assertIn("Open http://192.168.1.10:8420/", texto)
+        self.assertNotIn("several addresses", texto)
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0")]
+        _c, texto = self.ejecutar("enable", "127.0.0.1")
+        self.assertIn("Open http://localhost:8420/", texto)
+        self.assertNotIn("several addresses", texto)
+        _c, texto = self.ejecutar("status")
+        self.assertNotIn("several addresses", texto)
+
+    def test_la_orden_url_da_una_sola_linea_para_copiarla(self):
+        self.direcciones.return_value = [("192.168.1.10", "enp3s0"), ("10.8.0.1", "wg0")]
+        self.ejecutar("enable", "0.0.0.0", 9100)
+        codigo, texto = self.ejecutar("url")
+        self.assertEqual(codigo, 0)
+        self.assertEqual(texto, "http://192.168.1.10:9100/#token=" + self.conf.token())    # el botón lo copia tal cual
 
     def test_el_aviso_dice_el_puerto_y_da_las_ordenes_con_la_red_del_equipo(self):
         texto = "\n".join(webconf.aviso_de_red(9100, ["192.168.1.0/24"]))

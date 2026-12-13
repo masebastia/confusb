@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:19+0100\n"
+"POT-Creation-Date: 2026-12-13 20:35+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Română\n"
@@ -461,7 +461,7 @@ msgstr "Copiază linkul de acces"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Copiază adresa împreună cu parola. Cere drepturi de administrator."
 
-#: confusb/componentes.py:851 confusb/webconf.py:273
+#: confusb/componentes.py:851 confusb/webconf.py:326
 msgid "The confusb-web service is not installed."
 msgstr "Serviciul confusb-web nu este instalat."
 
@@ -480,7 +480,10 @@ msgid ""
 "It listens on the network: if this server has a firewall, the administrator "
 "has to open port {port}/tcp by hand, only for your local network. confusb "
 "does not change firewalls because they are delicate."
-msgstr "Ascultă în rețea: dacă acest server are un firewall, administratorul trebuie să deschidă manual portul {port}/tcp, doar pentru rețeaua dvs. locală. confusb nu modifică firewall-urile, deoarece sunt delicate."
+msgstr ""
+"Ascultă în rețea: dacă acest server are un firewall, administratorul trebuie "
+"să deschidă manual portul {port}/tcp, doar pentru rețeaua dvs. locală. "
+"confusb nu modifică firewall-urile, deoarece sunt delicate."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -488,7 +491,7 @@ msgid "Working…"
 msgstr "Se lucrează…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:375
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Eroare: {error}"
@@ -2661,16 +2664,20 @@ msgstr "Acest server nu permite acțiuni: sugestiile sunt doar pentru citire."
 msgid "Connection with the server lost"
 msgstr "S-a pierdut conexiunea cu serverul"
 
-#: confusb/webconf.py:97
+#: confusb/webconf.py:121
 #, python-brace-format
 msgid ""
 "It listens on the network, on port {port}/tcp. If this server has a "
 "firewall, that port has to be opened by hand by the administrator of the "
 "server or of the network: confusb does not change firewalls because they are "
 "delicate. Allow it only for your local network ({network})."
-msgstr "Ascultă în rețea, pe portul {port}/tcp. Dacă acest server are un firewall, acel port trebuie deschis manual de administratorul serverului sau al rețelei: confusb nu modifică firewall-urile, deoarece sunt delicate. Deschideți-l doar pentru rețeaua dvs. locală ({network})."
+msgstr ""
+"Ascultă în rețea, pe portul {port}/tcp. Dacă acest server are un firewall, "
+"acel port trebuie deschis manual de administratorul serverului sau al "
+"rețelei: confusb nu modifică firewall-urile, deoarece sunt delicate. "
+"Deschideți-l doar pentru rețeaua dvs. locală ({network})."
 
-#: confusb/webconf.py:102
+#: confusb/webconf.py:126
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
@@ -2678,7 +2685,7 @@ msgstr ""
 "(Această rețea este doar un exemplu: scrieți-o pe cea de la care se "
 "conectează administratorii.)"
 
-#: confusb/webconf.py:107
+#: confusb/webconf.py:131
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
@@ -2687,7 +2694,7 @@ msgstr ""
 "nftables, iptables sau altul: o regulă care acceptă portul TCP {port} din "
 "{network}."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:284
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2695,90 +2702,95 @@ msgstr ""
 "Accesul web pentru servere nu este disponibil în versiunea Flatpak: folosiți "
 "pachetul distribuției dvs."
 
-#: confusb/webconf.py:246
+#: confusb/webconf.py:287
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Aceasta necesită pachetul {package}, care nu este instalat."
 
-#: confusb/webconf.py:252
+#: confusb/webconf.py:298
+msgid ""
+"This server has several addresses: use the one that your computer can reach:"
+msgstr "Acest server are mai multe adrese: folosește-o pe cea la care ajunge calculatorul tău:"
+
+#: confusb/webconf.py:303
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Acest lucru necesită drepturi de administrator: rulează-l cu sudo."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Acces web: {state}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "enabled"
 msgstr "activat"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:313
 msgid "disabled"
 msgstr "dezactivat"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:314
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adresă: {url}"
 
-#: confusb/webconf.py:265
+#: confusb/webconf.py:318
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Ascultă în rețea: {how}."
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "encrypted (HTTPS)"
 msgstr "criptat (HTTPS)"
 
-#: confusb/webconf.py:266
+#: confusb/webconf.py:319
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "necriptat (HTTP): folosește un tunel SSH sau un certificat"
 
-#: confusb/webconf.py:270
+#: confusb/webconf.py:323
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Acțiuni (instalarea a ceea ce sugerează confusb): {state}"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "allowed"
 msgstr "permise"
 
-#: confusb/webconf.py:271
+#: confusb/webconf.py:324
 msgid "not allowed"
 msgstr "nepermise"
 
-#: confusb/webconf.py:277
+#: confusb/webconf.py:330
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Serviciul {unit}: {state}"
 
-#: confusb/webconf.py:288
+#: confusb/webconf.py:341
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» nu este o adresă IP."
 
-#: confusb/webconf.py:293
+#: confusb/webconf.py:346
 msgid "The port must be between 1 and 65535."
 msgstr "Portul trebuie să fie între 1 și 65535."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access enabled."
 msgstr "Acces web activat."
 
-#: confusb/webconf.py:302
+#: confusb/webconf.py:355
 msgid "Web access disabled."
 msgstr "Acces web dezactivat."
 
-#: confusb/webconf.py:304
+#: confusb/webconf.py:357
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Deschide {url} și folosește parola din «confusb --web token»."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions allowed."
 msgstr "Acțiuni permise."
 
-#: confusb/webconf.py:310
+#: confusb/webconf.py:363
 msgid "Actions not allowed: read only."
 msgstr "Acțiuni nepermise: doar citire."

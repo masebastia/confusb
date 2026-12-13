@@ -293,6 +293,11 @@ same drivers and applications suggestions as the window.
   (`--listen ::` for IPv6, or one of the addresses of the server). Without a certificate the traffic is **not
   encrypted** (the password travels in clear text): use an SSH tunnel, a reverse proxy with TLS or put
   `"certificado"` and `"clave"` (paths to a certificate and its key) in `/etc/confusb/web.json` to get HTTPS.
+- **The address to type in the browser.** When it listens on every address (`0.0.0.0` or `::`), `--web enable`,
+  `--web status` and `--web url` give the **IP address of the server**, not its name, which another computer of a home
+  network almost never resolves. If the server has several (a VPN, a container bridge…), they are listed with their
+  interface: use the one your computer can reach. The password goes after the `#` of the address and the browser does
+  not send it to the server.
 - **Firewall: a manual step.** To see the page from another computer of the local network, its port (8420/tcp, or the
   one of `--port`) has to be allowed in the firewall **of the server**, if it has one, and **the administrator of the
   server or of the network has to do it by hand**. confusb **does not open or change it, and will not**: a firewall is a

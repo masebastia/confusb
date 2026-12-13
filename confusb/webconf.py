@@ -66,9 +66,9 @@ def es_local(direccion: str) -> bool:
         return False
 
 
-def redes_locales(salida: str | None = None) -> list[str]:
-    """Las redes privadas (192.168.1.0/24…) a las que está conectado este equipo, para dar la orden del cortafuegos con la
-    de verdad. «salida» es lo que imprime «ip -j -4 addr»; sin ella se pregunta al sistema. Vacía si no se sabe."""
+def _interfaces_ip(salida: str | None = None) -> list:
+    """Lo que dice «ip -j -4 addr show scope global» (las interfaces con sus direcciones). «salida» es lo que imprime esa
+    orden; sin ella se pregunta al sistema. Vacía si no se sabe."""
     if salida is None:
         try:
             salida = subprocess.run(["ip", "-j", "-4", "addr", "show", "scope", "global"], capture_output=True, text=True,
@@ -77,8 +77,17 @@ def redes_locales(salida: str | None = None) -> list[str]:
             return []
     try:
         interfaces = json.loads(salida or "[]")
+    except ValueError:
+        return []
+    return interfaces if isinstance(interfaces, list) else []
+
+
+def redes_locales(salida: str | None = None) -> list[str]:
+    """Las redes privadas (192.168.1.0/24…) a las que está conectado este equipo, para dar la orden del cortafuegos con la
+    de verdad. «salida» es lo que imprime «ip -j -4 addr»; sin ella se pregunta al sistema. Vacía si no se sabe."""
+    try:
         redes = []
-        for i in interfaces:
+        for i in _interfaces_ip(salida):
             for a in i.get("addr_info", []):
                 red = ipaddress.ip_interface(f"{a['local']}/{a['prefixlen']}").network
                 if red.is_private and str(red) not in redes:
@@ -86,6 +95,21 @@ def redes_locales(salida: str | None = None) -> list[str]:
         return redes
     except (ValueError, KeyError, TypeError, AttributeError):
         return []
+
+
+def direcciones_locales(salida: str | None = None) -> list[tuple[str, str]]:
+    """Las direcciones IPv4 de este equipo, como (dirección, interfaz), las privadas primero: las que otro equipo de la red
+    puede usar para llegar aquí cuando se escucha en todas («0.0.0.0»). El nombre del equipo casi nunca se resuelve desde
+    otro ordenador de una red doméstica, la dirección sí. Vacía si no se sabe."""
+    encontradas = []
+    for i in _interfaces_ip(salida):
+        try:
+            for a in i.get("addr_info", []):
+                if es_direccion(a.get("local")) and all(a["local"] != d for d, _i in encontradas):
+                    encontradas.append((a["local"], str(i.get("ifname") or "")))
+        except (TypeError, AttributeError):
+            continue
+    return sorted(encontradas, key=lambda d: not ipaddress.ip_address(d[0]).is_private)       # estable: privadas primero
 
 
 def aviso_de_red(puerto: int, redes: list[str] | None = None) -> list[str]:
@@ -206,20 +230,37 @@ class Configuracion:
         return t
 
     # ---------------------------------------------------------------- URL
-    def url(self, con_token: bool = False) -> str:
+    @property
+    def en_todas(self) -> bool:
+        """¿Escucha en todas las direcciones del equipo («0.0.0.0» o «::»)?"""
+        return self.valores["direccion"] in ("0.0.0.0", "::")
+
+    def url(self, con_token: bool = False, host: str | None = None) -> str:
         """Dónde escribir en el navegador. El token va tras «#»: el navegador no lo envía al servidor ni lo deja en
-        los registros ni en el encabezado Referer."""
+        los registros ni en el encabezado Referer. Si escucha en todas las direcciones, la del equipo (la primera que
+        tiene; la de su nombre solo si no se sabe ninguna) y no su nombre, que otro ordenador casi nunca resuelve."""
         direccion = self.valores["direccion"]
-        if es_local(direccion):
+        if host:
+            pass
+        elif es_local(direccion):
             host = "localhost"
-        elif direccion in ("0.0.0.0", "::"):
-            host = socket.gethostname()
+        elif self.en_todas:
+            propias = direcciones_locales()
+            host = propias[0][0] if propias else socket.gethostname()
         else:
             host = f"[{direccion}]" if ":" in direccion else direccion
         url = f"{'https' if self.https else 'http'}://{host}:{self.valores['puerto']}/"
         if con_token:
             url += "#token=" + (self.token() or "")
         return url
+
+    def urls_de_la_red(self) -> list[tuple[str, str]]:
+        """Todas las direcciones por las que se puede entrar, como (dirección web, interfaz), cuando escucha en todas las
+        del equipo y tiene más de una. Vacía en cualquier otro caso: entonces basta con «url()»."""
+        if not self.en_todas:
+            return []
+        propias = direcciones_locales()
+        return [(self.url(host=d), i) for d, i in propias] if len(propias) > 1 else []
 
 
 def servicio_instalado() -> bool:
@@ -248,6 +289,16 @@ def falta_paquete(paquete: str) -> int:
     return 1
 
 
+def lineas_de_direcciones(c: "Configuracion") -> list[str]:
+    """Si el servidor tiene varias direcciones, cuáles son (con su interfaz) para que se use la que alcanza el equipo del
+    administrador. Vacía si no hay nada que elegir."""
+    otras = c.urls_de_la_red()
+    if not otras:
+        return []
+    return [_("This server has several addresses: use the one that your computer can reach:")] + [
+        f"    {url}" + (f"   ({interfaz})" if interfaz else "") for url, interfaz in otras]
+
+
 def _hace_falta_root() -> int:
     print(_("This needs administrator rights: run it with sudo."), file=sys.stderr)
     return 1
@@ -262,6 +313,8 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
         print(_("Web access: {state}").format(state=_("enabled") if v["habilitado"] else _("disabled")))
         print(_("Address: {url}").format(url=c.url()))
         if not c.local:
+            for linea in lineas_de_direcciones(c):
+                print(linea)
             print(_("It listens on the network: {how}.").format(
                 how=_("encrypted (HTTPS)") if c.https else _("not encrypted (HTTP): use an SSH tunnel or a "
                                                             "certificate")))
@@ -303,7 +356,7 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
             if accion == "enable":
                 print(_("Open {url} and use the password from «confusb --web token».").format(url=c.url()))
                 if not c.local:
-                    print("\n".join(aviso_de_red(c.valores["puerto"])))
+                    print("\n".join(lineas_de_direcciones(c) + aviso_de_red(c.valores["puerto"])))
             return 0
         if accion == "actions-on" or accion == "actions-off":
             c.guardar(acciones=accion == "actions-on", **cambios)

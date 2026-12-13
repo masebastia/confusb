@@ -1,3 +1,17 @@
+confusb (0.2.17-1) UNRELEASED; urgency=medium
+
+  * Web access for servers: when it listens on every address ("--listen
+    0.0.0.0"), the address that "confusb --web enable", "--web status",
+    "--web url" and the settings dialog show uses the IP address of the server
+    and not its name, which another computer of a home network almost never
+    resolves. If the server has several addresses (a VPN, a bridge...), they
+    are listed with their interface so that the administrator uses the one
+    that his or her computer can reach. If the addresses cannot be read, the
+    name of the server is used as before.
+  * New text translated in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 20:40:00 +0100
+
 confusb (0.2.16-1) unstable; urgency=medium
 
   * Main window: the device cards go in a single row that scrolls

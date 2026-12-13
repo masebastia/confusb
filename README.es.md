@@ -84,7 +84,7 @@ interfaz en inglés.*
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
   - *Controladores y aplicaciones*: estado del controlador en el kernel, las **aplicaciones relacionadas**, paquetes
-    recomendados por clase USB y fabricante (con botón de instalar vía `pkexec apt-get`), soporte de fwupd y enlaces a la
+    recomendados por clase USB y fabricante (con botón de instalar vía `pkexec` y el gestor de paquetes de la distribución), soporte de fwupd y enlaces a la
     web del fabricante. Las aplicaciones relacionadas se eligen por lo que el dispositivo **es** (una cámara web, un
     lector de tarjetas, una unidad, un adaptador Bluetooth…), nunca por las palabras de su nombre: primero las
     **instaladas** en el equipo que sirven para él (Cámara o Cheese para una cámara web, la configuración de Bluetooth
@@ -192,14 +192,18 @@ Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar
 - **Debian y derivadas** que lo cumplan (Ubuntu 24.04 o posterior, Linux Mint 22 o posterior…) deberían funcionar con
   el `.deb`, pero no se han probado. Debian 12 y Ubuntu 22.04 llevan un GTK anterior al 4.14 y no son compatibles.
 - **Otras distribuciones** (Fedora, Arch, openSUSE…): todavía no hay paquete; se puede ejecutar desde el código fuente
-  (más abajo) con las dependencias equivalentes, tampoco probado. Todo lo que lee el sistema (dispositivos,
-  descriptores, puertos, actividad, comprobación de la cámara, configuración) no depende de la distribución. Buscar e
-  instalar paquetes usa el gestor de la propia distribución: `apt`, `dnf`, `pacman` o `zypper`, elegido por
-  `/etc/os-release` (`CONFUSB_GESTOR=apt|dnf|pacman|zypper|ninguno` fuerza uno). El conocimiento de lo que necesita cada
-  dispositivo está escrito con nombres de paquete de Debian y se traduce a los de las otras distribuciones a partir de
-  los datos de sus repositorios, pero no se ha instalado ni ejecutado nada en ellas, y un paquete que una distribución no
-  tenga (los que solo están en AUR, por ejemplo) sale como «No está en los repositorios». En los sistemas inmutables
-  (Silverblue, Bazzite…) dice lo que falta pero no ofrece instalarlo.
+  (más abajo) con las dependencias equivalentes. Todo lo que lee el sistema (dispositivos, descriptores, puertos,
+  actividad, comprobación de la cámara, configuración) no depende de la distribución. Buscar e instalar paquetes usa el
+  gestor de la propia distribución: `apt`, `dnf`, `pacman` o `zypper`, elegido por `/etc/os-release`
+  (`CONFUSB_GESTOR=apt|dnf|pacman|zypper|ninguno` fuerza uno). El conocimiento de lo que necesita cada dispositivo está
+  escrito con nombres de paquete de Debian y se traduce a los de las otras distribuciones; un paquete que una
+  distribución no tenga (los que solo están en AUR, por ejemplo) sale como «No está en los repositorios». En los
+  sistemas inmutables (Silverblue, Bazzite…) dice lo que falta pero no ofrece instalarlo.
+- **Ejecutado en contenedores** de Fedora 45 (Python 3.15), Arch Linux (3.14) y openSUSE Tumbleweed (3.13), todos con
+  GTK 4.24 y libadwaita 1.10: pasa toda la batería de pruebas (las ventanas, en una pantalla virtual, salvo una prueba
+  de animación que necesita el reloj de cuadros de una pantalla real), se consultó `dnf`, `pacman` y `zypper` y se
+  instaló un paquete con cada uno, y se dibujó la ventana principal. No se ha probado en un escritorio real de esas
+  distribuciones, con dispositivos USB de verdad ni con el servicio en marcha.
 - **Escritorio:** pensado para GNOME; otros escritorios no se han probado.
 
 ## Instalación
@@ -227,10 +231,12 @@ e instalarlos con `sudo apt install ./confusb*_all.deb`.
     ./install.sh --uninstall
 
 Dependencias (ya presentes en Debian con GNOME): `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`,
-`gir1.2-gudev-1.0`, `usbutils`, `pkexec` Los equivalentes en otras (sin probar): en Fedora `python3-gobject`,
+`gir1.2-gudev-1.0`, `usbutils`, `pkexec`. Los equivalentes en otras: en Fedora `python3-gobject`,
 `gtk4`, `libadwaita`, `libgudev`, `usbutils`, `polkit`; en Arch `python-gobject`, `gtk4`, `libadwaita`, `libgudev`,
 `usbutils`, `polkit`; en openSUSE `python3-gobject`, `typelib-1_0-Gtk-4_0`, `typelib-1_0-Adw-1`, `typelib-1_0-GUdev-1_0`,
-`usbutils`, `polkit`.
+`usbutils`, `polkit` y `glycin-loaders` (sin él GTK no puede dibujar el fondo ni el logotipo SVG). Todos se
+instalan en un contenedor limpio de cada distribución. Los iconos de los dispositivos son emojis: un escritorio trae una
+fuente de emojis; un sistema mínimo puede no traerla.
 
 ## Dos procesos: servicio y ventana
 

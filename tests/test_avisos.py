@@ -300,6 +300,9 @@ class PruebasArranqueDelServicio(unittest.TestCase):
         entorno.start()
         self.addCleanup(entorno.stop)
         os.environ.pop("CONFUSB_APP_ID", None)
+        como_usuario = mock.patch.object(servicio.os, "geteuid", return_value=1000)   # como root no se toca el servicio
+        como_usuario.start()                                                            # (p. ej. en un contenedor)
+        self.addCleanup(como_usuario.stop)
         self.ordenes = []
 
     def systemctl(self, estado, falla_arranque=False):

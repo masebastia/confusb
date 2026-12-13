@@ -182,8 +182,8 @@ def _en_repositorios(gestor: Gestor, nombres: list[str]) -> set[str] | None:
         salida = _ejecutar(["zypper", "--non-interactive", "--no-refresh", "-q", "search", "-x", "-t", "package", *nombres])
         encontrados = set()
         for linea in salida.splitlines():
-            columnas = [c.strip() for c in linea.split("|")]
-            if len(columnas) >= 5 and columnas[1] in nombres:
+            columnas = [c.strip() for c in linea.split("|")]       # «S | Name | Summary | Type»
+            if len(columnas) >= 4 and columnas[1] in nombres and columnas[-1] == "package":
                 encontrados.add(columnas[1])
     elif gestor is PACMAN:
         salida = _ejecutar(["pacman", "-Si", *nombres])

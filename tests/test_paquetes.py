@@ -176,9 +176,9 @@ class PruebasEstados(unittest.TestCase):
 
     def test_zypper(self):
         rpm = "pcsc-lite\npackage picocom is not installed\npackage autofirma is not installed\n"
-        zypper = ("S  | Name    | Type    | Version  | Arch   | Repository\n"
-                  "---+---------+---------+----------+--------+-----------------------\n"
-                  "   | picocom | package | 3.1-1.2  | x86_64 | Main Repository (OSS)\n")
+        zypper = ("S  | Name      | Summary                                 | Type\n"      # la salida real de openSUSE
+                  "---+-----------+-----------------------------------------+--------\n"
+                  "   | picocom   | Minimal dumb-terminal emulation program | package\n")
         self.assertEqual(self.estados(ZYPPER, ["pcsc-lite", "picocom", "autofirma"], {"rpm": rpm, "zypper": zypper}),
                          {"pcsc-lite": "installed", "picocom": "available", "autofirma": "missing"})
 

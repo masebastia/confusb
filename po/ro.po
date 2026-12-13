@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-12 22:00+0100\n"
+"POT-Creation-Date: 2026-12-13 08:07+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Română\n"
@@ -19,7 +19,7 @@ msgstr ""
 "20)) ? 1 : 2);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:386 confusb/ui.py:483
+#: confusb/funciones.py:175 confusb/ui.py:407 confusb/ui.py:504
 msgid "Capacity"
 msgstr "Capacitate"
 
@@ -329,79 +329,79 @@ msgstr ""
 msgid "Close the notice"
 msgstr "Închide avizul"
 
-#: confusb/componentes.py:581 confusb/ui.py:111
+#: confusb/componentes.py:583 confusb/ui.py:112
 msgid "Settings"
 msgstr "Setări"
 
-#: confusb/componentes.py:585
+#: confusb/componentes.py:588
 msgid "Cards"
 msgstr "Carduri"
 
-#: confusb/componentes.py:586
+#: confusb/componentes.py:589
 msgid "Card opacity"
 msgstr "Opacitatea cardurilor"
 
-#: confusb/componentes.py:589
+#: confusb/componentes.py:592
 msgid "Corners"
 msgstr "Colțuri"
 
-#: confusb/componentes.py:592
+#: confusb/componentes.py:595
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Efect de sticlă (cardurile arată fundalul estompat)"
 
-#: confusb/componentes.py:596
+#: confusb/componentes.py:599
 msgid "Blur"
 msgstr "Estompare"
 
-#: confusb/componentes.py:602
+#: confusb/componentes.py:605
 msgid "Title color"
 msgstr "Culoarea titlurilor"
 
-#: confusb/componentes.py:612
+#: confusb/componentes.py:615
 msgid "Frame"
 msgstr "Cadru"
 
-#: confusb/componentes.py:614
+#: confusb/componentes.py:617
 msgid "Shadow under the cards"
 msgstr "Umbră sub carduri"
 
-#: confusb/componentes.py:617
+#: confusb/componentes.py:620
 msgid "Show «View information →» on the cards"
 msgstr "Afișează «Vezi informațiile →» pe carduri"
 
-#: confusb/componentes.py:620
+#: confusb/componentes.py:623
 msgid "Show the device activity graph"
 msgstr "Afișează graficul de activitate al dispozitivelor"
 
-#: confusb/componentes.py:623 confusb/panelinferior.py:34
+#: confusb/componentes.py:626 confusb/panelinferior.py:34
 msgid "Show the USB ports"
 msgstr "Arată porturile USB"
 
-#: confusb/componentes.py:627
+#: confusb/componentes.py:630
 msgid "Main window background"
 msgstr "Fundalul ferestrei principale"
 
-#: confusb/componentes.py:630 confusb/componentes.py:632
+#: confusb/componentes.py:633 confusb/componentes.py:635
 msgid "Background color"
 msgstr "Culoarea fundalului"
 
-#: confusb/componentes.py:639
+#: confusb/componentes.py:642
 msgid "When a device is connected"
 msgstr "Când se conectează un dispozitiv"
 
-#: confusb/componentes.py:641
+#: confusb/componentes.py:644
 msgid "Only for devices not seen before"
 msgstr "Doar pentru dispozitivele nevăzute până acum"
 
-#: confusb/componentes.py:644
+#: confusb/componentes.py:647
 msgid "Open storage drives with the default application"
 msgstr "Deschide unitățile de stocare cu aplicația implicită"
 
-#: confusb/componentes.py:649
+#: confusb/componentes.py:652
 msgid "Check cameras and fix them when they do not work"
 msgstr "Verifică camerele și repară-le când nu funcționează"
 
-#: confusb/componentes.py:651
+#: confusb/componentes.py:654
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -409,31 +409,58 @@ msgstr ""
 "La pornirea sesiunii și la conectarea unei camere. Poate reporni "
 "WirePlumber, ceea ce întrerupe sunetul aproximativ o secundă"
 
-#: confusb/componentes.py:656
+#: confusb/componentes.py:659
 msgid "Forget known devices"
 msgstr "Uită dispozitivele cunoscute"
 
-#: confusb/componentes.py:656
+#: confusb/componentes.py:659
 msgid "The next time they are connected they will count as new"
 msgstr "La următoarea conectare vor fi considerate noi"
 
-#: confusb/componentes.py:661
+#: confusb/componentes.py:664 confusb/panelinferior.py:34
+#: confusb/vistapuertos.py:63 confusb/web.py:60
+msgid "USB ports"
+msgstr "Porturi USB"
+
+#: confusb/componentes.py:667
 msgid "Web access (for servers)"
 msgstr "Acces web (pentru servere)"
 
-#: confusb/componentes.py:664
+#: confusb/componentes.py:670
 msgid "Reset"
 msgstr "Resetează"
 
-#: confusb/componentes.py:664 confusb/componentes.py:829
+#: confusb/componentes.py:670 confusb/componentes.py:861
+#: confusb/vistadeteccion.py:100 confusb/vistadeteccion.py:131
+#: confusb/vistadeteccion.py:178
 msgid "Close"
 msgstr "Închide"
 
-#: confusb/componentes.py:671
+#: confusb/componentes.py:674
+msgid ""
+"The computer reports every USB line its chips have, even those with no "
+"connector on the board. Confusb can find out which ports are real and stop "
+"offering the others."
+msgstr "Calculatorul raportează toate liniile USB ale cipurilor sale, chiar și pe cele fără conector pe placa de bază. Confusb poate afla care porturi sunt reale și poate înceta să le ofere pe celelalte."
+
+#: confusb/componentes.py:679
+msgid "Detect the real ports…"
+msgstr "Detectează porturile reale…"
+
+#: confusb/componentes.py:682
+msgid "Show all the ports again"
+msgstr "Arată din nou toate porturile"
+
+#: confusb/componentes.py:691 confusb/vistapuertos.py:85
+#, python-brace-format
+msgid "Hidden ports: {n}"
+msgstr "Porturi ascunse: {n}"
+
+#: confusb/componentes.py:703
 msgid "Allow access from a web browser"
 msgstr "Permite accesul dintr-un browser web"
 
-#: confusb/componentes.py:672
+#: confusb/componentes.py:704
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -441,43 +468,43 @@ msgstr ""
 "Necesită drepturi de administrator. Browserul cere întotdeauna o parolă pe "
 "care o poate citi doar un administrator."
 
-#: confusb/componentes.py:676
+#: confusb/componentes.py:708
 msgid "Let the browser install what confusb suggests"
 msgstr "Lasă browserul să instaleze ce sugerează confusb"
 
-#: confusb/componentes.py:680
+#: confusb/componentes.py:712
 msgid "Copy access link"
 msgstr "Copiază linkul de acces"
 
-#: confusb/componentes.py:681
+#: confusb/componentes.py:713
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Copiază adresa împreună cu parola. Cere drepturi de administrator."
 
-#: confusb/componentes.py:702 confusb/webconf.py:222
+#: confusb/componentes.py:734 confusb/webconf.py:222
 msgid "The confusb-web service is not installed."
 msgstr "Serviciul confusb-web nu este instalat."
 
-#: confusb/componentes.py:704
+#: confusb/componentes.py:736
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Accesul web este activat: {url}"
 
-#: confusb/componentes.py:706
+#: confusb/componentes.py:738
 msgid "Web access is off."
 msgstr "Accesul web este dezactivat."
 
-#: confusb/componentes.py:712 confusb/ui.py:775 confusb/ui.py:809
+#: confusb/componentes.py:744 confusb/ui.py:796 confusb/ui.py:830
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Se lucrează…"
 
-#: confusb/componentes.py:726 confusb/componentes.py:731 confusb/ui.py:781
-#: confusb/ui.py:815 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:758 confusb/componentes.py:763 confusb/ui.py:802
+#: confusb/ui.py:836 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Eroare: {error}"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:760
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -485,20 +512,20 @@ msgstr ""
 "De aici nu se pot cere drepturi de administrator: rulează «sudo confusb --"
 "web enable» într-un terminal."
 
-#: confusb/componentes.py:740
+#: confusb/componentes.py:772
 msgid "Access link copied."
 msgstr "Linkul de acces a fost copiat."
 
-#: confusb/componentes.py:813
+#: confusb/componentes.py:845
 msgid "About confusb"
 msgstr "Despre confusb"
 
-#: confusb/componentes.py:820
+#: confusb/componentes.py:852
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versiunea {version}"
 
-#: confusb/componentes.py:821
+#: confusb/componentes.py:853
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -506,11 +533,11 @@ msgstr ""
 "Anunță când se conectează un dispozitiv USB, afișează informațiile sale și "
 "caută driverul și aplicațiile pentru a-l folosi."
 
-#: confusb/componentes.py:825
+#: confusb/componentes.py:857
 msgid "License GPL-3.0-or-later"
 msgstr "Licență GPL-3.0-or-later"
 
-#: confusb/componentes.py:826
+#: confusb/componentes.py:858
 msgid "Source code on GitHub"
 msgstr "Cod sursă pe GitHub"
 
@@ -771,20 +798,20 @@ msgstr "Cere libratbag să îl accepte"
 msgid "Configuration tools"
 msgstr "Instrumente de configurare"
 
-#: confusb/configuracion.py:523 confusb/ui.py:392 confusb/ui.py:435
+#: confusb/configuracion.py:523 confusb/ui.py:413 confusb/ui.py:456
 msgid "Configuration"
 msgstr "Configurare"
 
-#: confusb/configuracion.py:523 confusb/ui.py:601
+#: confusb/configuracion.py:523 confusb/ui.py:622
 msgid "Can it be configured?"
 msgstr "Poate fi configurat?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:443
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64
 msgid "Connected"
 msgstr "Conectat"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:835
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:856
 #: confusb/web.py:65
 msgid "Disconnected"
 msgstr "Deconectat"
@@ -801,7 +828,7 @@ msgstr "Adresă MAC"
 msgid "Speed"
 msgstr "Viteză"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:390
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:411
 msgid "Driver"
 msgstr "Driver"
 
@@ -838,24 +865,24 @@ msgstr "Are nevoie de driverul DisplayLink"
 msgid "Needs a driver that the kernel does not include"
 msgstr "Are nevoie de un driver pe care nucleul nu îl include"
 
-#: confusb/grafica.py:96
+#: confusb/grafica.py:98
 #, python-brace-format
 msgid "{n} requests/s"
 msgstr "{n} cereri/s"
 
-#: confusb/grafica.py:270
+#: confusb/grafica.py:281
 msgid "Computer"
 msgstr "Calculator"
 
-#: confusb/grafica.py:298 confusb/grafica.py:306 confusb/panelinferior.py:33
+#: confusb/grafica.py:312 confusb/grafica.py:320 confusb/panelinferior.py:33
 msgid "Device activity"
 msgstr "Activitatea dispozitivelor"
 
-#: confusb/grafica.py:330
+#: confusb/grafica.py:345
 msgid "To the device"
 msgstr "Spre dispozitiv"
 
-#: confusb/grafica.py:331
+#: confusb/grafica.py:346
 msgid "From the device"
 msgstr "De la dispozitiv"
 
@@ -1206,10 +1233,6 @@ msgstr "Ascunde activitatea dispozitivelor"
 msgid "Show the device activity"
 msgstr "Arată activitatea dispozitivelor"
 
-#: confusb/panelinferior.py:34 confusb/vistapuertos.py:62 confusb/web.py:60
-msgid "USB ports"
-msgstr "Porturi USB"
-
 #: confusb/panelinferior.py:34
 msgid "Hide the USB ports"
 msgstr "Ascunde porturile USB"
@@ -1310,12 +1333,12 @@ msgstr "Superior"
 msgid "Lower"
 msgstr "Inferior"
 
-#: confusb/puertos.py:138
+#: confusb/puertos.py:139
 #, python-brace-format
 msgid "Bus {bus}, port {n}"
 msgstr "Magistrala {bus}, portul {n}"
 
-#: confusb/puertos.py:304
+#: confusb/puertos.py:326
 #, python-brace-format
 msgid ""
 "It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
@@ -1327,7 +1350,7 @@ msgstr ""
 "dispozitivul este pur și simplu atât de vechi). Încearcă alt cablu sau un "
 "port direct pe calculator."
 
-#: confusb/puertos.py:310
+#: confusb/puertos.py:332
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
@@ -1337,7 +1360,7 @@ msgstr ""
 "s) într-un port care acceptă USB 3. Cauza poate fi cablul (cablurile USB "
 "2.0, ca majoritatea celor de încărcare, limitează viteza): încearcă altul."
 
-#: confusb/puertos.py:315
+#: confusb/puertos.py:337
 #, python-brace-format
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
@@ -1348,7 +1371,7 @@ msgstr ""
 "s) deoarece este conectat la un port sau hub care acceptă doar USB 2.0. "
 "Aceste porturi USB 3 sunt libere: {ports}."
 
-#: confusb/puertos.py:320
+#: confusb/puertos.py:342
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
 "port it is in. All the USB 3 ports are in use: if another device does not "
@@ -1470,12 +1493,12 @@ msgstr "Hub USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Gestionat de driverul «hub» al nucleului."
 
-#: confusb/resolver.py:220 confusb/ui.py:502
+#: confusb/resolver.py:220 confusb/ui.py:523
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interfața {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:507
+#: confusb/resolver.py:221 confusb/ui.py:528
 msgid "none found"
 msgstr "niciunul găsit"
 
@@ -1639,7 +1662,7 @@ msgstr "Eroare la interogare"
 msgid "USB device connected"
 msgstr "Dispozitiv USB conectat"
 
-#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:276
+#: confusb/servicio.py:205 confusb/servicio.py:282 confusb/ui.py:289
 msgid "View information"
 msgstr "Afișează informațiile"
 
@@ -1881,7 +1904,7 @@ msgstr "Stocare (MTP)"
 msgid "udev attributes (udevadm info -a)"
 msgstr "Atribute udev (udevadm info -a)"
 
-#: confusb/ui.py:33
+#: confusb/ui.py:34
 msgid ""
 "The video outputs of a dock (HDMI, DisplayPort, VGA…) may not show up here: "
 "when they work through the USB-C cable the graphics card handles them, and "
@@ -1893,40 +1916,40 @@ msgstr ""
 "gestionează placa grafică, iar cele DisplayLink sunt create de propriul "
 "driver. Caută-le în Setări → Ecrane."
 
-#: confusb/ui.py:112
+#: confusb/ui.py:113
 msgid "Look of the application and what to do when a device is connected"
 msgstr ""
 "Aspectul aplicației și ce să se întâmple când se conectează un dispozitiv"
 
-#: confusb/ui.py:113
+#: confusb/ui.py:114
 msgid "About"
 msgstr "Despre"
 
-#: confusb/ui.py:178
+#: confusb/ui.py:189
 msgid "(no output)"
 msgstr "(fără ieșire)"
 
-#: confusb/ui.py:195 confusb/web.py:60
+#: confusb/ui.py:208 confusb/web.py:60
 msgid "Connected USB devices"
 msgstr "Dispozitive USB conectate"
 
-#: confusb/ui.py:195
+#: confusb/ui.py:208
 msgid "USB devices"
 msgstr "Dispozitive USB"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:214
 msgid "Refresh"
 msgstr "Reîmprospătează"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:214
 msgid "Read the connected devices again"
 msgstr "Recitește dispozitivele conectate"
 
-#: confusb/ui.py:242
+#: confusb/ui.py:255
 msgid "Could not reopen as administrator."
 msgstr "Nu s-a putut redeschide ca administrator."
 
-#: confusb/ui.py:247
+#: confusb/ui.py:260
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1934,183 +1957,183 @@ msgstr ""
 "pkexec nu este instalat, așa că de aici nu se pot cere drepturi de "
 "administrator. Pornește confusb cu sudo dintr-un terminal."
 
-#: confusb/ui.py:260
+#: confusb/ui.py:273
 msgid "Notices"
 msgstr "Notificări"
 
-#: confusb/ui.py:264
+#: confusb/ui.py:277
 msgid "Dismiss all"
 msgstr "Respinge toate"
 
-#: confusb/ui.py:274
+#: confusb/ui.py:287
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Conectat la {time}"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:291
 msgid "Dismiss"
 msgstr "Respinge"
 
-#: confusb/ui.py:311
+#: confusb/ui.py:332
 msgid "Reading devices…"
 msgstr "Se citesc dispozitivele…"
 
-#: confusb/ui.py:332
+#: confusb/ui.py:353
 msgid "Could not read the devices"
 msgstr "Dispozitivele nu au putut fi citite"
 
-#: confusb/ui.py:333
+#: confusb/ui.py:354
 msgid "Error reading the devices"
 msgstr "Eroare la citirea dispozitivelor"
 
-#: confusb/ui.py:342 confusb/web.py:64
+#: confusb/ui.py:363 confusb/web.py:64
 msgid "No USB devices connected"
 msgstr "Niciun dispozitiv USB conectat"
 
-#: confusb/ui.py:343
+#: confusb/ui.py:364
 msgid "Connect one and it will appear here automatically."
 msgstr "Conectați unul și va apărea aici automat."
 
-#: confusb/ui.py:346
+#: confusb/ui.py:367
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Dispozitive USB conectate: {n}"
 
-#: confusb/ui.py:354 confusb/ui.py:547 confusb/usbinfo.py:228
+#: confusb/ui.py:375 confusb/ui.py:568 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Conectat la acest hub"
 
-#: confusb/ui.py:366 confusb/ui.py:553
+#: confusb/ui.py:387 confusb/ui.py:574
 msgid "Nothing is connected to this hub."
 msgstr "Nimic nu este conectat la acest hub."
 
-#: confusb/ui.py:381 confusb/ui.py:439 confusb/ui.py:481
+#: confusb/ui.py:402 confusb/ui.py:460 confusb/ui.py:502
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Producător necunoscut"
 
-#: confusb/ui.py:384
+#: confusb/ui.py:405
 msgid "Type"
 msgstr "Tip"
 
-#: confusb/ui.py:390
+#: confusb/ui.py:411
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:390 confusb/ui.py:506
+#: confusb/ui.py:411 confusb/ui.py:527
 msgid "none"
 msgstr "niciunul"
 
-#: confusb/ui.py:396
+#: confusb/ui.py:417
 msgid "View information →"
 msgstr "Vezi informațiile →"
 
-#: confusb/ui.py:424 confusb/web.py:61
+#: confusb/ui.py:445 confusb/vistadeteccion.py:175 confusb/web.py:61
 msgid "Back"
 msgstr "Înapoi"
 
-#: confusb/ui.py:424
+#: confusb/ui.py:445
 msgid "Back to the list of devices"
 msgstr "Înapoi la lista de dispozitive"
 
-#: confusb/ui.py:425
+#: confusb/ui.py:446
 msgid "Copy"
 msgstr "Copiază"
 
-#: confusb/ui.py:425
+#: confusb/ui.py:446
 msgid "Copy all the information to the clipboard"
 msgstr "Copiază toate informațiile în clipboard"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:455
 msgid "Information"
 msgstr "Informații"
 
-#: confusb/ui.py:434 confusb/web.py:61
+#: confusb/ui.py:455 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Drivere și aplicații"
 
-#: confusb/ui.py:467
+#: confusb/ui.py:488
 msgid "Information copied to the clipboard"
 msgstr "Informații copiate în clipboard"
 
-#: confusb/ui.py:500 confusb/web.py:71
+#: confusb/ui.py:521 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Interfețe"
 
-#: confusb/ui.py:500
+#: confusb/ui.py:521
 msgid "Each interface can have its own driver"
 msgstr "Fiecare interfață poate avea propriul driver"
 
-#: confusb/ui.py:504
+#: confusb/ui.py:525
 msgid "Class"
 msgstr "Clasă"
 
-#: confusb/ui.py:505
+#: confusb/ui.py:526
 msgid "Subclass / protocol"
 msgstr "Subclasă / protocol"
 
-#: confusb/ui.py:506
+#: confusb/ui.py:527
 msgid "Bound driver"
 msgstr "Driver legat"
 
-#: confusb/ui.py:507
+#: confusb/ui.py:528
 msgid "Kernel modules"
 msgstr "Module ale nucleului"
 
-#: confusb/ui.py:514
+#: confusb/ui.py:535
 msgid "Nodes created in the system"
 msgstr "Noduri create în sistem"
 
-#: confusb/ui.py:518
+#: confusb/ui.py:539
 msgid "Raw data"
 msgstr "Date brute"
 
-#: confusb/ui.py:519
+#: confusb/ui.py:540
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Proprietăți udev ({n})"
 
-#: confusb/ui.py:525 confusb/web.py:70
+#: confusb/ui.py:546 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Ieșirea lsusb -v (descriptori USB completi)"
 
-#: confusb/ui.py:540 confusb/usbinfo.py:222
+#: confusb/ui.py:561 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Ce oferă acest hub"
 
-#: confusb/ui.py:540 confusb/usbinfo.py:222
+#: confusb/ui.py:561 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Ce oferă"
 
-#: confusb/ui.py:587
+#: confusb/ui.py:608
 msgid "Checking what can be configured…"
 msgstr "Se verifică ce se poate configura…"
 
-#: confusb/ui.py:627
+#: confusb/ui.py:648
 msgid "Reading more information from the device…"
 msgstr "Se citesc mai multe informații de la dispozitiv…"
 
-#: confusb/ui.py:645
+#: confusb/ui.py:666
 msgid "Tips"
 msgstr "Sfaturi"
 
-#: confusb/ui.py:670
+#: confusb/ui.py:691
 msgid "Looking for drivers and applications…"
 msgstr "Se caută drivere și aplicații…"
 
-#: confusb/ui.py:693
+#: confusb/ui.py:714
 msgid "Checking that the camera reaches the applications…"
 msgstr "Se verifică dacă camera ajunge la aplicații…"
 
-#: confusb/ui.py:707
+#: confusb/ui.py:728
 msgid "Camera check"
 msgstr "Verificarea camerei"
 
-#: confusb/ui.py:707
+#: confusb/ui.py:728
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Verifică pas cu pas dacă camera ajunge la aplicații"
 
-#: confusb/ui.py:708
+#: confusb/ui.py:729
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2118,61 +2141,61 @@ msgstr ""
 "Totul este în regulă. Dacă o aplicație deja deschisă nu afișează camera, "
 "închide-o și deschide-o din nou."
 
-#: confusb/ui.py:710
+#: confusb/ui.py:731
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr ""
 "A fost găsită o problemă. Folosește butonul de lângă ea pentru a o rezolva."
 
-#: confusb/ui.py:711
+#: confusb/ui.py:732
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Nu a fost găsită nicio problemă, dar unii pași nu au putut fi verificați."
 
-#: confusb/ui.py:719 confusb/ui.py:725
+#: confusb/ui.py:740 confusb/ui.py:746
 msgid "Check again"
 msgstr "Verifică din nou"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:743
 msgid "Still not working?"
 msgstr "Tot nu funcționează?"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:743
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Încercați să reporniți WirePlumber. Sunetul se întrerupe aproximativ o "
 "secundă."
 
-#: confusb/ui.py:785
+#: confusb/ui.py:806
 msgid "Done. Checking the camera again…"
 msgstr "Gata. Se verifică din nou camera…"
 
-#: confusb/ui.py:787
+#: confusb/ui.py:808
 msgid "The camera could not be fixed"
 msgstr "Camera nu a putut fi reparată"
 
-#: confusb/ui.py:796
+#: confusb/ui.py:817
 msgid "No terminal emulator found"
 msgstr "Nu a fost găsit niciun emulator de terminal"
 
-#: confusb/ui.py:798
+#: confusb/ui.py:819
 msgid "Press Enter to close…"
 msgstr "Apăsați Enter pentru a închide…"
 
-#: confusb/ui.py:818
+#: confusb/ui.py:839
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(cod de ieșire {code})"
 
-#: confusb/ui.py:822 confusb/web.py:71
+#: confusb/ui.py:843 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Instalare finalizată"
 
-#: confusb/ui.py:826 confusb/web.py:71
+#: confusb/ui.py:847 confusb/web.py:71
 msgid "The installation failed"
 msgstr "Instalarea a eșuat"
 
-#: confusb/ui.py:836 confusb/web.py:70
+#: confusb/ui.py:857 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Dispozitivul a fost deconectat"
 
@@ -2487,31 +2510,109 @@ msgstr "Integrat în hub"
 msgid "{used} of {total} ports in use"
 msgstr "{used} din {total} porturi în uz"
 
-#: confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/vistadeteccion.py:37
+msgid "Detect the real USB ports"
+msgstr "Detectarea porturilor USB reale"
+
+#: confusb/vistadeteccion.py:79
+msgid ""
+"Plug devices into the connectors of your computer. The ports where nothing "
+"can be plugged in are not real: confusb will hide them."
+msgstr "Conectați dispozitive la conectorii calculatorului. Porturile în care nu se poate conecta nimic nu sunt reale: confusb le va ascunde."
+
+#: confusb/vistadeteccion.py:83
+msgid "Test the ports one by one"
+msgstr "Testează porturile unul câte unul"
+
+#: confusb/vistadeteccion.py:84
+msgid ""
+"Plug a device into a connector, wait until it is recognised, unplug it and "
+"go on with the next connector."
+msgstr "Conectați un dispozitiv la un conector, așteptați să fie recunoscut, deconectați-l și continuați cu următorul conector."
+
+#: confusb/vistadeteccion.py:86
+msgid "Fill all the free ports"
+msgstr "Ocupă toate porturile libere"
+
+#: confusb/vistadeteccion.py:87
+msgid ""
+"Plug a device into every free connector at once. The ports that stay free "
+"are the ones that do not exist."
+msgstr "Conectați un dispozitiv la fiecare conector liber în același timp. Porturile care rămân libere sunt cele care nu există."
+
+#: confusb/vistadeteccion.py:100
+msgid "Start"
+msgstr "Începe"
+
+#: confusb/vistadeteccion.py:110
+msgid ""
+"Plug a device into a connector you have not tried yet and leave it there "
+"until its port is ticked."
+msgstr "Conectați un dispozitiv la un conector pe care nu l-ați încercat încă și lăsați-l acolo până când portul său este bifat."
+
+#: confusb/vistadeteccion.py:112
+msgid ""
+"Plug a device into every free connector. Each port is ticked when something "
+"is recognised in it."
+msgstr "Conectați un dispozitiv la fiecare conector liber. Fiecare port este bifat când se recunoaște ceva în el."
+
+#: confusb/vistadeteccion.py:131
+msgid "Finish"
+msgstr "Termină"
+
+#: confusb/vistadeteccion.py:141 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Liber"
+
+#: confusb/vistadeteccion.py:142
+#, python-brace-format
+msgid "{done} of {total} ports have something connected."
+msgstr "{done} din {total} porturi au ceva conectat."
+
+#: confusb/vistadeteccion.py:146
+#, python-brace-format
+msgid "Recognised in {port}: {device}. Unplug it and try another connector."
+msgstr "Recunoscut în {port}: {device}. Deconectați-l și încercați alt conector."
+
+#: confusb/vistadeteccion.py:168
+msgid "Nothing was connected to these ports, so they are not real connectors:"
+msgstr "La aceste porturi nu era conectat nimic, deci nu sunt conectori reali:"
+
+#: confusb/vistadeteccion.py:173
+msgid ""
+"If you have a connector you could not try, go back and try it: its port "
+"would be hidden by mistake."
+msgstr "Dacă aveți un conector pe care nu l-ați putut încerca, întoarceți-vă și încercați-l: altfel portul lui ar fi ascuns din greșeală."
+
+#: confusb/vistadeteccion.py:175
+msgid "Hide them"
+msgstr "Ascunde-le"
+
+#: confusb/vistadeteccion.py:177
+msgid "Every port had something connected: all of them are real."
+msgstr "Fiecare port avea ceva conectat: toate sunt reale."
 
 #: confusb/vistapuertos.py:33 confusb/web.py:72
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "Funcționează la {speed}"
 
-#: confusb/vistapuertos.py:65 confusb/web.py:93
+#: confusb/vistapuertos.py:66 confusb/web.py:93
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{free} libere din {total}"
 
-#: confusb/vistapuertos.py:67 confusb/web.py:95
+#: confusb/vistapuertos.py:68 confusb/web.py:95
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {free} libere din {total}"
 
-#: confusb/vistapuertos.py:79
+#: confusb/vistapuertos.py:80
 #, python-brace-format
 msgid "On the hub «{name}»"
 msgstr "Pe hubul „{name}”"
 
-#: confusb/vistapuertos.py:81
+#: confusb/vistapuertos.py:82
 msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
@@ -2519,11 +2620,11 @@ msgstr ""
 "Tipul este viteza pe care o acceptă portul. Calculatorul nu spune dacă "
 "conectorul este A sau C."
 
-#: confusb/vistapuertos.py:88 confusb/web.py:72
+#: confusb/vistapuertos.py:91 confusb/web.py:72
 msgid "Could be better connected"
 msgstr "Ar putea fi conectate mai bine"
 
-#: confusb/vistapuertos.py:89
+#: confusb/vistapuertos.py:92
 msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."

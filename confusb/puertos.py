@@ -85,6 +85,8 @@ class Puerto:
     enlaces: list[Enlace]
     lugar: tuple[str, ...] = ()  # palabras de LUGARES / POSICIONES (vacío si el firmware no lo dice)
     nombre_hub: str = ""         # el nombre del hub, si es externo
+    clave: str = ""              # «0000:02:00.0#4»: el controlador y el puerto, igual de un arranque a otro (solo en el equipo);
+                                 # con una «s» al final si es un puerto solo USB 3 (sin pareja USB 2), para no confundirlo con el USB 2 del mismo número
 
     @property
     def velocidad_max(self) -> float:
@@ -181,6 +183,15 @@ def _destino(ruta: str) -> str:
         return ""
 
 
+def _controlador(raiz: str, hub: str) -> str:
+    """El controlador al que pertenece un hub raíz («0000:02:00.0»): su dirección PCI no cambia aunque cambie el número
+    de bus («usb1»), que depende del orden en que el sistema los reconoce."""
+    try:
+        return os.path.basename(os.path.dirname(os.path.realpath(f"{raiz}/{hub}")))
+    except OSError:
+        return ""
+
+
 def _hubs(raiz: str) -> list[str]:
     try:
         nombres = os.listdir(raiz)
@@ -235,11 +246,23 @@ def leer_puertos(raiz: str = RAIZ) -> list[Puerto]:
                           velocidad=crudos[m]["velocidad"], producto=crudos[m]["producto"])
                    for m in sorted(miembros, key=lambda m: crudos[m]["velocidad_hub"])]
         informa = len(lugares_de_hub[base["hub"]]) > 1
+        controlador = _controlador(raiz, base["hub"]) if base["hub"] in raices else ""
         puertos.append(Puerto(
             hub=base["hub"], numero=base["n"], conexion=conexion, enlaces=enlaces,
             lugar=_palabras(base["lugar"]) if informa else (),
-            nombre_hub=(read(f"{raiz}/{base['hub']}/product") or "") if _HUB_EXTERNO.match(base["hub"]) else ""))
+            nombre_hub=(read(f"{raiz}/{base['hub']}/product") or "") if _HUB_EXTERNO.match(base["hub"]) else "",
+            clave=f"{controlador}#{base['n']}{'s' if base['velocidad_hub'] >= 5000 else ''}" if controlador else ""))
     return puertos
+
+
+def reales(puertos: list[Puerto], no_reales) -> list[Puerto]:
+    """Los puertos menos los que el usuario ha marcado como «no reales» (líneas del controlador sin conector en la
+    placa; ver conectores.py). A lo que haya enchufado en uno de ellos no le afecta: sigue en la lista de dispositivos."""
+    return [p for p in puertos if p.clave not in no_reales]
+
+
+def ocultos(puertos: list[Puerto], no_reales) -> list[Puerto]:
+    return [p for p in puertos if p.clave in no_reales]
 
 
 @dataclass

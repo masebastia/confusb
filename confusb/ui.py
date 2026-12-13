@@ -27,6 +27,7 @@ from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSis
                           SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
                           pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
+from .vistadeteccion import DeteccionDialogo  # noqa: E402
 
 
 # Lo que no se puede ver desde USB (ver funciones.py): se dice en la tarjeta de un hub que lleva cosas dentro
@@ -108,7 +109,7 @@ class VentanaBase(Gtk.ApplicationWindow):
 
     # ---- botones de ajustes globales (solo en la ventana principal)
     def botones_comunes(self):
-        self.cabecera.boton("🎨  " + _("Settings"), lambda: self.alternar_dialogo(InterfazDialogo),
+        self.cabecera.boton("🎨  " + _("Settings"), self.abrir_ajustes,
                             _("Look of the application and what to do when a device is connected"))
         self.cabecera.boton(_("About"), lambda: self.alternar_dialogo(AcercaDeDialogo))
         self.cabecera.derecha.append(SelectorIdioma(lambda codigo: self.get_application().cambiar_idioma(codigo)))
@@ -154,12 +155,22 @@ class VentanaBase(Gtk.ApplicationWindow):
         return False
 
     # ---- diálogos de cristal
-    def alternar_dialogo(self, clase):
+    def abrir_ajustes(self, solo_abrir: bool = False):
+        """«Configuración» (la cabecera lo abre y lo cierra). Desde ahí se llega al asistente de los puertos reales y,
+        al acabar, se vuelve a ella."""
+        if solo_abrir and isinstance(self.dialogo, InterfazDialogo):
+            return
+        self.alternar_dialogo(InterfazDialogo, al_detectar=self.detectar_puertos)
+
+    def detectar_puertos(self):
+        self.alternar_dialogo(DeteccionDialogo, al_terminar=lambda: self.abrir_ajustes(solo_abrir=True))
+
+    def alternar_dialogo(self, clase, **opciones):
         abierto = self.dialogo
         self.cerrar_dialogo()
         if abierto is not None and isinstance(abierto, clase):
             return
-        self.dialogo = clase(self.pagina, self.cerrar_dialogo)
+        self.dialogo = clase(self.pagina, self.cerrar_dialogo, **opciones)
         self.exterior.add_overlay(self.dialogo)
         GLib.timeout_add(60, lambda: (self.dialogo.refrescar_fondo() if self.dialogo else None) and False)
 
@@ -190,6 +201,8 @@ class DevicesWindow(VentanaBase):
     desconectar; al pulsar un dispositivo se abre su detalle en otra ventana."""
 
     CON_FONDO = True
+    _ultima_lectura = None      # (dispositivos, puertos) de la última lectura, para rehacer las tarjetas sin volver a leer
+    _marcas_pintadas = ()       # los puertos no reales con los que se pintaron
 
     def __init__(self, app, al_abrir):
         super().__init__(app, titulo_ventana(_("Connected USB devices")), _("USB devices"), 1280, 800)
@@ -283,7 +296,13 @@ class DevicesWindow(VentanaBase):
         self.caja_avisos.append(c)
 
     def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
-        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído."""
+        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído. Los puertos que el
+        usuario ha marcado como no reales (conectores.py) no se ofrecen ni se cuentan."""
+        self._ultima_lectura = (lista, lista_puertos)
+        self._marcas_pintadas = AJUSTES.puertos_no_reales
+        no_reales = set(self._marcas_pintadas)
+        ocultos = len(puertos.ocultos(lista_puertos, no_reales))
+        lista_puertos = puertos.reales(lista_puertos, no_reales)
         while (hijo := self.caja_mejoras.get_first_child()) is not None:
             self.caja_mejoras.remove(hijo)
         mejoras = puertos.mejoras(lista, lista_puertos)
@@ -293,12 +312,14 @@ class DevicesWindow(VentanaBase):
         tarjeta_puertos = None
         if any(not p.interno for p in lista_puertos):
             titulos = {os.path.basename(i.syspath): i.title for i in lista}
-            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos)
+            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos, ocultos)
         self.panel.poner_puertos(tarjeta_puertos)
 
     def al_cambiar_ajustes(self):
         for p in self.pies:
             p.set_visible(AJUSTES.pie)
+        if self._ultima_lectura is not None and AJUSTES.puertos_no_reales != self._marcas_pintadas:
+            self.pintar_puertos(*self._ultima_lectura)      # se han marcado o desmarcado puertos: se rehacen las tarjetas
         self.panel.refrescar()
 
     def refresh(self, aviso: str | None = None):

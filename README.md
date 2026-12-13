@@ -48,7 +48,12 @@ confusb detects that and offers to install it.
   shown as a single port. Where the firmware says where a port is (rear, front, left…) that is shown too. It reads
   `/sys/bus/usb/devices`, with no special permissions. The shape of the connector (A or C) is not reported by the
   computer, so the type is the speed the port supports. Ports wired inside the computer (a built-in camera or
-  Bluetooth) are left out, since they cannot be used.
+  Bluetooth) are left out, since they cannot be used. Neither can the computer say which of its ports have a real
+  connector on the board (the chipset declares all its USB lines and the firmware marks them all as pluggable), so
+  the total can include ports that do not exist. **Settings → USB ports → Detect the real ports** finds out: plug
+  devices into the connectors you have, either one by one (confusb confirms each port as it recognises it) or into
+  every free connector at once, and the ports where nothing ever appeared are hidden (after you confirm) from the
+  card, the counts and the tips. They can be shown again at any time.
 - **Could be better connected** (a card that only appears when there is something to say): devices that work below
   what they could. Without administrator rights it is not possible to read whether a device really is USB 3, so it
   goes by clues (the USB 2.1 version in its descriptor, its name, being a drive) and says "may be": a drive that
@@ -109,7 +114,7 @@ confusb detects that and offers to install it.
 - **Settings** (the "🎨 Settings" button of the main window; it applies to all windows): card opacity and
   corners, a **glass effect** (the cards show the blurred background image behind them, with an adjustable blur),
   title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
-  activity card and the USB ports, **main window background** (the circuit-board image or a solid colour of your choice; the other
+  activity card and the USB ports (with the detector of the ports that do not really exist), **main window background** (the circuit-board image or a solid colour of your choice; the other
   windows have a plain background; with a solid colour the theme switches to light or dark, whichever reads
   better on it) and what to do when a device is connected (notification, open a window or nothing; only new
   devices; open storage drives; check and fix cameras). Changes show immediately and are saved in

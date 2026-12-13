@@ -49,7 +49,12 @@ interfaz en inglés.*
   solo puerto. Si el firmware dice dónde está un puerto (trasero, frontal, izquierda…) también se muestra. Lee
   `/sys/bus/usb/devices`, sin permisos especiales. La forma del conector (A o C) no la da el equipo, así que el tipo es
   la velocidad que admite el puerto. Los puertos cableados por dentro (una cámara o un Bluetooth integrados) no se
-  muestran, porque no se pueden usar.
+  muestran, porque no se pueden usar. Tampoco puede decir el equipo cuáles de sus puertos tienen un conector de verdad
+  en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables), así que el
+  total puede incluir puertos que no existen. **Configuración → Puertos USB → Detectar los puertos reales** lo averigua:
+  se enchufan dispositivos en los conectores que se tienen, uno a uno (confusb confirma cada puerto según lo reconoce) o
+  en todos los libres a la vez, y los puertos donde nunca ha aparecido nada se ocultan (tras confirmarlo) de la
+  tarjeta, de las cuentas y de los consejos. Se pueden volver a mostrar cuando se quiera.
 - **Podrían ir mejor conectados** (tarjeta que solo aparece si hay algo que decir): dispositivos que funcionan por
   debajo de lo que podrían. Sin permisos de administrador no se puede leer si un dispositivo es de verdad USB 3, así que
   se guía por indicios (la versión USB 2.1 de su descriptor, su nombre, ser una unidad de almacenamiento) y lo dice con

@@ -46,6 +46,7 @@ DEFECTOS = {"opacidad": 80, "titulo": "normal", "marco": "resaltado", "sombra": 
             "cristal_desenfoque": 18,    # cuánto se desenfoca (px)
             "panel_abajo": "actividad",   # qué tarjeta enseña el panel de abajo: «actividad», «puertos» o «ninguno»
             "puertos": True,     # la tarjeta «Puertos USB» (libres, ocupados y de qué tipo)
+            "puertos_no_reales": (),   # las claves de los puertos sin conector en la placa (ver conectores.py): no se ofrecen
             "camara_auto": False,   # el servicio comprueba las cámaras y arregla lo que pueda (ver camara.py)
             "fondo": "imagen", "color_fondo": "#0a1120",   # color del fondo cuando «fondo» es «color»
             "idioma": "", "esquema": ESQUEMA}   # idioma "" = el del sistema
@@ -114,6 +115,9 @@ class Preferencias:
             v["color_fondo"] = d["color_fondo"].lower()
         if d.get("idioma") in i18n.IDIOMAS:
             v["idioma"] = d["idioma"]
+        if isinstance(d.get("puertos_no_reales"), list):
+            claves = sorted({c for c in d["puertos_no_reales"] if isinstance(c, str) and 0 < len(c) <= 120})
+            v["puertos_no_reales"] = tuple(claves[:256])
         for k in ("sombra", "pie", "solo_nuevos", "abrir_almacenamiento", "actividad", "cristal", "puertos", "camara_auto"):
             if isinstance(d.get(k), bool):
                 v[k] = d[k]
@@ -146,5 +150,7 @@ class Preferencias:
             i18n.activar(self.idioma_efectivo)
 
     def restablecer(self):
-        self.valores = {**DEFECTOS, "idioma": self.valores["idioma"]}   # el idioma elegido se conserva
+        # El idioma elegido y los puertos que se han averiguado que no existen no son de aspecto: se conservan
+        self.valores = {**DEFECTOS, "idioma": self.valores["idioma"],
+                        "puertos_no_reales": self.valores["puertos_no_reales"]}
         self._guardar()

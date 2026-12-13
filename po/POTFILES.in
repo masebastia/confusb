@@ -16,6 +16,7 @@ confusb/sondas.py
 confusb/ui.py
 confusb/usbinfo.py
 confusb/vistaarbol.py
+confusb/vistadeteccion.py
 confusb/vistapuertos.py
 confusb/web.py
 confusb/webconf.py

@@ -78,7 +78,8 @@ confusb detects that and offers to install it.
   usb.ids only knows the generic name of its chip («USB2.0 Hub»). What USB cannot tell is said instead of guessed:
   the outputs of a USB-C dock that use DisplayPort over the cable belong to the graphics card, and the ones DisplayLink
   creates belong to its own driver, so they may not show up in the hub's details. `confusb --list` prints the tree.
-- **Device details** (a window that is not maximized, with a *Back* button):
+- **Device details** (a subwindow without the logo, always on top of the main window, which cannot be used while it is
+  open; there is only one at a time and *Back* closes it):
   - *Information*: descriptors, VID/PID, speed, power draw, interfaces and endpoints, kernel driver and modules,
     `/dev` nodes, power state, udev properties and `lsusb -v`. Everything can be copied.
   - *Drivers and applications*: the state of the driver in the kernel, the **related applications**, packages

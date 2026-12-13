@@ -80,7 +80,8 @@ interfaz en inglés.*
   puede decir se dice, no se adivina: las salidas de una base USB-C que usan DisplayPort por el propio cable son de la
   tarjeta gráfica, y las que crea DisplayLink son de su propio controlador, así que pueden no aparecer en el detalle del
   hub. `confusb --list` imprime el árbol.
-- **Detalle del dispositivo** (ventana sin maximizar, con botón *Volver*):
+- **Detalle del dispositivo** (una subventana sin logo, siempre encima de la principal, que no se puede tocar mientras
+  está abierta; solo hay una a la vez y se cierra con *Volver*):
   - *Información*: descriptores, VID/PID, velocidad, consumo, interfaces y endpoints, controlador y módulos
     del kernel, nodos `/dev`, energía, propiedades udev y `lsusb -v`. Se puede copiar todo.
   - *Controladores y aplicaciones*: estado del controlador en el kernel, las **aplicaciones relacionadas**, paquetes

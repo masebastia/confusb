@@ -91,10 +91,17 @@ class ConfusbApp(Adw.Application):
     def show_devices(self):
         if self.devices_win is None:
             self.devices_win = DevicesWindow(self, self.open_device)
-            self.devices_win.connect("close-request", lambda *_: setattr(self, "devices_win", None) or False)
+            self.devices_win.connect("close-request", self._al_cerrar_principal)
             self.devices_win.connect("map", lambda *_: elevar.avisar_listo())   # si nos reabrió la ventana de un usuario
         self.devices_win.present()
         self.marcar_leidos()
+
+    def _al_cerrar_principal(self, *_):
+        """Las subventanas son de la principal: sin ella no se quedan."""
+        self.devices_win = None
+        for w in list(self.windows.values()):
+            w.close()
+        return False
 
     # ----------------------------------------------------------------- avisos
     def lista_avisos(self) -> list[avisos.Aviso]:
@@ -232,7 +239,10 @@ class ConfusbApp(Adw.Application):
                 if isinstance(info, Exception):
                     print(f"confusb: error reading {path}: {info}", flush=True)
                     return False
-                w = DeviceWindow(self, info)
+                self.show_devices()            # la subventana va encima de la principal: tiene que existir
+                for otra in list(self.windows.values()):       # y solo hay una: la nueva sustituye a la que estuviera abierta
+                    otra.close()
+                w = DeviceWindow(self, info, self.devices_win)
                 self.windows[path] = w
 
                 def on_close(win, path=path):

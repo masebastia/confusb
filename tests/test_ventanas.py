@@ -1,8 +1,17 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Qué ventanas llevan la imagen de fondo: solo la principal."""
+import os
 import unittest
 
-from confusb import ui
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk  # noqa: E402
+
+from confusb import ui  # noqa: E402
+
+CON_PANTALLA = unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"), "necesita una pantalla")
 
 
 class PruebasFondo(unittest.TestCase):
@@ -12,8 +21,160 @@ class PruebasFondo(unittest.TestCase):
         self.assertFalse(ui.VentanaBase.CON_FONDO)      # lo que se hereda por defecto (ventanas nuevas)
 
 
-if __name__ == "__main__":
-    unittest.main()
+class PruebasLogo(unittest.TestCase):
+    """El logo (emblema y marca) es solo de la ventana principal."""
+
+    def test_solo_la_principal_lleva_logo(self):
+        self.assertTrue(ui.DevicesWindow.CON_LOGO)
+        self.assertFalse(ui.DeviceWindow.CON_LOGO)
+        self.assertFalse(ui.VentanaBase.CON_LOGO)
+
+    @CON_PANTALLA
+    def test_la_cabecera_sin_logo_solo_lleva_el_nombre(self):
+        from confusb.componentes import Cabecera
+        textos = lambda c: [w.get_label() for w in descendientes(c) if isinstance(w, Gtk.Label)]
+        con = Cabecera("USB devices")
+        self.assertIsNotNone(con.emblema)
+        self.assertEqual(textos(con), ["CONFUSB", "USB devices"])
+        sin = Cabecera("HD Web Camera · 05a3:9331", con_logo=False)
+        self.assertIsNone(sin.emblema)
+        self.assertEqual(textos(sin), ["HD Web Camera · 05a3:9331"])
+        sin.refrescar()         # sin emblema que repintar, no falla
+
+
+def descendientes(w):
+    hijo = w.get_first_child()
+    while hijo is not None:
+        yield hijo
+        yield from descendientes(hijo)
+        hijo = hijo.get_next_sibling()
+
+
+class PruebasSubventanas(unittest.TestCase):
+    """Una subventana va encima de la principal, sin dejar tocarla, y solo hay una a la vez."""
+
+    class Falsa:
+        """Una ventana de detalle de mentira: lo que la aplicación le pide."""
+        def __init__(self, app, info, principal=None):
+            self.info, self.principal, self.disconnected, self.cerrada = info, principal, False, False
+            self.al_cerrar = None
+            self.presentada = False
+
+        def connect(self, senal, f):
+            if senal == "close-request":
+                self.al_cerrar = f
+
+        def present(self):
+            self.presentada = True
+
+        def close(self):
+            if not self.cerrada:
+                self.cerrada = True
+                self.al_cerrar(self)
+
+        def recargar_arbol(self):
+            pass
+
+    def setUp(self):
+        import os
+        from unittest import mock
+
+        from confusb import app as aplicacion
+        self.mock = mock
+        self.aplicacion = aplicacion
+        self.app = aplicacion.ConfusbApp()
+        self.principales = []
+
+        def mostrar():
+            if self.app.devices_win is None:
+                self.app.devices_win = self.Falsa(self.app, "principal")
+                self.app.devices_win.connect("close-request", self.app._al_cerrar_principal)
+                self.principales.append(self.app.devices_win)
+        self.app.show_devices = mostrar
+        for p in (mock.patch.object(aplicacion, "DeviceWindow", self.Falsa),
+                  mock.patch.object(aplicacion.usbinfo, "collect", side_effect=lambda ruta: "info " + ruta),
+                  mock.patch.object(aplicacion.jerarquia, "completar", side_effect=lambda info, _p: info),
+                  mock.patch.object(aplicacion.puertos, "leer_puertos", return_value={}),
+                  mock.patch.object(os.path, "exists", return_value=True),
+                  mock.patch.object(self.app, "release"), mock.patch.object(self.app, "hold")):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def abrir(self, ruta):
+        from gi.repository import GLib
+        self.app.open_device(ruta)
+        contexto = GLib.MainContext.default()
+        for _ in range(200):
+            while contexto.iteration(False):
+                pass
+            if ruta in self.app.windows:
+                return self.app.windows[ruta]
+            import time
+            time.sleep(0.01)
+        self.fail("no se abrió la ventana")
+
+    def test_la_subventana_va_encima_de_la_principal_aunque_no_estuviera_abierta(self):
+        self.assertIsNone(self.app.devices_win)
+        w = self.abrir("/sys/a")
+        self.assertIs(w.principal, self.app.devices_win)
+        self.assertEqual(len(self.principales), 1)
+
+    def test_solo_hay_una_a_la_vez(self):
+        a = self.abrir("/sys/a")
+        b = self.abrir("/sys/b")
+        self.assertTrue(a.cerrada)
+        self.assertFalse(b.cerrada)
+        self.assertEqual(list(self.app.windows), ["/sys/b"])
+        self.assertIs(b.principal, a.principal)
+
+    def test_pedir_la_que_ya_esta_abierta_solo_la_trae_al_frente(self):
+        a = self.abrir("/sys/a")
+        a.presentada = False
+        self.app.open_device("/sys/a")
+        self.assertTrue(a.presentada)
+        self.assertFalse(a.cerrada)
+
+    def test_cerrar_la_principal_cierra_la_subventana(self):
+        a = self.abrir("/sys/a")
+        self.app.devices_win.close()
+        self.assertTrue(a.cerrada)
+        self.assertEqual(self.app.windows, {})
+        self.assertIsNone(self.app.devices_win)
+
+
+@CON_PANTALLA
+class PruebasModalidad(unittest.TestCase):
+    """Con ventanas de verdad: transitoria de la principal y modal."""
+
+    @classmethod
+    def setUpClass(cls):
+        Gtk.init()
+
+    def test_la_ventana_de_detalle_es_modal_y_transitoria_de_la_principal(self):
+        from confusb import usbinfo
+        rutas = usbinfo.list_usb_devices()
+        if not rutas:
+            self.skipTest("sin dispositivos USB que leer")
+        app = Adw.Application(application_id="es.masebastia.confusb.pruebas")
+        app.register(None)
+        principal = Gtk.Window()
+        self.addCleanup(principal.destroy)
+        info = usbinfo.collect(rutas[0], with_lsusb=False)
+        sola = ui.DeviceWindow(app, info)
+        self.addCleanup(sola.destroy)
+        self.assertFalse(sola.get_modal())
+        encima = ui.DeviceWindow(app, info, principal)
+        self.addCleanup(encima.destroy)
+        self.assertTrue(encima.get_modal())
+        self.assertIs(encima.get_transient_for(), principal)
+
+    def test_la_salida_de_una_orden_es_modal(self):
+        padre = Gtk.Window()
+        self.addCleanup(padre.destroy)
+        salida = ui.OutputWindow(padre, "Título", "texto")
+        self.addCleanup(salida.destroy)
+        self.assertTrue(salida.get_modal())
+        self.assertIs(salida.get_transient_for(), padre)
 
 
 class PruebasTema(unittest.TestCase):

@@ -12,6 +12,7 @@ window.confusb headerbar label.title { font-weight: 600; }
 .marca { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
          font-size: 17px; font-weight: 700; letter-spacing: 2px; }
 .marca-sub { color: @cx_dim; font-size: 11px; }
+.titulo-subventana { font-size: 17px; font-weight: 700; }     /* el lugar del logo en las subventanas */
 .aviso-admin { color: @cx_warn; font-size: 12px; font-weight: 700; }
 .admin-ok { color: @cx_ok; font-size: 12px; font-weight: 700; }
 button.boton-admin { background-image: none; background-color: transparent; color: @cx_warn; box-shadow: none; min-height: 0;

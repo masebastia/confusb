@@ -383,16 +383,21 @@ class FilaDeTarjetas(Gtk.Box):
 # ------------------------------------------------- cabecera, píldoras, barra inferior
 
 class Cabecera(Gtk.Box):
-    """Fila superior: emblema + marca + subtítulo ........ [botones]. El emblema está siempre en el mismo sitio, en
-    todas las ventanas; los botones, a la derecha, son los de cada ventana."""
+    """Fila superior: emblema + marca + subtítulo ........ [botones]. El logo (emblema y marca) es solo de la ventana
+    principal; las subventanas llevan en su lugar lo que son (el nombre del dispositivo). Los botones, a la derecha, son
+    los de cada ventana."""
 
-    def __init__(self, subtitulo: str):
+    def __init__(self, subtitulo: str, con_logo: bool = True):
         super().__init__(spacing=12, margin_start=20, margin_end=20, margin_top=14, margin_bottom=4)
-        self.emblema = Gtk.Image(pixel_size=46)
-        self.append(self.emblema)
+        self.emblema = Gtk.Image(pixel_size=46) if con_logo else None
         txt = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, valign=Gtk.Align.CENTER)
-        txt.append(label("CONFUSB", "marca", wrap=False))
-        self.sub = label(subtitulo, "marca-sub", wrap=False)
+        if con_logo:
+            self.append(self.emblema)
+            txt.append(label("CONFUSB", "marca", wrap=False))
+            self.sub = label(subtitulo, "marca-sub", wrap=False)
+        else:
+            self.sub = label(subtitulo, "titulo-subventana", wrap=False)
+            self.sub.set_ellipsize(Pango.EllipsizeMode.END)
         txt.append(self.sub)
         self.texto = txt
         self.append(txt)
@@ -402,6 +407,8 @@ class Cabecera(Gtk.Box):
         self.refrescar()
 
     def refrescar(self):
+        if self.emblema is None:
+            return
         tex = fondo.textura_svg("icono.svg", 184, AJUSTES.oscuro)
         if tex:
             self.emblema.set_from_paintable(tex)

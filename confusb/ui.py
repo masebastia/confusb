@@ -64,9 +64,11 @@ def emoji_de(info: DeviceInfo) -> str:
 
 class VentanaBase(Gtk.ApplicationWindow):
     """Estructura común: barra de título del sistema y, encima del fondo, cabecera + contenido + barra
-    inferior. Los diálogos de cristal («Configuración», «Acerca de») flotan encima de todo."""
+    inferior. Los diálogos de cristal («Configuración», «Acerca de») flotan encima de todo. Las que no son la principal son
+    subventanas: van siempre encima de ella, sin logo, y de una en una."""
 
     CON_FONDO = False        # solo la ventana principal lleva la imagen de fondo
+    CON_LOGO = False         # y el logo de confusb (emblema y marca) en la cabecera
 
     def __init__(self, app, titulo: str, subtitulo: str, ancho: int, alto: int):
         AJUSTES.instalar()
@@ -86,7 +88,7 @@ class VentanaBase(Gtk.ApplicationWindow):
         titulo_barra.add_controller(dbl)
 
         self.fondo = Gtk.Picture(content_fit=Gtk.ContentFit.COVER, can_shrink=True, hexpand=True, vexpand=True)
-        self.cabecera = Cabecera(subtitulo)
+        self.cabecera = Cabecera(subtitulo, con_logo=self.CON_LOGO)
         self.cuerpo = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, vexpand=True)   # entre cabecera y barra
         self.barra = BarraEstado()
         columna = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -174,9 +176,11 @@ class VentanaBase(Gtk.ApplicationWindow):
 
 
 class OutputWindow(Gtk.Window):
+    """La salida de una orden: una subventana más (siempre encima de la que la abre, que queda quieta mientras tanto)."""
+
     def __init__(self, parent, titulo: str, texto: str):
         AJUSTES.instalar()
-        super().__init__(transient_for=parent, default_width=640, default_height=440, title=titulo)
+        super().__init__(transient_for=parent, modal=True, default_width=640, default_height=440, title=titulo)
         self.add_css_class("confusb")
         card = tarjeta(titulo)
         card.append(bruto(texto or _("(no output)"), 300))
@@ -194,6 +198,7 @@ class DevicesWindow(VentanaBase):
     desconectar; al pulsar un dispositivo se abre su detalle en otra ventana."""
 
     CON_FONDO = True
+    CON_LOGO = True
     _ultima_lectura = None      # (dispositivos, puertos) de la última lectura, para rehacer las tarjetas sin volver a leer
 
     def __init__(self, app, al_abrir):
@@ -464,8 +469,11 @@ class DeviceWindow(VentanaBase):
     """Información completa del dispositivo y búsqueda de controladores y aplicaciones.
     Se abre sin maximizar; el botón «Volver» regresa a la ventana principal."""
 
-    def __init__(self, app, info: DeviceInfo):
+    def __init__(self, app, info: DeviceInfo, principal: Gtk.Window | None = None):
         super().__init__(app, titulo_ventana(info.title), f"{info.title} · {info.usb_id}", 1100, 780)
+        if principal is not None:       # una subventana: siempre encima de la principal, que no se toca mientras está abierta
+            self.set_transient_for(principal)
+            self.set_modal(True)
         self.info = info
         self.disconnected = False
         self.gen = 0
@@ -510,9 +518,8 @@ class DeviceWindow(VentanaBase):
         return w
 
     def volver(self):
-        app = self.get_application()
-        app.show_devices()
         self.close()
+        self.get_application().show_devices()
 
     def copiar(self):
         self.get_clipboard().set(self.info.as_text())

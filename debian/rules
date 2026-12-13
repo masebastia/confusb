@@ -17,7 +17,8 @@ override_dh_auto_build:
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	PYTHONPATH=$(CURDIR) python3 -m unittest discover -s tests -v
+	# La configuración, aparte: hay pruebas que arrancan la aplicación y esta apunta lo que aprende de los puertos
+	PYTHONPATH=$(CURDIR) XDG_CONFIG_HOME=$(CURDIR)/.pybuild/config python3 -m unittest discover -s tests -v
 endif
 
 # El icono se instala en el tema hicolor con el nombre de la aplicación (lo reparte confusb.install)

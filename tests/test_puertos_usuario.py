@@ -16,7 +16,10 @@ from gi.repository import GLib
 
 from confusb import i18n, preferencias, puertos, servicio
 
-from .test_puertos import SysfsFalso, equipo, info
+try:
+    from .test_puertos import SysfsFalso, equipo, info
+except ImportError:          # «unittest discover -s tests» (como en la construcción del paquete): sin paquete «tests»
+    from test_puertos import SysfsFalso, equipo, info
 
 CON_PANTALLA = unittest.skipUnless(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"),
                                    "necesita una pantalla")

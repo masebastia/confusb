@@ -1,4 +1,4 @@
-confusb (0.2.17-1) UNRELEASED; urgency=medium
+confusb (0.2.17-1) unstable; urgency=medium
 
   * Web access for servers: when it listens on every address ("--listen
     0.0.0.0"), the address that "confusb --web enable", "--web status",
@@ -47,8 +47,8 @@ confusb (0.2.17-1) UNRELEASED; urgency=medium
     keep saying "Needs installing" for five minutes. The "Show hubs" box and
     the speed sparkline of the cards are gone: the activity is drawn in the
     bottom panel.
-  * Web access for servers, fourth step: the language selector of the window is in
-    the header of the page. It changes the language of the service, as
+  * Web access for servers, fourth step: the language selector of the window
+    is in the header of the page. It changes the language of the service, as
     "confusb --web enable --lang" does, and saves it in /etc/confusb/web.json
     (it is not allowed when the server is read only, "actions-off"); what the
     server had translated is made again in the new language. The "Settings"
@@ -61,7 +61,7 @@ confusb (0.2.17-1) UNRELEASED; urgency=medium
     line break at the end is no longer accepted as a valid color.
   * New text translated in all the languages.
 
- -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 20:40:00 +0100
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 22:30:00 +0100
 
 confusb (0.2.16-1) unstable; urgency=medium
 

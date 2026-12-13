@@ -29,7 +29,9 @@ from .usbinfo import DeviceInfo  # noqa: E402
 
 FILA = 46                 # alto de la fila de cada dispositivo cuando hay sitio de sobra
 FILA_COMPACTA = 38        # por debajo de este alto, el nombre y el caudal van en una sola línea
-FILA_MIN = 26             # lo más que se comprime la fila (con nodos más pequeños) antes de desplazar el dibujo
+FILA_TEXTO = 26           # con filas más bajas que esto, el texto y las partículas se encogen con ellas
+FILA_MIN = 14             # lo más que se comprime la fila (con nodos y texto cada vez más pequeños) antes de desplazar el dibujo
+ESCALA_TEXTO_MIN = 0.6    # lo más que se encoge el texto (más pequeño no se lee)
 RELLENO = 6
 RADIO_NODO = 15
 RADIO_EQUIPO = 22
@@ -193,6 +195,15 @@ class Lienzo(Gtk.Widget):
         """El alto de cada fila: el que cabe (entre FILA_MIN y FILA) para que se vean todos los dispositivos."""
         return max(FILA_MIN, min(FILA, (alto - 2 * RELLENO) / max(1, len(self.filas))))
 
+    @staticmethod
+    def medidas_de_fila(fila: float) -> tuple[float, float]:
+        """(radio de los nodos, escala del texto y las partículas) para filas de ese alto. Cuantos más dispositivos hay,
+        más baja es la fila y más pequeños son los iconos y el texto: así caben todos en el mismo alto de tarjeta (que no
+        crece con el número de dispositivos). Con filas de 26 px o más, el texto va a su tamaño."""
+        radio = min(RADIO_NODO * max(0.75, min(1.0, fila / FILA)), (fila - 3) / 2)      # el nodo cabe siempre en su fila
+        texto = max(ESCALA_TEXTO_MIN, min(1.0, fila / FILA_TEXTO))
+        return max(radio, 2.0), texto
+
     # ------------------------------------------------------------- dibujo
     def _texto(self, snap, texto, x, y, color, escala=1.0, negrita=False, ancho=-1, centrado=False):
         lay = self.create_pango_layout(texto)
@@ -238,14 +249,14 @@ class Lienzo(Gtk.Widget):
         hx, hy = RADIO_EQUIPO + 24, alto / 2
         dx = max(hx + 160, ancho - 300)
         fila = self._fila(alto)
-        k = max(0.75, min(1.0, fila / FILA))                # con las filas comprimidas, los nodos son algo más pequeños
+        radio, e = self.medidas_de_fila(fila)               # con las filas comprimidas, nodos y texto más pequeños
         y0 = (alto - len(self.filas) * fila) / 2            # el bloque, centrado si sobra altura
 
         # hilos (debajo de todo)
         recorridos = []
         for i, f in enumerate(self.filas):
             ry = y0 + fila * i + fila / 2
-            x0, x1 = hx + RADIO_EQUIPO, dx - RADIO_NODO * k
+            x0, x1 = hx + RADIO_EQUIPO, dx - radio
             medio = (x0 + x1) / 2
             ctrl = ((x0, hy), (medio, hy), (medio, ry), (x1, ry))
             recorridos.append(ctrl)
@@ -262,22 +273,25 @@ class Lienzo(Gtk.Widget):
                 for t in posiciones:
                     x, y = actividad.bezier(*ctrl, t)
                     desvanece = min(1.0, t / 0.07, (1 - t) / 0.07)
-                    self._circulo(snap, x, y, 6.0, con_alfa(color, 0.25 * desvanece))      # el halo
-                    self._circulo(snap, x, y, 3.3, con_alfa(color, desvanece))
+                    self._circulo(snap, x, y, 6.0 * e, con_alfa(color, 0.25 * desvanece))      # el halo
+                    self._circulo(snap, x, y, 3.3 * e, con_alfa(color, desvanece))
 
         # nodos
         self._nodo(snap, hx, hy, RADIO_EQUIPO, "🖥️", borde, icono)
         self._texto(snap, _("Computer"), hx, hy + RADIO_EQUIPO + 11, tenue, escala=0.8, centrado=True)
-        radio, desfase = RADIO_NODO * k, fila * 0.2
+        desfase = fila * 0.2
         compacta = fila < FILA_COMPACTA
         for i, f in enumerate(self.filas):
             ry = y0 + fila * i + fila / 2
-            self._nodo(snap, dx, ry, radio, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, icono, escala=k)
+            self._nodo(snap, dx, ry, radio, f.emoji, con_alfa(texto, 0.5) if f.tasa.activa else borde, icono,
+                       escala=radio / RADIO_NODO)
             x = dx + radio + 12
             ancho_txt = max(40, int(ancho - x - 4))
             if compacta:        # una línea: el nombre y, a continuación, el caudal
-                w, _h = self._texto(snap, f.nombre, x, ry, texto, escala=0.95, negrita=True, ancho=int(ancho_txt * 0.62))
-                self._texto(snap, texto_tasa(f.tasa), x + w + 10, ry, tenue, escala=0.85, ancho=max(30, ancho_txt - w - 10))
+                w, _h = self._texto(snap, f.nombre, x, ry, texto, escala=0.95 * e, negrita=True,
+                                    ancho=int(ancho_txt * 0.62))
+                self._texto(snap, texto_tasa(f.tasa), x + w + 10, ry, tenue, escala=0.85 * e,
+                            ancho=max(30, ancho_txt - w - 10))
             else:
                 self._texto(snap, f.nombre, x, ry - desfase, texto, negrita=True, ancho=ancho_txt)
                 self._texto(snap, texto_tasa(f.tasa), x, ry + desfase, tenue, escala=0.85, ancho=ancho_txt)
@@ -304,7 +318,8 @@ class TarjetaActividad(Tarjeta):
         self.append(cab)
         self.lienzo = Lienzo()
         self.lienzo.update_property([Gtk.AccessibleProperty.LABEL], [_("Device activity")])
-        # El dibujo ocupa el alto que le dé la tarjeta (se comprime hasta FILA_MIN por dispositivo y, si ni así cabe,
+        # El dibujo ocupa el alto que le dé la tarjeta, que no depende de cuántos dispositivos haya: con más
+        # dispositivos las filas, los iconos y el texto se encogen (hasta FILA_MIN por dispositivo y, si ni así cabe,
         # se desplaza). Lo que la tarjeta pide por sí sola lo limita tope_natural().
         self.desplazable = Gtk.ScrolledWindow(child=self.lienzo, hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True,
                                               propagate_natural_height=True, max_content_height=ALTO_MAX)

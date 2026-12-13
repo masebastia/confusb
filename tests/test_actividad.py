@@ -399,6 +399,32 @@ class PruebasPanel(unittest.TestCase):
         self.assertEqual(lienzo._fila(2 * grafica.RELLENO + 7 * 34), 34)      # con menos, la que cabe
         self.assertEqual(lienzo._fila(0), grafica.FILA_MIN)                   # hasta un mínimo: luego se desplaza
 
+    def test_con_muchos_dispositivos_las_filas_los_iconos_y_el_texto_se_encogen_en_vez_de_cortarse(self):
+        """La tarjeta mide lo mismo con 3 que con 14 dispositivos (es la altura de la de puertos): lo que cambia es el
+        tamaño de las filas, de los iconos y del texto, que se achican para que quepan todos, sin cortar el de arriba."""
+        from gi.repository import Gtk
+
+        from confusb import grafica
+        alto = 216                                       # lo que le queda al dibujo en una ventana normal
+        lienzo = grafica.Lienzo()
+        anterior = None
+        for n in (3, 6, 8, 10, 12, 14):
+            lienzo.filas = [grafica.Fila(str(i), "n", "e") for i in range(n)]
+            minimo = lienzo.measure(Gtk.Orientation.VERTICAL, 800)[0]
+            self.assertLessEqual(minimo, alto, n)        # nunca obliga a la tarjeta a crecer ni a desplazarse
+            fila = lienzo._fila(alto)
+            self.assertLessEqual(n * fila + 2 * grafica.RELLENO, alto + 1e-6, n)       # caben todos
+            radio, texto = lienzo.medidas_de_fila(fila)
+            self.assertLessEqual(2 * radio, fila, n)     # el icono cabe en su fila
+            self.assertGreaterEqual(texto, grafica.ESCALA_TEXTO_MIN)
+            if anterior is not None:                     # y cuantos más dispositivos, más pequeños
+                self.assertLessEqual(radio, anterior[0])
+                self.assertLessEqual(texto, anterior[1])
+            anterior = (radio, texto)
+        # con sitio de sobra no se toca el tamaño de siempre
+        self.assertEqual(lienzo.medidas_de_fila(grafica.FILA), (grafica.RADIO_NODO, 1.0))
+        self.assertEqual(lienzo.medidas_de_fila(34)[1], 1.0)
+
     def test_por_defecto_se_ve_la_actividad_y_las_dos_lenguetas(self):
         panel = self.panel()
         self.assertTrue(panel.get_visible())

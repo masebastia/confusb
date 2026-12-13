@@ -1,0 +1,4 @@
+post_install() {
+    echo "confusb-web: the service is enabled and starts with the next boot (systemctl start confusb-web.service now)."
+    echo "confusb-web: it opens no port until the web access is enabled with 'confusb --web enable'."
+}

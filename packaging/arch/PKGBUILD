@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: Marcos Sebastiá
+#
+# confusb for Arch Linux. Three packages, as in Debian and Fedora: confusb-common (no GTK: the command line, the
+# knowledge about USB devices, the translations and the manual page), confusb (the desktop application) and confusb-web
+# (the web access, for servers). Which module goes in which package is what debian/*.install says, and
+# tests/test_empaquetado.py keeps these lists from drifting away from it.
+#
+# Build: put this file in an empty folder and run "makepkg -s" (set the checksum with "updpkgsums" first).
+
+pkgbase=confusb
+pkgname=(confusb-common confusb confusb-web)
+pkgver=0.2.15
+pkgrel=1
+arch=(any)
+url=https://github.com/masebastia/confusb
+license=(GPL-3.0-or-later)
+makedepends=(python-build python-installer python-setuptools python-wheel gettext
+             python-gobject gtk4 libadwaita libgudev graphene usbutils kmod systemd)  # the last ones, for the tests
+checkdepends=(desktop-file-utils appstream)
+source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=(SKIP)
+
+# Python modules of each package (the byte-code goes with them)
+_comun=(__init__ __main__ actividad almacenamiento aplicaciones cli color conexion configuracion funciones i18n
+        jerarquia kb paquetes preferencias puertos resolver sistema sondas soporte usbinfo webconf)
+_ventana=(ajustes app avisos camara componentes cristal elevar fondo grafica panelinferior servicio ui vistaarbol
+          vistapuertos)
+_web=(web webservicio)
+
+_sitelib() { python -c 'import sysconfig; print(sysconfig.get_path("purelib"))'; }
+
+# _copiar MODULE...: the .py files and their byte-code, from the installed tree to the package
+_copiar() {
+    local sp m
+    sp=$(_sitelib)
+    for m in "$@"; do
+        install -Dm644 "$srcdir/destino$sp/confusb/$m.py" -t "$pkgdir$sp/confusb"
+        install -Dm644 "$srcdir/destino$sp/confusb/__pycache__/$m".cpython-*.pyc -t "$pkgdir$sp/confusb/__pycache__"
+    done
+}
+
+build() {
+    # makepkg keeps $srcdir between runs: start from nothing
+    rm -rf "$srcdir/destino" "$srcdir/locale"
+    cd "$pkgbase-$pkgver"
+    python -m build --wheel --no-isolation
+
+    # The translations: the .po catalogues, compiled
+    local po lang
+    for po in po/*.po; do
+        lang=$(basename "$po" .po)
+        install -d "$srcdir/locale/$lang/LC_MESSAGES"
+        msgfmt --check-format -o "$srcdir/locale/$lang/LC_MESSAGES/confusb.mo" "$po"
+    done
+
+    # Everything is installed once here; every package takes its part
+    # (the script of /usr/bin/confusb gets the interpreter it is installed with: its real path, not /usr/sbin/python)
+    /usr/bin/python -m installer --destdir="$srcdir/destino" --compile-bytecode 0 dist/*.whl
+}
+
+check() {
+    cd "$pkgbase-$pkgver"
+    desktop-file-validate data/es.masebastia.confusb.desktop data/es.masebastia.confusb.servicio.desktop
+    appstreamcli validate --no-net data/es.masebastia.confusb.metainfo.xml
+    # The tests look for the package names of Debian (apt) so that they do not depend on the distribution of the
+    # build, and use their own configuration folder
+    CONFUSB_GESTOR=apt XDG_CONFIG_HOME="$srcdir/config" PYTHONPATH="$PWD" python -m unittest discover -s tests
+}
+
+package_confusb-common() {
+    pkgdesc='USB device information and driver finder (command line and common files)'
+    depends=(python python-gobject usbutils kmod systemd)
+    optdepends=('android-tools: read the hardware data of Android phones'
+                'flatpak: suggest applications from Flathub'
+                'fwupd: firmware support for devices')
+    local sp
+    sp=$(_sitelib)
+
+    cd "$pkgbase-$pkgver"
+    install -Dm755 "$srcdir/destino/usr/bin/confusb" -t "$pkgdir/usr/bin"
+    install -d "$pkgdir$sp"
+    cp -a "$srcdir/destino$sp/confusb-$pkgver.dist-info" "$pkgdir$sp/"
+    _copiar "${_comun[@]}"
+    install -Dm644 confusb/recursos/icono.svg confusb/recursos/logo.svg -t "$pkgdir$sp/confusb/recursos"
+
+    install -d "$pkgdir/usr/share"
+    cp -a "$srcdir/locale" "$pkgdir/usr/share/locale"
+    install -Dm644 data/confusb.1 -t "$pkgdir/usr/share/man/man1"
+    install -Dm644 README.md README.es.md -t "$pkgdir/usr/share/doc/$pkgbase"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}
+
+package_confusb() {
+    pkgdesc='USB device information and driver finder for the desktop'
+    depends=("confusb-common=$pkgver" python-gobject gtk4 libadwaita libgudev graphene)
+    optdepends=('polkit: install what confusb suggests (pkexec)'
+                'pipewire: camera preview'
+                'gst-plugin-pipewire: camera preview')
+    local sp app_id=es.masebastia.confusb
+    sp=$(_sitelib)
+
+    cd "$pkgbase-$pkgver"
+    _copiar "${_ventana[@]}"
+    install -Dm644 confusb/recursos/estilo.css -t "$pkgdir$sp/confusb/recursos"
+
+    # The user service that watches the USB connections starts with the graphical session
+    install -Dm644 data/confusb.user.service "$pkgdir/usr/lib/systemd/user/confusb.service"
+    install -d "$pkgdir/usr/lib/systemd/user/graphical-session.target.wants"
+    ln -s ../confusb.service "$pkgdir/usr/lib/systemd/user/graphical-session.target.wants/confusb.service"
+
+    install -Dm644 data/$app_id.desktop data/$app_id.servicio.desktop -t "$pkgdir/usr/share/applications"
+    install -Dm644 data/$app_id.metainfo.xml -t "$pkgdir/usr/share/metainfo"
+    install -Dm644 confusb/recursos/icono.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$app_id.svg"
+}
+
+package_confusb-web() {
+    pkgdesc='USB devices in the web browser, for servers'
+    depends=("confusb-common=$pkgver" python)
+    install=confusb-web.install
+    local sp
+    sp=$(_sitelib)
+
+    cd "$pkgbase-$pkgver"
+    _copiar "${_web[@]}"
+    install -Dm644 confusb/recursos/web/* -t "$pkgdir$sp/confusb/recursos/web"
+
+    # The system service: it opens no port until the web access is enabled with "confusb --web enable"
+    install -Dm644 data/confusb-web.service -t "$pkgdir/usr/lib/systemd/system"
+    install -d "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
+    ln -s ../confusb-web.service "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/confusb-web.service"
+}

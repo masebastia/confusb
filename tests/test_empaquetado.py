@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""El reparto en paquetes de Debian (confusb-common, confusb y confusb-web): lo que va en el paquete sin ventanas no
-puede necesitar GTK ni módulos de la ventana, y no puede quedar ningún módulo sin repartir. Se salta si no hay debian/
-(el tarball «orig» no lo lleva)."""
+"""El reparto en paquetes (confusb-common, confusb y confusb-web): lo que va en el paquete sin ventanas no puede necesitar
+GTK ni módulos de la ventana, y no puede quedar ningún módulo sin repartir. Las pruebas de Debian se saltan si no hay
+debian/ (el tarball «orig» no lo lleva); las de Fedora/openSUSE (packaging/rpm) y Arch (packaging/arch) vigilan que sus
+listas de módulos sigan siendo las mismas y que su versión sea la del programa."""
 import ast
 import os
 import re
@@ -10,6 +11,11 @@ import unittest
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEBIAN = os.path.join(RAIZ, "debian")
 CARPETA = os.path.join(RAIZ, "confusb")
+SPEC = os.path.join(RAIZ, "packaging", "rpm", "confusb.spec")
+PKGBUILD = os.path.join(RAIZ, "packaging", "arch", "PKGBUILD")
+# Los tres paquetes y cómo los llama cada formato: Debian (archivo .install), el spec (sección %files) y el PKGBUILD
+# (lista de módulos)
+PAQUETES = {"confusb-common": ("", "_comun"), "confusb": (None, "_ventana"), "confusb-web": ("web", "_web")}
 GUI = {"Gtk", "Gdk", "Adw", "GUdev", "Gst", "Graphene", "Gsk", "Pango", "GdkPixbuf", "PangoCairo"}
 # Lo que el comando puede cargar a demanda aunque viva en otro paquete (y avisa si ese paquete no está instalado)
 A_DEMANDA = {"cli": {"app", "servicio", "webservicio"}}
@@ -77,6 +83,69 @@ class PruebasPaquetes(unittest.TestCase):
         for paquete in ("confusb", "confusb-common"):
             with open(os.path.join(DEBIAN, paquete + ".install"), encoding="utf-8") as f:
                 self.assertNotIn("service", f.read())
+
+
+def modulos_del_spec(seccion: str | None) -> set[str]:
+    """Módulos que lista una sección %files del spec: «» es confusb-common (con -f), None el paquete principal (la
+    ventana) y «web» el paquete confusb-web."""
+    with open(SPEC, encoding="utf-8") as f:
+        texto = f.read()
+    cabecera = {"": r"%files common\b[^\n]*", None: r"%files\s*$", "web": r"%files web\b[^\n]*"}[seccion]
+    m = re.search(rf"^{cabecera}\n(.*?)(?=^%(?:files|changelog)\b|\Z)", texto, re.S | re.M)
+    assert m, f"el spec no tiene la sección {seccion!r}"
+    return {x.group(1) for x in re.finditer(r"^%\{python3_sitelib\}/confusb/([A-Za-z0-9_]+)\.py\s*$", m.group(1), re.M)}
+
+
+def modulos_del_pkgbuild(lista: str) -> set[str]:
+    with open(PKGBUILD, encoding="utf-8") as f:
+        texto = f.read()
+    m = re.search(rf"^{lista}=\((.*?)\)", texto, re.S | re.M)
+    assert m, f"el PKGBUILD no tiene la lista {lista}"
+    return set(m.group(1).split())
+
+
+@unittest.skipUnless(os.path.isfile(SPEC) and os.path.isfile(PKGBUILD), "sin packaging/")
+class PruebasOtrosFormatos(unittest.TestCase):
+    """El spec (Fedora, openSUSE) y el PKGBUILD (Arch) reparten los módulos igual que Debian, sin dejar ninguno fuera."""
+
+    def test_los_dos_formatos_reparten_lo_mismo(self):
+        for paquete, (seccion, lista) in PAQUETES.items():
+            self.assertEqual(sorted(modulos_del_spec(seccion)), sorted(modulos_del_pkgbuild(lista)),
+                             f"el spec y el PKGBUILD no reparten igual {paquete}")
+
+    def test_no_queda_ningun_modulo_sin_repartir(self):
+        todos = {f[:-3] for f in os.listdir(CARPETA) if f.endswith(".py")}
+        for nombre, repartidos in (("spec", [m for s, _ in PAQUETES.values() for m in modulos_del_spec(s)]),
+                                   ("PKGBUILD", [m for _, l in PAQUETES.values() for m in modulos_del_pkgbuild(l)])):
+            self.assertEqual(sorted(todos - set(repartidos)), [], f"módulos que el {nombre} no instala")
+            self.assertEqual(sorted(set(repartidos) - todos), [], f"archivos del {nombre} que no existen")
+            self.assertEqual(len(repartidos), len(set(repartidos)), f"módulos en más de un paquete del {nombre}")
+
+    @unittest.skipUnless(os.path.isdir(DEBIAN), "sin debian/")
+    def test_el_reparto_es_el_de_debian(self):
+        for paquete, (seccion, lista) in PAQUETES.items():
+            esperado = modulos_de(paquete)
+            self.assertEqual(sorted(modulos_del_spec(seccion)), sorted(esperado), f"el spec no reparte como Debian {paquete}")
+            self.assertEqual(sorted(modulos_del_pkgbuild(lista)), sorted(esperado), f"el PKGBUILD no reparte como Debian {paquete}")
+
+    def test_la_version_es_la_del_programa(self):
+        from confusb import __version__
+        with open(SPEC, encoding="utf-8") as f:
+            spec = f.read()
+        with open(PKGBUILD, encoding="utf-8") as f:
+            pkgbuild = f.read()
+        self.assertEqual(re.search(r"^Version:\s*(\S+)", spec, re.M).group(1), __version__, "Version del spec")
+        self.assertEqual(re.search(r"^pkgver=(\S+)", pkgbuild, re.M).group(1), __version__, "pkgver del PKGBUILD")
+        # la primera entrada del changelog del spec es de esa versión
+        primera = re.search(r"^\* .* - (\S+)\s*$", spec.split("%changelog", 1)[1], re.M)
+        self.assertTrue(primera and primera.group(1).startswith(__version__ + "-"), "%changelog del spec")
+
+    def test_los_archivos_que_instalan_existen(self):
+        """Lo que el spec y el PKGBUILD copian del tarball (no está en debian/, que el tarball no lleva)."""
+        for ruta in ("data/confusb.1", "data/confusb.user.service", "data/confusb-web.service",
+                     "data/es.masebastia.confusb.desktop", "data/es.masebastia.confusb.servicio.desktop",
+                     "data/es.masebastia.confusb.metainfo.xml", "confusb/recursos/icono.svg", "LICENSE"):
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, ruta)), ruta)
 
 
 if __name__ == "__main__":

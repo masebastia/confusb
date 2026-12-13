@@ -192,8 +192,10 @@ When run from the source tree the `.po` files are read directly, without compili
   `Gsk.PathBuilder`), libadwaita 1.x, PyGObject, the GUdev typelib and `usbutils`.
 - **Debian and derivatives** that meet that (Ubuntu 24.04 or later, Linux Mint 22 or later…) should work with the
   `.deb`, but have not been tried. Debian 12 and Ubuntu 22.04 ship a GTK older than 4.14 and are not supported.
-- **Other distributions** (Fedora, Arch, openSUSE…): there is no package yet; it can be run from the source tree
-  (see below) with the equivalent dependencies. Everything that reads the system (devices, descriptors, ports,
+- **Other distributions** (Fedora, Arch, openSUSE…): there is no published package yet. The recipes to build one are
+  in `packaging/`: a `.rpm` spec for Fedora and openSUSE and a `PKGBUILD` for Arch (the same three packages as in
+  Debian), described in [docs/otras-distribuciones.md](docs/otras-distribuciones.md) (in Spanish). It can also be run
+  from the source tree (see below) with the equivalent dependencies. Everything that reads the system (devices, descriptors, ports,
   activity, camera check, configuration) does not depend on the distribution. Looking for and installing packages uses
   the distribution's own manager: `apt`, `dnf`, `pacman` or `zypper`, chosen from `/etc/os-release`
   (`CONFUSB_GESTOR=apt|dnf|pacman|zypper|none` forces one). The knowledge of what each device needs is written with
@@ -203,8 +205,9 @@ When run from the source tree the `.po` files are read directly, without compili
 - **Run in containers** of Fedora 45 (Python 3.15), Arch Linux (3.14) and openSUSE Tumbleweed (3.13), all with GTK 4.24
   and libadwaita 1.10: the whole test suite passes there (the windows on a virtual screen, except one animation test
   that needs the frame clock of a real one), `dnf`, `pacman` and `zypper` were queried and used to install a package,
-  and the main window was drawn. It has not been tried on a real desktop of those distributions, with real USB
-  devices, or with the service running.
+  and the main window was drawn. The three packages were also built there and installed on a clean system (they
+  start, the service units work, `rpmlint` and `namcap` are clean). It has not been tried on a real desktop of those
+  distributions, with real USB devices, or with the service running on a user session.
 - **Desktop:** designed for GNOME; other desktops have not been tried.
 
 ## Installation

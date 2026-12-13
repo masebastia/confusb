@@ -191,8 +191,10 @@ Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar
   usa `Gsk.PathBuilder`), libadwaita 1.x, PyGObject, el typelib de GUdev y `usbutils`.
 - **Debian y derivadas** que lo cumplan (Ubuntu 24.04 o posterior, Linux Mint 22 o posterior…) deberían funcionar con
   el `.deb`, pero no se han probado. Debian 12 y Ubuntu 22.04 llevan un GTK anterior al 4.14 y no son compatibles.
-- **Otras distribuciones** (Fedora, Arch, openSUSE…): todavía no hay paquete; se puede ejecutar desde el código fuente
-  (más abajo) con las dependencias equivalentes. Todo lo que lee el sistema (dispositivos, descriptores, puertos,
+- **Otras distribuciones** (Fedora, Arch, openSUSE…): todavía no hay paquete publicado. Las recetas para construirlo
+  están en `packaging/`: un `.rpm` (spec) para Fedora y openSUSE y un `PKGBUILD` para Arch (los mismos tres paquetes
+  que en Debian), descritas en [docs/otras-distribuciones.md](docs/otras-distribuciones.md). También se puede
+  ejecutar desde el código fuente (más abajo) con las dependencias equivalentes. Todo lo que lee el sistema (dispositivos, descriptores, puertos,
   actividad, comprobación de la cámara, configuración) no depende de la distribución. Buscar e instalar paquetes usa el
   gestor de la propia distribución: `apt`, `dnf`, `pacman` o `zypper`, elegido por `/etc/os-release`
   (`CONFUSB_GESTOR=apt|dnf|pacman|zypper|ninguno` fuerza uno). El conocimiento de lo que necesita cada dispositivo está
@@ -202,8 +204,10 @@ Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar
 - **Ejecutado en contenedores** de Fedora 45 (Python 3.15), Arch Linux (3.14) y openSUSE Tumbleweed (3.13), todos con
   GTK 4.24 y libadwaita 1.10: pasa toda la batería de pruebas (las ventanas, en una pantalla virtual, salvo una prueba
   de animación que necesita el reloj de cuadros de una pantalla real), se consultó `dnf`, `pacman` y `zypper` y se
-  instaló un paquete con cada uno, y se dibujó la ventana principal. No se ha probado en un escritorio real de esas
-  distribuciones, con dispositivos USB de verdad ni con el servicio en marcha.
+  instaló un paquete con cada uno, y se dibujó la ventana principal. Allí mismo se construyeron además los tres
+  paquetes y se instalaron en un sistema limpio (arrancan, las unidades de systemd funcionan, `rpmlint` y `namcap`
+  salen limpios). No se ha probado en un escritorio real de esas distribuciones, con dispositivos USB de verdad ni con
+  el servicio en marcha en una sesión de usuario.
 - **Escritorio:** pensado para GNOME; otros escritorios no se han probado.
 
 ## Instalación

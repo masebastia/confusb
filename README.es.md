@@ -231,6 +231,10 @@ masebastia, que se actualiza con `apt upgrade`:
     sudo apt update && sudo apt install confusb          # un escritorio: la aplicación con sus ventanas
     sudo apt update && sudo apt install confusb-web      # un servidor sin pantalla: el acceso web (ver más abajo)
 
+**En un servidor, instalar el paquete no basta**: el acceso web no escucha en ningún puerto hasta que el administrador lo
+habilita, y hay un paso manual en el cortafuegos y otro para el HTTPS. Están todos, uno a uno, en
+[Acceso web para servidores](#acceso-web-para-servidores).
+
 **Es el mismo repositorio para el escritorio y para el servidor**: se añade igual (por ssh en un servidor sin pantalla) y
 solo cambia el paquete que se instala.
 
@@ -271,48 +275,131 @@ Tras actualizar el paquete, reinicia el servicio para que use la versión nueva:
 
 ## Acceso web para servidores
 
-En un servidor sin pantalla, confusb se puede usar desde un navegador. Es un paquete aparte, `confusb-web`
-(`sudo apt install confusb-web`), así que un escritorio no lo recibe. El paquete instala y activa un servicio **de
-sistema**, `confusb-web.service` (distinto del del escritorio, `confusb.service`, que es de usuario), pero **no abre
-ningún puerto hasta que habilitas el acceso web**. Mientras está apagado solo vigila `/etc/confusb/web.json` y ocupa
-unos 20 MB.
+En un servidor sin pantalla, confusb se puede usar desde un navegador. Es un paquete aparte, `confusb-web`, así que un
+escritorio no lo recibe. El paquete instala y activa un servicio **de sistema**, `confusb-web.service` (distinto del del
+escritorio, `confusb.service`, que es de usuario), pero **no abre ningún puerto hasta que el administrador habilita el
+acceso web**. Mientras está apagado solo vigila `/etc/confusb/web.json` y ocupa unos 20 MB.
 
-    sudo confusb --web enable                 # solo este equipo (127.0.0.1:8420)
-    sudo confusb --web url                    # la dirección con la contraseña, para abrirla en el navegador
-    ssh -L 8420:127.0.0.1:8420 servidor       # desde tu equipo; después abre http://localhost:8420/
+### Puesta en marcha, paso a paso
 
-También se habilita desde el diálogo **Configuración** de la ventana (sección *Acceso web*), que pide permisos de
-administrador. La página enseña los dispositivos conectados y todo su detalle (con la salida completa de `lsusb -v`,
-porque el servicio corre como root), los puertos USB y sus consejos, la actividad de cada dispositivo en directo, el
-procesador y la RAM, un registro de conexiones y desconexiones (que se apunta aunque nadie tenga la página abierta) y
-las mismas sugerencias de controladores y aplicaciones que la ventana.
+Es lo que tiene que hacer el administrador del servidor. Hace falta un servidor Debian 13 (o derivada) de arquitectura
+amd64 o arm64 y un usuario con `sudo`. **Todos los pasos son necesarios**: si se salta uno, la página no abre. Los
+pasos 5 y 6 son de seguridad; el 6 se puede cambiar por un túnel SSH (ver más abajo).
+
+**1. Entrar por ssh en el servidor.**
+
+**2. Añadir el repositorio APT**, el mismo que en un escritorio. Si `curl` no está instalado (un servidor mínimo
+puede no traerlo), primero `sudo apt install curl ca-certificates`:
+
+    sudo install -d -m 0755 /usr/share/keyrings
+    sudo curl -fsSL -o /usr/share/keyrings/masebastia-archive-keyring.gpg \
+        https://masebastia.github.io/apt/masebastia-archive-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https://masebastia.github.io/apt stable main" \
+        | sudo tee /etc/apt/sources.list.d/masebastia.list
+    sudo apt update
+
+Usa una sola forma de añadir el repositorio (esta, o el archivo `.sources` del README del repositorio APT), no las dos:
+apt avisa de fuente duplicada. El repositorio tiene paquetes para amd64 y arm64; en otras arquitecturas (un Raspberry Pi
+de 32 bits, por ejemplo) apt no los encontrará.
+
+**3. Instalar `confusb-web`**, y no `confusb`, que es la aplicación con ventanas y arrastra GTK y libadwaita:
+
+    sudo apt install confusb-web
+
+El servicio queda activo, pero todavía **no escucha en ningún puerto**.
+
+**4. Habilitar el acceso web en la red:**
+
+    sudo confusb --web enable --listen 0.0.0.0 --port 8420
+
+Sin `--listen`, solo escucha en el propio servidor (`127.0.0.1`) y desde otro equipo la conexión se rechaza. No hace
+falta reiniciar nada: el servicio relee la configuración cada pocos segundos. `--listen ::` es para IPv6. Para volver a
+dejarlo solo en local: `sudo confusb --web enable --listen 127.0.0.1` (`enable` solo cambia lo que se le indica).
+
+**5. Abrir el puerto en el cortafuegos, a mano.** Si el servidor tiene cortafuegos, hay que dejar pasar el puerto
+(8420/tcp, o el de `--port`) **solo desde la red local** y **lo tiene que hacer el administrador del servidor o de la
+red**. confusb **no abre ni cambia cortafuegos, y no lo hará**: es una parte delicada del sistema y la responsabilidad
+de tocarla es de quien la administra, no de un programa. Lo que sí hace es avisar: `--web enable`, `--web status` y el
+diálogo de Configuración dicen que ese paso falta, qué puerto es y dan la orden con la red del servidor. Cambia la red
+y la interfaz por las tuyas:
+
+    sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
+    sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
+    # nftables: una regla como esta en la cadena de entrada (el nombre de la tabla y de la cadena depende de tu configuración)
+    #   iifname "eth0" ip saddr 192.168.1.0/24 tcp dport 8420 accept
+
+Si el servidor no tiene cortafuegos activo, no hay que hacer nada. **No lo abras a Internet.** Un servidor que también
+hace de router tiene varias interfaces: la regla debe ser la de la que mira a tu red local.
+
+**6. Activar HTTPS (recomendado).** Sin certificado, la contraseña viaja en claro por la red. Con `openssl` se crea un
+certificado propio válido para la IP y el nombre del servidor (cámbialos por los tuyos; no lleva contraseña porque el
+servicio no puede pedirla):
+
+    sudo openssl req -x509 -newkey rsa:3072 -sha256 -days 825 -nodes \
+      -keyout /etc/confusb/web.key -out /etc/confusb/web.crt \
+      -subj "/CN=confusb-web servidor" \
+      -addext "subjectAltName=IP:192.168.1.10,DNS:servidor"
+    sudo chmod 600 /etc/confusb/web.key
+    sudo chmod 644 /etc/confusb/web.crt
+
+Y se le indica a confusb en `/etc/confusb/web.json` (esto añade las dos rutas y conserva lo demás). El certificado y la
+clave deben estar fuera de `/home`, porque el servicio no puede leer las carpetas personales:
+
+    sudo python3 - <<'PY'
+    import json
+    p = "/etc/confusb/web.json"
+    d = json.load(open(p))
+    d["certificado"] = "/etc/confusb/web.crt"
+    d["clave"] = "/etc/confusb/web.key"
+    json.dump(d, open(p, "w"), indent=2)
+    PY
+    sudo confusb --web status        # debe decir «cifrado (HTTPS)»
+
+Con certificado, el servicio **solo** habla HTTPS en ese puerto: una dirección `http://` falla. Si no lo pones, es HTTP y
+se entra con `http://`. Hay que renovar el certificado antes de que caduque (825 días); si falta o no se puede leer, el
+servicio lo dice en el registro (`journalctl -u confusb-web`) y lo reintenta.
+
+**7. Abrir la página.** En el servidor, `sudo confusb --web url` da la dirección con la contraseña. Escríbela en el
+navegador del equipo del administrador **con el protocolo que toca** (`https://` si hiciste el paso 6, `http://` si no):
+
+    https://192.168.1.10:8420/#token=…
+
+La dirección usa la IP del servidor. (La versión 0.2.16 escribe el nombre del servidor en su lugar, que desde otro equipo
+casi nunca se resuelve: cámbialo por su IP, que sale de `ip -4 -br addr`.) La contraseña va tras el `#` y el navegador
+no la envía al servidor; también se ve con `sudo confusb --web token`.
+
+Con un certificado propio, el navegador avisa de «riesgo potencial de seguridad» porque ninguna autoridad lo conoce: el
+cifrado funciona igual. Para fiarte de que es el tuyo, compara la huella que enseña el navegador («Avanzado», «Ver
+certificado») con la del servidor, `openssl x509 -in /etc/confusb/web.crt -noout -fingerprint -sha256`, y si coinciden
+acepta la excepción. El navegador lo recuerda hasta que renueves el certificado.
+
+**8. Si no abre**, mira cómo falla:
+
+| Qué ves | Causa probable |
+|---|---|
+| «No se puede conectar» / conexión rechazada | El acceso web no está habilitado (`sudo confusb --web status` dice «desactivado»), o escucha solo en local (`sudo ss -ltnp \| grep 8420` muestra `127.0.0.1` en vez de `0.0.0.0`): repite el paso 4. O la IP no es la del servidor (la de un router, por ejemplo). |
+| La carga no termina (tiempo agotado) | El cortafuegos descarta el puerto, o la regla no incluye tu red o es de otra interfaz: paso 5. |
+| «SSL ha recibido un registro que excedía la longitud máxima» (Firefox), «wrong version number» | Escribiste `https://` y el servicio va sin certificado: usa `http://` o haz el paso 6. |
+| La página no carga con `http://` y hay certificado | Con certificado solo funciona `https://`. |
+| Aviso de certificado | Es normal con un certificado propio: ver el paso 7. |
+
+También ayudan `sudo confusb --web status`, `systemctl status confusb-web` y `sudo journalctl -u confusb-web -n 30`.
+
+**Sin abrir ningún puerto**, con un túnel SSH: `sudo confusb --web enable` (solo local) y, desde tu equipo,
+`ssh -L 8420:127.0.0.1:8420 servidor`; después abre `http://localhost:8420/`. No hacen falta los pasos 5 y 6.
+
+También se habilita desde el diálogo **Configuración** de la ventana de escritorio (sección *Acceso web*), que pide
+permisos de administrador. La página enseña los dispositivos conectados y todo su detalle (con la salida completa de
+`lsusb -v`, porque el servicio corre como root), los puertos USB y sus consejos, la actividad de cada dispositivo en
+directo, el procesador y la RAM, un registro de conexiones y desconexiones (que se apunta aunque nadie tenga la página
+abierta) y las mismas sugerencias de controladores y aplicaciones que la ventana.
+
+### Lo que hay que saber
 
 - **Solo el usuario con privilegios puede usarlo.** Todo pide una contraseña (un token aleatorio en
   `/etc/confusb/web.token`, modo `0600`, que solo lee root), también cuando se usa en local. `sudo confusb --web
   token` la enseña; `sudo confusb --web new-token` la cambia y cierra todas las sesiones abiertas. Tras cinco
   contraseñas erróneas, esa dirección tiene que esperar un minuto.
-- **En local por defecto.** Para escuchar en la red: `sudo confusb --web enable --listen 0.0.0.0 --port 8420`
-  (`--listen ::` para IPv6, o una de las direcciones del servidor). Sin certificado el tráfico **no va cifrado** (la
-  contraseña viaja en claro): usa un túnel SSH, un proxy inverso con TLS o pon `"certificado"` y `"clave"` (rutas del
-  certificado y su clave) en `/etc/confusb/web.json` para tener HTTPS.
-- **La dirección que se escribe en el navegador.** Escuchando en todas las direcciones (`0.0.0.0` o `::`), `--web
-  enable`, `--web status` y `--web url` dan la **dirección IP del servidor**, no su nombre, que desde otro ordenador de
-  una red doméstica casi nunca se resuelve. Si el servidor tiene varias (una VPN, un puente de contenedores…), las
-  lista con su interfaz: usa la que alcance tu equipo, y recuerda cambiar el puerto si no es el 8420. La contraseña va
-  tras el `#` de la dirección y el navegador no la envía al servidor.
-- **Cortafuegos: un paso manual.** Para ver la página desde otro equipo de la red local hay que dejar pasar su puerto
-  (8420/tcp, o el de `--port`) en el cortafuegos **del servidor**, si tiene uno, y **lo tiene que hacer a mano el
-  administrador del servidor o de la red**. confusb **no lo abre ni lo cambia, y no lo hará**: un cortafuegos es una parte
-  delicada del sistema y la responsabilidad de tocarlo es de quien lo administra, no de un programa. Lo que sí hace es
-  avisar: `--web enable` con una dirección de red, `--web status` y el diálogo de Configuración dicen que ese paso falta,
-  qué puerto es y dan la orden con la red del servidor, para abrirlo solo a tu red local y no a todo el mundo. Por
-  ejemplo, con ufw o con firewalld:
-
-        sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
-        sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
-
-  (Cambia la red por la tuya.) Si el servidor no tiene cortafuegos activo no hay que hacer nada, y con un túnel SSH
-  tampoco: el puerto no se abre a la red. No lo abras a Internet: sin HTTPS la contraseña viaja en claro.
 - **Lectura y acciones.** La página también puede instalar lo que confusb sugiere (paquetes de apt, aplicaciones
   Flatpak) y lanzar sus diagnósticos de solo lectura, **como root**. Eso es administración remota: trata la
   contraseña como la de root. El navegador nunca manda una orden: solo el identificador de una acción que el
@@ -321,10 +408,13 @@ las mismas sugerencias de controladores y aplicaciones que la ventana.
   vuelve a permitir con `actions-on`).
 - `sudo confusb --web disable` vuelve a cerrar el puerto (sin reiniciar nada). `confusb --web status` dice cómo está.
   El estado está en `/etc/confusb/` y `/var/lib/confusb/`; ambos se borran al purgar el paquete.
+- Al actualizar el paquete, el servicio se reinicia solo y conserva la configuración.
 
-Solo se ha probado en Debian 13 con el navegador en el mismo equipo (ni desde otro equipo de la red, ni las órdenes del
-cortafuegos en uno real); las secciones de la página que dependen de
-herramientas del sistema (apt, Flatpak, fwupd) solo aparecen si existen.
+Probado en Debian 13: instalado desde este repositorio en un servidor real, abierto desde otro equipo de la red local
+con Firefox, por HTTP y por HTTPS con un certificado propio, con una regla de nftables escrita a mano. **No probado**:
+las órdenes de ufw y firewalld de arriba en un cortafuegos real, IPv6, ni otras distribuciones (el paquete es solo para
+Debian y derivadas). Las secciones de la página que dependen de herramientas del sistema (apt, Flatpak, fwupd) solo
+aparecen si existen.
 
 ## Uso desde la terminal
 

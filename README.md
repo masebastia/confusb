@@ -230,6 +230,10 @@ When run from the source tree the `.po` files are read directly, without compili
     sudo apt update && sudo apt install confusb          # a desktop: the application with its windows
     sudo apt update && sudo apt install confusb-web      # a server without a screen: the web access (see below)
 
+**On a server, installing the package is not enough**: the web access does not listen on any port until the
+administrator enables it, and there is a manual step in the firewall and another one for HTTPS. All of them are
+listed, one by one, in [Web access for servers](#web-access-for-servers).
+
 **It is the same repository for the desktop and for the server**: it is added the same way (over ssh on a server
 without a screen) and only the package you install changes.
 
@@ -269,60 +273,145 @@ After upgrading the package, restart the service so that it uses the new version
 
 ## Web access for servers
 
-On a server without a screen, confusb can be used from a web browser. It is a package of its own, `confusb-web`
-(`sudo apt install confusb-web`), so a desktop does not get it. The package installs and enables a **system**
-service, `confusb-web.service` (different from the desktop one, `confusb.service`, which is a user service), but it
-does **not open any port until you enable the web access**. While it is off it only watches
-`/etc/confusb/web.json` and uses about 20 MB.
+On a server without a screen, confusb can be used from a web browser. It is a separate package, `confusb-web`, so a
+desktop does not get it. The package installs and activates a **system** service, `confusb-web.service` (different
+from the desktop one, `confusb.service`, which is a user service), but it **does not open any port until the
+administrator enables the web access**. While it is off it only watches `/etc/confusb/web.json` and uses about 20 MB.
 
-    sudo confusb --web enable                 # only this computer (127.0.0.1:8420)
-    sudo confusb --web url                    # the address with the password, to open in the browser
-    ssh -L 8420:127.0.0.1:8420 server         # from your computer, then open http://localhost:8420/
+### Setting it up, step by step
 
-It can also be enabled from the **Settings** dialog of the window (section *Web access*), which asks for
-administrator rights. The page shows the connected devices and their full details (with the full `lsusb -v` as the
-service runs as root), the USB ports and the tips about them, the activity of each device in real time, the
-processor and the RAM, a log of connections and disconnections (also kept when nobody has the page open) and the
-same drivers and applications suggestions as the window.
+This is what the administrator of the server has to do. You need a Debian 13 server (or a derivative) of amd64 or
+arm64 architecture and a user with `sudo`. **Every step is necessary**: if one is skipped, the page does not open. Steps
+5 and 6 are about security; step 6 can be replaced by an SSH tunnel (see below).
 
-- **Only a user with privileges can use it.** Everything asks for a password (a random token in
-  `/etc/confusb/web.token`, mode `0600`, readable only by root), also when it is used locally. `sudo confusb --web
-  token` shows it; `sudo confusb --web new-token` changes it and closes every open session. After five wrong
-  passwords an address has to wait a minute.
-- **Local by default.** To listen on the network: `sudo confusb --web enable --listen 0.0.0.0 --port 8420`
-  (`--listen ::` for IPv6, or one of the addresses of the server). Without a certificate the traffic is **not
-  encrypted** (the password travels in clear text): use an SSH tunnel, a reverse proxy with TLS or put
-  `"certificado"` and `"clave"` (paths to a certificate and its key) in `/etc/confusb/web.json` to get HTTPS.
-- **The address to type in the browser.** When it listens on every address (`0.0.0.0` or `::`), `--web enable`,
-  `--web status` and `--web url` give the **IP address of the server**, not its name, which another computer of a home
-  network almost never resolves. If the server has several (a VPN, a container bridge…), they are listed with their
-  interface: use the one your computer can reach. The password goes after the `#` of the address and the browser does
-  not send it to the server.
-- **Firewall: a manual step.** To see the page from another computer of the local network, its port (8420/tcp, or the
-  one of `--port`) has to be allowed in the firewall **of the server**, if it has one, and **the administrator of the
-  server or of the network has to do it by hand**. confusb **does not open or change it, and will not**: a firewall is a
-  delicate part of the system and the responsibility of touching it belongs to whoever administers it, not to a
-  program. What it does is warn: `--web enable` with a network address, `--web status` and the Settings dialog say that
-  this step is missing, which port it is and give the command with the network of the server, to open it only to your
-  local network and not to everyone. For example, with ufw or firewalld:
+**1. Log into the server over ssh.**
 
-        sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
-        sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
+**2. Add the APT repository**, the same one as on a desktop. If `curl` is not installed (a minimal server may not have
+it), first `sudo apt install curl ca-certificates`:
 
-  (Change the network for yours.) If the server has no active firewall there is nothing to do, and with an SSH tunnel
-  neither: the port is not opened to the network. Do not open it to the Internet: without HTTPS the password travels in
-  clear text.
-- **Read and actions.** The page can also install what confusb suggests (apt packages, Flatpak applications) and run
-  its read-only diagnostics, **as root**. That is remote administration: treat the password as the root password.
-  The browser never sends a command: only the identifier of an action the server offered (packages found by the
-  search), and they run one at a time and are recorded in the log (`journalctl -u confusb-web`). To make the page
-  read-only: `sudo confusb --web actions-off` (back with `actions-on`).
-- `sudo confusb --web disable` closes the port again (no restart needed). `confusb --web status` says how it is.
-  The state is in `/etc/confusb/` and `/var/lib/confusb/`; both are removed when the package is purged.
+    sudo install -d -m 0755 /usr/share/keyrings
+    sudo curl -fsSL -o /usr/share/keyrings/masebastia-archive-keyring.gpg \
+        https://masebastia.github.io/apt/masebastia-archive-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https://masebastia.github.io/apt stable main" \
+        | sudo tee /etc/apt/sources.list.d/masebastia.list
+    sudo apt update
 
-It has only been tested on Debian 13 with a browser on the same machine (neither from another computer of the network, nor
-the firewall commands on a real firewall); the sections of the page that depend on the
-tools of the system (apt, Flatpak, fwupd) are only there when they exist.
+Use only one way of adding the repository (this one, or the `.sources` file from the README of the APT repository),
+not both: apt warns about a duplicated source. The repository has packages for amd64 and arm64; on other
+architectures (a 32-bit Raspberry Pi, for example) apt will not find them.
+
+**3. Install `confusb-web`**, and not `confusb`, which is the application with windows and pulls in GTK and libadwaita:
+
+    sudo apt install confusb-web
+
+The service is active, but it **does not listen on any port yet**.
+
+**4. Enable the web access on the network:**
+
+    sudo confusb --web enable --listen 0.0.0.0 --port 8420
+
+Without `--listen` it only listens on the server itself (`127.0.0.1`) and from another computer the connection is
+refused. Nothing has to be restarted: the service reads its configuration again every few seconds. `--listen ::` is for
+IPv6. To leave it local again: `sudo confusb --web enable --listen 127.0.0.1` (`enable` only changes what you tell it).
+
+**5. Open the port in the firewall, by hand.** If the server has a firewall, the port (8420/tcp, or the one in
+`--port`) has to be allowed **only from the local network**, and **the administrator of the server or of the network
+has to do it**. confusb **does not open or change firewalls, and will not**: it is a delicate part of the system and the
+responsibility of touching it belongs to whoever administers it, not to a program. What it does is warn: `--web
+enable`, `--web status` and the Settings dialog say that this step is missing, which port it is, and give the command
+with the network of the server. Change the network and the interface for yours:
+
+    sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
+    sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
+    # nftables: a rule like this in the input chain (the names of the table and the chain depend on your setup)
+    #   iifname "eth0" ip saddr 192.168.1.0/24 tcp dport 8420 accept
+
+If the server has no active firewall, there is nothing to do. **Do not open it to the Internet.** A server that is also a
+router has several interfaces: the rule must be on the one facing your local network.
+
+**6. Turn on HTTPS (recommended).** Without a certificate, the password travels in clear text over the network. With
+`openssl` you can create a certificate of your own valid for the IP and the name of the server (change them for
+yours; it has no passphrase because the service cannot ask for it):
+
+    sudo openssl req -x509 -newkey rsa:3072 -sha256 -days 825 -nodes \
+      -keyout /etc/confusb/web.key -out /etc/confusb/web.crt \
+      -subj "/CN=confusb-web server" \
+      -addext "subjectAltName=IP:192.168.1.10,DNS:server"
+    sudo chmod 600 /etc/confusb/web.key
+    sudo chmod 644 /etc/confusb/web.crt
+
+And tell confusb in `/etc/confusb/web.json` (this adds the two paths and keeps the rest). The certificate and the key
+must be outside `/home`, because the service cannot read home folders:
+
+    sudo python3 - <<'PY'
+    import json
+    p = "/etc/confusb/web.json"
+    d = json.load(open(p))
+    d["certificado"] = "/etc/confusb/web.crt"
+    d["clave"] = "/etc/confusb/web.key"
+    json.dump(d, open(p, "w"), indent=2)
+    PY
+    sudo confusb --web status        # must say "encrypted (HTTPS)"
+
+With a certificate, the service speaks **only** HTTPS on that port: an `http://` address fails. If you do not set it, it
+is HTTP and you enter with `http://`. Renew the certificate before it expires (825 days); if it is missing or cannot be
+read, the service says so in the log (`journalctl -u confusb-web`) and tries again.
+
+**7. Open the page.** On the server, `sudo confusb --web url` gives the address with the password. Type it in the
+browser of the administrator's computer **with the right protocol** (`https://` if you did step 6, `http://` if not):
+
+    https://192.168.1.10:8420/#token=…
+
+The address uses the IP of the server. (Version 0.2.16 writes the name of the server instead, which another computer
+almost never resolves: replace it with its IP, which `ip -4 -br addr` shows.) The password goes after the `#` and the
+browser does not send it to the server; it can also be seen with `sudo confusb --web token`.
+
+With a certificate of your own, the browser warns about a "potential security risk" because no authority knows it: the
+encryption works all the same. To be sure that it is yours, compare the fingerprint that the browser shows
+("Advanced", "View certificate") with the one of the server, `openssl x509 -in /etc/confusb/web.crt -noout
+-fingerprint -sha256`, and if they match, accept the exception. The browser remembers it until you renew the certificate.
+
+**8. If it does not open**, look at how it fails:
+
+| What you see | Probable cause |
+|---|---|
+| "Unable to connect" / connection refused | The web access is not enabled (`sudo confusb --web status` says "disabled"), or it listens only locally (`sudo ss -ltnp \| grep 8420` shows `127.0.0.1` instead of `0.0.0.0`): repeat step 4. Or the IP is not the server's (a router's, for example). |
+| The page never finishes loading (timeout) | The firewall drops the port, or the rule does not include your network or is on another interface: step 5. |
+| "SSL received a record that exceeded the maximum permissible length" (Firefox), "wrong version number" | You typed `https://` and the service runs without a certificate: use `http://` or do step 6. |
+| The page does not load with `http://` and there is a certificate | With a certificate only `https://` works. |
+| Certificate warning | Normal with a certificate of your own: see step 7. |
+
+`sudo confusb --web status`, `systemctl status confusb-web` and `sudo journalctl -u confusb-web -n 30` help too.
+
+**Without opening any port**, with an SSH tunnel: `sudo confusb --web enable` (local only) and, from your computer,
+`ssh -L 8420:127.0.0.1:8420 server`; then open `http://localhost:8420/`. Steps 5 and 6 are not needed.
+
+It can also be enabled from the **Settings** dialog of the desktop window (section *Web access*), which asks for
+administrator rights. The page shows the connected devices and all their detail (with the full output of `lsusb -v`,
+because the service runs as root), the USB ports and their tips, the live activity of each device, the processor and
+the RAM, a log of connections and disconnections (which is kept even if nobody has the page open) and the same
+suggestions of drivers and applications as the window.
+
+### What you need to know
+
+- **Only a privileged user can use it.** Everything asks for a password (a random token in
+  `/etc/confusb/web.token`, mode `0600`, readable only by root), also when used locally. `sudo confusb --web token`
+  shows it; `sudo confusb --web new-token` changes it and closes every open session. After five wrong passwords, that
+  address has to wait a minute.
+- **Reading and actions.** The page can also install what confusb suggests (apt packages, Flatpak applications) and
+  run its read-only diagnostics, **as root**. That is remote administration: treat the password as root's. The browser
+  never sends a command: only the identifier of an action that the server offered it (packages that came out of the
+  search); they run one at a time and are recorded in the log (`journalctl -u confusb-web`). To make the page read-only:
+  `sudo confusb --web actions-off` (allowed again with `actions-on`).
+- `sudo confusb --web disable` closes the port again (without restarting anything). `confusb --web status` says how it
+  is. The state is in `/etc/confusb/` and `/var/lib/confusb/`; both are removed when the package is purged.
+- When the package is upgraded, the service restarts by itself and keeps its configuration.
+
+Tested on Debian 13: installed from this repository on a real server, opened from another computer of the local network
+with Firefox, over HTTP and over HTTPS with a certificate of its own, with an nftables rule written by hand. **Not
+tested**: the ufw and firewalld commands above on a real firewall, IPv6, or other distributions (the package is only for
+Debian and derivatives). The sections of the page that depend on system tools (apt, Flatpak, fwupd) only appear if they
+exist.
 
 ## Command-line use
 

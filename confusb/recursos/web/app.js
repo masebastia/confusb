@@ -55,31 +55,6 @@ async function api(ruta, cuerpo) {
   return datos;
 }
 
-function dibujar(canvas, historial, conBytes) {
-  const escala = window.devicePixelRatio || 1;
-  const ancho = canvas.clientWidth || 260, alto = canvas.clientHeight || 42;
-  if (canvas.width !== Math.round(ancho * escala)) { canvas.width = Math.round(ancho * escala); canvas.height = Math.round(alto * escala); }
-  const g = canvas.getContext("2d");
-  g.setTransform(escala, 0, 0, escala, 0, 0);
-  g.clearRect(0, 0, ancho, alto);
-  const estilo = getComputedStyle(document.documentElement);
-  const serie = (historial || []).map((m) => (conBytes ? m[0] + m[1] : m[2]));
-  const maximo = Math.max(1, ...serie);
-  const paso = ancho / Math.max(1, 59);
-  const x0 = ancho - (serie.length - 1) * paso;
-  g.strokeStyle = estilo.getPropertyValue("--borde"); g.beginPath(); g.moveTo(0, alto - 0.5); g.lineTo(ancho, alto - 0.5); g.stroke();
-  if (serie.length < 2) return;
-  g.beginPath();
-  serie.forEach((v, i) => { const x = x0 + i * paso, y = alto - 2 - (v / maximo) * (alto - 6); i ? g.lineTo(x, y) : g.moveTo(x, y); });
-  g.strokeStyle = estilo.getPropertyValue("--acento"); g.lineWidth = 1.6; g.stroke();
-  g.lineTo(ancho, alto); g.lineTo(x0, alto); g.closePath();
-  g.globalAlpha = 0.18; g.fillStyle = g.strokeStyle; g.fill(); g.globalAlpha = 1;
-}
-
-function velocidades(a) {
-  return a.bytes ? "↓ " + tam(a.entrada) + "/s   ↑ " + tam(a.salida) + "/s" : (a.urbs > 0 ? a.urbs + " URB/s" : "");
-}
-
 // ------------------------------------------------------------------------------------------ marco de las vistas
 // El emblema o el logo, con la variante de colores para el tema claro (como hace la ventana de escritorio).
 function imagenMarca(clase, oscuro = "/icono.svg", claro = "/icono-claro.svg") {
@@ -93,10 +68,11 @@ async function salir() {
 }
 
 // La ventana: cabecera arriba, el contenido en medio, y (en la lista) el panel de abajo y la barra de estado.
-function ventana(...partes) { return h("div", { class: "ventana" }, partes); }
+function ventana(clase, ...partes) { return h("div", { class: "ventana " + clase }, partes); }
 
 function pintarEntrada(mensaje) {
   clearTimeout(temporizador);
+  document.body.classList.remove("secundaria");
   const campo = h("input", { type: "password", autocomplete: "current-password", autofocus: true, "aria-label": T.contrasena, placeholder: T.contrasena });
   const aviso = h("div", { class: "mal", role: "alert" }, mensaje || "");
   const formulario = h("form", { onsubmit: async (ev) => {
@@ -193,19 +169,16 @@ function pintarPanel() {
 
 function pintarLista() {
   tarjetas.clear();
-  const mostrarHubs = h("input", { type: "checkbox", id: "hubs", onchange: () => { localStorage.setItem("confusb.hubs", mostrarHubs.checked ? "1" : ""); actualizarLista(); } });
-  mostrarHubs.checked = localStorage.getItem("confusb.hubs") === "1";
   const guardada = localStorage.getItem("confusb.panel");
-  lista = { mejoras: h("div", { class: "card mejoras", hidden: true }), carril: h("div", { class: "carril", onscroll: () => actualizarFlechas() }), vacio: h("p", { class: "tenue vacio" }, T.ninguno), hubs: mostrarHubs,
+  lista = { mejoras: h("div", { class: "card mejoras", hidden: true }), carril: h("div", { class: "carril", onscroll: () => actualizarFlechas() }), vacio: h("p", { class: "tenue vacio" }, T.ninguno),
             izquierda: flecha("‹", T.izquierda, -1), derecha: flecha("›", T.derecha, 1),
             pagina: guardada === null ? "actividad" : guardada, tarjetaPanel: h("div", { class: "card tarjeta-panel" }), lenguetas: new Map() };
   for (const [clave, titulo] of PAGINAS) {
     lista.lenguetas.set(clave, h("button", { class: "lengueta", onclick: () => elegirPagina(clave) }, titulo()));
   }
   new ResizeObserver(() => actualizarFlechas()).observe(lista.carril);
-  raiz.replaceChildren(ventana(cabecera(),
+  raiz.replaceChildren(ventana("", cabecera(),
     h("div", { class: "cuerpo" },
-      h("div", { class: "barra-hubs" }, h("label", { for: "hubs" }, mostrarHubs, " ", T.ver_hubs)),
       lista.mejoras,
       h("div", { class: "fila-tarjetas" }, lista.izquierda, lista.carril, lista.derecha), lista.vacio),
     h("div", { class: "panel" }, lista.tarjetaPanel, h("div", { class: "lenguetas" }, [...lista.lenguetas.values()])),
@@ -217,19 +190,20 @@ function pintarLista() {
 function tarjetaDe(d) {
   const e = { el: null, icono: h("span", { class: "mod-icon" }), titulo: h("span", { class: "mod-name" }), driver: h("span", { class: "estado ok" }, T.con_driver),
               fabricante: h("div", { class: "dim" }), id: h("div", { class: "mod-big" }), datos: h("dl", { class: "datos" }),
-              puerto: h("div", { class: "conectado-a", hidden: true }), firmaPuerto: null, pie: h("div", { class: "mod-pie" }, T.ver_info) };
+              puerto: h("div", { class: "conectado-a", hidden: true }), firmaPuerto: null,
+              hub: h("div", { class: "bloque-hub", hidden: true }), firmaHub: null, pie: h("div", { class: "mod-pie" }, T.ver_info) };
   const abrir = () => { location.hash = "#/d/" + d.ruta; };
   e.el = h("div", { class: "modcard", role: "link", tabindex: "0",
                     onclick: (ev) => { if (!ev.target.closest(".no-abrir")) abrir(); },      // el desplegable de la ubicación no abre la tarjeta
                     onkeydown: (ev) => { if (ev.key === "Enter" && ev.target === ev.currentTarget) abrir(); } },
-    h("div", { class: "cab" }, e.icono, e.titulo, e.driver), e.fabricante, e.id, e.datos, e.puerto, e.pie);
+    h("div", { class: "cab" }, e.icono, e.titulo, e.driver), e.fabricante, e.id, e.datos, e.puerto, e.hub, e.pie);
   return e;
 }
 
 function filasDe(d) {
   const f = [[T.tipo, d.clases.join(", ") || "—"]];
   if (d.capacidad) f.push([T.capacidad, tam(d.capacidad)]);
-  f.push([T.puerto, d.ruta], [T.driver, d.drivers.join(", ") || T.ninguno_driver]);
+  f.push([T.puerto, d.gemelo ? d.ruta + " · " + d.gemelo : d.ruta], [T.driver, d.drivers.join(", ") || T.ninguno_driver]);
   if (d.configuracion) f.push([T.configuracion, d.configuracion]);
   return f;
 }
@@ -247,6 +221,35 @@ function actualizarTarjeta(e, d) {
     e.puerto.hidden = !d.puerto;
     poner(e.puerto, d.puerto ? [h("div", { class: "seccion" }, T.conectado_a), casillaPuerto(d.puerto)] : null);
   }
+  const firmaHub = d.hub ? JSON.stringify([d.cuenta, d.arbol]) : "";
+  if (e.firmaHub !== firmaHub) {
+    e.firmaHub = firmaHub;
+    e.hub.hidden = !d.hub;
+    poner(e.hub, d.hub ? bloqueDeHub(d, true) : null);
+  }
+}
+
+// ------------------------------------------------------------------------------------- lo que cuelga de un hub
+// Una fila del árbol: el icono, el nombre y, debajo, el fabricante, el identificador y lo que ofrece. Se pulsa para abrir su detalle.
+function filaArbol(n, conFunciones) {
+  const abrir = () => { location.hash = "#/d/" + n.ruta; };
+  return h("div", { class: "arbol-fila no-abrir", role: "link", tabindex: "0", onclick: abrir, onkeydown: (ev) => { if (ev.key === "Enter") abrir(); } },
+    h("span", { class: "arbol-icono" }, n.emoji),
+    h("div", { class: "arbol-texto" },
+      h("div", { class: "arbol-arriba" }, h("span", { class: "arbol-nombre" }, n.titulo), n.integrado ? h("span", { class: "estado" }, T.integrado) : null),
+      h("div", { class: "dim" }, (n.fabricante || T.fabricante_desconocido) + " · " + n.id),
+      conFunciones || !n.integrado ? n.funciones.map((f) => h("div", { class: "dim" }, f.titulo + " · " + f.resumen)) : null));
+}
+
+// Todo lo que cuelga del hub, con sangría y una línea guía a la izquierda. `conFunciones` falso omite lo que ofrece lo que
+// va dentro del hub (se cuenta aparte, en «What this hub offers»).
+function arbolDe(nodos, conFunciones, sangrar) {
+  return h("div", { class: sangrar ? "arbol-hijos" : "arbol" }, nodos.map((n) => [filaArbol(n, conFunciones), n.hijos.length ? arbolDe(n.hijos, conFunciones, true) : null]));
+}
+
+function bloqueDeHub(d, conFunciones) {
+  return [h("div", { class: "seccion" }, T.colgado_del_hub),
+          d.arbol.length ? [h("div", { class: "dim" }, d.cuenta), arbolDe(d.arbol, conFunciones, false)] : h("div", { class: "dim" }, T.hub_vacio)];
 }
 
 // ------------------------------------------------------------------------------------------------ los puertos
@@ -380,8 +383,8 @@ function actualizarLista() {
   if (!estado || vista.tipo !== "lista" || !lista) return;
   actualizarCabecera();
   actualizarBarra();
-  const verHubs = lista.hubs.checked;
-  const visibles = estado.dispositivos.filter((d) => verHubs || !d.hub);
+  const porRuta = new Map(estado.dispositivos.map((d) => [d.ruta, d]));
+  const visibles = estado.tarjetas.map((r) => porRuta.get(r)).filter(Boolean);      // lo que cuelga de un hub va dentro de su tarjeta
   const claves = new Set(visibles.map((d) => d.ruta));
   for (const [ruta, e] of tarjetas) if (!claves.has(ruta)) { e.el.remove(); tarjetas.delete(ruta); }
   visibles.forEach((d, i) => {
@@ -405,80 +408,210 @@ function actualizarLista() {
 }
 
 // ----------------------------------------------------------------------------------------------- el detalle
+// La ventana de detalle del escritorio: cabecera con el nombre y «Volver» / «Copiar», tres pestañas (información, controladores
+// y aplicaciones, configuración) con tarjetas en columnas, y la barra de abajo con el estado de la conexión.
 let detalle = null;
+const PESTANAS = [["info", () => T.informacion], ["sw", () => T.software], ["conf", () => T.configuracion]];
 
-async function pintarDetalle(ruta) {
-  detalle = { ruta, lienzo: h("canvas", { class: "actividad" }), vel: h("span", { class: "tenue pequeno" }), baja: h("div", { class: "aviso-barra error-barra", hidden: true }, T.ya_no_esta),
-              cuerpo: h("div"), software: h("div", null, h("p", { class: "tenue" }, T.buscando)), trabajo: h("div") };
-  raiz.replaceChildren(ventana(cabecera(),
-    h("div", { class: "cuerpo" }, h("main", { class: "contenido" },
-      h("div", { class: "encabezado" }, h("button", { class: "suave", onclick: () => { location.hash = "#/"; } }, "← " + T.volver), h("h1", { id: "titulo-detalle" })),
-      detalle.baja, h("div", { class: "tarjeta" }, detalle.lienzo, detalle.vel),
-      detalle.cuerpo, h("h2", null, T.software), detalle.trabajo, detalle.software)),
-    barraEstado()));
-  actualizarCabecera();
-  actualizarBarra();
-  actualizarDetalle();
-  try {
-    const d = await api("/api/dispositivo?ruta=" + encodeURIComponent(ruta));
-    if (vista.tipo !== "detalle" || vista.ruta !== ruta) return;
-    document.getElementById("titulo-detalle").textContent = d.titulo + "  ·  " + d.id;
-    detalle.cuerpo.replaceChildren(...cuerpoDetalle(d));
-    buscarSoftware(ruta);
-  } catch (e) {
-    if (e.sesion) return pintarEntrada();
-    detalle.cuerpo.replaceChildren(h("div", { class: "aviso-barra error-barra" }, e.estado === 404 ? T.ya_no_esta : texto(T.error, { error: e.message })));
-    detalle.software.replaceChildren();
-  }
-}
+function dispositivoDe(ruta) { return estado && estado.dispositivos.find((x) => x.ruta === ruta); }
+function vigente(ruta) { return vista.tipo === "detalle" && vista.ruta === ruta; }
 
-function tabla(filas) {
-  return h("table", { class: "filas" }, filas.map(([k, v]) => h("tr", null, h("td", null, k), h("td", null, v))));
-}
-
-function cuerpoDetalle(d) {
-  const partes = d.secciones.filter((s) => s.filas.length).map((s) => h("div", { class: "tarjeta" }, h("h3", null, s.titulo), tabla(s.filas)));
-  if (d.nodos.length) partes.push(h("div", { class: "tarjeta" }, h("h3", null, "/dev"), tabla(d.nodos)));
-  if (d.interfaces.length) {
-    partes.push(h("div", { class: "tarjeta" }, h("h3", null, T.interfaces), d.interfaces.map((i) => h("details", null,
-      h("summary", null, i.nombre + " · " + i.clase + (i.controlador ? " · " + i.controlador : "")),
-      tabla([["driver", i.controlador || "—"], ["modules", i.modulos.join(", ") || "—"], ...i.endpoints.map((e) => ["endpoint", e])])))));
-  }
-  for (const c of d.consejos) partes.push(h("div", { class: "consejo" }, c));
-  if (d.lsusb) partes.push(h("div", { class: "tarjeta" }, h("details", null, h("summary", null, T.lsusb), h("pre", null, d.lsusb))));
-  const props = Object.entries(d.propiedades);
-  if (props.length) partes.push(h("div", { class: "tarjeta" }, h("details", null, h("summary", null, "udev"), tabla(props))));
-  return partes;
-}
-
-function actualizarDetalle() {
-  if (!estado || vista.tipo !== "detalle" || !detalle) return;
-  actualizarCabecera();
-  actualizarBarra();
-  const d = estado.dispositivos.find((x) => x.ruta === detalle.ruta);
-  detalle.baja.hidden = !!d;
-  if (!d) return;
-  detalle.vel.textContent = velocidades(d.actividad);
-  dibujar(detalle.lienzo, d.historial, d.actividad.bytes);
-}
-
-async function buscarSoftware(ruta) {
-  while (vista.tipo === "detalle" && vista.ruta === ruta) {
+// Una consulta lenta (búsquedas, sondas, configuración): se repite hasta que el servidor dice que ha terminado.
+async function seguir(url, ruta, recibir) {
+  while (vigente(ruta)) {
     let datos;
-    try { datos = await api("/api/software?ruta=" + encodeURIComponent(ruta)); } catch (e) { return; }
-    if (vista.tipo !== "detalle" || vista.ruta !== ruta) return;
-    poner(detalle.software, datos.grupos.map(grupoSoftware), datos.listo ? null : h("p", { class: "tenue" }, T.buscando));
+    try { datos = await api(url + encodeURIComponent(ruta)); }
+    catch (e) { if (e.sesion) pintarEntrada(); else if (vigente(ruta)) recibir({ listo: true, error: e.message, ausente: e.estado === 404 }); return; }
+    if (!vigente(ruta)) return;
+    recibir(datos);
     if (datos.listo) return;
     await new Promise((r) => setTimeout(r, 1500));
   }
 }
 
+function pintarDetalle(ruta) {
+  const pestanas = new Map(PESTANAS.map(([clave, nombre]) => [clave, h("button", { class: "pastilla", onclick: () => elegirPestana(clave) }, nombre())]));
+  detalle = { ruta, pagina: "info", datos: null, sondeo: null, firmaArbol: null, firmaInfo: "", pestanas,
+              titulo: h("div", { class: "titulo-subventana" }), baja: h("div", { class: "aviso-barra error-barra", hidden: true }, T.ya_no_esta),
+              info: h("div", { class: "pagina" }), sw: h("div", { class: "masonry" }), conf: h("div", { class: "masonry" }),
+              trabajo: h("div"), punto: h("span", { class: "punto conectado" }), conectado: h("span", null, T.conectado),
+              izquierda: h("span"), texto: "" };
+  detalle.sw.append(h("div", { class: "card cargando" }, T.buscando));
+  detalle.conf.append(h("div", { class: "card cargando" }, T.comprobando_config));
+  detalle.info.append(h("div", { class: "card cargando" }, "…"));
+  document.body.classList.add("secundaria");
+  raiz.replaceChildren(ventana("secundaria",
+    h("header", { class: "cabecera" }, detalle.titulo,
+      h("div", { class: "botones-cabecera" },
+        h("button", { title: T.volver_ayuda, onclick: () => { location.hash = "#/"; } }, "←  " + T.volver),
+        h("button", { title: T.copiar_ayuda, onclick: copiar }, "📋  " + T.copiar))),
+    h("nav", { class: "pastillas" }, [...pestanas.values()]),
+    h("div", { class: "cuerpo" }, h("main", { class: "contenido" }, detalle.baja, detalle.trabajo,
+      detalle.info, detalle.sw, detalle.conf)),
+    h("footer", { class: "barra-estado" }, h("span", { class: "barra-etiqueta" }, "USB"), detalle.izquierda,
+      h("span", { class: "derecha" }, detalle.punto, " ", detalle.conectado))));
+  elegirPestana("info");
+  actualizarDetalle();
+  cargarDetalle(ruta);
+  seguir("/api/sondeo?ruta=", ruta, (d) => { if (d.error) return; detalle.sondeo = d; pintarInfo(); });
+  buscarSoftware(ruta);
+  buscarConfiguracion(ruta);
+}
+
+function elegirPestana(clave) {
+  detalle.pagina = clave;
+  for (const [k, boton] of detalle.pestanas) boton.classList.toggle("activa", k === clave);
+  detalle.info.hidden = clave !== "info";
+  detalle.sw.hidden = clave !== "sw";
+  detalle.conf.hidden = clave !== "conf";
+}
+
+async function cargarDetalle(ruta) {
+  try {
+    const d = await api("/api/dispositivo?ruta=" + encodeURIComponent(ruta));
+    if (!vigente(ruta)) return;
+    detalle.datos = d;
+    detalle.texto = d.texto;
+    pintarInfo();
+  } catch (e) {
+    if (e.sesion) return pintarEntrada();
+    if (!vigente(ruta)) return;
+    if (e.estado === 404) {           // ya no está: el aviso de arriba lo dice (y si hubo datos antes, siguen a la vista)
+      detalle.baja.hidden = false;
+      if (!detalle.datos) { detalle.info.replaceChildren(); detalle.titulo.textContent = ruta; }
+      return;
+    }
+    detalle.info.replaceChildren(h("div", { class: "aviso-barra error-barra" }, texto(T.error, { error: e.message })));
+  }
+}
+
+// Copiar toda la información: la del propio dispositivo y, si ya han terminado, lo que dijeron las sondas.
+async function copiar() {
+  const contenido = detalle.sondeo && detalle.sondeo.listo && detalle.sondeo.texto ? detalle.sondeo.texto : detalle.texto;
+  if (!contenido) return;
+  let hecho = false;
+  try { await navigator.clipboard.writeText(contenido); hecho = true; } catch (e) { /* sin permiso o sin HTTPS: se prueba el otro modo */ }
+  if (!hecho) {
+    const area = h("textarea", { class: "oculto", "aria-hidden": "true" });
+    area.value = contenido;
+    document.body.append(area);
+    area.select();
+    try { hecho = document.execCommand("copy"); } catch (e) { hecho = false; }
+    area.remove();
+  }
+  avisar(hecho ? T.copiado : texto(T.error, { error: "clipboard" }));
+}
+
+function avisar(mensaje) {
+  document.querySelector(".aviso-flotante")?.remove();
+  const a = h("div", { class: "aviso-flotante", role: "status" }, mensaje);
+  document.body.append(a);
+  setTimeout(() => a.remove(), 2600);
+}
+
+// ---- piezas comunes
+function tarjetaD(titulo, subtitulo, ...contenido) {
+  return h("div", { class: "card detalle-card" }, titulo ? h("div", { class: "seccion" }, titulo) : null, subtitulo ? h("div", { class: "dim" }, subtitulo) : null, contenido);
+}
+
+// etiqueta a la izquierda, valor (en monoespaciada, seleccionable) a la derecha
+function datosDe(filas) {
+  return h("div", { class: "lista-datos" }, filas.map(([k, v]) => h("div", { class: "dato" }, h("span", { class: "dato-k" }, k), h("span", { class: "dato-v" }, v))));
+}
+
+function insignia(texto, nivel) { return h("span", { class: "estado " + (nivel || "") }, texto); }
+
+function desplegable(titulo, contenido) {
+  return h("details", null, h("summary", null, titulo), h("pre", { class: "bruto" }, contenido));
+}
+
+// ---- «Information»
+function pintarInfo() {
+  const d = detalle.datos;
+  if (!d) return;
+  const dev = dispositivoDe(detalle.ruta), so = detalle.sondeo;
+  const cabeza = h("div", { class: "card cab-info" }, h("span", { class: "mod-icon grande" }, d.emoji),
+    h("div", { class: "cab-texto" }, h("div", { class: "mod-name" }, d.titulo),
+      h("div", { class: "dim" }, (d.fabricante || T.fabricante_desconocido) + " · USB ID " + d.id),
+      d.capacidad ? h("div", { class: "dim" }, T.capacidad + ": " + tam(d.capacidad)) : null,
+      so && so.resumen ? h("div", { class: "dim" }, so.resumen) : null));
+  const tarjetas = [];
+  if (d.puede_tardar && !(so && so.listo)) tarjetas.push(h("div", { class: "card cargando" }, T.leyendo_mas));
+  if (so && so.consejos && so.consejos.length) tarjetas.push(tarjetaD(T.consejos, "", so.consejos.map((c) => h("div", { class: "dim" }, c))));
+  for (const sec of (so && so.secciones) || []) tarjetas.push(tarjetaD(sec.titulo, "", datosDe(sec.filas)));
+  if (d.funciones.length) {
+    tarjetas.push(tarjetaD(d.hub ? T.que_ofrece_hub : T.que_ofrece, "", h("div", { class: "cajas" }, d.funciones.map((f) =>
+      h("div", { class: "caja" }, h("div", { class: "arriba" }, h("span", { class: "mod-name" }, f.titulo), f.estado ? insignia(f.estado, f.nivel) : null),
+        h("div", { class: "dim" }, f.resumen), f.filas.length ? datosDe(f.filas) : null)))));
+  }
+  if (d.hub && dev) tarjetas.push(h("div", { class: "card detalle-card" }, bloqueDeHub(dev, !d.funciones.length)));         // si hay tarjeta de funciones, ahí están
+  for (const sec of d.secciones) if (sec.filas.length) tarjetas.push(tarjetaD(sec.titulo, "", datosDe(sec.filas)));
+  if (d.interfaces.length) {
+    tarjetas.push(tarjetaD(T.interfaces, T.interfaces_ayuda, d.interfaces.map((i) => [
+      h("div", { class: "rubrica" }, texto(T.interfaz_n, { number: i.numero, label: i.etiqueta }).toLocaleUpperCase()),
+      datosDe([[T.clase, i.clase], [T.subclase_protocolo, i.subclase_protocolo], [T.driver_enlazado, i.controlador || T.ninguno_driver],
+               [T.modulos, i.modulos.join(", ") || T.no_hay], ["Modalias", i.modalias || "—"], ...i.endpoints.map((e) => ["Endpoint", e])])])));
+  }
+  if (d.nodos.length) tarjetas.push(tarjetaD(T.nodos, "", datosDe(d.nodos.map(([sub, nodo]) => [nodo, sub]))));
+  const props = Object.entries(d.propiedades);
+  const crudos = [desplegable(texto(T.propiedades_udev, { n: props.length }), props.map(([k, v]) => k + "=" + v).join("\n"))];
+  if (d.lsusb) crudos.push(desplegable(T.lsusb, d.lsusb));
+  for (const c of (so && so.crudos) || []) crudos.push(desplegable(c.titulo, c.texto));
+  tarjetas.push(tarjetaD(T.crudos, "", crudos));
+
+  // sin cambios no se toca nada (se cerrarían los desplegables que el usuario haya abierto)
+  const firma = JSON.stringify([d, so, dev && d.hub ? [dev.cuenta, dev.arbol] : null]);
+  if (firma === detalle.firmaInfo) return;
+  detalle.firmaInfo = firma;
+  const abiertos = new Set([...detalle.info.querySelectorAll("details[open] summary")].map((x) => x.textContent));
+  poner(detalle.info, cabeza, h("div", { class: "masonry" }, tarjetas));
+  for (const x of detalle.info.querySelectorAll("details")) if (abiertos.has(x.firstChild.textContent)) x.open = true;
+  detalle.titulo.textContent = d.titulo + "  ·  " + d.id;
+  detalle.izquierda.textContent = d.id + " · " + (d.fabricante || T.fabricante_desconocido);
+}
+
+function actualizarDetalle() {
+  if (!estado || vista.tipo !== "detalle" || !detalle) return;
+  actualizarCabecera();
+  const d = dispositivoDe(detalle.ruta);
+  detalle.baja.hidden = !!d;
+  detalle.punto.className = "punto " + (d ? "conectado" : "desconectado");
+  detalle.conectado.textContent = d ? T.conectado : T.desconectado;
+  if (!d) return;
+  if (!detalle.izquierda.textContent) detalle.izquierda.textContent = d.id + " · " + (d.fabricante || T.fabricante_desconocido);
+  if (!detalle.titulo.textContent) detalle.titulo.textContent = d.titulo + "  ·  " + d.id;
+  if (d.hub) {         // se ha enchufado o desenchufado algo en el hub: se vuelve a leer lo que ofrece por dentro
+    const firma = JSON.stringify(d.arbol);
+    if (detalle.firmaArbol !== null && firma !== detalle.firmaArbol) cargarDetalle(detalle.ruta);
+    detalle.firmaArbol = firma;
+  }
+  pintarInfo();
+}
+
+// ---- «Drivers and applications» y «Configuration»: grupos de elementos con sus acciones
 function grupoSoftware(g) {
-  return h("div", { class: "tarjeta" }, h("h3", null, g.titulo), g.subtitulo ? h("div", { class: "tenue pequeno" }, g.subtitulo) : null,
-    g.items.map((it) => h("div", { class: "elemento" },
-      h("div", null, h("b", null, it.titulo), " ", it.estado ? h("span", { class: "etiqueta " + it.nivel }, it.estado) : null),
-      it.desc ? h("div", { class: "desc" }, it.desc) : null,
-      it.acciones.length ? h("div", { class: "botones" }, it.acciones.map((a) => botonAccion(a))) : null)));
+  return tarjetaD(g.titulo, g.subtitulo, g.items.map((it) => h("div", { class: "caja" },
+    h("div", { class: "arriba" }, h("span", { class: "mod-name" }, it.titulo), it.estado ? insignia(it.estado, it.nivel) : null),
+    it.desc ? h("div", { class: "dim desc" }, it.desc) : null,
+    it.acciones.length ? h("div", { class: "botones" }, it.acciones.map((a) => botonAccion(a))) : null)));
+}
+
+function buscarSoftware(ruta) {
+  return seguir("/api/software?ruta=", ruta, (datos) => {
+    if (datos.error) return poner(detalle.sw, datos.ausente ? null : h("div", { class: "aviso-barra error-barra" }, texto(T.error, { error: datos.error })));
+    poner(detalle.sw, datos.grupos.map(grupoSoftware), datos.listo ? null : h("div", { class: "card cargando" }, T.buscando));
+  });
+}
+
+function buscarConfiguracion(ruta) {
+  return seguir("/api/configuracion?ruta=", ruta, (c) => {
+    if (!c.listo) return;
+    if (c.error) return poner(detalle.conf, c.ausente ? null : h("div", { class: "aviso-barra error-barra" }, texto(T.error, { error: c.error })));
+    poner(detalle.conf,
+      h("div", { class: "card detalle-card" }, h("div", { class: "arriba" }, h("span", { class: "seccion" }, T.se_puede_configurar), insignia(c.nivel_texto, c.nivel_estado)),
+        c.razones.map((r) => h("div", { class: "dim" }, "• " + r))),
+      c.grupos.map(grupoSoftware));
+  });
 }
 
 function botonAccion(a) {
@@ -493,9 +626,10 @@ async function lanzar(a, boton) {
   const antes = boton.textContent;
   boton.textContent = T.trabajando;
   const salida = h("pre"), titulo = h("b", null, a.etiqueta);
-  detalle.trabajo.replaceChildren(h("div", { class: "tarjeta" }, h("div", null, titulo, " ", h("span", { class: "tenue pequeno" }, T.salida)), salida));
+  detalle.trabajo.replaceChildren(h("div", { class: "card salida-orden" }, h("div", null, titulo, " ", h("span", { class: "tenue pequeno" }, T.salida)), salida));
+  const ruta = vista.ruta;
   try {
-    const { trabajo } = await api("/api/accion", { ruta: vista.ruta, id: a.id });
+    const { trabajo } = await api("/api/accion", { ruta, id: a.id });
     for (;;) {
       const t = await api("/api/trabajo?id=" + trabajo);
       salida.textContent = t.salida;
@@ -512,13 +646,14 @@ async function lanzar(a, boton) {
   }
   boton.disabled = false;
   boton.textContent = antes;
-  if (vista.tipo === "detalle") buscarSoftware(vista.ruta);
+  if (vigente(ruta)) { buscarSoftware(ruta); buscarConfiguracion(ruta); }       // lo que se ve (instalado o no) ha podido cambiar
 }
 
 // ------------------------------------------------------------------------------------------------- el ciclo
 function enrutar() {
   const m = /^#\/d\/(.+)$/.exec(location.hash);
   const ruta = m ? decodeURIComponent(m[1]) : null;
+  document.body.classList.remove("secundaria");          // el detalle, como las ventanas secundarias del escritorio, lleva fondo liso
   if (ruta) { vista = { tipo: "detalle", ruta }; pintarDetalle(ruta); }
   else { vista = { tipo: "lista" }; pintarLista(); }
 }

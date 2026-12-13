@@ -31,12 +31,11 @@ import time
 from collections import deque
 from urllib.parse import parse_qs, urlsplit
 
-from . import (__version__, actividad, conexion, configuracion, fondosvg, funciones, i18n, iconos, paleta, paquetes,
-               puertos, resolver, sistema, usbinfo, webconf)
+from . import (__version__, actividad, conexion, configuracion, fondosvg, funciones, i18n, iconos, jerarquia, paleta,
+               paquetes, puertos, resolver, sistema, sondas, usbinfo, webconf)
 from .i18n import N_, _
 
 INTERVALO = 2.0            # cada cuánto mira el servicio los dispositivos y lo que mueven
-HISTORIAL = 60             # muestras de actividad que se guardan por dispositivo (2 minutos)
 REPOSO = 10.0              # un dispositivo recién enchufado se vuelve a leer a los 3 y 10 s: el kernel aún enlaza drivers
 MAX_CUERPO = 16 * 1024
 SESION_S = 12 * 3600
@@ -67,7 +66,7 @@ TEXTOS = {
     "salir": N_("Sign out"), "mal": N_("Wrong password"), "demasiados": N_("Too many attempts. Try again in a minute."),
     "ninguno": N_("No USB devices connected"), "nuevo": N_("New device"), "conectado": N_("Connected"),
     "desconectado": N_("Disconnected"), "libre": N_("Free"),
-    "ver_hubs": N_("Show hubs"), "ram": N_("RAM"), "trabajando": N_("Working…"),
+    "ram": N_("RAM"), "trabajando": N_("Working…"),
     "buscando": N_("Searching for drivers and applications…"), "salida": N_("Command output"),
     "solo_lectura": N_("This server does not allow actions: the suggestions are read only."),
     "sin_conexion": N_("Connection with the server lost"), "error": N_("Error: {error}"),
@@ -90,6 +89,17 @@ TEXTOS = {
                     "is A or C."),
     "nota_uso": N_("A port is shown once something has been plugged into it."),
     "sin_usar": N_("Ports not used yet: {n}"),
+    "informacion": N_("Information"), "copiar": N_("Copy"), "copiar_ayuda": N_("Copy all the information to the clipboard"),
+    "copiado": N_("Information copied to the clipboard"), "volver_ayuda": N_("Back to the list of devices"),
+    "que_ofrece_hub": N_("What this hub offers"), "que_ofrece": N_("What it offers"),
+    "colgado_del_hub": N_("Connected to this hub"), "hub_vacio": N_("Nothing is connected to this hub."),
+    "integrado": N_("Built into the hub"),
+    "interfaces_ayuda": N_("Each interface can have its own driver"),
+    "interfaz_n": N_("Interface {number} · {label}"), "clase": N_("Class"), "subclase_protocolo": N_("Subclass / protocol"),
+    "driver_enlazado": N_("Bound driver"), "modulos": N_("Kernel modules"), "no_hay": N_("none found"),
+    "nodos": N_("Nodes created in the system"), "crudos": N_("Raw data"), "propiedades_udev": N_("udev properties ({n})"),
+    "consejos": N_("Tips"), "leyendo_mas": N_("Reading more information from the device…"),
+    "comprobando_config": N_("Checking what can be configured…"), "se_puede_configurar": N_("Can it be configured?"),
 }
 
 
@@ -122,16 +132,45 @@ def datos_puertos(lista: list[puertos.Puerto], infos: list[usbinfo.DeviceInfo]) 
             "mejoras": [{"titulo": m.titulo, "texto": m.texto} for m in puertos.mejoras(infos, lista)]}
 
 
+def _funcion(f: funciones.Funcion) -> dict:
+    return {"clave": f.clave, "titulo": f.titulo, "resumen": f.resumen, "filas": [[k, v] for k, v in f.filas],
+            "estado": _(f.estado) if f.estado else "", "nivel": resolver.nivel_estado(f.estado) if f.estado else ""}
+
+
+def _nodo(n: jerarquia.Nodo) -> dict:
+    """Un dispositivo del árbol de un hub, con lo que cuelga de él: lo que la página enseña en cada fila."""
+    i = n.info
+    return {"ruta": os.path.basename(i.syspath), "emoji": iconos.emoji_de(i), "titulo": i.title, "fabricante": i.vendor,
+            "id": i.usb_id, "integrado": n.integrado,
+            "funciones": [{"titulo": f.titulo, "resumen": f.resumen} for f in i.funciones],
+            "hijos": [_nodo(h) for h in n.hijos]}
+
+
 def datos_detalle(info: usbinfo.DeviceInfo) -> dict:
+    """La página de información de un dispositivo (la «Information» de la ventana). Si es un hub, ya lleva lo que cuelga
+    de él (jerarquia.completar) y lo que ofrece por dentro."""
     return {
         "ruta": os.path.basename(info.syspath), "id": info.usb_id, "titulo": info.title, "hub": info.is_hub,
-        "secciones": [{"titulo": t, "filas": [[k, v] for k, v in filas]} for t, filas in [*info.sections, *info.extra]],
-        "interfaces": [{"nombre": i.name, "clase": usbinfo.class_name(i.cls), "subclase": i.subcls, "protocolo": i.proto,
-                        "controlador": i.driver or "", "modulos": i.modules, "endpoints": i.endpoints}
+        "emoji": iconos.emoji_de(info), "fabricante": info.vendor, "capacidad": info.capacidad,
+        "puede_tardar": sondas.puede_tardar(info),
+        "secciones": [{"titulo": t, "filas": [[k, v] for k, v in filas]} for t, filas in info.sections],
+        "funciones": [_funcion(f) for f in info.funciones],
+        "interfaces": [{"nombre": i.name, "numero": i.number, "etiqueta": i.label or usbinfo.class_name(i.cls),
+                        "clase": usbinfo.class_name(i.cls),
+                        "subclase_protocolo": f"0x{(i.subcls or 0):02x} / 0x{(i.proto or 0):02x}",
+                        "controlador": i.driver or "", "modulos": i.modules, "modalias": i.modalias or "",
+                        "endpoints": i.endpoints}
                        for i in info.interfaces],
-        "nodos": [[s, n] for s, n in info.nodes], "consejos": info.consejos, "lsusb": info.lsusb,
+        "nodos": [[s, n] for s, n in info.nodes], "lsusb": info.lsusb, "texto": info.as_text(),
         "propiedades": dict(sorted(info.props.items())),
     }
+
+
+def datos_sondeo(info: usbinfo.DeviceInfo) -> dict:
+    """Lo que dicen las sondas (el teléfono por ADB, el almacenamiento MTP, los atributos de udev): lo que no está en sysfs."""
+    return {"resumen": info.resumen, "consejos": list(info.consejos),
+            "secciones": [{"titulo": t, "filas": [[k, v] for k, v in filas]} for t, filas in info.extra],
+            "crudos": [{"titulo": t, "texto": x} for t, x in info.crudos], "texto": info.as_text()}
 
 
 def datos_software(grupo: resolver.Group, acciones: dict) -> dict:
@@ -181,7 +220,6 @@ class Vigilante:
         self.vistos: dict[str, float] = {}         # cuándo se vio cada uno por primera vez
         self.releidos: dict[str, int] = {}         # cuántas relecturas de «asentamiento» lleva
         self.pendientes: dict[str, float] = {}     # enchufados hace menos de un ciclo: se espera a que se asienten
-        self.historial: dict[str, deque] = {}
         self.tasas: dict[str, actividad.Tasa] = {}
         self.puertos: list[puertos.Puerto] = []          # con lo que se sabe de ellos (puertos.ajustar)
         self.puertos_crudos: list[puertos.Puerto] = []   # tal como los lee el sistema
@@ -250,7 +288,6 @@ class Vigilante:
                 continue
             with self.bloqueo:
                 self.infos[nombre], self.vistos[nombre], self.releidos[nombre] = info, ahora, 2 if primera else 0
-                self.historial[nombre] = deque(maxlen=HISTORIAL)
             if not primera and info.vid not in IGNORADOS:
                 previo = self.registro.buscar(info)
                 if not info.is_hub:
@@ -263,7 +300,7 @@ class Vigilante:
         for nombre in sorted(conocidos - set(rutas)):
             with self.bloqueo:
                 info = self.infos.pop(nombre)
-                for d in (self.vistos, self.releidos, self.historial):
+                for d in (self.vistos, self.releidos):
                     d.pop(nombre, None)
             if info.vid not in IGNORADOS:
                 self._evento("desconectado", info, False)
@@ -285,10 +322,6 @@ class Vigilante:
         tasas = self.seguimiento.actualizar(infos)
         with self.bloqueo:
             self.tasas = tasas
-            for nombre, info in self.infos.items():
-                t = tasas.get(info.syspath)
-                if t is not None and nombre in self.historial:
-                    self.historial[nombre].append([round(t.entrada), round(t.salida), round(t.urbs, 1)])
         try:
             crudos = puertos.leer_puertos()
         except OSError:
@@ -345,10 +378,20 @@ class Vigilante:
             infos = list(self.infos.items())
             lista = list(self.puertos)
             en = {e.ocupante: p for p in lista for e in p.enlaces if e.ocupante}
+            # Como la ventana: las tarjetas son los dispositivos enchufados al equipo (lo que cuelga de un hub va dentro de
+            # su tarjeta, en árbol) y las dos mitades de un hub USB 3 son una sola tarjeta.
+            nodos = jerarquia.construir([i for _n, i in infos if i.vid not in IGNORADOS], jerarquia.gemelos(lista))
+            por_nombre: dict[str, jerarquia.Nodo] = {}
+            pendientes = list(nodos)
+            while pendientes:
+                n = pendientes.pop()
+                por_nombre[os.path.basename(n.info.syspath)] = n
+                pendientes += n.hijos
             dispositivos = []
-            for nombre, info in sorted(infos, key=lambda x: (x[1].is_hub, puertos._clave_natural(x[0]))):
+            for nombre, info in sorted(infos, key=lambda x: x[1].syspath):        # el orden de la ventana: el de sysfs
                 t = self.tasas.get(info.syspath) or actividad.Tasa()
                 p = en.get(nombre)
+                nodo = por_nombre.get(nombre)
                 dispositivos.append({
                     "ruta": nombre, "id": info.usb_id, "titulo": info.title, "fabricante": info.vendor,
                     "emoji": iconos.emoji_de(info), "raiz": info.vid in IGNORADOS,
@@ -357,13 +400,17 @@ class Vigilante:
                     "controlador": usbinfo.tiene_controlador(info), "capacidad": info.capacidad,
                     "velocidad": puertos.nombre_velocidad(info.velocidad) if info.velocidad else "",
                     "puerto": _de_puerto(p) if p is not None and p.usable else None,
+                    "gemelo": os.path.basename(nodo.gemelo.syspath) if nodo is not None and nodo.gemelo else "",
+                    "n_puertos": info.n_puertos,
+                    "arbol": [_nodo(h) for h in nodo.hijos] if nodo is not None and info.is_hub else [],
+                    "cuenta": _("{used} of {total} ports in use").format(used=len(nodo.hijos), total=info.n_puertos)
+                              if nodo is not None and info.is_hub else "",
                     "actividad": {"entrada": round(t.entrada), "salida": round(t.salida), "urbs": round(t.urbs, 1),
                                   "bytes": t.con_bytes},
-                    "historial": list(self.historial.get(nombre, ())),
                 })
             eventos = list(self.eventos)[-50:][::-1]
-        return {"dispositivos": dispositivos, "eventos": eventos,
-                "puertos": datos_puertos(lista, [i for _n, i in infos])}
+        return {"dispositivos": dispositivos, "tarjetas": [os.path.basename(n.info.syspath) for n in nodos],
+                "eventos": eventos, "puertos": datos_puertos(lista, [i for _n, i in infos])}
 
 
 # ----------------------------------------------------------------------------- búsquedas y trabajos
@@ -407,9 +454,66 @@ class Busquedas:
             b = self.por_ruta.get(nombre)
             return (b or {}).get("acciones", {}).get(ident)
 
+    def olvidar(self, nombre: str):
+        """Tira lo buscado de un dispositivo: lo siguiente que se pida se busca de nuevo (tras instalar algo, lo que se
+        ve ha cambiado y no debe esperar a que caduque)."""
+        with self.bloqueo:
+            self.por_ruta.pop(nombre, None)
+
     def vista(self, b: dict) -> dict:
         with self.bloqueo:
             return {"listo": b["listo"], "grupos": list(b["grupos"])}
+
+
+class Configuraciones(Busquedas):
+    """¿Se puede configurar el dispositivo?: el veredicto con sus razones y los grupos de valores y herramientas de la
+    pestaña «Configuration» de la ventana (configuracion.informe). Tardan poco, pero leen el sistema: en segundo plano."""
+
+    def _buscar(self, b: dict, info: usbinfo.DeviceInfo):
+        try:
+            informe = configuracion.informe(info)
+            b["nivel"] = informe.nivel
+            b["razones"] = [texto for _nivel, texto in informe.evaluacion.razones]
+            for grupo in informe.grupos:
+                d = datos_software(grupo, b["acciones"])
+                with self.bloqueo:
+                    b["grupos"].append(d)
+        except Exception as e:  # noqa: BLE001
+            b["error"] = str(e)
+        finally:
+            with self.bloqueo:
+                b["listo"] = True
+
+    def vista(self, b: dict) -> dict:
+        with self.bloqueo:
+            nivel = b.get("nivel", "")
+            return {"listo": b["listo"], "nivel": nivel, "error": b.get("error", ""),
+                    "nivel_texto": _(configuracion.NIVELES[nivel]) if nivel in configuracion.NIVELES else "",
+                    "nivel_estado": resolver.nivel_estado(configuracion.NIVELES[nivel]) if nivel in configuracion.NIVELES else "",
+                    "razones": list(b.get("razones", ())), "grupos": list(b["grupos"])}
+
+
+class Sondeos(Busquedas):
+    """Las sondas de la ventana (sondas.py), que preguntan al propio aparato lo que sysfs no dice: pueden tardar unos
+    segundos (un teléfono por ADB), así que van en segundo plano y la página las pide hasta que terminan."""
+
+    def __init__(self, puertos_de, validez_s: float = 300.0, reloj=time.time):
+        super().__init__(validez_s, reloj)
+        self.puertos_de = puertos_de          # función: los puertos del equipo (para completar los hubs)
+
+    def _buscar(self, b: dict, info: usbinfo.DeviceInfo):
+        try:
+            completa = jerarquia.completar(usbinfo.collect(info.syspath, with_lsusb=True), self.puertos_de())
+            b["datos"] = datos_sondeo(sondas.completar(completa))
+        except Exception as e:  # noqa: BLE001
+            b["error"] = str(e)
+        finally:
+            with self.bloqueo:
+                b["listo"] = True
+
+    def vista(self, b: dict) -> dict:
+        with self.bloqueo:
+            return {"listo": b["listo"], "error": b.get("error", ""), **(b.get("datos") or {})}
 
 
 class Trabajo:
@@ -553,6 +657,8 @@ class Aplicacion:
         self.vigilante = vigilante
         self.sesiones = Sesiones(self.token)
         self.busquedas = Busquedas()
+        self.configuraciones = Configuraciones()
+        self.sondeos = Sondeos(lambda: vigilante.puertos_crudos)
         self.trabajos = Trabajos()
         self.cpu = sistema.procesador()
 
@@ -677,7 +783,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
             return self.error(401)
         consulta = {k: v[0] for k, v in parse_qs(url.query).items()}
         ruta = {"/api/sesion": self.get_sesion, "/api/estado": self.get_estado, "/api/dispositivo": self.get_dispositivo,
-                "/api/software": self.get_software, "/api/trabajo": self.get_trabajo}.get(url.path)
+                "/api/software": self.get_software, "/api/configuracion": self.get_configuracion,
+                "/api/sondeo": self.get_sondeo, "/api/trabajo": self.get_trabajo}.get(url.path)
         if ruta is None:
             return self.error(404)
         ruta(consulta)
@@ -697,6 +804,7 @@ class Manejador(http.server.BaseHTTPRequestHandler):
             return self.error(404)
         try:
             completa = usbinfo.collect(info.syspath, with_lsusb=True)     # con lsusb -v entero (root lo lee todo)
+            jerarquia.completar(completa, self.app.vigilante.puertos_crudos)      # lo que cuelga de un hub y lo que ofrece
         except Exception as e:  # noqa: BLE001
             return self.error(500, str(e))
         self.json(datos_detalle(completa))
@@ -706,6 +814,18 @@ class Manejador(http.server.BaseHTTPRequestHandler):
         if info is None:
             return self.error(404)
         self.json(self.app.busquedas.vista(self.app.busquedas.obtener(consulta["ruta"], info)))
+
+    def get_configuracion(self, consulta):
+        info = self.info(consulta)
+        if info is None:
+            return self.error(404)
+        self.json(self.app.configuraciones.vista(self.app.configuraciones.obtener(consulta["ruta"], info)))
+
+    def get_sondeo(self, consulta):
+        info = self.info(consulta)
+        if info is None:
+            return self.error(404)
+        self.json(self.app.sondeos.vista(self.app.sondeos.obtener(consulta["ruta"], info)))
 
     def get_trabajo(self, consulta):
         t = self.app.trabajos.todos.get(consulta.get("id", ""))
@@ -768,7 +888,7 @@ class Manejador(http.server.BaseHTTPRequestHandler):
         ruta, ident = datos.get("ruta"), datos.get("id")
         if not isinstance(ruta, str) or not isinstance(ident, str):
             return self.error(400)
-        accion = self.app.busquedas.accion(ruta, ident)
+        accion = self.app.busquedas.accion(ruta, ident) or self.app.configuraciones.accion(ruta, ident)
         if accion is None:
             return self.error(404)
         tipo, carga, etiqueta = accion
@@ -779,6 +899,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
         if t is None:
             return self.error(409, "Another action is running")
         self.auditar("action: " + " ".join(orden[0]))
+        self.app.busquedas.olvidar(ruta)          # lo que se ve (instalado o no) va a cambiar: la próxima vez se busca de nuevo
+        self.app.configuraciones.olvidar(ruta)
         self.json({"trabajo": t.id})
 
 

@@ -409,6 +409,14 @@ suggestions of drivers and applications as the window.
   learns them by itself and remembers them in `/var/lib/confusb/puertos.json`, so on a server that has just been
   installed the list fills up as devices are plugged in and out (the panel says how many ports have not been used yet).
   The card of each device says which port it is plugged into, at what speed it works and where the port is.
+- **The detail of a device** opens like the secondary window of the desktop: «Information» (what the device offers,
+  identification, descriptors, system, topology, interfaces and raw data), «Drivers and applications» and
+  «Configuration», with a «Copy» button that puts all the information on the clipboard. A **hub** is one card with what
+  hangs from it as a tree (the two halves of a USB 3 hub, which the system sees as two hubs, are one card), and each
+  row opens the detail of that device. On opening a detail, the service asks the device itself what the system does
+  not know (the phone through ADB, the MTP storage, the udev attributes); it does it **as root**, like the window
+  does as a user, and it can take a few seconds, shown as «Searching…». The note about video outputs of docks, which
+  points to the Displays settings of the desktop, is not shown on the page.
 - `sudo confusb --web disable` closes the port again (without restarting anything). `confusb --web status` says how it
   is. The state is in `/etc/confusb/` and `/var/lib/confusb/`; both are removed when the package is purged.
 - When the package is upgraded, the service restarts by itself and keeps its configuration.

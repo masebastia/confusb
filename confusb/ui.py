@@ -22,18 +22,12 @@ from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
-from .i18n import N_, _  # noqa: E402
+from .i18n import _  # noqa: E402
 from .iconos import emoji_de  # noqa: E402,F401
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, FilaDeTarjetas, InfoSistema,  # noqa: E402
                           InterfazDialogo, Masonry, SelectorIdioma, boton, bruto, datos, desplazable, estado, icono,
                           in_thread, label, pastillas, pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
-
-
-# Lo que no se puede ver desde USB (ver funciones.py): se dice en la tarjeta de un hub que lleva cosas dentro
-NOTA_VIDEO = N_("The video outputs of a dock (HDMI, DisplayPort, VGA…) may not show up here: when they work through "
-                "the USB-C cable the graphics card handles them, and the DisplayLink ones are created by their own "
-                "driver. Look for them in Settings → Displays.")
 
 
 def titulo_ventana(texto: str) -> str:
@@ -597,7 +591,7 @@ class DeviceWindow(VentanaBase):
             c = tarjeta(_("What this hub offers") if info.is_hub else _("What it offers"))
             # lo que una base USB-C o DisplayLink saca por vídeo no siempre se ve desde USB (ver funciones.py)
             sin_video = info.is_hub and not any(f.clave == "video" for f in info.funciones)
-            c.append(vistaarbol.funciones(info.funciones, _(NOTA_VIDEO) if sin_video else ""))
+            c.append(vistaarbol.funciones(info.funciones, _(funciones.NOTA_VIDEO) if sin_video else ""))
             self.tarjetas_hub.append(c)
         if info.is_hub:
             nodo = jerarquia.arbol_de(info)

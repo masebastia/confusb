@@ -412,6 +412,15 @@ abierta) y las mismas sugerencias de controladores y aplicaciones que la ventana
   aprende solo y los recuerda en `/var/lib/confusb/puertos.json`, así que en un servidor recién instalado la lista se
   va llenando según se enchufan y desenchufan dispositivos (el panel dice cuántos puertos aún no se han usado). La
   tarjeta de cada dispositivo dice a qué puerto está enchufado, a qué velocidad funciona y dónde está el puerto.
+- **El detalle de un dispositivo** se abre como la ventana secundaria del escritorio: «Información» (lo que ofrece el
+  dispositivo, identificación, descriptores, sistema, topología, interfaces y datos sin procesar), «Controladores y
+  aplicaciones» y «Configuración», con un botón «Copiar» que pone toda la información en el portapapeles. Un **hub**
+  es una sola tarjeta con lo que cuelga de él en árbol (las dos mitades de un hub USB 3, que el sistema ve como dos
+  hubs, son una tarjeta), y cada fila abre el detalle de ese dispositivo. Al abrir un detalle, el servicio pregunta al
+  propio aparato lo que el sistema no sabe (el teléfono por ADB, el almacenamiento MTP, los atributos de udev); lo hace
+  **como root**, como la ventana lo hace como usuario, y puede tardar unos segundos, que se ven como «Buscando…». La
+  nota sobre las salidas de vídeo de las bases de conexión, que remite a la configuración de pantallas del escritorio,
+  no sale en la página.
 - `sudo confusb --web disable` vuelve a cerrar el puerto (sin reiniciar nada). `confusb --web status` dice cómo está.
   El estado está en `/etc/confusb/` y `/var/lib/confusb/`; ambos se borran al purgar el paquete.
 - Al actualizar el paquete, el servicio se reinicia solo y conserva la configuración.

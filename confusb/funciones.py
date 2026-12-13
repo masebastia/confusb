@@ -18,8 +18,13 @@ import re
 from dataclasses import dataclass, field
 
 from . import almacenamiento, kb
-from .i18n import _
+from .i18n import N_, _
 from .usbinfo import DeviceInfo, read
+
+# Lo que no se puede ver desde USB: lo dice la ventana de escritorio en la tarjeta de un hub que lleva cosas dentro
+NOTA_VIDEO = N_("The video outputs of a dock (HDMI, DisplayPort, VGA…) may not show up here: when they work through "
+                "the USB-C cable the graphics card handles them, and the DisplayLink ones are created by their own "
+                "driver. Look for them in Settings → Displays.")
 
 # Los conectores de vídeo del kernel («HDMI-A», «DP»…) con el nombre que les da el usuario (son siglas: no se traducen)
 CONECTORES = {"HDMI-A": "HDMI", "HDMI-B": "HDMI", "DP": "DisplayPort", "eDP": "eDP", "VGA": "VGA", "DVI-D": "DVI",

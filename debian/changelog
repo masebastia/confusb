@@ -32,6 +32,21 @@ confusb (0.2.17-1) UNRELEASED; urgency=medium
     "Location" of a port is recorded from the page unless the server is
     read only ("actions-off"). "Could be better connected" is a card of its
     own above the devices, as in the window.
+  * Web access for servers, third step: opening a device shows its detail as
+    the secondary window of the desktop does, with the same background and
+    the tabs "Information", "Drivers and applications" and "Configuration"
+    (the verdict "Can it be configured?" with its reasons, current values and
+    tools), a "Copy" button and a status bar that says whether it is still
+    connected. A hub is one card with what hangs from it as a tree (the two
+    halves of a USB 3 hub are one card; what is built into the hub is marked
+    and what it offers, as Ethernet, is shown) and every row opens the detail
+    of that device. The probes of the window (ADB, MTP, udev attributes) run
+    in the service, as root, when a detail is opened. The actions of the
+    "Configuration" tab can be launched like those of the other tab, and
+    after launching one what was searched is forgotten, so the page does not
+    keep saying "Needs installing" for five minutes. The "Show hubs" box and
+    the speed sparkline of the cards are gone: the activity is drawn in the
+    bottom panel.
   * New text translated in all the languages.
 
  -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 20:40:00 +0100

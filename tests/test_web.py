@@ -492,8 +492,10 @@ class PruebasVigilante(Base):
         d = self.v.estado()["dispositivos"][0]
         self.assertEqual((d["ruta"], d["titulo"], d["velocidad"]), ("1-1", "Teclado", "USB 2.0 · 480 Mb/s"))
         self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "emoji", "raiz", "configuracion", "hub", "clases",
-                                  "drivers", "controlador", "capacidad", "velocidad", "puerto", "actividad", "historial"})
-        self.assertEqual(len(d["historial"]), 1)
+                                  "drivers", "controlador", "capacidad", "velocidad", "puerto", "actividad", "gemelo", "n_puertos",
+                                  "arbol", "cuenta"})
+        self.assertEqual((d["gemelo"], d["n_puertos"], d["cuenta"]), ("", 0, ""))      # no es un hub
+        self.assertEqual(d["arbol"], [])
         self.assertIsNone(d["puerto"])          # sin puertos que leer no se sabe dónde está enchufado
 
     def test_los_hubs_raiz_del_sistema_se_marcan_para_que_la_pagina_no_los_cuente(self):
@@ -634,7 +636,6 @@ class PruebasServidor(Base):
         self.token = self.conf.token()
         self.vig = web.Vigilante(self.estado_dir)
         self.vig.infos["1-5"] = dispositivo("1-5", titulo="<img src=x onerror=alert(1)>")
-        self.vig.historial["1-5"] = web.deque([[1, 2, 3.0]], maxlen=60)
         self.app = web.Aplicacion(self.conf, self.vig)
         self.http = web._HTTP("127.0.0.1", 0, self.app)
         self.puerto = self.http.server_address[1]

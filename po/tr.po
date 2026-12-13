@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 12:21+0100\n"
+"POT-Creation-Date: 2026-12-13 12:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Türkçe\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:429 confusb/ui.py:534
+#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
 msgid "Capacity"
 msgstr "Kapasite"
 
@@ -50,7 +50,7 @@ msgstr "Dosya sistemi"
 msgid "Mounted at"
 msgstr "Bağlama noktası"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:225 confusb/sondas.py:315
+#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:317
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} boş"
@@ -472,13 +472,13 @@ msgstr "Web erişimi açık: {url}"
 msgid "Web access is off."
 msgstr "Web erişimi kapalı."
 
-#: confusb/componentes.py:849 confusb/ui.py:826 confusb/ui.py:860
-#: confusb/web.py:66
+#: confusb/componentes.py:849 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/web.py:65
 msgid "Working…"
 msgstr "Çalışıyor…"
 
-#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:832
-#: confusb/ui.py:866 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:833
+#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Hata: {error}"
@@ -619,7 +619,7 @@ msgstr "Düz"
 msgid "Adaptive"
 msgstr "Uyarlanabilir"
 
-#: confusb/configuracion.py:388 confusb/resolver.py:189
+#: confusb/configuracion.py:388 confusb/resolver.py:163
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Önce «{name}» kurun"
@@ -772,21 +772,21 @@ msgstr "libratbag'dan desteklemesini iste"
 msgid "Configuration tools"
 msgstr "Yapılandırma araçları"
 
-#: confusb/configuracion.py:523 confusb/ui.py:435 confusb/ui.py:486
+#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
 msgid "Configuration"
 msgstr "Yapılandırma"
 
-#: confusb/configuracion.py:523 confusb/ui.py:652
+#: confusb/configuracion.py:523 confusb/ui.py:653
 msgid "Can it be configured?"
 msgstr "Yapılandırılabilir mi?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:494
-#: confusb/web.py:64
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/web.py:63
 msgid "Connected"
 msgstr "Bağlı"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:886
-#: confusb/web.py:65
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Bağlantı kesildi"
 
@@ -802,7 +802,7 @@ msgstr "MAC adresi"
 msgid "Speed"
 msgstr "Hız"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:433
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
 msgid "Driver"
 msgstr "Sürücü"
 
@@ -826,7 +826,7 @@ msgstr ""
 msgid "Storage"
 msgstr "Depolama"
 
-#: confusb/funciones.py:188 confusb/resolver.py:206
+#: confusb/funciones.py:188 confusb/resolver.py:180
 #, python-brace-format
 msgid "Driver: {driver}"
 msgstr "Sürücü: {driver}"
@@ -860,11 +860,11 @@ msgstr "Aygıta"
 msgid "From the device"
 msgstr "Aygıttan"
 
-#: confusb/kb.py:17
+#: confusb/kb.py:18
 msgid "PC/SC service and CCID drivers"
 msgstr "PC/SC hizmeti ve CCID sürücüleri"
 
-#: confusb/kb.py:18
+#: confusb/kb.py:19
 msgid ""
 "pcscd is the daemon that manages smart card readers; libccid provides the "
 "driver for standard USB readers (CCID). Without pcscd the reader shows up in "
@@ -874,11 +874,11 @@ msgstr ""
 "standart USB okuyucular (CCID) için sürücüyü sağlar. pcscd olmadan okuyucu "
 "USB'de görünür ama hiçbir uygulama onu kullanamaz."
 
-#: confusb/kb.py:22
+#: confusb/kb.py:23
 msgid "OpenSC (PKCS#11, supports DNIe and other cards)"
 msgstr "OpenSC (PKCS#11, DNIe ve diğer kartları destekler)"
 
-#: confusb/kb.py:23
+#: confusb/kb.py:24
 msgid ""
 "Library and tools for cryptographic cards. It includes support for the DNIe "
 "(3.0/4.0) and the PKCS#11 module used by Firefox/Chromium and AutoFirma. "
@@ -888,27 +888,27 @@ msgstr ""
 "Firefox/Chromium ile AutoFirma'nın kullandığı PKCS#11 modülünü içerir. Eski "
 "DNIe'ler (2.0) resmi DNIe modülüne ihtiyaç duyabilir."
 
-#: confusb/kb.py:26
+#: confusb/kb.py:27
 msgid "List readers"
 msgstr "Okuyucuları listele"
 
-#: confusb/kb.py:27
+#: confusb/kb.py:28
 msgid "Card info (ATR)"
 msgstr "Kart bilgileri (ATR)"
 
-#: confusb/kb.py:28
+#: confusb/kb.py:29
 msgid "List PKCS#11 slots"
 msgstr "PKCS#11 yuvalarını listele"
 
-#: confusb/kb.py:29
+#: confusb/kb.py:30
 msgid "List certificates"
 msgstr "Sertifikaları listele"
 
-#: confusb/kb.py:34
+#: confusb/kb.py:35
 msgid "pcsc-tools (reader and card monitor)"
 msgstr "pcsc-tools (okuyucu ve kart izleyicisi)"
 
-#: confusb/kb.py:35
+#: confusb/kb.py:36
 msgid ""
 "pcsc_scan shows in real time when a card is inserted or removed and decodes "
 "its ATR."
@@ -916,29 +916,26 @@ msgstr ""
 "pcsc_scan, bir kart takıldığında veya çıkarıldığında gerçek zamanlı gösterir "
 "ve ATR'sini çözer."
 
-#: confusb/kb.py:37
+#: confusb/kb.py:38
 msgid "Open pcsc_scan"
 msgstr "pcsc_scan'i aç"
 
-#: confusb/kb.py:40
+#: confusb/kb.py:41
 msgid "AutoFirma (electronic signature)"
 msgstr "AutoFirma (elektronik imza)"
 
-#: confusb/kb.py:41
+#: confusb/kb.py:42
 msgid ""
 "Official Spanish Government application to sign documents with the DNIe or a "
-"digital certificate. It is not in the Debian repositories: it is downloaded "
-"from firmaelectronica.gob.es."
-msgstr ""
-"İspanya hükûmetinin DNIe veya dijital sertifika ile belge imzalamak için "
-"resmi uygulaması. Debian depolarında yoktur: firmaelectronica.gob.es "
-"adresinden indirilir."
+"digital certificate. It is not in the distribution's repositories: it is "
+"downloaded from firmaelectronica.gob.es."
+msgstr "İspanya hükûmetinin DNIe veya dijital sertifika ile belge imzalamak için resmi uygulaması. Dağıtımın depolarında yoktur: firmaelectronica.gob.es adresinden indirilir."
 
-#: confusb/kb.py:48 confusb/usbinfo.py:24
+#: confusb/kb.py:49 confusb/usbinfo.py:24
 msgid "Mass storage"
 msgstr "Yığın depolama"
 
-#: confusb/kb.py:48
+#: confusb/kb.py:49
 msgid ""
 "The system mounts it automatically (udisks2). To format or inspect it, use "
 "Disks."
@@ -946,15 +943,15 @@ msgstr ""
 "Sistem onu otomatik olarak bağlar (udisks2). Biçimlendirmek veya incelemek "
 "için Diskler'i kullanın."
 
-#: confusb/kb.py:49
+#: confusb/kb.py:50
 msgid "Open Disks"
 msgstr "Diskler'i aç"
 
-#: confusb/kb.py:52
+#: confusb/kb.py:53
 msgid "Printer (CUPS)"
 msgstr "Yazıcı (CUPS)"
 
-#: confusb/kb.py:52
+#: confusb/kb.py:53
 msgid ""
 "CUPS detects USB printers automatically; it is configured in Settings → "
 "Printers."
@@ -962,194 +959,190 @@ msgstr ""
 "CUPS, USB yazıcıları otomatik olarak algılar; Ayarlar → Yazıcılar bölümünden "
 "yapılandırılır."
 
-#: confusb/kb.py:53
+#: confusb/kb.py:54
 msgid "Configure printers"
 msgstr "Yazıcıları yapılandır"
 
-#: confusb/kb.py:56
+#: confusb/kb.py:57
 msgid "Camera / video (UVC)"
 msgstr "Kamera / video (UVC)"
 
-#: confusb/kb.py:56
+#: confusb/kb.py:57
 msgid "The kernel's uvcvideo driver supports it. Try it with Snapshot/Cheese."
 msgstr ""
 "Çekirdeğin uvcvideo sürücüsü onu destekler. Snapshot/Cheese ile deneyin."
 
-#: confusb/kb.py:57
+#: confusb/kb.py:58
 msgid "List video devices"
 msgstr "Video aygıtlarını listele"
 
-#: confusb/kb.py:58
+#: confusb/kb.py:59
 msgid "Open Snapshot"
 msgstr "Snapshot'ı aç"
 
-#: confusb/kb.py:61
+#: confusb/kb.py:62
 msgid "USB audio"
 msgstr "USB ses"
 
-#: confusb/kb.py:61
+#: confusb/kb.py:62
 msgid ""
 "Supported by snd-usb-audio. Adjust volumes and outputs with pavucontrol."
 msgstr ""
 "snd-usb-audio tarafından desteklenir. Ses düzeyini ve çıkışları pavucontrol "
 "ile ayarlayın."
 
-#: confusb/kb.py:62
+#: confusb/kb.py:63
 msgid "Volume control"
 msgstr "Ses denetimi"
 
-#: confusb/kb.py:65
+#: confusb/kb.py:66
 msgid "BlueZ stack with a graphical manager."
 msgstr "Grafik yöneticili BlueZ yığını."
 
-#: confusb/kb.py:66
+#: confusb/kb.py:67
 msgid "Bluetooth manager"
 msgstr "Bluetooth yöneticisi"
 
-#: confusb/kb.py:69
+#: confusb/kb.py:70
 msgid "Still camera / image scanner"
 msgstr "Fotoğraf makinesi / görüntü tarayıcı"
 
-#: confusb/kb.py:69
+#: confusb/kb.py:70
 msgid "libgphoto2 for PTP cameras; SANE for scanners."
 msgstr "PTP makineler için libgphoto2; tarayıcılar için SANE."
 
-#: confusb/kb.py:70
+#: confusb/kb.py:71
 msgid "Detect cameras"
 msgstr "Makineleri algıla"
 
-#: confusb/kb.py:71
+#: confusb/kb.py:72
 msgid "Scan documents"
 msgstr "Belge tara"
 
-#: confusb/kb.py:74
+#: confusb/kb.py:75
 msgid "DFU / application specific device"
 msgstr "DFU / uygulamaya özgü aygıt"
 
-#: confusb/kb.py:74
+#: confusb/kb.py:75
 msgid "To update firmware over DFU."
 msgstr "DFU üzerinden bellenimi güncellemek için."
 
-#: confusb/kb.py:75
+#: confusb/kb.py:76
 msgid "List DFU devices"
 msgstr "DFU aygıtlarını listele"
 
-#: confusb/kb.py:78
+#: confusb/kb.py:79
 msgid "Modem / CDC serial port"
 msgstr "Modem / CDC seri bağlantı noktası"
 
-#: confusb/kb.py:78
+#: confusb/kb.py:79
 msgid "ModemManager manages modems; for serial consoles use minicom/picocom."
 msgstr ""
 "ModemManager modemleri yönetir; seri konsollar için minicom/picocom kullanın."
 
-#: confusb/kb.py:79
+#: confusb/kb.py:80
 msgid "List modems"
 msgstr "Modemleri listele"
 
-#: confusb/kb.py:85
+#: confusb/kb.py:86
 msgid "Manages Unifying/Bolt receivers and Logitech devices."
 msgstr "Unifying/Bolt alıcılarını ve Logitech aygıtlarını yönetir."
 
-#: confusb/kb.py:86
+#: confusb/kb.py:87
 msgid "Open Solaar"
 msgstr "Solaar'ı aç"
 
-#: confusb/kb.py:87
+#: confusb/kb.py:88
 msgid "Yubico: YubiKey tools"
 msgstr "Yubico: YubiKey araçları"
 
-#: confusb/kb.py:87
+#: confusb/kb.py:88
 msgid "YubiKey manager and U2F/PAM support."
 msgstr "YubiKey yöneticisi ve U2F/PAM desteği."
 
-#: confusb/kb.py:89
+#: confusb/kb.py:90
 msgid "YubiKey information"
 msgstr "YubiKey bilgileri"
 
-#: confusb/kb.py:90
+#: confusb/kb.py:91
 msgid "Arduino IDE and CLI."
 msgstr "Arduino IDE ve CLI."
 
-#: confusb/kb.py:91
+#: confusb/kb.py:92
 msgid "ST-Link tools."
 msgstr "ST-Link araçları."
 
-#: confusb/kb.py:94
+#: confusb/kb.py:95
 msgid "Device information"
 msgstr "Aygıt bilgileri"
 
-#: confusb/kb.py:95 confusb/kb.py:97
+#: confusb/kb.py:96 confusb/kb.py:98
 msgid "ADB and MTP access."
 msgstr "ADB ve MTP erişimi."
 
-#: confusb/kb.py:98
+#: confusb/kb.py:99
 msgid "Drivers and utilities for HP printers and scanners."
 msgstr "HP yazıcılar ve tarayıcılar için sürücüler ve yardımcı programlar."
 
-#: confusb/kb.py:100
+#: confusb/kb.py:101
 msgid "Support for Canon printers and scanners."
 msgstr "Canon yazıcı ve tarayıcı desteği."
 
-#: confusb/kb.py:101
+#: confusb/kb.py:102
 msgid "Support for Epson printers and scanners."
 msgstr "Epson yazıcı ve tarayıcı desteği."
 
-#: confusb/kb.py:102
+#: confusb/kb.py:103
 msgid "Firmware for Realtek Wi-Fi/Bluetooth/Ethernet adapters."
 msgstr ""
 "Realtek Wi-Fi/Bluetooth/Ethernet bağdaştırıcıları için donanım yazılımı."
 
-#: confusb/kb.py:103
+#: confusb/kb.py:104
 msgid "Atheros firmware."
 msgstr "Atheros donanım yazılımı."
 
-#: confusb/kb.py:104
+#: confusb/kb.py:105
 msgid "MediaTek firmware."
 msgstr "MediaTek donanım yazılımı."
 
-#: confusb/kb.py:105
+#: confusb/kb.py:106
 msgid "WCH CH340 (USB serial)"
 msgstr "WCH CH340 (USB seri)"
 
-#: confusb/kb.py:105 confusb/kb.py:106 confusb/kb.py:107
+#: confusb/kb.py:106 confusb/kb.py:107 confusb/kb.py:108
 #, python-brace-format
 msgid "Supported by the kernel ({module})."
 msgstr "Çekirdek tarafından destekleniyor ({module})."
 
-#: confusb/kb.py:106
+#: confusb/kb.py:107
 msgid "FTDI (USB serial)"
 msgstr "FTDI (USB seri)"
 
-#: confusb/kb.py:108
+#: confusb/kb.py:109
 msgid "DisplayLink (docking stations and video adapters)"
 msgstr "DisplayLink (yerleştirme istasyonları ve video adaptörleri)"
 
-#: confusb/kb.py:109
+#: confusb/kb.py:110
 msgid ""
 "The video outputs of DisplayLink docks and adapters need two things: evdi, a "
-"kernel module that Debian provides, and DisplayLink's own software, which is "
-"not in the repositories and is downloaded from the manufacturer's website. "
-"The older models work with the kernel's udl driver."
-msgstr ""
-"DisplayLink yerleştirme istasyonlarının ve adaptörlerinin video çıkışları "
-"için iki şey gerekir: Debian'ın sağladığı bir çekirdek modülü olan evdi ve "
-"depolarda bulunmayan, üreticinin web sitesinden indirilen DisplayLink'in "
-"kendi yazılımı. Eski modeller çekirdeğin udl sürücüsüyle çalışır."
+"kernel module that many distributions provide, and DisplayLink's own "
+"software, which is not in the repositories and is downloaded from the "
+"manufacturer's website. The older models work with the kernel's udl driver."
+msgstr "DisplayLink yerleştirme istasyonlarının ve adaptörlerinin video çıkışları için iki şey gerekir: birçok dağıtımın sağladığı bir çekirdek modülü olan evdi ve depolarda bulunmayan, üreticinin web sitesinden indirilen DisplayLink'in kendi yazılımı. Eski modeller çekirdeğin udl sürücüsüyle çalışır."
 
-#: confusb/kb.py:117
+#: confusb/kb.py:118
 msgid "OpenMoko / free projects"
 msgstr "OpenMoko / özgür projeler"
 
-#: confusb/kb.py:117
+#: confusb/kb.py:118
 msgid "Many free hardware devices use this VID."
 msgstr "Birçok özgür donanım aygıtı bu VID'yi kullanır."
 
-#: confusb/kb.py:121
+#: confusb/kb.py:122
 msgid "Video outputs (DisplayLink)"
 msgstr "Video çıkışları (DisplayLink)"
 
-#: confusb/kb.py:125
+#: confusb/kb.py:126
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
@@ -1157,11 +1150,11 @@ msgstr ""
 "Oyuncu farelerini yapılandırır: DPI, düğmeler, makrolar ve aydınlatma. "
 "Yalnızca libratbag'ın listelediği modellerle çalışır."
 
-#: confusb/kb.py:126
+#: confusb/kb.py:127
 msgid "Open Piper"
 msgstr "Piper'ı aç"
 
-#: confusb/kb.py:128
+#: confusb/kb.py:129
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
@@ -1169,15 +1162,15 @@ msgstr ""
 "Herhangi bir farenin, klavyenin veya kumandanın düğmelerini ve tuşlarını "
 "yeniden eşler ve makrolar oluşturur."
 
-#: confusb/kb.py:130
+#: confusb/kb.py:131
 msgid "Open input-remapper"
 msgstr "input-remapper'ı aç"
 
-#: confusb/kb.py:132
+#: confusb/kb.py:133
 msgid "Driver and daemon for Razer devices: lighting, DPI and macros."
 msgstr "Razer aygıtları için sürücü ve hizmet: aydınlatma, DPI ve makrolar."
 
-#: confusb/kb.py:134
+#: confusb/kb.py:135
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
@@ -1185,15 +1178,15 @@ msgstr ""
 "Corsair klavyeleri ve fareleri için sürücü ve yapılandırma aracı: "
 "aydınlatma, makrolar ve DPI."
 
-#: confusb/kb.py:135
+#: confusb/kb.py:136
 msgid "Open ckb-next"
 msgstr "ckb-next'i aç"
 
-#: confusb/kb.py:136
+#: confusb/kb.py:137
 msgid "Shows the camera and adjusts its image controls."
 msgstr "Kamerayı gösterir ve görüntü denetimlerini ayarlar."
 
-#: confusb/kb.py:137
+#: confusb/kb.py:138
 msgid "Open guvcview"
 msgstr "guvcview'i aç"
 
@@ -1373,7 +1366,7 @@ msgstr "Kullanıcı alanı"
 msgid "Supported"
 msgstr "Destekleniyor"
 
-#: confusb/resolver.py:54 confusb/web.py:73
+#: confusb/resolver.py:54 confusb/web.py:72
 msgid "Has driver"
 msgstr "Sürücüsü var"
 
@@ -1385,7 +1378,7 @@ msgstr "Kurulması gerekiyor"
 msgid "Not bound"
 msgstr "Bağlı değil"
 
-#: confusb/resolver.py:57 confusb/web.py:73
+#: confusb/resolver.py:57 confusb/web.py:72
 msgid "No driver"
 msgstr "Sürücü yok"
 
@@ -1393,96 +1386,96 @@ msgstr "Sürücü yok"
 msgid "Not in the repositories"
 msgstr "Depolarda yok"
 
-#: confusb/resolver.py:143
+#: confusb/resolver.py:116
 #, python-brace-format
 msgid "Packages: {list}"
 msgstr "Paketler: {list}"
 
-#: confusb/resolver.py:145
+#: confusb/resolver.py:118
 #, python-brace-format
 msgid "Already installed: {list}"
 msgstr "Zaten kurulu: {list}"
 
-#: confusb/resolver.py:147
+#: confusb/resolver.py:120
 #, python-brace-format
 msgid "Not in the repositories: {list}"
 msgstr "Depolarda yok: {list}"
 
-#: confusb/resolver.py:149
+#: confusb/resolver.py:122
 #, python-brace-format
 msgid "Install {packages}"
 msgstr "{packages} kur"
 
-#: confusb/resolver.py:155
+#: confusb/resolver.py:128
 #, python-brace-format
 msgid ""
 "The application is already installed on your computer (version {version})."
 msgstr "Uygulama bilgisayarınızda zaten kurulu (sürüm {version})."
 
-#: confusb/resolver.py:156
+#: confusb/resolver.py:129
 msgid "The application is already installed on your computer."
 msgstr "Uygulama bilgisayarınızda zaten kurulu."
 
-#: confusb/resolver.py:159
+#: confusb/resolver.py:132
 #, python-brace-format
 msgid "Open {name}"
 msgstr "{name} aç"
 
-#: confusb/resolver.py:161
+#: confusb/resolver.py:134
 #, python-brace-format
 msgid "«{exe}» not found"
 msgstr "«{exe}» bulunamadı"
 
-#: confusb/resolver.py:164
+#: confusb/resolver.py:137
 msgid "It is not installed."
 msgstr "Kurulu değil."
 
-#: confusb/resolver.py:165
+#: confusb/resolver.py:138
 #, python-brace-format
 msgid "Download {name}"
 msgstr "{name} indir"
 
-#: confusb/resolver.py:170
+#: confusb/resolver.py:143
 #, python-brace-format
 msgid "Already installed as a Flatpak ({id})."
 msgstr "Zaten Flatpak olarak kurulu ({id})."
 
-#: confusb/resolver.py:171
+#: confusb/resolver.py:144
 msgid "Open (Flatpak)"
 msgstr "Aç (Flatpak)"
 
-#: confusb/resolver.py:174
+#: confusb/resolver.py:147
 #, python-brace-format
 msgid "Install Flatpak {id}"
 msgstr "{id} Flatpak'ini kur"
 
-#: confusb/resolver.py:183
+#: confusb/resolver.py:156
 msgid "Already installed on your computer."
 msgstr "Bilgisayarınızda zaten kurulu."
 
-#: confusb/resolver.py:200
+#: confusb/resolver.py:174
 msgid "USB hub"
 msgstr "USB hub"
 
-#: confusb/resolver.py:200
+#: confusb/resolver.py:174
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Çekirdeğin «hub» sürücüsü tarafından yönetiliyor."
 
-#: confusb/resolver.py:203 confusb/ui.py:553
+#: confusb/resolver.py:177 confusb/ui.py:554
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Arayüz {number} · {label}"
 
-#: confusb/resolver.py:204 confusb/ui.py:558
+#: confusb/resolver.py:178 confusb/ui.py:559
 msgid "none found"
 msgstr "hiçbiri bulunamadı"
 
-#: confusb/resolver.py:207
+#: confusb/resolver.py:181
 #, python-brace-format
 msgid "Candidate modules: {modules}"
 msgstr "Aday modüller: {modules}"
 
-#: confusb/resolver.py:209
+#: confusb/resolver.py:183
 msgid ""
 "Normal: CCID smart card readers do not use a kernel driver; they are managed "
 "by the pcscd daemon (user space) with libccid."
@@ -1490,83 +1483,85 @@ msgstr ""
 "Normal: CCID akıllı kart okuyucuları çekirdek sürücüsü kullanmaz; pcscd "
 "hizmeti (kullanıcı alanı) tarafından libccid ile yönetilir."
 
-#: confusb/resolver.py:212
+#: confusb/resolver.py:186
 #, python-brace-format
 msgid "No driver bound, but there are candidate modules: {modules}."
 msgstr "Bağlı sürücü yok, ancak aday modüller var: {modules}."
 
-#: confusb/resolver.py:213
+#: confusb/resolver.py:187
 msgid "Try: sudo modprobe <module>"
 msgstr "Deneyin: sudo modprobe <modül>"
 
-#: confusb/resolver.py:215
+#: confusb/resolver.py:189
 msgid "The kernel has no module for this interface."
 msgstr "Çekirdekte bu arayüz için hiçbir modül yok."
 
-#: confusb/resolver.py:216
+#: confusb/resolver.py:190
 msgid ""
 "It probably needs user-space software (see below) or an external driver."
 msgstr ""
 "Muhtemelen kullanıcı alanında bir yazılıma (aşağıya bakın) veya harici bir "
 "sürücüye ihtiyaç duyuyor."
 
-#: confusb/resolver.py:218
+#: confusb/resolver.py:192
 msgid "No interfaces"
 msgstr "Arayüz yok"
 
-#: confusb/resolver.py:218
+#: confusb/resolver.py:192
 msgid "The device's interfaces could not be read."
 msgstr "Aygıtın arayüzleri okunamadı."
 
-#: confusb/resolver.py:219
+#: confusb/resolver.py:193
 msgid "Kernel driver status"
 msgstr "Çekirdekteki sürücü durumu"
 
-#: confusb/resolver.py:227
+#: confusb/resolver.py:201
 #, python-brace-format
 msgid "Recommended for the «{name}» class"
 msgstr "«{name}» sınıfı için önerilen"
 
-#: confusb/resolver.py:229
+#: confusb/resolver.py:203
 #, python-brace-format
 msgid "Recommended for the manufacturer ({vid})"
 msgstr "Üretici ({vid}) için önerilen"
 
-#: confusb/resolver.py:258 confusb/resolver.py:309 confusb/resolver.py:311
+#: confusb/resolver.py:232 confusb/resolver.py:283 confusb/resolver.py:285
 msgid "Open"
 msgstr "Aç"
 
-#: confusb/resolver.py:259 confusb/resolver.py:276
+#: confusb/resolver.py:233 confusb/resolver.py:250
 msgid "Related applications"
 msgstr "İlgili uygulamalar"
 
-#: confusb/resolver.py:267
+#: confusb/resolver.py:241
 msgid "Show in Software"
 msgstr "Software uygulamasında göster"
 
-#: confusb/resolver.py:272 confusb/resolver.py:303 confusb/resolver.py:305
+#: confusb/resolver.py:246 confusb/resolver.py:277 confusb/resolver.py:279
 #, python-brace-format
 msgid "Search: «{query}»"
 msgstr "Arama: «{query}»"
 
-#: confusb/resolver.py:273
+#: confusb/resolver.py:247
 msgid "Search in Software"
 msgstr "Software uygulamasında ara"
 
-#: confusb/resolver.py:277
+#: confusb/resolver.py:251
 msgid ""
 "No installed application is meant for this device. Suggestions from Software:"
-msgstr "Yüklü hiçbir uygulama bu aygıt için tasarlanmamış. Software uygulamasından öneriler:"
+msgstr ""
+"Yüklü hiçbir uygulama bu aygıt için tasarlanmamış. Software uygulamasından "
+"öneriler:"
 
-#: confusb/resolver.py:278
+#: confusb/resolver.py:252
 msgid "No installed application is meant for this device."
 msgstr "Yüklü hiçbir uygulama bu aygıt için tasarlanmamış."
 
-#: confusb/resolver.py:290
+#: confusb/resolver.py:264
 msgid "fwupd recognizes this device"
 msgstr "fwupd bu aygıtı tanıyor"
 
-#: confusb/resolver.py:291
+#: confusb/resolver.py:265
 msgid ""
 "Official firmware updates from the manufacturer (LVFS) can be checked and "
 "applied."
@@ -1574,63 +1569,63 @@ msgstr ""
 "Üreticinin resmi donanım yazılımı güncellemeleri (LVFS) denetlenebilir ve "
 "uygulanabilir."
 
-#: confusb/resolver.py:293
+#: confusb/resolver.py:267
 msgid "Check for updates"
 msgstr "Güncellemeleri ara"
 
-#: confusb/resolver.py:302
+#: confusb/resolver.py:276
 msgid "Manufacturer website and databases"
 msgstr "Üretici web sitesi ve veri tabanları"
 
-#: confusb/resolver.py:303
+#: confusb/resolver.py:277
 msgid "Search for the manufacturer's official driver"
 msgstr "Üreticinin resmi sürücüsünü ara"
 
-#: confusb/resolver.py:304 confusb/resolver.py:306
+#: confusb/resolver.py:278 confusb/resolver.py:280
 msgid "Open search"
 msgstr "Aramayı aç"
 
-#: confusb/resolver.py:305
+#: confusb/resolver.py:279
 msgid "Official site / support"
 msgstr "Resmi site / destek"
 
-#: confusb/resolver.py:308
+#: confusb/resolver.py:282
 msgid "Probes from other users with this same device and the driver they used."
 msgstr ""
 "Aynı aygıta sahip diğer kullanıcıların ölçümleri ve kullandıkları sürücü."
 
-#: confusb/resolver.py:310
+#: confusb/resolver.py:284
 msgid "USB ID database"
 msgstr "USB ID veri tabanı"
 
-#: confusb/resolver.py:310
+#: confusb/resolver.py:284
 #, python-brace-format
 msgid "Page for ID {id}."
 msgstr "{id} kimliğinin kartı."
 
-#: confusb/resolver.py:319
+#: confusb/resolver.py:293
 msgid "DNIe: official portal"
 msgstr "DNIe: resmi portal"
 
-#: confusb/resolver.py:319
+#: confusb/resolver.py:293
 msgid "Drivers, PKCS#11 module and guides for the Spanish electronic ID card."
 msgstr ""
 "İspanya elektronik kimlik kartı için sürücüler, PKCS#11 modülü ve kılavuzlar."
 
-#: confusb/resolver.py:320
+#: confusb/resolver.py:294
 msgid "Open the DNIe portal"
 msgstr "DNIe portalını aç"
 
-#: confusb/resolver.py:333
+#: confusb/resolver.py:307
 #, python-brace-format
 msgid "Built into the hub: {name}"
 msgstr "Hub'ın içinde yerleşik: {name}"
 
-#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
+#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
 msgid "Search error"
 msgstr "Arama hatası"
 
-#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
+#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
 msgid "Error while querying"
 msgstr "Sorgu hatası"
 
@@ -1638,7 +1633,7 @@ msgstr "Sorgu hatası"
 msgid "USB device connected"
 msgstr "USB aygıtı bağlandı"
 
-#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:279
+#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:280
 msgid "View information"
 msgstr "Bilgileri göster"
 
@@ -1688,193 +1683,193 @@ msgstr ""
 "{camera}: bağlı ancak uygulamalar onu kullanamıyor. Nedenini ve nasıl "
 "düzeltileceğini görmek için bilgileri açın."
 
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:137
+#: confusb/sondas.py:45 confusb/sondas.py:47 confusb/usbinfo.py:137
 msgid "Unknown"
 msgstr "Bilinmeyen"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Charging"
 msgstr "Şarj oluyor"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Discharging"
 msgstr "Deşarj oluyor"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Not charging"
 msgstr "Şarj olmuyor"
 
-#: confusb/sondas.py:45
+#: confusb/sondas.py:46
 msgid "Full"
 msgstr "Dolu"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Good"
 msgstr "İyi"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Overheating"
 msgstr "Aşırı ısınma"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Dead"
 msgstr "Bozuk"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Over voltage"
 msgstr "Aşırı gerilim"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Failure"
 msgstr "Arıza"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Cold"
 msgstr "Soğuk"
 
-#: confusb/sondas.py:171
+#: confusb/sondas.py:172
 #, python-brace-format
 msgid "{n} cores"
 msgstr "{n} çekirdek"
 
-#: confusb/sondas.py:178
+#: confusb/sondas.py:179
 msgid "locked"
 msgstr "kilitli"
 
-#: confusb/sondas.py:178
+#: confusb/sondas.py:179
 msgid "unlocked"
 msgstr "kilitsiz"
 
-#: confusb/sondas.py:182
+#: confusb/sondas.py:183
 msgid "Commercial name"
 msgstr "Ticari ad"
 
-#: confusb/sondas.py:183
+#: confusb/sondas.py:184
 msgid "Manufacturer"
 msgstr "Üretici"
 
-#: confusb/sondas.py:184
+#: confusb/sondas.py:185
 msgid "Model"
 msgstr "Model"
 
-#: confusb/sondas.py:185
+#: confusb/sondas.py:186
 msgid "Android version"
 msgstr "Android sürümü"
 
-#: confusb/sondas.py:186
+#: confusb/sondas.py:187
 msgid "Security patch"
 msgstr "Güvenlik yaması"
 
-#: confusb/sondas.py:187
+#: confusb/sondas.py:188
 msgid "Build"
 msgstr "Yapı"
 
-#: confusb/sondas.py:188
+#: confusb/sondas.py:189
 msgid "Platform"
 msgstr "Platform"
 
-#: confusb/sondas.py:189
+#: confusb/sondas.py:190
 msgid "CPU architecture"
 msgstr "İşlemci mimarisi"
 
-#: confusb/sondas.py:190 confusb/web.py:66
+#: confusb/sondas.py:191 confusb/web.py:65
 msgid "RAM"
 msgstr ""
 
-#: confusb/sondas.py:191
+#: confusb/sondas.py:192
 msgid "Screen"
 msgstr "Ekran"
 
-#: confusb/sondas.py:192
+#: confusb/sondas.py:193
 msgid "Baseband"
 msgstr ""
 
-#: confusb/sondas.py:193
+#: confusb/sondas.py:194
 msgid "Bootloader"
 msgstr ""
 
-#: confusb/sondas.py:195
+#: confusb/sondas.py:196
 msgid "Android phone"
 msgstr "Android telefon"
 
-#: confusb/sondas.py:204
+#: confusb/sondas.py:205
 msgid "Wireless"
 msgstr "Kablosuz"
 
-#: confusb/sondas.py:207
+#: confusb/sondas.py:208
 msgid "Level"
 msgstr "Düzey"
 
-#: confusb/sondas.py:208
+#: confusb/sondas.py:209
 msgid "Status"
 msgstr "Durum"
 
-#: confusb/sondas.py:209
+#: confusb/sondas.py:210
 msgid "Health"
 msgstr "Sağlık"
 
-#: confusb/sondas.py:210
+#: confusb/sondas.py:211
 msgid "Temperature"
 msgstr "Sıcaklık"
 
-#: confusb/sondas.py:211
+#: confusb/sondas.py:212
 msgid "Voltage"
 msgstr "Gerilim"
 
-#: confusb/sondas.py:212
+#: confusb/sondas.py:213
 msgid "Technology"
 msgstr "Teknoloji"
 
-#: confusb/sondas.py:213
+#: confusb/sondas.py:214
 msgid "Power source"
 msgstr "Güç kaynağı"
 
-#: confusb/sondas.py:213
+#: confusb/sondas.py:214
 msgid "On battery"
 msgstr "Pilden"
 
-#: confusb/sondas.py:214
+#: confusb/sondas.py:215
 msgid "Battery"
 msgstr "Pil"
 
-#: confusb/sondas.py:222 confusb/sondas.py:312
+#: confusb/sondas.py:223 confusb/sondas.py:314
 msgid "Phone storage"
 msgstr "Telefon depolaması"
 
-#: confusb/sondas.py:223
+#: confusb/sondas.py:224
 msgid "Internal storage"
 msgstr "Dahili depolama"
 
-#: confusb/sondas.py:224
+#: confusb/sondas.py:225
 #, python-brace-format
 msgid "{used} used"
 msgstr "{used} kullanılıyor"
 
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Telefonun donanım verilerini okumak için adb'yi kurun (sudo apt install adb)."
+#: confusb/sondas.py:251
+#, python-brace-format
+msgid "Install adb ({command}) to read the phone's hardware data."
+msgstr "Telefonun donanım verilerini okumak için adb'yi kurun ({command})."
 
-#: confusb/sondas.py:256
+#: confusb/sondas.py:258
 msgid "The phone does not answer through adb: unplug it and plug it in again."
 msgstr "Telefon adb üzerinden yanıt vermiyor: fişini çekip yeniden takın."
 
-#: confusb/sondas.py:258
+#: confusb/sondas.py:260
 msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
 msgstr ""
 "Verilerini okumak için telefonun kilidini açın ve «USB hata ayıklamasına "
 "izin verilsin mi?» sorusunu kabul edin."
 
-#: confusb/sondas.py:313
+#: confusb/sondas.py:315
 msgid "Unlock the phone and open it in the file manager to see its storage."
 msgstr ""
 "Depolamasını görmek için telefonun kilidini açın ve dosya yöneticisinde açın."
 
-#: confusb/sondas.py:318
+#: confusb/sondas.py:320
 msgid "Storage (MTP)"
 msgstr "Depolama (MTP)"
 
-#: confusb/sondas.py:325
+#: confusb/sondas.py:327
 msgid "udev attributes (udevadm info -a)"
 msgstr "udev öznitelikleri (udevadm info -a)"
 
@@ -1902,7 +1897,7 @@ msgstr "Hakkında"
 msgid "(no output)"
 msgstr "(çıktı yok)"
 
-#: confusb/ui.py:200 confusb/web.py:60
+#: confusb/ui.py:200 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Bağlı USB aygıtları"
 
@@ -1922,7 +1917,7 @@ msgstr "Bağlı aygıtları yeniden oku"
 msgid "Could not reopen as administrator."
 msgstr "Yönetici olarak yeniden açılamadı."
 
-#: confusb/ui.py:250
+#: confusb/ui.py:251
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1930,183 +1925,183 @@ msgstr ""
 "pkexec kurulu değil, bu yüzden buradan yönetici hakları istenemez. confusb’u "
 "bir uçbirimden sudo ile başlatın."
 
-#: confusb/ui.py:263
+#: confusb/ui.py:264
 msgid "Notices"
 msgstr "Bildirimler"
 
-#: confusb/ui.py:267
+#: confusb/ui.py:268
 msgid "Dismiss all"
 msgstr "Tümünü yoksay"
 
-#: confusb/ui.py:277
+#: confusb/ui.py:278
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Saat {time} itibarıyla bağlandı"
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 msgid "Dismiss"
 msgstr "Yoksay"
 
-#: confusb/ui.py:302 confusb/web.py:64
+#: confusb/ui.py:303 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Bağlı USB aygıtı yok"
 
-#: confusb/ui.py:303
+#: confusb/ui.py:304
 msgid "Connect one and it will appear here automatically."
 msgstr "Bir tane bağlayın, burada otomatik olarak görünecektir."
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Reading devices…"
 msgstr "Aygıtlar okunuyor…"
 
-#: confusb/ui.py:359
+#: confusb/ui.py:360
 msgid "Could not read the devices"
 msgstr "Aygıtlar okunamadı"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:361
 msgid "Error reading the devices"
 msgstr "Aygıtlar okunurken hata oluştu"
 
-#: confusb/ui.py:367
+#: confusb/ui.py:368
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Bağlı USB aygıtları: {n}"
 
-#: confusb/ui.py:399 confusb/ui.py:598 confusb/usbinfo.py:228
+#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Bu hub'a bağlı"
 
-#: confusb/ui.py:408 confusb/ui.py:604
+#: confusb/ui.py:409 confusb/ui.py:605
 msgid "Nothing is connected to this hub."
 msgstr "Bu hub'a hiçbir şey bağlı değil."
 
-#: confusb/ui.py:424 confusb/ui.py:490 confusb/ui.py:532
+#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Bilinmeyen üretici"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Type"
 msgstr "Tür"
 
-#: confusb/ui.py:433
+#: confusb/ui.py:434
 msgid "Port"
 msgstr "Bağlantı noktası"
 
-#: confusb/ui.py:433 confusb/ui.py:557
+#: confusb/ui.py:434 confusb/ui.py:558
 msgid "none"
 msgstr "yok"
 
-#: confusb/ui.py:441
+#: confusb/ui.py:442
 msgid "View information →"
 msgstr "Bilgileri görüntüle →"
 
-#: confusb/ui.py:475 confusb/web.py:61
+#: confusb/ui.py:476 confusb/web.py:60
 msgid "Back"
 msgstr "Geri"
 
-#: confusb/ui.py:475
+#: confusb/ui.py:476
 msgid "Back to the list of devices"
 msgstr "Aygıt listesine geri dön"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:477
 msgid "Copy"
 msgstr "Kopyala"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:477
 msgid "Copy all the information to the clipboard"
 msgstr "Tüm bilgileri panoya kopyala"
 
-#: confusb/ui.py:485
+#: confusb/ui.py:486
 msgid "Information"
 msgstr "Bilgiler"
 
-#: confusb/ui.py:485 confusb/web.py:61
+#: confusb/ui.py:486 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Sürücüler ve uygulamalar"
 
-#: confusb/ui.py:518
+#: confusb/ui.py:519
 msgid "Information copied to the clipboard"
 msgstr "Bilgiler panoya kopyalandı"
 
-#: confusb/ui.py:551 confusb/web.py:71
+#: confusb/ui.py:552 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Arayüzler"
 
-#: confusb/ui.py:551
+#: confusb/ui.py:552
 msgid "Each interface can have its own driver"
 msgstr "Her arayüzün kendi sürücüsü olabilir"
 
-#: confusb/ui.py:555
+#: confusb/ui.py:556
 msgid "Class"
 msgstr "Sınıf"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:557
 msgid "Subclass / protocol"
 msgstr "Alt sınıf / protokol"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:558
 msgid "Bound driver"
 msgstr "Bağlı sürücü"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:559
 msgid "Kernel modules"
 msgstr "Çekirdek modülleri"
 
-#: confusb/ui.py:565
+#: confusb/ui.py:566
 msgid "Nodes created in the system"
 msgstr "Sistemde oluşturulan düğümler"
 
-#: confusb/ui.py:569
+#: confusb/ui.py:570
 msgid "Raw data"
 msgstr "Ham veriler"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:571
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev özellikleri ({n})"
 
-#: confusb/ui.py:576 confusb/web.py:70
+#: confusb/ui.py:577 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v çıktısı (tam USB tanımlayıcıları)"
 
-#: confusb/ui.py:591 confusb/usbinfo.py:222
+#: confusb/ui.py:592 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Bu hub'ın sunduğu"
 
-#: confusb/ui.py:591 confusb/usbinfo.py:222
+#: confusb/ui.py:592 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Sunduğu"
 
-#: confusb/ui.py:638
+#: confusb/ui.py:639
 msgid "Checking what can be configured…"
 msgstr "Nelerin yapılandırılabileceği denetleniyor…"
 
-#: confusb/ui.py:678
+#: confusb/ui.py:679
 msgid "Reading more information from the device…"
 msgstr "Aygıttan daha fazla bilgi okunuyor…"
 
-#: confusb/ui.py:696
+#: confusb/ui.py:697
 msgid "Tips"
 msgstr "İpuçları"
 
-#: confusb/ui.py:721
+#: confusb/ui.py:722
 msgid "Looking for drivers and applications…"
 msgstr "Sürücüler ve uygulamalar aranıyor…"
 
-#: confusb/ui.py:744
+#: confusb/ui.py:745
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kameranın uygulamalara ulaştığı denetleniyor…"
 
-#: confusb/ui.py:758
+#: confusb/ui.py:759
 msgid "Camera check"
 msgstr "Kamera denetimi"
 
-#: confusb/ui.py:758
+#: confusb/ui.py:759
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Kameranın uygulamalara ulaştığını adım adım denetler"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:760
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2114,58 +2109,58 @@ msgstr ""
 "Her şey yolunda. Önceden açık bir uygulama kamerayı göstermiyorsa, kapatıp "
 "yeniden açın."
 
-#: confusb/ui.py:761
+#: confusb/ui.py:762
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Bir sorun bulundu. Düzeltmek için yanındaki düğmeyi kullanın."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:763
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Hiçbir sorun bulunamadı ancak bazı adımlar denetlenemedi."
 
-#: confusb/ui.py:770 confusb/ui.py:776
+#: confusb/ui.py:771 confusb/ui.py:777
 msgid "Check again"
 msgstr "Yeniden denetle"
 
-#: confusb/ui.py:773
+#: confusb/ui.py:774
 msgid "Still not working?"
 msgstr "Hâlâ çalışmıyor mu?"
 
-#: confusb/ui.py:773
+#: confusb/ui.py:774
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "WirePlumber'ı yeniden başlatmayı deneyin. Ses yaklaşık bir saniye kesilir."
 
-#: confusb/ui.py:836
+#: confusb/ui.py:837
 msgid "Done. Checking the camera again…"
 msgstr "Bitti. Kamera yeniden denetleniyor…"
 
-#: confusb/ui.py:838
+#: confusb/ui.py:839
 msgid "The camera could not be fixed"
 msgstr "Kamera onarılamadı"
 
-#: confusb/ui.py:847
+#: confusb/ui.py:849
 msgid "No terminal emulator found"
 msgstr "Terminal öykünücüsü bulunamadı"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:851
 msgid "Press Enter to close…"
 msgstr "Kapatmak için Enter'a basın…"
 
-#: confusb/ui.py:869
+#: confusb/ui.py:874
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(çıkış kodu {code})"
 
-#: confusb/ui.py:873 confusb/web.py:71
+#: confusb/ui.py:878 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Kurulum tamamlandı"
 
-#: confusb/ui.py:877 confusb/web.py:71
+#: confusb/ui.py:882 confusb/web.py:70
 msgid "The installation failed"
 msgstr "Kurulum başarısız oldu"
 
-#: confusb/ui.py:887 confusb/web.py:70
+#: confusb/ui.py:892 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Aygıtın bağlantısı kesildi"
 
@@ -2488,11 +2483,11 @@ msgstr "Konum"
 msgid "Not set"
 msgstr "Belirtilmedi"
 
-#: confusb/vistapuertos.py:61 confusb/web.py:65
+#: confusb/vistapuertos.py:61 confusb/web.py:64
 msgid "Free"
 msgstr "Boş"
 
-#: confusb/vistapuertos.py:63 confusb/web.py:72
+#: confusb/vistapuertos.py:63 confusb/web.py:71
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "{speed} hızında çalışıyor"
@@ -2501,12 +2496,12 @@ msgstr "{speed} hızında çalışıyor"
 msgid "Plugged into"
 msgstr "Takılı olduğu yer"
 
-#: confusb/vistapuertos.py:111 confusb/web.py:93
+#: confusb/vistapuertos.py:111 confusb/web.py:92
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{total} noktadan {free} tanesi boş"
 
-#: confusb/vistapuertos.py:113 confusb/web.py:95
+#: confusb/vistapuertos.py:113 confusb/web.py:94
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {total} noktadan {free} tanesi boş"
@@ -2537,7 +2532,7 @@ msgstr "Bir bağlantı noktası, ona bir şey takıldığında gösterilir."
 msgid "Ports not used yet: {n}"
 msgstr "Henüz kullanılmayan bağlantı noktaları: {n}"
 
-#: confusb/vistapuertos.py:141 confusb/web.py:72
+#: confusb/vistapuertos.py:141 confusb/web.py:71
 msgid "Could be better connected"
 msgstr "Daha iyi bağlanabilir"
 
@@ -2549,63 +2544,63 @@ msgstr ""
 "Bu aygıtlar başka bir bağlantı noktasında veya başka bir kabloyla daha hızlı "
 "ya da daha güvenilir çalışabilir."
 
-#: confusb/web.py:60
+#: confusb/web.py:59
 msgid "USB ports"
 msgstr "USB bağlantı noktaları"
 
-#: confusb/web.py:60
+#: confusb/web.py:59
 msgid "Connection log"
 msgstr "Bağlantı kaydı"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Access to confusb"
 msgstr "confusb'a erişim"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Access password"
 msgstr "Erişim parolası"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Sign in"
 msgstr "Giriş yap"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Sign out"
 msgstr "Çıkış yap"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Wrong password"
 msgstr "Yanlış parola"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Too many attempts. Try again in a minute."
 msgstr "Çok fazla deneme. Bir dakika sonra yeniden deneyin."
 
-#: confusb/web.py:64
+#: confusb/web.py:63
 msgid "New device"
 msgstr "Yeni aygıt"
 
-#: confusb/web.py:65
+#: confusb/web.py:64
 msgid "Internal port"
 msgstr "Dahili bağlantı noktası"
 
-#: confusb/web.py:66
+#: confusb/web.py:65
 msgid "Show hubs"
 msgstr "Hub'ları göster"
 
-#: confusb/web.py:67
+#: confusb/web.py:66
 msgid "Searching for drivers and applications…"
 msgstr "Sürücüler ve uygulamalar aranıyor…"
 
-#: confusb/web.py:67
+#: confusb/web.py:66
 msgid "Command output"
 msgstr "Komut çıktısı"
 
-#: confusb/web.py:68
+#: confusb/web.py:67
 msgid "This server does not allow actions: the suggestions are read only."
 msgstr "Bu sunucu eylemlere izin vermiyor: öneriler salt okunurdur."
 
-#: confusb/web.py:69
+#: confusb/web.py:68
 msgid "Connection with the server lost"
 msgstr "Sunucuyla bağlantı kesildi"
 

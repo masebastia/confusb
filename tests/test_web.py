@@ -12,7 +12,7 @@ import time
 import unittest
 from unittest import mock
 
-from confusb import i18n, resolver, usbinfo, web, webconf, webservicio
+from confusb import i18n, paquetes, resolver, usbinfo, web, webconf, webservicio
 
 
 def libre() -> int:
@@ -182,11 +182,20 @@ class PruebasOrdenes(Base):
 
 
 class PruebasAcciones(unittest.TestCase):
-    def test_apt_solo_con_nombres_de_paquete(self):
-        self.assertEqual(web.comando_de("apt", ["pcscd", "libccid"]),
-                         (["apt-get", "install", "-y", "--", "pcscd", "libccid"], 900))
-        for malo in (["; rm -rf /"], ["-o=APT::Foo"], ["a b"], ["../x"], [], "pcscd", ["Pcscd"], [""], ["a", 3]):
-            self.assertIsNone(web.comando_de("apt", malo), malo)
+    def test_instalar_con_el_gestor_de_la_distribucion(self):
+        for gestor, orden in (("apt", ["apt-get", "install", "-y", "--", "pcscd"]), ("dnf", ["dnf", "install", "-y", "pcsc-lite"]),
+                              ("pacman", ["pacman", "-S", "--noconfirm", "--needed", "pcsclite"]),
+                              ("zypper", ["zypper", "--non-interactive", "install", "pcsc-lite"])):
+            with self.subTest(gestor), mock.patch.dict(os.environ, {"CONFUSB_GESTOR": gestor}):
+                carga = [paquetes.nativos("pcscd")[0]]          # la web recibe lo que ofreció el resolver: nombres nativos
+                self.assertEqual(web.comando_de("pkg", carga), (orden, 900))
+
+    def test_instalar_solo_con_nombres_de_paquete(self):
+        with mock.patch.dict(os.environ, {"CONFUSB_GESTOR": "apt"}):
+            self.assertEqual(web.comando_de("pkg", ["pcscd", "libccid"]),
+                             (["apt-get", "install", "-y", "--", "pcscd", "libccid"], 900))
+        for malo in (["; rm -rf /"], ["-o=APT::Foo"], ["a b"], ["../x"], [], "pcscd", [""], ["a", 3], ["-y"]):
+            self.assertIsNone(web.comando_de("pkg", malo), malo)
 
     def test_flatpak_solo_con_identificador_de_aplicacion(self):
         self.assertEqual(web.comando_de("flatpak", "org.gnome.Foo")[0][-1], "org.gnome.Foo")
@@ -202,7 +211,7 @@ class PruebasAcciones(unittest.TestCase):
     def test_las_sugerencias_solo_ofrecen_lo_ejecutable(self):
         Acc = resolver.Action
         grupo = resolver.Group("G", [resolver.Item("T", "d", "Installed", [
-            Acc("Instalar", "apt", ["pcscd"]), Acc("Abrir", "launch", ["gimp"]), Acc("Term", "terminal", ["htop"]),
+            Acc("Instalar", "pkg", ["pcscd"]), Acc("Abrir", "launch", ["gimp"]), Acc("Term", "terminal", ["htop"]),
             Acc("Web", "url", "https://example.org/"), Acc("Mala", "url", "javascript:alert(1)"),
             Acc("Sin la herramienta", "capture", ["nada"], enabled=False), Acc("Ver", "capture", ["lsusb"])])])
         acciones: dict = {}
@@ -211,7 +220,7 @@ class PruebasAcciones(unittest.TestCase):
         self.assertEqual([b["etiqueta"] for b in botones], ["Instalar", "Web", "Ver"])
         self.assertEqual(d["items"][0]["nivel"], "ok")
         ident = botones[0]["id"]
-        self.assertEqual(acciones[ident][:2], ("apt", ["pcscd"]))
+        self.assertEqual(acciones[ident][:2], ("pkg", ["pcscd"]))
         self.assertNotIn("url", botones[0])
 
 
@@ -535,7 +544,7 @@ class PruebasServidor(Base):
 
     def test_una_accion_que_el_servidor_no_admite_no_se_ejecuta(self):
         cookie = self.entrar()
-        self.app.busquedas.por_ruta["1-5"] = {"acciones": {"zzz": ("apt", ["; reboot"], "Mala")},
+        self.app.busquedas.por_ruta["1-5"] = {"acciones": {"zzz": ("pkg", ["; reboot"], "Mala")},
                                               "grupos": [], "listo": True, "inicio": time.time()}
         self.assertEqual(self.pedir("POST", "/api/accion", {"ruta": "1-5", "id": "zzz"}, cookie)[0], 400)
 

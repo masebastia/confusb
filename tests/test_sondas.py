@@ -198,11 +198,14 @@ class PruebasAdb(Base):
         self.assertEqual(res.secciones, [])
         self.assertIn("Allow USB debugging", res.consejos[0])
 
-    def test_sin_adb_instalado_dice_que_lo_instale(self):
-        res = sondas.Resultado()
-        with mock.patch.object(sondas.shutil, "which", return_value=None):
-            sondas.sonda_android(telefono(), res)
-        self.assertIn("sudo apt install adb", res.consejos[0])
+    def test_sin_adb_instalado_dice_que_lo_instale_con_el_gestor_de_la_distribucion(self):
+        for gestor, orden in (("apt", "sudo apt install adb"), ("dnf", "sudo dnf install android-tools"),
+                              ("pacman", "sudo pacman -S android-tools"), ("zypper", "sudo zypper install android-tools")):
+            with self.subTest(gestor), mock.patch.dict(os.environ, {"CONFUSB_GESTOR": gestor}):
+                res = sondas.Resultado()
+                with mock.patch.object(sondas.shutil, "which", return_value=None):
+                    sondas.sonda_android(telefono(), res)
+                self.assertIn(orden, res.consejos[0])
 
     def test_sin_interfaz_adb_no_hace_nada(self):
         res = sondas.Resultado()

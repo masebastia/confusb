@@ -20,7 +20,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import aplicaciones, jerarquia, kb
+from . import aplicaciones, jerarquia, kb, paquetes
 from .i18n import N_, _
 from .usbinfo import CLASS_NAMES, ENV, DeviceInfo, run
 
@@ -28,7 +28,7 @@ from .usbinfo import CLASS_NAMES, ENV, DeviceInfo, run
 @dataclass
 class Action:
     label: str
-    kind: str                     # apt | flatpak | launch | terminal | capture | url
+    kind: str                     # pkg (paquetes de la distribución) | flatpak | launch | terminal | capture | url
     payload: list[str] | str
     enabled: bool = True
     tooltip: str = ""
@@ -66,36 +66,9 @@ def nivel_estado(estado: str) -> str:
 # ------------------------------------------------------------------ utilidades
 
 def pkg_states(pkgs: list[str]) -> dict[str, str]:
-    """installed | available | missing para cada paquete (una sola llamada a apt-cache)."""
-    states = {p: "missing" for p in pkgs}
-    if not pkgs or not shutil.which("apt-cache"):
-        return states
-    try:
-        out = subprocess.run(["apt-cache", "policy", *pkgs], capture_output=True, text=True,
-                             timeout=15, env=ENV).stdout
-    except (OSError, subprocess.TimeoutExpired):
-        return states
-    cur = None
-    inst = cand = None
-
-    def flush():
-        if cur is None:
-            return
-        if inst and inst != "(none)":
-            states[cur] = "installed"
-        elif cand and cand != "(none)":
-            states[cur] = "available"
-
-    for line in out.splitlines():
-        if line and not line.startswith(" ") and line.endswith(":"):
-            flush()
-            cur, inst, cand = line[:-1], None, None
-        elif line.strip().startswith("Installed:"):
-            inst = line.split(":", 1)[1].strip()
-        elif line.strip().startswith("Candidate:"):
-            cand = line.split(":", 1)[1].strip()
-    flush()
-    return states
+    """installed | available | missing de los paquetes de esta distribución que corresponden a esos paquetes de kb.py
+    (que usa nombres de Debian). La clave es el nombre en esta distribución, el que sale en `paquetes.nativos`."""
+    return paquetes.estados(sorted({n for p in pkgs for n in paquetes.nativos(p)}))
 
 
 def terminal_cmd() -> list[str] | None:
@@ -107,8 +80,7 @@ def terminal_cmd() -> list[str] | None:
 
 
 def pkg_version(pkg: str) -> str:
-    out = run(["dpkg-query", "-W", "-f=${Version}", pkg], timeout=5).strip()
-    return out if out and " " not in out else ""
+    return paquetes.version(pkg)
 
 
 def flatpaks_instalados() -> set[str]:
@@ -118,8 +90,8 @@ def flatpaks_instalados() -> set[str]:
 
 
 def detectar_externa(ext: dict, states: dict[str, str]) -> tuple[bool, str]:
-    """¿Está instalada una aplicación que no viene de apt ni de Flatpak? (por paquete o por comando)."""
-    for p in ext.get("paquetes", []):
+    """¿Está instalada una aplicación que no viene de los repositorios ni de Flatpak? (por paquete o por comando)."""
+    for p in (n for q in ext.get("paquetes", []) for n in paquetes.nativos(q)):
         if states.get(p) == "installed":
             return True, pkg_version(p)
     if any(shutil.which(c) for c in ext.get("comandos", [])):
@@ -130,7 +102,8 @@ def detectar_externa(ext: dict, states: dict[str, str]) -> tuple[bool, str]:
 def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | frozenset = frozenset()) -> Item:
     """Elemento ofrecido: siempre dice si ya está instalado y solo ofrece instalar lo que falta.
     El estado (item.status) es el texto fuente en inglés: la interfaz lo clasifica y lo traduce."""
-    pkgs = entry.get("packages", [])
+    # Sin gestor de paquetes que se reconozca no se sabe nada de paquetes: ni se dice que falten ni se ofrece instalarlos
+    pkgs = [n for p in entry.get("packages", []) for n in paquetes.nativos(p)] if paquetes.gestor_actual() else []
     instalados = [p for p in pkgs if states.get(p) == "installed"]
     missing = [p for p in pkgs if states.get(p) == "available"]
     unavailable = [p for p in pkgs if states.get(p) == "missing"]
@@ -145,8 +118,8 @@ def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | 
             notas.append(_("Already installed: {list}").format(list=", ".join(instalados)))
         if unavailable:
             notas.append(_("Not in the repositories: {list}").format(list=", ".join(unavailable)))
-        if missing:
-            item.actions.append(Action(_("Install {packages}").format(packages=", ".join(missing)), "apt", missing))
+        if missing and paquetes.se_puede_instalar():
+            item.actions.append(Action(_("Install {packages}").format(packages=", ".join(missing)), "pkg", missing))
 
     ext = entry.get("externa")
     if ext:
@@ -186,7 +159,8 @@ def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | 
     for app in entry.get("apps", []):
         exe = app["cmd"][0]
         ok = shutil.which(exe) is not None
-        tip = "" if ok else _("Install «{name}» first").format(name=app.get("needs", exe))
+        necesario = app.get("needs", exe)
+        tip = "" if ok else _("Install «{name}» first").format(name=(paquetes.nativos(necesario) or [necesario])[0])
         kind = "capture" if app.get("capture") else ("terminal" if app.get("terminal") else "launch")
         item.actions.append(Action(_(app["label"]), kind, app["cmd"], enabled=ok, tooltip=tip))
     return item

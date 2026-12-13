@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 12:21+0100\n"
+"POT-Creation-Date: 2026-12-13 12:49+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Eesti\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:429 confusb/ui.py:534
+#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
 msgid "Capacity"
 msgstr "Maht"
 
@@ -50,7 +50,7 @@ msgstr "Failisüsteem"
 msgid "Mounted at"
 msgstr "Haagitud asukohta"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:225 confusb/sondas.py:315
+#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:317
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} vaba"
@@ -474,13 +474,13 @@ msgstr "Veebipöördus on sees: {url}"
 msgid "Web access is off."
 msgstr "Veebipöördus on väljas."
 
-#: confusb/componentes.py:849 confusb/ui.py:826 confusb/ui.py:860
-#: confusb/web.py:66
+#: confusb/componentes.py:849 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/web.py:65
 msgid "Working…"
 msgstr "Töötan…"
 
-#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:832
-#: confusb/ui.py:866 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:833
+#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Viga: {error}"
@@ -621,7 +621,7 @@ msgstr "Lame"
 msgid "Adaptive"
 msgstr "Kohanduv"
 
-#: confusb/configuracion.py:388 confusb/resolver.py:189
+#: confusb/configuracion.py:388 confusb/resolver.py:163
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Installi kõigepealt «{name}»"
@@ -774,21 +774,21 @@ msgstr "Palu libratbagil seda toetada"
 msgid "Configuration tools"
 msgstr "Seadistustööriistad"
 
-#: confusb/configuracion.py:523 confusb/ui.py:435 confusb/ui.py:486
+#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
 msgid "Configuration"
 msgstr "Seadistus"
 
-#: confusb/configuracion.py:523 confusb/ui.py:652
+#: confusb/configuracion.py:523 confusb/ui.py:653
 msgid "Can it be configured?"
 msgstr "Kas seda saab seadistada?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:494
-#: confusb/web.py:64
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/web.py:63
 msgid "Connected"
 msgstr "Ühendatud"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:886
-#: confusb/web.py:65
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Lahti ühendatud"
 
@@ -804,7 +804,7 @@ msgstr "MAC-aadress"
 msgid "Speed"
 msgstr "Kiirus"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:433
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
 msgid "Driver"
 msgstr "Draiver"
 
@@ -828,7 +828,7 @@ msgstr ""
 msgid "Storage"
 msgstr "Salvestusruum"
 
-#: confusb/funciones.py:188 confusb/resolver.py:206
+#: confusb/funciones.py:188 confusb/resolver.py:180
 #, python-brace-format
 msgid "Driver: {driver}"
 msgstr "Draiver: {driver}"
@@ -862,11 +862,11 @@ msgstr "Seadmesse"
 msgid "From the device"
 msgstr "Seadmest"
 
-#: confusb/kb.py:17
+#: confusb/kb.py:18
 msgid "PC/SC service and CCID drivers"
 msgstr "PC/SC-teenus ja CCID-draiverid"
 
-#: confusb/kb.py:18
+#: confusb/kb.py:19
 msgid ""
 "pcscd is the daemon that manages smart card readers; libccid provides the "
 "driver for standard USB readers (CCID). Without pcscd the reader shows up in "
@@ -876,11 +876,11 @@ msgstr ""
 "standardsetele USB-lugejatele (CCID). Ilma pcscd-ta on lugeja USB-s nähtav, "
 "kuid ükski rakendus ei saa seda kasutada."
 
-#: confusb/kb.py:22
+#: confusb/kb.py:23
 msgid "OpenSC (PKCS#11, supports DNIe and other cards)"
 msgstr "OpenSC (PKCS#11, toetab DNIe-d ja muid kaarte)"
 
-#: confusb/kb.py:23
+#: confusb/kb.py:24
 msgid ""
 "Library and tools for cryptographic cards. It includes support for the DNIe "
 "(3.0/4.0) and the PKCS#11 module used by Firefox/Chromium and AutoFirma. "
@@ -890,27 +890,27 @@ msgstr ""
 "tuge ja PKCS#11 moodulit, mida kasutavad Firefox/Chromium ja AutoFirma. "
 "Vanemad DNIe-d (2.0) võivad vajada ametlikku DNIe moodulit."
 
-#: confusb/kb.py:26
+#: confusb/kb.py:27
 msgid "List readers"
 msgstr "Loetle lugejad"
 
-#: confusb/kb.py:27
+#: confusb/kb.py:28
 msgid "Card info (ATR)"
 msgstr "Kaardi teave (ATR)"
 
-#: confusb/kb.py:28
+#: confusb/kb.py:29
 msgid "List PKCS#11 slots"
 msgstr "Loetle PKCS#11 pesad"
 
-#: confusb/kb.py:29
+#: confusb/kb.py:30
 msgid "List certificates"
 msgstr "Loetle sertifikaadid"
 
-#: confusb/kb.py:34
+#: confusb/kb.py:35
 msgid "pcsc-tools (reader and card monitor)"
 msgstr "pcsc-tools (lugejate ja kaartide monitor)"
 
-#: confusb/kb.py:35
+#: confusb/kb.py:36
 msgid ""
 "pcsc_scan shows in real time when a card is inserted or removed and decodes "
 "its ATR."
@@ -918,29 +918,26 @@ msgstr ""
 "pcsc_scan näitab reaalajas, millal kaart sisestatakse või eemaldatakse, ning "
 "dekodeerib selle ATR-i."
 
-#: confusb/kb.py:37
+#: confusb/kb.py:38
 msgid "Open pcsc_scan"
 msgstr "Ava pcsc_scan"
 
-#: confusb/kb.py:40
+#: confusb/kb.py:41
 msgid "AutoFirma (electronic signature)"
 msgstr "AutoFirma (digiallkiri)"
 
-#: confusb/kb.py:41
+#: confusb/kb.py:42
 msgid ""
 "Official Spanish Government application to sign documents with the DNIe or a "
-"digital certificate. It is not in the Debian repositories: it is downloaded "
-"from firmaelectronica.gob.es."
-msgstr ""
-"Hispaania valitsuse ametlik rakendus dokumentide allkirjastamiseks DNIe või "
-"digitaalse sertifikaadiga. Seda pole Debiani hoidlates: see laaditakse alla "
-"aadressilt firmaelectronica.gob.es."
+"digital certificate. It is not in the distribution's repositories: it is "
+"downloaded from firmaelectronica.gob.es."
+msgstr "Hispaania valitsuse ametlik rakendus dokumentide allkirjastamiseks DNIe või digitaalse sertifikaadiga. Seda pole distributsiooni hoidlates: see laaditakse alla aadressilt firmaelectronica.gob.es."
 
-#: confusb/kb.py:48 confusb/usbinfo.py:24
+#: confusb/kb.py:49 confusb/usbinfo.py:24
 msgid "Mass storage"
 msgstr "Massmälu"
 
-#: confusb/kb.py:48
+#: confusb/kb.py:49
 msgid ""
 "The system mounts it automatically (udisks2). To format or inspect it, use "
 "Disks."
@@ -948,15 +945,15 @@ msgstr ""
 "Süsteem ühendab selle automaatselt (udisks2). Vormindamiseks või "
 "kontrollimiseks kasuta Kettaid."
 
-#: confusb/kb.py:49
+#: confusb/kb.py:50
 msgid "Open Disks"
 msgstr "Ava Kettad"
 
-#: confusb/kb.py:52
+#: confusb/kb.py:53
 msgid "Printer (CUPS)"
 msgstr "Printer (CUPS)"
 
-#: confusb/kb.py:52
+#: confusb/kb.py:53
 msgid ""
 "CUPS detects USB printers automatically; it is configured in Settings → "
 "Printers."
@@ -964,193 +961,189 @@ msgstr ""
 "CUPS tuvastab USB-printerid automaatselt; seadistamine toimub jaotises "
 "Seaded → Printerid."
 
-#: confusb/kb.py:53
+#: confusb/kb.py:54
 msgid "Configure printers"
 msgstr "Seadista printerid"
 
-#: confusb/kb.py:56
+#: confusb/kb.py:57
 msgid "Camera / video (UVC)"
 msgstr "Kaamera / video (UVC)"
 
-#: confusb/kb.py:56
+#: confusb/kb.py:57
 msgid "The kernel's uvcvideo driver supports it. Try it with Snapshot/Cheese."
 msgstr ""
 "Seda toetab tuuma uvcvideo draiver. Proovi seda rakendusega Snapshot/Cheese."
 
-#: confusb/kb.py:57
+#: confusb/kb.py:58
 msgid "List video devices"
 msgstr "Loetle videoseadmed"
 
-#: confusb/kb.py:58
+#: confusb/kb.py:59
 msgid "Open Snapshot"
 msgstr "Ava Snapshot"
 
-#: confusb/kb.py:61
+#: confusb/kb.py:62
 msgid "USB audio"
 msgstr "USB-heli"
 
-#: confusb/kb.py:61
+#: confusb/kb.py:62
 msgid ""
 "Supported by snd-usb-audio. Adjust volumes and outputs with pavucontrol."
 msgstr ""
 "Toetab snd-usb-audio. Reguleeri helitugevust ja väljundeid rakendusega "
 "pavucontrol."
 
-#: confusb/kb.py:62
+#: confusb/kb.py:63
 msgid "Volume control"
 msgstr "Helitugevuse juhtimine"
 
-#: confusb/kb.py:65
+#: confusb/kb.py:66
 msgid "BlueZ stack with a graphical manager."
 msgstr "BlueZ-i komplekt graafilise halduriga."
 
-#: confusb/kb.py:66
+#: confusb/kb.py:67
 msgid "Bluetooth manager"
 msgstr "Bluetoothi haldur"
 
-#: confusb/kb.py:69
+#: confusb/kb.py:70
 msgid "Still camera / image scanner"
 msgstr "Fotokaamera / pildiskanner"
 
-#: confusb/kb.py:69
+#: confusb/kb.py:70
 msgid "libgphoto2 for PTP cameras; SANE for scanners."
 msgstr "libgphoto2 PTP-kaamerate jaoks; SANE skannerite jaoks."
 
-#: confusb/kb.py:70
+#: confusb/kb.py:71
 msgid "Detect cameras"
 msgstr "Tuvasta kaamerad"
 
-#: confusb/kb.py:71
+#: confusb/kb.py:72
 msgid "Scan documents"
 msgstr "Skaneeri dokumente"
 
-#: confusb/kb.py:74
+#: confusb/kb.py:75
 msgid "DFU / application specific device"
 msgstr "DFU- / rakendusespetsiifiline seade"
 
-#: confusb/kb.py:74
+#: confusb/kb.py:75
 msgid "To update firmware over DFU."
 msgstr "Püsivara uuendamiseks DFU kaudu."
 
-#: confusb/kb.py:75
+#: confusb/kb.py:76
 msgid "List DFU devices"
 msgstr "Loetle DFU-seadmed"
 
-#: confusb/kb.py:78
+#: confusb/kb.py:79
 msgid "Modem / CDC serial port"
 msgstr "Modem / jadaport CDC"
 
-#: confusb/kb.py:78
+#: confusb/kb.py:79
 msgid "ModemManager manages modems; for serial consoles use minicom/picocom."
 msgstr ""
 "ModemManager haldab modemeid; jadakonsoolide jaoks kasuta minicom/picocom."
 
-#: confusb/kb.py:79
+#: confusb/kb.py:80
 msgid "List modems"
 msgstr "Loetle modemid"
 
-#: confusb/kb.py:85
+#: confusb/kb.py:86
 msgid "Manages Unifying/Bolt receivers and Logitech devices."
 msgstr "Haldab Unifying/Bolt-vastuvõtjaid ja Logitechi seadmeid."
 
-#: confusb/kb.py:86
+#: confusb/kb.py:87
 msgid "Open Solaar"
 msgstr "Ava Solaar"
 
-#: confusb/kb.py:87
+#: confusb/kb.py:88
 msgid "Yubico: YubiKey tools"
 msgstr "Yubico: YubiKey tööriistad"
 
-#: confusb/kb.py:87
+#: confusb/kb.py:88
 msgid "YubiKey manager and U2F/PAM support."
 msgstr "YubiKey haldur ja U2F/PAM-i tugi."
 
-#: confusb/kb.py:89
+#: confusb/kb.py:90
 msgid "YubiKey information"
 msgstr "YubiKey teave"
 
-#: confusb/kb.py:90
+#: confusb/kb.py:91
 msgid "Arduino IDE and CLI."
 msgstr "Arduino IDE ja CLI."
 
-#: confusb/kb.py:91
+#: confusb/kb.py:92
 msgid "ST-Link tools."
 msgstr "ST-Linki tööriistad."
 
-#: confusb/kb.py:94
+#: confusb/kb.py:95
 msgid "Device information"
 msgstr "Seadme teave"
 
-#: confusb/kb.py:95 confusb/kb.py:97
+#: confusb/kb.py:96 confusb/kb.py:98
 msgid "ADB and MTP access."
 msgstr "ADB ja MTP juurdepääs."
 
-#: confusb/kb.py:98
+#: confusb/kb.py:99
 msgid "Drivers and utilities for HP printers and scanners."
 msgstr "Draiverid ja utiliidid HP printeritele ja skanneritele."
 
-#: confusb/kb.py:100
+#: confusb/kb.py:101
 msgid "Support for Canon printers and scanners."
 msgstr "Canoni printerite ja skannerite tugi."
 
-#: confusb/kb.py:101
+#: confusb/kb.py:102
 msgid "Support for Epson printers and scanners."
 msgstr "Epsoni printerite ja skannerite tugi."
 
-#: confusb/kb.py:102
+#: confusb/kb.py:103
 msgid "Firmware for Realtek Wi-Fi/Bluetooth/Ethernet adapters."
 msgstr "Püsivara Realtek Wi-Fi/Bluetooth/Ethernet-adapteritele."
 
-#: confusb/kb.py:103
+#: confusb/kb.py:104
 msgid "Atheros firmware."
 msgstr "Atherose püsivara."
 
-#: confusb/kb.py:104
+#: confusb/kb.py:105
 msgid "MediaTek firmware."
 msgstr "MediaTeki püsivara."
 
-#: confusb/kb.py:105
+#: confusb/kb.py:106
 msgid "WCH CH340 (USB serial)"
 msgstr "WCH CH340 (USB-jada)"
 
-#: confusb/kb.py:105 confusb/kb.py:106 confusb/kb.py:107
+#: confusb/kb.py:106 confusb/kb.py:107 confusb/kb.py:108
 #, python-brace-format
 msgid "Supported by the kernel ({module})."
 msgstr "Toetab tuum ({module})."
 
-#: confusb/kb.py:106
+#: confusb/kb.py:107
 msgid "FTDI (USB serial)"
 msgstr "FTDI (USB-jada)"
 
-#: confusb/kb.py:108
+#: confusb/kb.py:109
 msgid "DisplayLink (docking stations and video adapters)"
 msgstr "DisplayLink (dokkimisjaamad ja videoadapterid)"
 
-#: confusb/kb.py:109
+#: confusb/kb.py:110
 msgid ""
 "The video outputs of DisplayLink docks and adapters need two things: evdi, a "
-"kernel module that Debian provides, and DisplayLink's own software, which is "
-"not in the repositories and is downloaded from the manufacturer's website. "
-"The older models work with the kernel's udl driver."
-msgstr ""
-"DisplayLinki dokkide ja adapterite videoväljundid vajavad kahte asja: evdi, "
-"Debiani pakutavat tuumamoodulit, ning DisplayLinki enda tarkvara, mida pole "
-"hoidlates ja mis laaditakse alla tootja veebisaidilt. Vanemad mudelid "
-"töötavad tuuma udl-draiveriga."
+"kernel module that many distributions provide, and DisplayLink's own "
+"software, which is not in the repositories and is downloaded from the "
+"manufacturer's website. The older models work with the kernel's udl driver."
+msgstr "DisplayLinki dokkide ja adapterite videoväljundid vajavad kahte asja: evdi, paljude distributsioonide pakutavat tuumamoodulit, ning DisplayLinki enda tarkvara, mida pole hoidlates ja mis laaditakse alla tootja veebisaidilt. Vanemad mudelid töötavad tuuma udl-draiveriga."
 
-#: confusb/kb.py:117
+#: confusb/kb.py:118
 msgid "OpenMoko / free projects"
 msgstr "OpenMoko / vabad projektid"
 
-#: confusb/kb.py:117
+#: confusb/kb.py:118
 msgid "Many free hardware devices use this VID."
 msgstr "Paljud vaba riistvara seadmed kasutavad seda VID-i."
 
-#: confusb/kb.py:121
+#: confusb/kb.py:122
 msgid "Video outputs (DisplayLink)"
 msgstr "Videoväljundid (DisplayLink)"
 
-#: confusb/kb.py:125
+#: confusb/kb.py:126
 msgid ""
 "Configures gaming mice: DPI, buttons, macros and lighting. It only works "
 "with the models libratbag lists."
@@ -1158,11 +1151,11 @@ msgstr ""
 "Seadistab mängurihiiri: DPI, nupud, makrod ja valgustus. Töötab ainult "
 "libratbagi loetletud mudelitega."
 
-#: confusb/kb.py:126
+#: confusb/kb.py:127
 msgid "Open Piper"
 msgstr "Ava Piper"
 
-#: confusb/kb.py:128
+#: confusb/kb.py:129
 msgid ""
 "Remaps the buttons and keys of any mouse, keyboard or game controller and "
 "creates macros."
@@ -1170,15 +1163,15 @@ msgstr ""
 "Kaardistab ümber mis tahes hiire, klaviatuuri või mängupuldi nupud ja "
 "klahvid ning loob makrosid."
 
-#: confusb/kb.py:130
+#: confusb/kb.py:131
 msgid "Open input-remapper"
 msgstr "Ava input-remapper"
 
-#: confusb/kb.py:132
+#: confusb/kb.py:133
 msgid "Driver and daemon for Razer devices: lighting, DPI and macros."
 msgstr "Draiver ja teenus Razeri seadmetele: valgustus, DPI ja makrod."
 
-#: confusb/kb.py:134
+#: confusb/kb.py:135
 msgid ""
 "Driver and configuration tool for Corsair keyboards and mice: lighting, "
 "macros and DPI."
@@ -1186,15 +1179,15 @@ msgstr ""
 "Draiver ja seadistustööriist Corsairi klaviatuuridele ja hiirtele: "
 "valgustus, makrod ja DPI."
 
-#: confusb/kb.py:135
+#: confusb/kb.py:136
 msgid "Open ckb-next"
 msgstr "Ava ckb-next"
 
-#: confusb/kb.py:136
+#: confusb/kb.py:137
 msgid "Shows the camera and adjusts its image controls."
 msgstr "Näitab kaamerat ja kohandab selle pildiregulaatoreid."
 
-#: confusb/kb.py:137
+#: confusb/kb.py:138
 msgid "Open guvcview"
 msgstr "Ava guvcview"
 
@@ -1374,7 +1367,7 @@ msgstr "Kasutajaruum"
 msgid "Supported"
 msgstr "Toetatud"
 
-#: confusb/resolver.py:54 confusb/web.py:73
+#: confusb/resolver.py:54 confusb/web.py:72
 msgid "Has driver"
 msgstr "Draiver olemas"
 
@@ -1386,7 +1379,7 @@ msgstr "Vaja installida"
 msgid "Not bound"
 msgstr "Sidumata"
 
-#: confusb/resolver.py:57 confusb/web.py:73
+#: confusb/resolver.py:57 confusb/web.py:72
 msgid "No driver"
 msgstr "Draiverit pole"
 
@@ -1394,96 +1387,96 @@ msgstr "Draiverit pole"
 msgid "Not in the repositories"
 msgstr "Pole hoidlates"
 
-#: confusb/resolver.py:143
+#: confusb/resolver.py:116
 #, python-brace-format
 msgid "Packages: {list}"
 msgstr "Paketid: {list}"
 
-#: confusb/resolver.py:145
+#: confusb/resolver.py:118
 #, python-brace-format
 msgid "Already installed: {list}"
 msgstr "Juba installitud: {list}"
 
-#: confusb/resolver.py:147
+#: confusb/resolver.py:120
 #, python-brace-format
 msgid "Not in the repositories: {list}"
 msgstr "Pole hoidlates: {list}"
 
-#: confusb/resolver.py:149
+#: confusb/resolver.py:122
 #, python-brace-format
 msgid "Install {packages}"
 msgstr "Installi {packages}"
 
-#: confusb/resolver.py:155
+#: confusb/resolver.py:128
 #, python-brace-format
 msgid ""
 "The application is already installed on your computer (version {version})."
 msgstr "Rakendus on teie arvutisse juba installitud (versioon {version})."
 
-#: confusb/resolver.py:156
+#: confusb/resolver.py:129
 msgid "The application is already installed on your computer."
 msgstr "Rakendus on teie arvutisse juba installitud."
 
-#: confusb/resolver.py:159
+#: confusb/resolver.py:132
 #, python-brace-format
 msgid "Open {name}"
 msgstr "Ava {name}"
 
-#: confusb/resolver.py:161
+#: confusb/resolver.py:134
 #, python-brace-format
 msgid "«{exe}» not found"
 msgstr "«{exe}» ei leitud"
 
-#: confusb/resolver.py:164
+#: confusb/resolver.py:137
 msgid "It is not installed."
 msgstr "Pole installitud."
 
-#: confusb/resolver.py:165
+#: confusb/resolver.py:138
 #, python-brace-format
 msgid "Download {name}"
 msgstr "Laadi alla {name}"
 
-#: confusb/resolver.py:170
+#: confusb/resolver.py:143
 #, python-brace-format
 msgid "Already installed as a Flatpak ({id})."
 msgstr "Juba installitud Flatpakina ({id})."
 
-#: confusb/resolver.py:171
+#: confusb/resolver.py:144
 msgid "Open (Flatpak)"
 msgstr "Ava (Flatpak)"
 
-#: confusb/resolver.py:174
+#: confusb/resolver.py:147
 #, python-brace-format
 msgid "Install Flatpak {id}"
 msgstr "Installi Flatpak {id}"
 
-#: confusb/resolver.py:183
+#: confusb/resolver.py:156
 msgid "Already installed on your computer."
 msgstr "Juba teie arvutisse installitud."
 
-#: confusb/resolver.py:200
+#: confusb/resolver.py:174
 msgid "USB hub"
 msgstr "USB-jaotur"
 
-#: confusb/resolver.py:200
+#: confusb/resolver.py:174
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Haldab tuuma «hub»-draiver."
 
-#: confusb/resolver.py:203 confusb/ui.py:553
+#: confusb/resolver.py:177 confusb/ui.py:554
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Liides {number} · {label}"
 
-#: confusb/resolver.py:204 confusb/ui.py:558
+#: confusb/resolver.py:178 confusb/ui.py:559
 msgid "none found"
 msgstr "ühtegi ei leitud"
 
-#: confusb/resolver.py:207
+#: confusb/resolver.py:181
 #, python-brace-format
 msgid "Candidate modules: {modules}"
 msgstr "Kandidaatmoodulid: {modules}"
 
-#: confusb/resolver.py:209
+#: confusb/resolver.py:183
 msgid ""
 "Normal: CCID smart card readers do not use a kernel driver; they are managed "
 "by the pcscd daemon (user space) with libccid."
@@ -1491,146 +1484,148 @@ msgstr ""
 "Normaalne: CCID kiipkaardilugejad ei kasuta tuumadraiverit; neid haldab "
 "deemon pcscd (kasutajaruum) koos libccid-iga."
 
-#: confusb/resolver.py:212
+#: confusb/resolver.py:186
 #, python-brace-format
 msgid "No driver bound, but there are candidate modules: {modules}."
 msgstr "Draiverit pole seotud, kuid on kandidaatmooduleid: {modules}."
 
-#: confusb/resolver.py:213
+#: confusb/resolver.py:187
 msgid "Try: sudo modprobe <module>"
 msgstr "Proovi: sudo modprobe <moodul>"
 
-#: confusb/resolver.py:215
+#: confusb/resolver.py:189
 msgid "The kernel has no module for this interface."
 msgstr "Tuumal pole sellele liidesele ühtegi moodulit."
 
-#: confusb/resolver.py:216
+#: confusb/resolver.py:190
 msgid ""
 "It probably needs user-space software (see below) or an external driver."
 msgstr ""
 "Tõenäoliselt vajab see tarkvara kasutajaruumis (vt allpool) või välist "
 "draiverit."
 
-#: confusb/resolver.py:218
+#: confusb/resolver.py:192
 msgid "No interfaces"
 msgstr "Liideseid pole"
 
-#: confusb/resolver.py:218
+#: confusb/resolver.py:192
 msgid "The device's interfaces could not be read."
 msgstr "Seadme liideseid ei õnnestunud lugeda."
 
-#: confusb/resolver.py:219
+#: confusb/resolver.py:193
 msgid "Kernel driver status"
 msgstr "Draiveri olek tuumas"
 
-#: confusb/resolver.py:227
+#: confusb/resolver.py:201
 #, python-brace-format
 msgid "Recommended for the «{name}» class"
 msgstr "Soovitatud klassile «{name}»"
 
-#: confusb/resolver.py:229
+#: confusb/resolver.py:203
 #, python-brace-format
 msgid "Recommended for the manufacturer ({vid})"
 msgstr "Soovitatud tootjale ({vid})"
 
-#: confusb/resolver.py:258 confusb/resolver.py:309 confusb/resolver.py:311
+#: confusb/resolver.py:232 confusb/resolver.py:283 confusb/resolver.py:285
 msgid "Open"
 msgstr "Ava"
 
-#: confusb/resolver.py:259 confusb/resolver.py:276
+#: confusb/resolver.py:233 confusb/resolver.py:250
 msgid "Related applications"
 msgstr "Seotud rakendused"
 
-#: confusb/resolver.py:267
+#: confusb/resolver.py:241
 msgid "Show in Software"
 msgstr "Kuva rakenduses Software"
 
-#: confusb/resolver.py:272 confusb/resolver.py:303 confusb/resolver.py:305
+#: confusb/resolver.py:246 confusb/resolver.py:277 confusb/resolver.py:279
 #, python-brace-format
 msgid "Search: «{query}»"
 msgstr "Otsing: «{query}»"
 
-#: confusb/resolver.py:273
+#: confusb/resolver.py:247
 msgid "Search in Software"
 msgstr "Otsi rakenduses Software"
 
-#: confusb/resolver.py:277
+#: confusb/resolver.py:251
 msgid ""
 "No installed application is meant for this device. Suggestions from Software:"
-msgstr "Ükski paigaldatud rakendus pole sellele seadmele mõeldud. Soovitused rakendusest Software:"
+msgstr ""
+"Ükski paigaldatud rakendus pole sellele seadmele mõeldud. Soovitused "
+"rakendusest Software:"
 
-#: confusb/resolver.py:278
+#: confusb/resolver.py:252
 msgid "No installed application is meant for this device."
 msgstr "Ükski paigaldatud rakendus pole sellele seadmele mõeldud."
 
-#: confusb/resolver.py:290
+#: confusb/resolver.py:264
 msgid "fwupd recognizes this device"
 msgstr "fwupd tunneb selle seadme ära"
 
-#: confusb/resolver.py:291
+#: confusb/resolver.py:265
 msgid ""
 "Official firmware updates from the manufacturer (LVFS) can be checked and "
 "applied."
 msgstr "Tootja ametlikke püsivara uuendusi (LVFS) saab vaadata ja rakendada."
 
-#: confusb/resolver.py:293
+#: confusb/resolver.py:267
 msgid "Check for updates"
 msgstr "Otsi uuendusi"
 
-#: confusb/resolver.py:302
+#: confusb/resolver.py:276
 msgid "Manufacturer website and databases"
 msgstr "Tootja veebisait ja andmebaasid"
 
-#: confusb/resolver.py:303
+#: confusb/resolver.py:277
 msgid "Search for the manufacturer's official driver"
 msgstr "Otsi tootja ametlikku draiverit"
 
-#: confusb/resolver.py:304 confusb/resolver.py:306
+#: confusb/resolver.py:278 confusb/resolver.py:280
 msgid "Open search"
 msgstr "Ava otsing"
 
-#: confusb/resolver.py:305
+#: confusb/resolver.py:279
 msgid "Official site / support"
 msgstr "Ametlik sait / tugi"
 
-#: confusb/resolver.py:308
+#: confusb/resolver.py:282
 msgid "Probes from other users with this same device and the driver they used."
 msgstr ""
 "Teiste kasutajate mõõtmised sama seadmega ja draiver, mida nad kasutasid."
 
-#: confusb/resolver.py:310
+#: confusb/resolver.py:284
 msgid "USB ID database"
 msgstr "USB ID andmebaas"
 
-#: confusb/resolver.py:310
+#: confusb/resolver.py:284
 #, python-brace-format
 msgid "Page for ID {id}."
 msgstr "ID {id} kaart."
 
-#: confusb/resolver.py:319
+#: confusb/resolver.py:293
 msgid "DNIe: official portal"
 msgstr "DNIe: ametlik portaal"
 
-#: confusb/resolver.py:319
+#: confusb/resolver.py:293
 msgid "Drivers, PKCS#11 module and guides for the Spanish electronic ID card."
 msgstr ""
 "Draiverid, PKCS#11 moodul ja juhendid Hispaania elektroonilise "
 "isikutunnistuse kohta."
 
-#: confusb/resolver.py:320
+#: confusb/resolver.py:294
 msgid "Open the DNIe portal"
 msgstr "Ava DNIe portaal"
 
-#: confusb/resolver.py:333
+#: confusb/resolver.py:307
 #, python-brace-format
 msgid "Built into the hub: {name}"
 msgstr "Jaoturisse sisse ehitatud: {name}"
 
-#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
+#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
 msgid "Search error"
 msgstr "Otsinguviga"
 
-#: confusb/resolver.py:342 confusb/resolver.py:353 confusb/web.py:332
+#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
 msgid "Error while querying"
 msgstr "Päringu viga"
 
@@ -1638,7 +1633,7 @@ msgstr "Päringu viga"
 msgid "USB device connected"
 msgstr "USB-seade ühendatud"
 
-#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:279
+#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:280
 msgid "View information"
 msgstr "Näita teavet"
 
@@ -1688,193 +1683,193 @@ msgstr ""
 "{camera}: see on ühendatud, kuid rakendused ei saa seda kasutada. Avage "
 "teave, et näha põhjust ja parandusviisi."
 
-#: confusb/sondas.py:44 confusb/sondas.py:46 confusb/usbinfo.py:137
+#: confusb/sondas.py:45 confusb/sondas.py:47 confusb/usbinfo.py:137
 msgid "Unknown"
 msgstr "Tundmatu"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Charging"
 msgstr "Laeb"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Discharging"
 msgstr "Tühjeneb"
 
-#: confusb/sondas.py:44
+#: confusb/sondas.py:45
 msgid "Not charging"
 msgstr "Ei lae"
 
-#: confusb/sondas.py:45
+#: confusb/sondas.py:46
 msgid "Full"
 msgstr "Täis"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Good"
 msgstr "Hea"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Overheating"
 msgstr "Ülekuumenemine"
 
-#: confusb/sondas.py:46
+#: confusb/sondas.py:47
 msgid "Dead"
 msgstr "Kasutuskõlbmatu"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Over voltage"
 msgstr "Liigpinge"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Failure"
 msgstr "Rike"
 
-#: confusb/sondas.py:47
+#: confusb/sondas.py:48
 msgid "Cold"
 msgstr "Külm"
 
-#: confusb/sondas.py:171
+#: confusb/sondas.py:172
 #, python-brace-format
 msgid "{n} cores"
 msgstr "{n} tuuma"
 
-#: confusb/sondas.py:178
+#: confusb/sondas.py:179
 msgid "locked"
 msgstr "lukus"
 
-#: confusb/sondas.py:178
+#: confusb/sondas.py:179
 msgid "unlocked"
 msgstr "avatud"
 
-#: confusb/sondas.py:182
+#: confusb/sondas.py:183
 msgid "Commercial name"
 msgstr "Kaubanimi"
 
-#: confusb/sondas.py:183
+#: confusb/sondas.py:184
 msgid "Manufacturer"
 msgstr "Tootja"
 
-#: confusb/sondas.py:184
+#: confusb/sondas.py:185
 msgid "Model"
 msgstr "Mudel"
 
-#: confusb/sondas.py:185
+#: confusb/sondas.py:186
 msgid "Android version"
 msgstr "Androidi versioon"
 
-#: confusb/sondas.py:186
+#: confusb/sondas.py:187
 msgid "Security patch"
 msgstr "Turvapaik"
 
-#: confusb/sondas.py:187
+#: confusb/sondas.py:188
 msgid "Build"
 msgstr "Järk"
 
-#: confusb/sondas.py:188
+#: confusb/sondas.py:189
 msgid "Platform"
 msgstr "Platvorm"
 
-#: confusb/sondas.py:189
+#: confusb/sondas.py:190
 msgid "CPU architecture"
 msgstr "Protsessori arhitektuur"
 
-#: confusb/sondas.py:190 confusb/web.py:66
+#: confusb/sondas.py:191 confusb/web.py:65
 msgid "RAM"
 msgstr ""
 
-#: confusb/sondas.py:191
+#: confusb/sondas.py:192
 msgid "Screen"
 msgstr "Ekraan"
 
-#: confusb/sondas.py:192
+#: confusb/sondas.py:193
 msgid "Baseband"
 msgstr ""
 
-#: confusb/sondas.py:193
+#: confusb/sondas.py:194
 msgid "Bootloader"
 msgstr ""
 
-#: confusb/sondas.py:195
+#: confusb/sondas.py:196
 msgid "Android phone"
 msgstr "Androidi telefon"
 
-#: confusb/sondas.py:204
+#: confusb/sondas.py:205
 msgid "Wireless"
 msgstr "Juhtmevaba"
 
-#: confusb/sondas.py:207
+#: confusb/sondas.py:208
 msgid "Level"
 msgstr "Tase"
 
-#: confusb/sondas.py:208
+#: confusb/sondas.py:209
 msgid "Status"
 msgstr "Olek"
 
-#: confusb/sondas.py:209
+#: confusb/sondas.py:210
 msgid "Health"
 msgstr "Seisukord"
 
-#: confusb/sondas.py:210
+#: confusb/sondas.py:211
 msgid "Temperature"
 msgstr "Temperatuur"
 
-#: confusb/sondas.py:211
+#: confusb/sondas.py:212
 msgid "Voltage"
 msgstr "Pinge"
 
-#: confusb/sondas.py:212
+#: confusb/sondas.py:213
 msgid "Technology"
 msgstr "Tehnoloogia"
 
-#: confusb/sondas.py:213
+#: confusb/sondas.py:214
 msgid "Power source"
 msgstr "Toiteallikas"
 
-#: confusb/sondas.py:213
+#: confusb/sondas.py:214
 msgid "On battery"
 msgstr "Akutoitel"
 
-#: confusb/sondas.py:214
+#: confusb/sondas.py:215
 msgid "Battery"
 msgstr "Aku"
 
-#: confusb/sondas.py:222 confusb/sondas.py:312
+#: confusb/sondas.py:223 confusb/sondas.py:314
 msgid "Phone storage"
 msgstr "Telefoni salvestusruum"
 
-#: confusb/sondas.py:223
+#: confusb/sondas.py:224
 msgid "Internal storage"
 msgstr "Sisemine salvestusruum"
 
-#: confusb/sondas.py:224
+#: confusb/sondas.py:225
 #, python-brace-format
 msgid "{used} used"
 msgstr "{used} kasutusel"
 
-#: confusb/sondas.py:250
-msgid "Install adb (sudo apt install adb) to read the phone's hardware data."
-msgstr ""
-"Telefoni riistvaraandmete lugemiseks installige adb (sudo apt install adb)."
+#: confusb/sondas.py:251
+#, python-brace-format
+msgid "Install adb ({command}) to read the phone's hardware data."
+msgstr "Telefoni riistvaraandmete lugemiseks installige adb ({command})."
 
-#: confusb/sondas.py:256
+#: confusb/sondas.py:258
 msgid "The phone does not answer through adb: unplug it and plug it in again."
 msgstr "Telefon ei vasta adb kaudu: eemaldage see ja ühendage uuesti."
 
-#: confusb/sondas.py:258
+#: confusb/sondas.py:260
 msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
 msgstr ""
 "Andmete lugemiseks avage telefoni lukk ja nõustuge küsimusega «Luba USB-"
 "silumine?»."
 
-#: confusb/sondas.py:313
+#: confusb/sondas.py:315
 msgid "Unlock the phone and open it in the file manager to see its storage."
 msgstr ""
 "Salvestusruumi nägemiseks avage telefoni lukk ja avage see failihalduris."
 
-#: confusb/sondas.py:318
+#: confusb/sondas.py:320
 msgid "Storage (MTP)"
 msgstr "Salvestusruum (MTP)"
 
-#: confusb/sondas.py:325
+#: confusb/sondas.py:327
 msgid "udev attributes (udevadm info -a)"
 msgstr "udev-atribuudid (udevadm info -a)"
 
@@ -1902,7 +1897,7 @@ msgstr "Teave"
 msgid "(no output)"
 msgstr "(väljundit pole)"
 
-#: confusb/ui.py:200 confusb/web.py:60
+#: confusb/ui.py:200 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Ühendatud USB-seadmed"
 
@@ -1922,7 +1917,7 @@ msgstr "Loe ühendatud seadmed uuesti"
 msgid "Could not reopen as administrator."
 msgstr "Administraatorina uuesti avamine ebaõnnestus."
 
-#: confusb/ui.py:250
+#: confusb/ui.py:251
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1930,183 +1925,183 @@ msgstr ""
 "pkexec ei ole paigaldatud, seega ei saa siit administraatoriõigusi küsida. "
 "Käivita confusb terminalist sudo abil."
 
-#: confusb/ui.py:263
+#: confusb/ui.py:264
 msgid "Notices"
 msgstr "Teavitused"
 
-#: confusb/ui.py:267
+#: confusb/ui.py:268
 msgid "Dismiss all"
 msgstr "Loobu kõigist"
 
-#: confusb/ui.py:277
+#: confusb/ui.py:278
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Ühendatud kell {time}"
 
-#: confusb/ui.py:281
+#: confusb/ui.py:282
 msgid "Dismiss"
 msgstr "Loobu"
 
-#: confusb/ui.py:302 confusb/web.py:64
+#: confusb/ui.py:303 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Ühtegi USB-seadet pole ühendatud"
 
-#: confusb/ui.py:303
+#: confusb/ui.py:304
 msgid "Connect one and it will appear here automatically."
 msgstr "Ühenda üks ja see ilmub siia automaatselt."
 
-#: confusb/ui.py:338
+#: confusb/ui.py:339
 msgid "Reading devices…"
 msgstr "Seadmete lugemine…"
 
-#: confusb/ui.py:359
+#: confusb/ui.py:360
 msgid "Could not read the devices"
 msgstr "Seadmeid ei õnnestunud lugeda"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:361
 msgid "Error reading the devices"
 msgstr "Viga seadmete lugemisel"
 
-#: confusb/ui.py:367
+#: confusb/ui.py:368
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Ühendatud USB-seadmed: {n}"
 
-#: confusb/ui.py:399 confusb/ui.py:598 confusb/usbinfo.py:228
+#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Ühendatud sellesse jaoturisse"
 
-#: confusb/ui.py:408 confusb/ui.py:604
+#: confusb/ui.py:409 confusb/ui.py:605
 msgid "Nothing is connected to this hub."
 msgstr "Sellesse jaoturisse pole midagi ühendatud."
 
-#: confusb/ui.py:424 confusb/ui.py:490 confusb/ui.py:532
+#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Tundmatu tootja"
 
-#: confusb/ui.py:427
+#: confusb/ui.py:428
 msgid "Type"
 msgstr "Tüüp"
 
-#: confusb/ui.py:433
+#: confusb/ui.py:434
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:433 confusb/ui.py:557
+#: confusb/ui.py:434 confusb/ui.py:558
 msgid "none"
 msgstr "puudub"
 
-#: confusb/ui.py:441
+#: confusb/ui.py:442
 msgid "View information →"
 msgstr "Vaata teavet →"
 
-#: confusb/ui.py:475 confusb/web.py:61
+#: confusb/ui.py:476 confusb/web.py:60
 msgid "Back"
 msgstr "Tagasi"
 
-#: confusb/ui.py:475
+#: confusb/ui.py:476
 msgid "Back to the list of devices"
 msgstr "Tagasi seadmete loendisse"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:477
 msgid "Copy"
 msgstr "Kopeeri"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:477
 msgid "Copy all the information to the clipboard"
 msgstr "Kopeeri kogu teave lõikelauale"
 
-#: confusb/ui.py:485
+#: confusb/ui.py:486
 msgid "Information"
 msgstr "Teave"
 
-#: confusb/ui.py:485 confusb/web.py:61
+#: confusb/ui.py:486 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Draiverid ja rakendused"
 
-#: confusb/ui.py:518
+#: confusb/ui.py:519
 msgid "Information copied to the clipboard"
 msgstr "Teave kopeeriti lõikelauale"
 
-#: confusb/ui.py:551 confusb/web.py:71
+#: confusb/ui.py:552 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Liidesed"
 
-#: confusb/ui.py:551
+#: confusb/ui.py:552
 msgid "Each interface can have its own driver"
 msgstr "Igal liidesel võib olla oma draiver"
 
-#: confusb/ui.py:555
+#: confusb/ui.py:556
 msgid "Class"
 msgstr "Klass"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:557
 msgid "Subclass / protocol"
 msgstr "Alamklass / protokoll"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:558
 msgid "Bound driver"
 msgstr "Seotud draiver"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:559
 msgid "Kernel modules"
 msgstr "Tuumamoodulid"
 
-#: confusb/ui.py:565
+#: confusb/ui.py:566
 msgid "Nodes created in the system"
 msgstr "Süsteemis loodud sõlmed"
 
-#: confusb/ui.py:569
+#: confusb/ui.py:570
 msgid "Raw data"
 msgstr "Töötlemata andmed"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:571
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udevi atribuudid ({n})"
 
-#: confusb/ui.py:576 confusb/web.py:70
+#: confusb/ui.py:577 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v väljund (täielikud USB-deskriptorid)"
 
-#: confusb/ui.py:591 confusb/usbinfo.py:222
+#: confusb/ui.py:592 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Mida see jaotur pakub"
 
-#: confusb/ui.py:591 confusb/usbinfo.py:222
+#: confusb/ui.py:592 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Mida see pakub"
 
-#: confusb/ui.py:638
+#: confusb/ui.py:639
 msgid "Checking what can be configured…"
 msgstr "Kontrollitakse, mida saab seadistada…"
 
-#: confusb/ui.py:678
+#: confusb/ui.py:679
 msgid "Reading more information from the device…"
 msgstr "Seadmelt loetakse rohkem teavet…"
 
-#: confusb/ui.py:696
+#: confusb/ui.py:697
 msgid "Tips"
 msgstr "Vihjed"
 
-#: confusb/ui.py:721
+#: confusb/ui.py:722
 msgid "Looking for drivers and applications…"
 msgstr "Draiverite ja rakenduste otsimine…"
 
-#: confusb/ui.py:744
+#: confusb/ui.py:745
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kontrollin, kas kaamera jõuab rakendusteni…"
 
-#: confusb/ui.py:758
+#: confusb/ui.py:759
 msgid "Camera check"
 msgstr "Kaamera kontroll"
 
-#: confusb/ui.py:758
+#: confusb/ui.py:759
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Kontrollib samm-sammult, kas kaamera jõuab rakendusteni"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:760
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2114,57 +2109,57 @@ msgstr ""
 "Kõik on korras. Kui juba avatud rakendus kaamerat ei näita, sulge see ja ava "
 "uuesti."
 
-#: confusb/ui.py:761
+#: confusb/ui.py:762
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Leiti probleem. Paranda see kõrval oleva nupuga."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:763
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Probleeme ei leitud, kuid mõnda sammu ei õnnestunud kontrollida."
 
-#: confusb/ui.py:770 confusb/ui.py:776
+#: confusb/ui.py:771 confusb/ui.py:777
 msgid "Check again"
 msgstr "Kontrolli uuesti"
 
-#: confusb/ui.py:773
+#: confusb/ui.py:774
 msgid "Still not working?"
 msgstr "Ikka ei tööta?"
 
-#: confusb/ui.py:773
+#: confusb/ui.py:774
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr "Proovige WirePlumber taaskäivitada. Heli katkeb umbes üheks sekundiks."
 
-#: confusb/ui.py:836
+#: confusb/ui.py:837
 msgid "Done. Checking the camera again…"
 msgstr "Valmis. Kontrollin kaamerat uuesti…"
 
-#: confusb/ui.py:838
+#: confusb/ui.py:839
 msgid "The camera could not be fixed"
 msgstr "Kaamerat ei õnnestunud parandada"
 
-#: confusb/ui.py:847
+#: confusb/ui.py:849
 msgid "No terminal emulator found"
 msgstr "Terminaliemulaatorit ei leitud"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:851
 msgid "Press Enter to close…"
 msgstr "Sulgemiseks vajuta Enter…"
 
-#: confusb/ui.py:869
+#: confusb/ui.py:874
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(väljumiskood {code})"
 
-#: confusb/ui.py:873 confusb/web.py:71
+#: confusb/ui.py:878 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Installimine lõpetatud"
 
-#: confusb/ui.py:877 confusb/web.py:71
+#: confusb/ui.py:882 confusb/web.py:70
 msgid "The installation failed"
 msgstr "Installimine ebaõnnestus"
 
-#: confusb/ui.py:887 confusb/web.py:70
+#: confusb/ui.py:892 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Seade on lahti ühendatud"
 
@@ -2487,11 +2482,11 @@ msgstr "Asukoht"
 msgid "Not set"
 msgstr "Märkimata"
 
-#: confusb/vistapuertos.py:61 confusb/web.py:65
+#: confusb/vistapuertos.py:61 confusb/web.py:64
 msgid "Free"
 msgstr "Vaba"
 
-#: confusb/vistapuertos.py:63 confusb/web.py:72
+#: confusb/vistapuertos.py:63 confusb/web.py:71
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "Töötab kiirusel {speed}"
@@ -2500,12 +2495,12 @@ msgstr "Töötab kiirusel {speed}"
 msgid "Plugged into"
 msgstr "Ühendatud porti"
 
-#: confusb/vistapuertos.py:111 confusb/web.py:93
+#: confusb/vistapuertos.py:111 confusb/web.py:92
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{free} vaba {total}-st"
 
-#: confusb/vistapuertos.py:113 confusb/web.py:95
+#: confusb/vistapuertos.py:113 confusb/web.py:94
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {free} vaba {total}-st"
@@ -2535,7 +2530,7 @@ msgstr "Port ilmub nähtavale, kui sellega on midagi ühendatud."
 msgid "Ports not used yet: {n}"
 msgstr "Veel kasutamata pordid: {n}"
 
-#: confusb/vistapuertos.py:141 confusb/web.py:72
+#: confusb/vistapuertos.py:141 confusb/web.py:71
 msgid "Could be better connected"
 msgstr "Võiksid olla paremini ühendatud"
 
@@ -2547,63 +2542,63 @@ msgstr ""
 "Need seadmed võiksid teises pordis või teise kaabliga töötada kiiremini või "
 "töökindlamalt."
 
-#: confusb/web.py:60
+#: confusb/web.py:59
 msgid "USB ports"
 msgstr "USB-pordid"
 
-#: confusb/web.py:60
+#: confusb/web.py:59
 msgid "Connection log"
 msgstr "Ühenduste logi"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Access to confusb"
 msgstr "Juurdepääs confusbile"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Access password"
 msgstr "Juurdepääsuparool"
 
-#: confusb/web.py:62
+#: confusb/web.py:61
 msgid "Sign in"
 msgstr "Logi sisse"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Sign out"
 msgstr "Logi välja"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Wrong password"
 msgstr "Vale parool"
 
-#: confusb/web.py:63
+#: confusb/web.py:62
 msgid "Too many attempts. Try again in a minute."
 msgstr "Liiga palju katseid. Proovi uuesti minuti pärast."
 
-#: confusb/web.py:64
+#: confusb/web.py:63
 msgid "New device"
 msgstr "Uus seade"
 
-#: confusb/web.py:65
+#: confusb/web.py:64
 msgid "Internal port"
 msgstr "Sisemine port"
 
-#: confusb/web.py:66
+#: confusb/web.py:65
 msgid "Show hubs"
 msgstr "Näita jaotureid"
 
-#: confusb/web.py:67
+#: confusb/web.py:66
 msgid "Searching for drivers and applications…"
 msgstr "Draiverite ja rakenduste otsimine…"
 
-#: confusb/web.py:67
+#: confusb/web.py:66
 msgid "Command output"
 msgstr "Käsu väljund"
 
-#: confusb/web.py:68
+#: confusb/web.py:67
 msgid "This server does not allow actions: the suggestions are read only."
 msgstr "See server ei luba toiminguid: soovitused on kirjutuskaitstud."
 
-#: confusb/web.py:69
+#: confusb/web.py:68
 msgid "Connection with the server lost"
 msgstr "Ühendus serveriga katkes"
 

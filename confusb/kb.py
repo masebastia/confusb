@@ -3,7 +3,8 @@
 
 Formato de cada entrada (los textos llevan N_() para poder traducirlos; los nombres de marca van tal cual):
   title, desc            texto mostrado (desc_args: valores para los {marcadores} de desc)
-  packages               paquetes Debian a instalar
+  packages               paquetes a instalar, con su nombre en Debian: paquetes.py los traduce a los de la distribución
+                         del usuario (apt, dnf, pacman o zypper)
   externa                aplicación que se instala por fuera de los repositorios: {nombre, paquetes,
                          comandos, lanzar, url}; se detecta si ya está instalada
   flatpak                id de la aplicación Flatpak equivalente
@@ -38,7 +39,7 @@ CLASS_KB: dict[int, list[dict]] = {
         },
         {
             "title": N_("AutoFirma (electronic signature)"),
-            "desc": N_("Official Spanish Government application to sign documents with the DNIe or a digital certificate. It is not in the Debian repositories: it is downloaded from firmaelectronica.gob.es."),
+            "desc": N_("Official Spanish Government application to sign documents with the DNIe or a digital certificate. It is not in the distribution's repositories: it is downloaded from firmaelectronica.gob.es."),
             # «externa»: se instala por fuera de apt/Flatpak; se detecta por paquete o por comando
             "externa": {"nombre": "AutoFirma", "paquetes": ["autofirma"], "comandos": ["autofirma", "AutoFirma"],
                         "lanzar": ["autofirma"], "url": "https://firmaelectronica.gob.es/Home/Descargas.html"},
@@ -55,7 +56,7 @@ CLASS_KB: dict[int, list[dict]] = {
     0x0E: [
         {"title": N_("Camera / video (UVC)"), "desc": N_("The kernel's uvcvideo driver supports it. Try it with Snapshot/Cheese."), "packages": ["v4l-utils"],
          "apps": [{"label": N_("List video devices"), "cmd": ["v4l2-ctl", "--list-devices"], "capture": True, "needs": "v4l-utils"},
-                  {"label": N_("Open Snapshot"), "cmd": ["snapshot"], "needs": "snapshot"}]},
+                  {"label": N_("Open Snapshot"), "cmd": ["snapshot"], "needs": "gnome-snapshot"}]},
     ],
     0x01: [
         {"title": N_("USB audio"), "desc": N_("Supported by snd-usb-audio. Adjust volumes and outputs with pavucontrol."), "packages": ["pavucontrol"],
@@ -107,13 +108,13 @@ VENDOR_KB: dict[str, list[dict]] = {
     "10c4": [{"title": "Silicon Labs (CP210x)", "desc": N_("Supported by the kernel ({module})."), "desc_args": {"module": "cp210x"}, "packages": ["picocom"]}],
     "17e9": [{"title": N_("DisplayLink (docking stations and video adapters)"),
               "desc": N_("The video outputs of DisplayLink docks and adapters need two things: evdi, a kernel module "
-                         "that Debian provides, and DisplayLink's own software, which is not in the repositories and "
+                         "that many distributions provide, and DisplayLink's own software, which is not in the repositories and "
                          "is downloaded from the manufacturer's website. The older models work with the kernel's udl "
                          "driver."),
               "packages": ["evdi-dkms"],
               "externa": {"nombre": "DisplayLink USB Graphics Software", "paquetes": ["displaylink-driver"],
                           "comandos": ["DisplayLinkManager"],
-                          "url": "https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu"}}],
+                          "url": "https://www.synaptics.com/products/displaylink-graphics/downloads"}}],
     "1d50": [{"title": N_("OpenMoko / free projects"), "desc": N_("Many free hardware devices use this VID."), "packages": ["dfu-util"]}],
 }
 

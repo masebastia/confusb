@@ -10,3 +10,7 @@ import tempfile
 _CONFIG = tempfile.mkdtemp(prefix="confusb-pruebas-")
 os.environ["XDG_CONFIG_HOME"] = _CONFIG
 atexit.register(shutil.rmtree, _CONFIG, True)
+
+# Las pruebas de lo que se ofrece instalar esperan los nombres de paquete de Debian (apt): que no dependan de la distribución
+# en la que se ejecutan. Las de paquetes.py eligen el gestor por sí mismas.
+os.environ.setdefault("CONFUSB_GESTOR", "apt")

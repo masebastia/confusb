@@ -370,6 +370,7 @@ class PruebasResolver(unittest.TestCase):
         salida: list[resolver.Group] = []
         estados = {"evdi-dkms": "available", "displaylink-driver": "missing"}
         with mock.patch.object(resolver.shutil, "which", return_value=None), \
+                mock.patch.dict(os.environ, {"CONFUSB_GESTOR": "apt"}), \
                 mock.patch.object(resolver, "pkg_states", return_value=estados):
             resolver.resolve(hub_, salida.append)
         return salida
@@ -386,7 +387,7 @@ class PruebasResolver(unittest.TestCase):
         oferta = next(x for x in g if x.title == "Recommended for the manufacturer (17e9)")
         self.assertEqual(oferta.subtitle, "Built into the hub: Video adapter")
         acciones = [(a.kind, a.payload) for a in oferta.items[0].actions]
-        self.assertIn(("apt", ["evdi-dkms"]), acciones)
+        self.assertIn(("pkg", ["evdi-dkms"]), acciones)
         self.assertTrue(any(k == "url" and "displaylink" in p for k, p in acciones))
 
     def test_un_hub_sin_nada_dentro_solo_tiene_lo_suyo(self):

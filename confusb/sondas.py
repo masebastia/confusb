@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 
 from gi.repository import Gio, GLib
 
+from . import paquetes
 from .almacenamiento import formatear
 from .i18n import N_, _
 from .usbinfo import DeviceInfo, read, run
@@ -247,7 +248,8 @@ def sonda_android(info: DeviceInfo, res: Resultado):
         return
     adb = shutil.which("adb")
     if not adb:
-        res.consejos.append(_("Install adb (sudo apt install adb) to read the phone's hardware data."))
+        res.consejos.append(_("Install adb ({command}) to read the phone's hardware data.").format(
+            command=paquetes.texto_instalar(["adb"])))
         return
     estaba = servidor_adb_en_marcha()
     try:

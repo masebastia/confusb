@@ -31,7 +31,7 @@ import time
 from collections import deque
 from urllib.parse import parse_qs, urlsplit
 
-from . import __version__, actividad, conexion, i18n, puertos, resolver, sistema, usbinfo, webconf
+from . import __version__, actividad, conexion, i18n, paquetes, puertos, resolver, sistema, usbinfo, webconf
 from .i18n import N_, _
 
 INTERVALO = 2.0            # cada cuánto mira el servicio los dispositivos y lo que mueven
@@ -46,7 +46,6 @@ RECURSOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recursos")
 ESTATICOS = {"/": ("web/pagina.plantilla", "text/html; charset=utf-8"), "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
              "/estilo.css": ("web/estilo.css", "text/css; charset=utf-8"), "/logo.svg": ("logo.svg", "image/svg+xml"),
              "/icono.svg": ("icono.svg", "image/svg+xml")}
-PAQUETE = re.compile(r"^[a-z0-9][a-z0-9+.\-]*$")
 APLICACION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-]*(\.[A-Za-z0-9][A-Za-z0-9_\-]*)+$")
 CABECERAS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
@@ -118,7 +117,7 @@ def datos_software(grupo: resolver.Group, acciones: dict) -> dict:
         for a in it.actions:
             if a.kind == "url" and isinstance(a.payload, str) and a.payload.startswith(("https://", "http://")):
                 botones.append({"etiqueta": a.label, "tipo": "url", "url": a.payload})
-            elif a.kind in ("apt", "flatpak", "capture") and a.enabled:
+            elif a.kind in ("pkg", "flatpak", "capture") and a.enabled:
                 ident = secrets.token_hex(8)
                 acciones[ident] = (a.kind, a.payload, a.label)
                 botones.append({"etiqueta": a.label, "tipo": a.kind, "id": ident})
@@ -129,8 +128,9 @@ def datos_software(grupo: resolver.Group, acciones: dict) -> dict:
 
 def comando_de(tipo: str, carga) -> tuple[list[str], float] | None:
     """La orden que ejecuta una acción de las que ofrece el servidor, o None si no es una de las admitidas."""
-    if tipo == "apt" and isinstance(carga, list) and carga and all(isinstance(p, str) and PAQUETE.match(p) for p in carga):
-        return ["apt-get", "install", "-y", "--", *carga], 900
+    if tipo == "pkg" and isinstance(carga, list) and carga and all(isinstance(p, str) for p in carga):
+        orden = paquetes.orden_instalar(carga)         # valida los nombres y usa el gestor de esta distribución
+        return (orden, 900) if orden else None
     if tipo == "flatpak" and isinstance(carga, str) and APLICACION.match(carga):
         return ["flatpak", "install", "-y", "--noninteractive", "flathub", carga], 900
     if tipo == "capture" and isinstance(carga, list) and carga and all(isinstance(p, str) for p in carga):

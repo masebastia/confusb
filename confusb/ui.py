@@ -18,7 +18,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, funciones, jerarquia,  # noqa: E402
-               kb, puertos, resolver, sondas, usbinfo, vistaarbol, vistapuertos)
+               kb, paquetes, puertos, resolver, sondas, usbinfo, vistaarbol, vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
@@ -850,9 +850,12 @@ class DeviceWindow(VentanaBase):
                 return
             script = f'{shlex.join(p)}; echo; read -rp {shlex.quote(_("Press Enter to close…"))}'
             subprocess.Popen([*term, "bash", "-c", script], start_new_session=True)
-        elif k in ("capture", "apt", "flatpak"):
-            if k == "apt":
-                cmd, timeout = ["pkexec", "apt-get", "install", "-y", *p], 900
+        elif k in ("capture", "pkg", "flatpak"):
+            if k == "pkg":
+                orden = paquetes.orden_instalar(p)
+                if orden is None:
+                    return
+                cmd, timeout = ["pkexec", *orden], 900
             elif k == "flatpak":
                 cmd, timeout = ["flatpak", "install", "-y", "--noninteractive", "flathub", p], 900
             else:

@@ -192,11 +192,15 @@ When run from the source tree the `.po` files are read directly, without compili
   `Gsk.PathBuilder`), libadwaita 1.x, PyGObject, the GUdev typelib and `usbutils`.
 - **Debian and derivatives** that meet that (Ubuntu 24.04 or later, Linux Mint 22 or later…) should work with the
   `.deb`, but have not been tried. Debian 12 and Ubuntu 22.04 ship a GTK older than 4.14 and are not supported.
-- **Other distributions** (Fedora, Arch, openSUSE…): there is no package; it can be run from the source tree
+- **Other distributions** (Fedora, Arch, openSUSE…): there is no package yet; it can be run from the source tree
   (see below) with the equivalent dependencies, also untried. Everything that reads the system (devices, descriptors,
-  ports, activity, camera check, configuration) does not depend on the distribution; looking for and installing
-  packages uses `apt` and `dpkg`, so outside Debian-based systems only the related applications (they use the desktop
-  entries and the AppStream catalog), fwupd and the web links work.
+  ports, activity, camera check, configuration) does not depend on the distribution. Looking for and installing
+  packages uses the distribution's own manager: `apt`, `dnf`, `pacman` or `zypper`, chosen from `/etc/os-release`
+  (`CONFUSB_GESTOR=apt|dnf|pacman|zypper|none` forces one). The knowledge of what each device needs is written with
+  Debian package names and translated to the ones of the other distributions from their repository data, but nothing
+  has been installed or run on them, and a package a distribution does not have (those only in AUR, for example) is shown
+  as «Not in the repositories». On immutable systems (Silverblue, Bazzite…) it says what is missing but does not
+  offer to install it.
 - **Desktop:** designed for GNOME; other desktops have not been tried.
 
 ## Installation
@@ -224,7 +228,10 @@ and install them with `sudo apt install ./confusb*_all.deb`.
     ./install.sh --uninstall
 
 Dependencies (already present on Debian with GNOME): `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`,
-`gir1.2-gudev-1.0`, `usbutils`, `pkexec`.
+`gir1.2-gudev-1.0`, `usbutils`, `pkexec`. The equivalent ones elsewhere (untried): on Fedora `python3-gobject`, `gtk4`,
+`libadwaita`, `libgudev`, `usbutils`, `polkit`; on Arch `python-gobject`, `gtk4`, `libadwaita`, `libgudev`, `usbutils`,
+`polkit`; on openSUSE `python3-gobject`, `typelib-1_0-Gtk-4_0`, `typelib-1_0-Adw-1`, `typelib-1_0-GUdev-1_0`, `usbutils`,
+`polkit`.
 
 ## Two processes: service and window
 

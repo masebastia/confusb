@@ -115,7 +115,8 @@ def _cargar(codigo: str) -> gettext.NullTranslations:
             return _TraduccionPO(leer_po(po))
         except (OSError, UnicodeDecodeError):
             pass
-    for carpeta in (os.path.join(RAIZ, "locale"), "/usr/share/locale"):       # .mo compilados o instalados
+    # .mo compilados o instalados (en un Flatpak, la aplicación vive en /app)
+    for carpeta in (os.path.join(RAIZ, "locale"), "/usr/share/locale", "/app/share/locale"):
         try:
             return gettext.translation(DOMINIO, localedir=carpeta, languages=[codigo])
         except OSError:

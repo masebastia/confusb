@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 
 from gi.repository import Gio, GLib
 
+from . import sandbox, udevdb
 from .i18n import _
 
 COLUMNAS = "NAME,PATH,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS,MODEL,VENDOR,RO,RM,TRAN,FSAVAIL,FSUSED,PTTYPE"
@@ -43,6 +44,7 @@ class Unidad:
     etiqueta: str = ""
     montajes: list[str] = field(default_factory=list)
     particiones: list[Particion] = field(default_factory=list)
+    montaje_conocido: bool = True                # False en un sandbox: no ve los montajes del sistema (ni el espacio libre)
 
     @property
     def todos_los_montajes(self) -> list[str]:
@@ -114,6 +116,28 @@ def analizar(texto: str) -> list[Unidad]:
     return unidades
 
 
+def _con_lo_que_sabe_udev(unidades: list[Unidad]) -> list[Unidad]:
+    """En un sandbox de Flatpak, «lsblk» no encuentra la base de datos de udev (ni el sistema de ficheros, ni la etiqueta ni la
+    tabla de particiones) y solo ve los montajes del propio sandbox. Aquello se lee de la base de datos y de los montajes
+    se calla todo: decir «sin montar» de algo que el sistema sí tiene montado sería falso."""
+    def datos(ruta: str) -> dict[str, str]:
+        return udevdb.propiedades(f"/sys/class/block/{os.path.basename(ruta)}")
+
+    for u in unidades:
+        p = datos(u.ruta)
+        u.tabla = u.tabla or p.get("ID_PART_TABLE_TYPE", "")
+        u.fstype = u.fstype or p.get("ID_FS_TYPE", "")
+        u.etiqueta = u.etiqueta or p.get("ID_FS_LABEL", "")
+        u.montajes, u.montaje_conocido = [], False
+        for part in u.particiones:
+            q = datos(part.ruta)
+            part.fstype = part.fstype or q.get("ID_FS_TYPE", "")
+            part.etiqueta = part.etiqueta or q.get("ID_FS_LABEL", "")
+            part.uuid = part.uuid or q.get("ID_FS_UUID", "")
+            part.montajes, part.libre, part.usado = [], None, None
+    return unidades
+
+
 def _desde_sysfs(ruta: str) -> Unidad:
     base = f"/sys/class/block/{os.path.basename(ruta)}"
     try:
@@ -130,16 +154,19 @@ def leer(rutas: list[str]) -> list[Unidad]:
     discos = sorted({r for r in rutas if not es_particion(r)})
     if not discos:
         return []
+    unidades = None
     lsblk = shutil.which("lsblk")
     if lsblk:
         try:
             r = subprocess.run([lsblk, "-J", "-b", "-o", COLUMNAS, *discos], capture_output=True, text=True,
                                timeout=10)
             if r.returncode == 0 and (res := analizar(r.stdout)):
-                return res
+                unidades = res
         except (OSError, subprocess.TimeoutExpired):
             pass
-    return [_desde_sysfs(d) for d in discos]
+    if unidades is None:
+        unidades = [_desde_sysfs(d) for d in discos]
+    return _con_lo_que_sabe_udev(unidades) if sandbox.en_flatpak() else unidades
 
 
 def filas(unidades: list[Unidad]) -> list[tuple[str, str]]:
@@ -174,7 +201,7 @@ def filas(unidades: list[Unidad]) -> list[tuple[str, str]]:
                 partes.append(_("{free} free").format(free=formatear(p.libre)))
             if p.montajes:
                 partes.append(_("mounted at {path}").format(path=", ".join(p.montajes)))
-            else:
+            elif u.montaje_conocido:
                 partes.append(_("not mounted"))
             out.append((_("Partition {name}").format(name=os.path.basename(p.ruta)), " · ".join(partes)))
     return out

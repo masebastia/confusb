@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 12:49+0100\n"
+"POT-Creation-Date: 2026-12-13 14:52+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Македонски\n"
@@ -50,7 +50,7 @@ msgstr "Датотечен систем"
 msgid "Mounted at"
 msgstr "Монтирано на"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:317
+#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:320
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} слободно"
@@ -69,42 +69,42 @@ msgstr "не е монтирано"
 msgid "Partition {name}"
 msgstr "Партиција {name}"
 
-#: confusb/app.py:39
+#: confusb/app.py:40
 msgid "Show the list of connected USB devices"
 msgstr ""
 
-#: confusb/app.py:41
+#: confusb/app.py:42
 msgid "Show a device's window (1-5, VID:PID or sysfs path)"
 msgstr ""
 
-#: confusb/app.py:58 confusb/cli.py:82
+#: confusb/app.py:66 confusb/cli.py:82
 #, python-brace-format
 msgid "Device «{name}» not found"
 msgstr "Уредот «{name}» не е пронајден"
 
-#: confusb/app.py:167
+#: confusb/app.py:184
 msgid "USB device"
 msgstr "USB-уред"
 
-#: confusb/app.py:171
+#: confusb/app.py:188
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Исклучено: {name}"
 
-#: confusb/app.py:188
+#: confusb/app.py:205
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Поврзано: {name}"
 
-#: confusb/camara.py:35 confusb/resolver.py:54
+#: confusb/camara.py:35 confusb/resolver.py:55
 msgid "OK"
 msgstr ""
 
-#: confusb/camara.py:35 confusb/resolver.py:57
+#: confusb/camara.py:35 confusb/resolver.py:58
 msgid "Problem"
 msgstr "Проблем"
 
-#: confusb/camara.py:35 confusb/resolver.py:56
+#: confusb/camara.py:35 confusb/resolver.py:57
 msgid "Could not check"
 msgstr "Не можеше да се провери"
 
@@ -302,15 +302,15 @@ msgstr "Скролувај надесно"
 msgid "Running as administrator"
 msgstr "Работи како администратор"
 
-#: confusb/componentes.py:436
+#: confusb/componentes.py:438
 msgid "Not running as administrator"
 msgstr "Не работи како администратор"
 
-#: confusb/componentes.py:440
+#: confusb/componentes.py:442
 msgid "Reopen as administrator"
 msgstr "Повторно отвори како администратор"
 
-#: confusb/componentes.py:443
+#: confusb/componentes.py:445
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -318,13 +318,13 @@ msgstr ""
 "Го затвора овој прозорец и повторно го отвора confusb со администраторски "
 "права. Може да ви биде побарана лозинката."
 
-#: confusb/componentes.py:448
+#: confusb/componentes.py:450
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Препорачливо е да се стартува како администратор: така може да се прочитаат "
 "повеќе податоци."
 
-#: confusb/componentes.py:450
+#: confusb/componentes.py:452
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -335,83 +335,83 @@ msgstr ""
 "прочитате, стартувајте го confusb како администратор (на пример со sudo од "
 "терминал)."
 
-#: confusb/componentes.py:531
+#: confusb/componentes.py:533
 msgid "Close the notice"
 msgstr "Затвори го известувањето"
 
-#: confusb/componentes.py:718 confusb/ui.py:111
+#: confusb/componentes.py:720 confusb/ui.py:111
 msgid "Settings"
 msgstr "Поставки"
 
-#: confusb/componentes.py:722
+#: confusb/componentes.py:724
 msgid "Cards"
 msgstr "Картички"
 
-#: confusb/componentes.py:723
+#: confusb/componentes.py:725
 msgid "Card opacity"
 msgstr "Непроѕирност на картичките"
 
-#: confusb/componentes.py:726
+#: confusb/componentes.py:728
 msgid "Corners"
 msgstr "Агли"
 
-#: confusb/componentes.py:729
+#: confusb/componentes.py:731
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Ефект на стакло (картичките ја прикажуваат заматената позадина)"
 
-#: confusb/componentes.py:733
+#: confusb/componentes.py:735
 msgid "Blur"
 msgstr "Заматување"
 
-#: confusb/componentes.py:739
+#: confusb/componentes.py:741
 msgid "Title color"
 msgstr "Боја на насловите"
 
-#: confusb/componentes.py:749
+#: confusb/componentes.py:751
 msgid "Frame"
 msgstr "Рамка"
 
-#: confusb/componentes.py:751
+#: confusb/componentes.py:753
 msgid "Shadow under the cards"
 msgstr "Сенка под картичките"
 
-#: confusb/componentes.py:754
+#: confusb/componentes.py:756
 msgid "Show «View information →» on the cards"
 msgstr "Прикажи «Погледни информации →» на картичките"
 
-#: confusb/componentes.py:757
+#: confusb/componentes.py:759
 msgid "Show the device activity graph"
 msgstr "Прикажи го графиконот на активноста на уредите"
 
-#: confusb/componentes.py:760 confusb/panelinferior.py:34
+#: confusb/componentes.py:762 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Прикажи ги слободните USB порти"
 
-#: confusb/componentes.py:764
+#: confusb/componentes.py:766
 msgid "Main window background"
 msgstr "Позадина на главниот прозорец"
 
-#: confusb/componentes.py:767 confusb/componentes.py:769
+#: confusb/componentes.py:769 confusb/componentes.py:771
 msgid "Background color"
 msgstr "Боја на позадината"
 
-#: confusb/componentes.py:776
+#: confusb/componentes.py:778
 msgid "When a device is connected"
 msgstr "Кога ќе се поврзе уред"
 
-#: confusb/componentes.py:778
+#: confusb/componentes.py:780
 msgid "Only for devices not seen before"
 msgstr "Само за уреди што не се виделе претходно"
 
-#: confusb/componentes.py:781
+#: confusb/componentes.py:783
 msgid "Open storage drives with the default application"
 msgstr "Отвори ги уредите за складирање со стандардната апликација"
 
-#: confusb/componentes.py:786
+#: confusb/componentes.py:788
 msgid "Check cameras and fix them when they do not work"
 msgstr "Проверувај ги камерите и поправај ги кога не работат"
 
-#: confusb/componentes.py:788
+#: confusb/componentes.py:790
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -419,31 +419,31 @@ msgstr ""
 "При стартување на сесијата и при поврзување на камера. Може да го рестартира "
 "WirePlumber, што го прекинува звукот околу една секунда"
 
-#: confusb/componentes.py:793
+#: confusb/componentes.py:795
 msgid "Forget known devices"
 msgstr "Заборави ги познатите уреди"
 
-#: confusb/componentes.py:793
+#: confusb/componentes.py:795
 msgid "The next time they are connected they will count as new"
 msgstr "Следниот пат кога ќе се поврзат, ќе се сметаат за нови"
 
-#: confusb/componentes.py:798
+#: confusb/componentes.py:801
 msgid "Web access (for servers)"
 msgstr "Веб пристап (за сервери)"
 
-#: confusb/componentes.py:801
+#: confusb/componentes.py:804
 msgid "Reset"
 msgstr "Врати на почеток"
 
-#: confusb/componentes.py:801 confusb/componentes.py:966
+#: confusb/componentes.py:804 confusb/componentes.py:969
 msgid "Close"
 msgstr "Затвори"
 
-#: confusb/componentes.py:808
+#: confusb/componentes.py:811
 msgid "Allow access from a web browser"
 msgstr "Дозволи пристап од веб-прелистувач"
 
-#: confusb/componentes.py:809
+#: confusb/componentes.py:812
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -451,43 +451,43 @@ msgstr ""
 "Бара администраторски права. Прелистувачот секогаш бара лозинка што може да "
 "ја прочита само администратор."
 
-#: confusb/componentes.py:813
+#: confusb/componentes.py:816
 msgid "Let the browser install what confusb suggests"
 msgstr "Дозволи му на прелистувачот да инсталира што предлага confusb"
 
-#: confusb/componentes.py:817
+#: confusb/componentes.py:820
 msgid "Copy access link"
 msgstr "Копирај ја врската за пристап"
 
-#: confusb/componentes.py:818
+#: confusb/componentes.py:821
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Ја копира адресата заедно со лозинката. Бара администраторски права."
 
-#: confusb/componentes.py:839 confusb/webconf.py:222
+#: confusb/componentes.py:842 confusb/webconf.py:227
 msgid "The confusb-web service is not installed."
 msgstr "Услугата confusb-web не е инсталирана."
 
-#: confusb/componentes.py:841
+#: confusb/componentes.py:844
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Веб пристапот е вклучен: {url}"
 
-#: confusb/componentes.py:843
+#: confusb/componentes.py:846
 msgid "Web access is off."
 msgstr "Веб пристапот е исклучен."
 
-#: confusb/componentes.py:849 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/componentes.py:852 confusb/ui.py:827 confusb/ui.py:865
 #: confusb/web.py:65
 msgid "Working…"
 msgstr "Се работи…"
 
-#: confusb/componentes.py:863 confusb/componentes.py:868 confusb/ui.py:833
-#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:267
+#: confusb/componentes.py:866 confusb/componentes.py:871 confusb/ui.py:833
+#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:274
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Грешка: {error}"
 
-#: confusb/componentes.py:865
+#: confusb/componentes.py:868
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -495,20 +495,20 @@ msgstr ""
 "Одовде не можат да се побараат администраторски права: извршете «sudo "
 "confusb --web enable» во терминал."
 
-#: confusb/componentes.py:877
+#: confusb/componentes.py:880
 msgid "Access link copied."
 msgstr "Врската за пристап е копирана."
 
-#: confusb/componentes.py:950
+#: confusb/componentes.py:953
 msgid "About confusb"
 msgstr "За confusb"
 
-#: confusb/componentes.py:957
+#: confusb/componentes.py:960
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Верзија {version}"
 
-#: confusb/componentes.py:958
+#: confusb/componentes.py:961
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -516,19 +516,19 @@ msgstr ""
 "Известува кога ќе се поврзе USB-уред, ги прикажува неговите информации и го "
 "бара неговиот двигател и апликациите за користење."
 
-#: confusb/componentes.py:962
+#: confusb/componentes.py:965
 msgid "License GPL-3.0-or-later"
 msgstr "Лиценца GPL-3.0-or-later"
 
-#: confusb/componentes.py:963
+#: confusb/componentes.py:966
 msgid "Source code on GitHub"
 msgstr "Изворен код на GitHub"
 
-#: confusb/configuracion.py:33 confusb/resolver.py:55
+#: confusb/configuracion.py:33 confusb/resolver.py:56
 msgid "Configurable"
 msgstr "Може да се конфигурира"
 
-#: confusb/configuracion.py:33 confusb/resolver.py:56
+#: confusb/configuracion.py:33 confusb/resolver.py:57
 msgid "Maybe configurable"
 msgstr "Можеби може да се конфигурира"
 
@@ -626,7 +626,7 @@ msgstr "Рамно"
 msgid "Adaptive"
 msgstr "Адаптивно"
 
-#: confusb/configuracion.py:388 confusb/resolver.py:163
+#: confusb/configuracion.py:388 confusb/resolver.py:185
 #, python-brace-format
 msgid "Install «{name}» first"
 msgstr "Прво инсталирајте «{name}»"
@@ -830,11 +830,11 @@ msgstr "Резолуција"
 msgid "Audio"
 msgstr ""
 
-#: confusb/funciones.py:174 confusb/usbinfo.py:448
+#: confusb/funciones.py:174 confusb/usbinfo.py:459
 msgid "Storage"
 msgstr "Складирање"
 
-#: confusb/funciones.py:188 confusb/resolver.py:180
+#: confusb/funciones.py:188 confusb/resolver.py:202
 #, python-brace-format
 msgid "Driver: {driver}"
 msgstr "Двигател: {driver}"
@@ -937,7 +937,10 @@ msgid ""
 "Official Spanish Government application to sign documents with the DNIe or a "
 "digital certificate. It is not in the distribution's repositories: it is "
 "downloaded from firmaelectronica.gob.es."
-msgstr "Официјална апликација на шпанската влада за потпишување документи со DNIe или дигитален сертификат. Не е во складиштата на дистрибуцијата: се презема од firmaelectronica.gob.es."
+msgstr ""
+"Официјална апликација на шпанската влада за потпишување документи со DNIe "
+"или дигитален сертификат. Не е во складиштата на дистрибуцијата: се презема "
+"од firmaelectronica.gob.es."
 
 #: confusb/kb.py:49 confusb/usbinfo.py:24
 msgid "Mass storage"
@@ -1136,7 +1139,12 @@ msgid ""
 "kernel module that many distributions provide, and DisplayLink's own "
 "software, which is not in the repositories and is downloaded from the "
 "manufacturer's website. The older models work with the kernel's udl driver."
-msgstr "Видео-излезите на докинг-станиците и адаптерите на DisplayLink бараат две работи: evdi, модул на јадрото што го даваат многу дистрибуции, и сопствениот софтвер на DisplayLink, кој не е во складиштата и се презема од веб-страницата на производителот. Постарите модели работат со драјверот udl на јадрото."
+msgstr ""
+"Видео-излезите на докинг-станиците и адаптерите на DisplayLink бараат две "
+"работи: evdi, модул на јадрото што го даваат многу дистрибуции, и "
+"сопствениот софтвер на DisplayLink, кој не е во складиштата и се презема од "
+"веб-страницата на производителот. Постарите модели работат со драјверот udl "
+"на јадрото."
 
 #: confusb/kb.py:118
 msgid "OpenMoko / free projects"
@@ -1358,133 +1366,142 @@ msgstr ""
 "портата во која се наоѓа. Сите USB 3 порти се зафатени: ако друг уред не ја "
 "бара брзината, заменете ги."
 
-#: confusb/resolver.py:54
+#: confusb/resolver.py:55
 msgid "Installed"
 msgstr "Инсталирано"
 
-#: confusb/resolver.py:54
+#: confusb/resolver.py:55
 msgid "Active driver"
 msgstr "Двигателот е активен"
 
-#: confusb/resolver.py:54
+#: confusb/resolver.py:55
 msgid "User space"
 msgstr "Корисничкиот простор"
 
-#: confusb/resolver.py:54
+#: confusb/resolver.py:55
 msgid "Supported"
 msgstr "Поддржано"
 
-#: confusb/resolver.py:54 confusb/web.py:72
+#: confusb/resolver.py:55 confusb/web.py:72
 msgid "Has driver"
 msgstr "Има двигател"
 
-#: confusb/resolver.py:56
+#: confusb/resolver.py:57
 msgid "Needs installing"
 msgstr "Треба да се инсталира"
 
-#: confusb/resolver.py:56
+#: confusb/resolver.py:57
 msgid "Not bound"
 msgstr "Неповрзано"
 
-#: confusb/resolver.py:57 confusb/web.py:72
+#: confusb/resolver.py:58 confusb/web.py:72
 msgid "No driver"
 msgstr "Нема двигател"
 
-#: confusb/resolver.py:57
+#: confusb/resolver.py:58
 msgid "Not in the repositories"
 msgstr "Не е во складиштата"
 
-#: confusb/resolver.py:116
+#: confusb/resolver.py:87
+msgid "Not available inside the Flatpak sandbox."
+msgstr "Не е достапно во песочникот на Flatpak."
+
+#: confusb/resolver.py:98
+#, python-brace-format
+msgid "View {id} on Flathub"
+msgstr "Прикажи го {id} на Flathub"
+
+#: confusb/resolver.py:135
 #, python-brace-format
 msgid "Packages: {list}"
 msgstr "Пакети: {list}"
 
-#: confusb/resolver.py:118
+#: confusb/resolver.py:137
 #, python-brace-format
 msgid "Already installed: {list}"
 msgstr "Веќе инсталирано: {list}"
 
-#: confusb/resolver.py:120
+#: confusb/resolver.py:139
 #, python-brace-format
 msgid "Not in the repositories: {list}"
 msgstr "Не се во складиштата: {list}"
 
-#: confusb/resolver.py:122
+#: confusb/resolver.py:141
 #, python-brace-format
 msgid "Install {packages}"
 msgstr "Инсталирај {packages}"
 
-#: confusb/resolver.py:128
+#: confusb/resolver.py:146 confusb/resolver.py:160
+#, python-brace-format
+msgid "Download {name}"
+msgstr "Преземи {name}"
+
+#: confusb/resolver.py:150
 #, python-brace-format
 msgid ""
 "The application is already installed on your computer (version {version})."
 msgstr ""
 "Апликацијата е веќе инсталирана на вашиот компјутер (верзија {version})."
 
-#: confusb/resolver.py:129
+#: confusb/resolver.py:151
 msgid "The application is already installed on your computer."
 msgstr "Апликацијата е веќе инсталирана на вашиот компјутер."
 
-#: confusb/resolver.py:132
+#: confusb/resolver.py:154
 #, python-brace-format
 msgid "Open {name}"
 msgstr "Отвори {name}"
 
-#: confusb/resolver.py:134
+#: confusb/resolver.py:156
 #, python-brace-format
 msgid "«{exe}» not found"
 msgstr "«{exe}» не е пронајдено"
 
-#: confusb/resolver.py:137
+#: confusb/resolver.py:159
 msgid "It is not installed."
 msgstr "Не е инсталирана."
 
-#: confusb/resolver.py:138
-#, python-brace-format
-msgid "Download {name}"
-msgstr "Преземи {name}"
-
-#: confusb/resolver.py:143
+#: confusb/resolver.py:165
 #, python-brace-format
 msgid "Already installed as a Flatpak ({id})."
 msgstr "Веќе инсталирано како Flatpak ({id})."
 
-#: confusb/resolver.py:144
+#: confusb/resolver.py:166
 msgid "Open (Flatpak)"
 msgstr "Отвори (Flatpak)"
 
-#: confusb/resolver.py:147
+#: confusb/resolver.py:169
 #, python-brace-format
 msgid "Install Flatpak {id}"
 msgstr "Инсталирај Flatpak {id}"
 
-#: confusb/resolver.py:156
+#: confusb/resolver.py:178
 msgid "Already installed on your computer."
 msgstr "Веќе инсталирано на вашиот компјутер."
 
-#: confusb/resolver.py:174
+#: confusb/resolver.py:196
 msgid "USB hub"
 msgstr "USB-разделник"
 
-#: confusb/resolver.py:174
+#: confusb/resolver.py:196
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Управувано од двигателот «hub» во јадрото."
 
-#: confusb/resolver.py:177 confusb/ui.py:554
+#: confusb/resolver.py:199 confusb/ui.py:554
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Интерфејс {number} · {label}"
 
-#: confusb/resolver.py:178 confusb/ui.py:559
+#: confusb/resolver.py:200 confusb/ui.py:559
 msgid "none found"
 msgstr "не е пронајден ниту еден"
 
-#: confusb/resolver.py:181
+#: confusb/resolver.py:203
 #, python-brace-format
 msgid "Candidate modules: {modules}"
 msgstr "Кандидат-модули: {modules}"
 
-#: confusb/resolver.py:183
+#: confusb/resolver.py:205
 msgid ""
 "Normal: CCID smart card readers do not use a kernel driver; they are managed "
 "by the pcscd daemon (user space) with libccid."
@@ -1492,85 +1509,85 @@ msgstr ""
 "Нормално: CCID-читачите на паметни картички не користат двигател од јадрото; "
 "со нив управува демонот pcscd (кориснички простор) со libccid."
 
-#: confusb/resolver.py:186
+#: confusb/resolver.py:208
 #, python-brace-format
 msgid "No driver bound, but there are candidate modules: {modules}."
 msgstr "Нема поврзан двигател, но постојат кандидат-модули: {modules}."
 
-#: confusb/resolver.py:187
+#: confusb/resolver.py:209
 msgid "Try: sudo modprobe <module>"
 msgstr "Пробајте: sudo modprobe <модул>"
 
-#: confusb/resolver.py:189
+#: confusb/resolver.py:211
 msgid "The kernel has no module for this interface."
 msgstr "Јадрото нема модул за овој интерфејс."
 
-#: confusb/resolver.py:190
+#: confusb/resolver.py:212
 msgid ""
 "It probably needs user-space software (see below) or an external driver."
 msgstr ""
 "Веројатно му треба софтвер во корисничкиот простор (видете подолу) или "
 "надворешен двигател."
 
-#: confusb/resolver.py:192
+#: confusb/resolver.py:214
 msgid "No interfaces"
 msgstr "Нема интерфејси"
 
-#: confusb/resolver.py:192
+#: confusb/resolver.py:214
 msgid "The device's interfaces could not be read."
 msgstr "Интерфејсите на уредот не можеа да се прочитаат."
 
-#: confusb/resolver.py:193
+#: confusb/resolver.py:215
 msgid "Kernel driver status"
 msgstr "Состојба на двигателот во јадрото"
 
-#: confusb/resolver.py:201
+#: confusb/resolver.py:223
 #, python-brace-format
 msgid "Recommended for the «{name}» class"
 msgstr "Препорачано за класата «{name}»"
 
-#: confusb/resolver.py:203
+#: confusb/resolver.py:225
 #, python-brace-format
 msgid "Recommended for the manufacturer ({vid})"
 msgstr "Препорачано за производителот ({vid})"
 
-#: confusb/resolver.py:232 confusb/resolver.py:283 confusb/resolver.py:285
+#: confusb/resolver.py:254 confusb/resolver.py:305 confusb/resolver.py:307
 msgid "Open"
 msgstr "Отвори"
 
-#: confusb/resolver.py:233 confusb/resolver.py:250
+#: confusb/resolver.py:255 confusb/resolver.py:272
 msgid "Related applications"
 msgstr "Поврзани апликации"
 
-#: confusb/resolver.py:241
+#: confusb/resolver.py:263
 msgid "Show in Software"
 msgstr "Прикажи во апликацијата Software"
 
-#: confusb/resolver.py:246 confusb/resolver.py:277 confusb/resolver.py:279
+#: confusb/resolver.py:268 confusb/resolver.py:299 confusb/resolver.py:301
 #, python-brace-format
 msgid "Search: «{query}»"
 msgstr "Пребарување: «{query}»"
 
-#: confusb/resolver.py:247
+#: confusb/resolver.py:269
 msgid "Search in Software"
 msgstr "Пребарај во апликацијата Software"
 
-#: confusb/resolver.py:251
+#: confusb/resolver.py:273
 msgid ""
 "No installed application is meant for this device. Suggestions from Software:"
 msgstr ""
 "Ниту една инсталирана апликација не е наменета за овој уред. Предлози од "
 "Software:"
 
-#: confusb/resolver.py:252
+#: confusb/resolver.py:274
 msgid "No installed application is meant for this device."
 msgstr "Ниту една инсталирана апликација не е наменета за овој уред."
 
-#: confusb/resolver.py:264
+#: confusb/resolver.py:286
 msgid "fwupd recognizes this device"
 msgstr "fwupd го препознава овој уред"
 
-#: confusb/resolver.py:265
+#: confusb/resolver.py:287
 msgid ""
 "Official firmware updates from the manufacturer (LVFS) can be checked and "
 "applied."
@@ -1578,79 +1595,84 @@ msgstr ""
 "Официјалните ажурирања на фирмверот од производителот (LVFS) може да се "
 "проверат и применат."
 
-#: confusb/resolver.py:267
+#: confusb/resolver.py:289
 msgid "Check for updates"
 msgstr "Бари ажурирања"
 
-#: confusb/resolver.py:276
+#: confusb/resolver.py:298
 msgid "Manufacturer website and databases"
 msgstr "Веб-страница на производителот и бази на податоци"
 
-#: confusb/resolver.py:277
+#: confusb/resolver.py:299
 msgid "Search for the manufacturer's official driver"
 msgstr "Најди го официјалниот двигател на производителот"
 
-#: confusb/resolver.py:278 confusb/resolver.py:280
+#: confusb/resolver.py:300 confusb/resolver.py:302
 msgid "Open search"
 msgstr "Отвори пребарување"
 
-#: confusb/resolver.py:279
+#: confusb/resolver.py:301
 msgid "Official site / support"
 msgstr "Официјална страница / поддршка"
 
-#: confusb/resolver.py:282
+#: confusb/resolver.py:304
 msgid "Probes from other users with this same device and the driver they used."
 msgstr ""
 "Мерења од други корисници со истиот уред и двигателот што го користеле."
 
-#: confusb/resolver.py:284
+#: confusb/resolver.py:306
 msgid "USB ID database"
 msgstr "База на податоци USB ID"
 
-#: confusb/resolver.py:284
+#: confusb/resolver.py:306
 #, python-brace-format
 msgid "Page for ID {id}."
 msgstr "Картон за ID {id}."
 
-#: confusb/resolver.py:293
+#: confusb/resolver.py:315
 msgid "DNIe: official portal"
 msgstr "DNIe: официјален портал"
 
-#: confusb/resolver.py:293
+#: confusb/resolver.py:315
 msgid "Drivers, PKCS#11 module and guides for the Spanish electronic ID card."
 msgstr ""
 "Двигатели, PKCS#11-модул и водичи за шпанската електронска лична карта."
 
-#: confusb/resolver.py:294
+#: confusb/resolver.py:316
 msgid "Open the DNIe portal"
 msgstr "Отвори го порталот на DNIe"
 
-#: confusb/resolver.py:307
+#: confusb/resolver.py:329
 #, python-brace-format
 msgid "Built into the hub: {name}"
 msgstr "Вграден во разделникот: {name}"
 
-#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
+#: confusb/resolver.py:338 confusb/resolver.py:349 confusb/web.py:332
 msgid "Search error"
 msgstr "Грешка при пребарување"
 
-#: confusb/resolver.py:316 confusb/resolver.py:327 confusb/web.py:332
+#: confusb/resolver.py:338 confusb/resolver.py:349 confusb/web.py:332
 msgid "Error while querying"
 msgstr "Грешка при барањето"
 
-#: confusb/servicio.py:211
+#: confusb/segundoplano.py:53
+msgid "Watch the USB connections and tell you about each device you plug in."
+msgstr ""
+"Ги следи USB врските и ве известува за секој уред што ќе го приклучите."
+
+#: confusb/servicio.py:251
 msgid "USB device connected"
 msgstr "USB-уред поврзан"
 
-#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:280
+#: confusb/servicio.py:255 confusb/servicio.py:332 confusb/ui.py:280
 msgid "View information"
 msgstr "Прикажи информации"
 
-#: confusb/servicio.py:274
+#: confusb/servicio.py:314
 msgid "Camera fixed"
 msgstr "Камерата е поправена"
 
-#: confusb/servicio.py:275
+#: confusb/servicio.py:315
 #, python-brace-format
 msgid ""
 "{camera}: PipeWire and WirePlumber were not running. confusb started them "
@@ -1659,7 +1681,7 @@ msgstr ""
 "{camera}: PipeWire и WirePlumber не работеа. confusb ги стартуваше и сега "
 "камерата работи."
 
-#: confusb/servicio.py:277
+#: confusb/servicio.py:317
 #, python-brace-format
 msgid ""
 "{camera}: the applications could not see it. confusb restarted WirePlumber "
@@ -1668,11 +1690,11 @@ msgstr ""
 "{camera}: апликациите не можеа да ја видат. confusb го рестартираше "
 "WirePlumber и сега ја гледаат."
 
-#: confusb/servicio.py:280 confusb/servicio.py:284
+#: confusb/servicio.py:320 confusb/servicio.py:324
 msgid "The camera does not work"
 msgstr "Камерата не работи"
 
-#: confusb/servicio.py:281
+#: confusb/servicio.py:321
 #, python-brace-format
 msgid ""
 "{camera}: the applications cannot see it. Restarting WirePlumber would fix "
@@ -1683,7 +1705,7 @@ msgstr ""
 "решило тоа, но би го прекинало звукот што моментално свири. Отворете ги "
 "информациите за да го направите кога сакате."
 
-#: confusb/servicio.py:285
+#: confusb/servicio.py:325
 #, python-brace-format
 msgid ""
 "{camera}: it is connected but the applications cannot use it. Open the "
@@ -1841,7 +1863,7 @@ msgstr "На батерија"
 msgid "Battery"
 msgstr "Батерија"
 
-#: confusb/sondas.py:223 confusb/sondas.py:314
+#: confusb/sondas.py:223 confusb/sondas.py:317
 msgid "Phone storage"
 msgstr "Складиште на телефонот"
 
@@ -1855,32 +1877,42 @@ msgid "{used} used"
 msgstr "{used} зафатено"
 
 #: confusb/sondas.py:251
+msgid ""
+"Reading the phone's data through adb is not available inside the Flatpak "
+"sandbox."
+msgstr ""
+"Читањето на податоците од телефонот преку adb не е достапно во песочникот на "
+"Flatpak."
+
+#: confusb/sondas.py:254
 #, python-brace-format
 msgid "Install adb ({command}) to read the phone's hardware data."
-msgstr "Инсталирајте го adb ({command}) за да ги прочитате хардверските податоци на телефонот."
+msgstr ""
+"Инсталирајте го adb ({command}) за да ги прочитате хардверските податоци на "
+"телефонот."
 
-#: confusb/sondas.py:258
+#: confusb/sondas.py:261
 msgid "The phone does not answer through adb: unplug it and plug it in again."
 msgstr ""
 "Телефонот не одговара преку adb: исклучете го и повторно приклучете го."
 
-#: confusb/sondas.py:260
+#: confusb/sondas.py:263
 msgid "Unlock the phone and accept «Allow USB debugging?» to read its data."
 msgstr ""
 "Отклучете го телефонот и прифатете «Дозволи USB дебагирање?» за да ги "
 "прочитате неговите податоци."
 
-#: confusb/sondas.py:315
+#: confusb/sondas.py:318
 msgid "Unlock the phone and open it in the file manager to see its storage."
 msgstr ""
 "Отклучете го телефонот и отворете го во управувачот со датотеки за да го "
 "видите неговото складиште."
 
-#: confusb/sondas.py:320
+#: confusb/sondas.py:323
 msgid "Storage (MTP)"
 msgstr "Складиште (MTP)"
 
-#: confusb/sondas.py:327
+#: confusb/sondas.py:332
 msgid "udev attributes (udevadm info -a)"
 msgstr "udev атрибути (udevadm info -a)"
 
@@ -2367,113 +2399,113 @@ msgstr ""
 msgid "== udev properties =="
 msgstr ""
 
-#: confusb/usbinfo.py:276
+#: confusb/usbinfo.py:278
 #, python-brace-format
 msgid "{addr} · {type} · {dir} · max. packet {size} B · interval {interval}"
 msgstr ""
 
-#: confusb/usbinfo.py:309
+#: confusb/usbinfo.py:311
 #, python-brace-format
 msgid "network interface {name}"
 msgstr "мрежен интерфејс {name}"
 
-#: confusb/usbinfo.py:366
+#: confusb/usbinfo.py:377
 msgid "Manufacturer (usb.ids)"
 msgstr "Производител (usb.ids)"
 
-#: confusb/usbinfo.py:367
+#: confusb/usbinfo.py:378
 msgid "Product (usb.ids)"
 msgstr "Производ (usb.ids)"
 
-#: confusb/usbinfo.py:368
+#: confusb/usbinfo.py:379
 msgid "sysfs path"
 msgstr "патека sysfs"
 
-#: confusb/usbinfo.py:369
+#: confusb/usbinfo.py:380
 msgid "/dev node"
 msgstr "јазол /dev"
 
-#: confusb/usbinfo.py:370
+#: confusb/usbinfo.py:381
 msgid "Subsystem / type"
 msgstr "Подсистем / тип"
 
-#: confusb/usbinfo.py:371
+#: confusb/usbinfo.py:382
 msgid "Interfaces (ID_USB_INTERFACES)"
 msgstr ""
 
-#: confusb/usbinfo.py:372
+#: confusb/usbinfo.py:383
 msgid "Device driver"
 msgstr "Двигател на уредот"
 
-#: confusb/usbinfo.py:374
+#: confusb/usbinfo.py:385
 msgid "Persistent paths (ID_PATH)"
 msgstr "Постојани патеки (ID_PATH)"
 
-#: confusb/usbinfo.py:375
+#: confusb/usbinfo.py:386
 msgid "udev tags (TAGS)"
 msgstr "Ознаки на udev (TAGS)"
 
-#: confusb/usbinfo.py:378
+#: confusb/usbinfo.py:389
 msgid "Identification"
 msgstr "Идентификација"
 
-#: confusb/usbinfo.py:379
+#: confusb/usbinfo.py:390
 msgid "Descriptors and configuration"
 msgstr "Дескриптори и конфигурација"
 
-#: confusb/usbinfo.py:380
+#: confusb/usbinfo.py:391
 msgid "System"
 msgstr "Систем"
 
-#: confusb/usbinfo.py:384
+#: confusb/usbinfo.py:395
 msgid "Power control"
 msgstr "Контрола на напојувањето"
 
-#: confusb/usbinfo.py:385
+#: confusb/usbinfo.py:396
 msgid "Power state"
 msgstr "Состојба на напојувањето"
 
-#: confusb/usbinfo.py:386
+#: confusb/usbinfo.py:397
 msgid "Autosuspend delay (ms)"
 msgstr "Задоцнување на автоматското мирување (ms)"
 
-#: confusb/usbinfo.py:387
+#: confusb/usbinfo.py:398
 msgid "Persistence"
 msgstr "Постојаност"
 
-#: confusb/usbinfo.py:388
+#: confusb/usbinfo.py:399
 msgid "System wake-up"
 msgstr "Будење на системот"
 
-#: confusb/usbinfo.py:389
+#: confusb/usbinfo.py:400
 msgid "Active time (ms)"
 msgstr "Активно време (ms)"
 
-#: confusb/usbinfo.py:390
+#: confusb/usbinfo.py:401
 msgid "Connected time (ms)"
 msgstr "Време на поврзаност (ms)"
 
-#: confusb/usbinfo.py:391
+#: confusb/usbinfo.py:402
 msgid "URBs processed"
 msgstr "Обработени URB"
 
-#: confusb/usbinfo.py:397
+#: confusb/usbinfo.py:408
 msgid "Power and statistics"
 msgstr "Напојување и статистика"
 
-#: confusb/usbinfo.py:403
+#: confusb/usbinfo.py:414
 msgid "Topology"
 msgstr "Топологија"
 
-#: confusb/usbinfo.py:404
+#: confusb/usbinfo.py:415
 msgid "Connected to"
 msgstr "Поврзано со"
 
-#: confusb/usbinfo.py:405
+#: confusb/usbinfo.py:416
 msgid "Parent path"
 msgstr "Патека на родителот"
 
-#: confusb/usbinfo.py:432
+#: confusb/usbinfo.py:443
 #, python-brace-format
 msgid "{module} (loaded)"
 msgstr "{module} (вчитан)"
@@ -2616,90 +2648,96 @@ msgstr "Овој сервер не дозволува дејства: предл
 msgid "Connection with the server lost"
 msgstr "Врската со серверот е изгубена"
 
-#: confusb/webconf.py:197
+#: confusb/webconf.py:199
+msgid ""
+"The web access for servers is not available in the Flatpak version: use the "
+"package of your distribution."
+msgstr "Веб пристапот за сервери не е достапен во верзијата Flatpak: користете го пакетот од вашата дистрибуција."
+
+#: confusb/webconf.py:202
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "За ова е потребен пакетот {package}, кој не е инсталиран."
 
-#: confusb/webconf.py:203
+#: confusb/webconf.py:208
 msgid "This needs administrator rights: run it with sudo."
 msgstr "За ова се потребни администраторски права: извршете со sudo."
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:218
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Веб пристап: {state}"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:218
 msgid "enabled"
 msgstr "вклучен"
 
-#: confusb/webconf.py:213
+#: confusb/webconf.py:218
 msgid "disabled"
 msgstr "исклучен"
 
-#: confusb/webconf.py:214
+#: confusb/webconf.py:219
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Адреса: {url}"
 
-#: confusb/webconf.py:216
+#: confusb/webconf.py:221
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Слуша на мрежата: {how}."
 
-#: confusb/webconf.py:217
+#: confusb/webconf.py:222
 msgid "encrypted (HTTPS)"
 msgstr "шифрирано (HTTPS)"
 
-#: confusb/webconf.py:217
+#: confusb/webconf.py:222
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "нешифрирано (HTTP): користете SSH-тунел или сертификат"
 
-#: confusb/webconf.py:219
+#: confusb/webconf.py:224
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Дејства (инсталирање на она што го предлага confusb): {state}"
 
-#: confusb/webconf.py:220
+#: confusb/webconf.py:225
 msgid "allowed"
 msgstr "дозволени"
 
-#: confusb/webconf.py:220
+#: confusb/webconf.py:225
 msgid "not allowed"
 msgstr "недозволени"
 
-#: confusb/webconf.py:226
+#: confusb/webconf.py:231
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Услуга {unit}: {state}"
 
-#: confusb/webconf.py:235
+#: confusb/webconf.py:242
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» не е IP-адреса."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:247
 msgid "The port must be between 1 and 65535."
 msgstr "Портата мора да биде меѓу 1 и 65535."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:256
 msgid "Web access enabled."
 msgstr "Веб пристапот е вклучен."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:256
 msgid "Web access disabled."
 msgstr "Веб пристапот е исклучен."
 
-#: confusb/webconf.py:251
+#: confusb/webconf.py:258
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Отворете {url} и користете ја лозинката од «confusb --web token»."
 
-#: confusb/webconf.py:255
+#: confusb/webconf.py:262
 msgid "Actions allowed."
 msgstr "Дејствата се дозволени."
 
-#: confusb/webconf.py:255
+#: confusb/webconf.py:262
 msgid "Actions not allowed: read only."
 msgstr "Дејствата не се дозволени: само читање."

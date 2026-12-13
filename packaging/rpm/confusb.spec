@@ -251,6 +251,8 @@ fi
 %{python3_sitelib}/confusb/__pycache__/jerarquia.cpython-*.pyc
 %{python3_sitelib}/confusb/kb.py
 %{python3_sitelib}/confusb/__pycache__/kb.cpython-*.pyc
+%{python3_sitelib}/confusb/modulos.py
+%{python3_sitelib}/confusb/__pycache__/modulos.cpython-*.pyc
 %{python3_sitelib}/confusb/paquetes.py
 %{python3_sitelib}/confusb/__pycache__/paquetes.cpython-*.pyc
 %{python3_sitelib}/confusb/preferencias.py
@@ -259,14 +261,20 @@ fi
 %{python3_sitelib}/confusb/__pycache__/puertos.cpython-*.pyc
 %{python3_sitelib}/confusb/resolver.py
 %{python3_sitelib}/confusb/__pycache__/resolver.cpython-*.pyc
+%{python3_sitelib}/confusb/sandbox.py
+%{python3_sitelib}/confusb/__pycache__/sandbox.cpython-*.pyc
 %{python3_sitelib}/confusb/sistema.py
 %{python3_sitelib}/confusb/__pycache__/sistema.cpython-*.pyc
 %{python3_sitelib}/confusb/sondas.py
 %{python3_sitelib}/confusb/__pycache__/sondas.cpython-*.pyc
 %{python3_sitelib}/confusb/soporte.py
 %{python3_sitelib}/confusb/__pycache__/soporte.cpython-*.pyc
+%{python3_sitelib}/confusb/udevdb.py
+%{python3_sitelib}/confusb/__pycache__/udevdb.cpython-*.pyc
 %{python3_sitelib}/confusb/usbinfo.py
 %{python3_sitelib}/confusb/__pycache__/usbinfo.cpython-*.pyc
+%{python3_sitelib}/confusb/vigilante.py
+%{python3_sitelib}/confusb/__pycache__/vigilante.cpython-*.pyc
 %{python3_sitelib}/confusb/webconf.py
 %{python3_sitelib}/confusb/__pycache__/webconf.cpython-*.pyc
 
@@ -292,6 +300,8 @@ fi
 %{python3_sitelib}/confusb/__pycache__/grafica.cpython-*.pyc
 %{python3_sitelib}/confusb/panelinferior.py
 %{python3_sitelib}/confusb/__pycache__/panelinferior.cpython-*.pyc
+%{python3_sitelib}/confusb/segundoplano.py
+%{python3_sitelib}/confusb/__pycache__/segundoplano.cpython-*.pyc
 %{python3_sitelib}/confusb/servicio.py
 %{python3_sitelib}/confusb/__pycache__/servicio.cpython-*.pyc
 %{python3_sitelib}/confusb/ui.py

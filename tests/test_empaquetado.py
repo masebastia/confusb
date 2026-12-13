@@ -13,6 +13,7 @@ DEBIAN = os.path.join(RAIZ, "debian")
 CARPETA = os.path.join(RAIZ, "confusb")
 SPEC = os.path.join(RAIZ, "packaging", "rpm", "confusb.spec")
 PKGBUILD = os.path.join(RAIZ, "packaging", "arch", "PKGBUILD")
+FLATPAK = os.path.join(RAIZ, "packaging", "flatpak", "es.masebastia.confusb.yml")
 # Los tres paquetes y cómo los llama cada formato: Debian (archivo .install), el spec (sección %files) y el PKGBUILD
 # (lista de módulos)
 PAQUETES = {"confusb-common": ("", "_comun"), "confusb": (None, "_ventana"), "confusb-web": ("web", "_web")}
@@ -146,6 +147,40 @@ class PruebasOtrosFormatos(unittest.TestCase):
                      "data/es.masebastia.confusb.desktop", "data/es.masebastia.confusb.servicio.desktop",
                      "data/es.masebastia.confusb.metainfo.xml", "confusb/recursos/icono.svg", "LICENSE"):
             self.assertTrue(os.path.exists(os.path.join(RAIZ, ruta)), ruta)
+
+
+class PruebasFlatpak(unittest.TestCase):
+    """El manifiesto del Flatpak: el mismo identificador que el resto, lo que instala existe y, sobre todo, un sandbox sin
+    salidas al sistema (nada de red, del directorio personal ni de los buses del sistema o de la sesión)."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(FLATPAK, encoding="utf-8") as f:
+            cls.texto = f.read()
+        cls.permisos = re.findall(r"^  - (--\S+)", cls.texto.split("modules:")[0], re.M)
+
+    def test_el_identificador_es_el_de_la_aplicacion(self):
+        self.assertEqual(re.search(r"^app-id:\s*(\S+)", self.texto, re.M).group(1), "es.masebastia.confusb")
+        with open(os.path.join(RAIZ, "data", "es.masebastia.confusb.metainfo.xml"), encoding="utf-8") as f:
+            self.assertIn("<id>es.masebastia.confusb</id>", f.read())
+        self.assertEqual(re.search(r"^command:\s*(\S+)", self.texto, re.M).group(1), "confusb")
+
+    def test_no_tiene_salidas_al_sistema(self):
+        """Los permisos son exactamente estos: cambiarlos (más red, el directorio personal, un bus) es una decisión que
+        hay que tomar a propósito, y por eso esta prueba hay que tocarla."""
+        self.assertEqual(sorted(self.permisos), sorted([
+            "--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--device=all",
+            "--filesystem=/run/udev:ro", "--filesystem=host-os:ro",
+            "--filesystem=/var/lib/flatpak/exports/share:ro", "--filesystem=xdg-data/flatpak/exports/share:ro"]))
+
+    def test_los_archivos_que_instala_existen(self):
+        for ruta in ("data/es.masebastia.confusb.desktop", "data/es.masebastia.confusb.metainfo.xml",
+                     "confusb/recursos/icono.svg", "data/confusb.1", "pyproject.toml"):
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, ruta)), ruta)
+
+    def test_el_runtime_trae_lo_que_el_programa_necesita(self):
+        self.assertRegex(self.texto, r"(?m)^runtime: org\.gnome\.Platform$")
+        self.assertRegex(self.texto, r"(?m)^separate-locales: false$")      # las traducciones, donde las busca i18n.py
 
 
 if __name__ == "__main__":

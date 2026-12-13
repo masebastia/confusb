@@ -17,7 +17,7 @@ gi.require_version("Adw", "1")
 gi.require_version("GUdev", "1.0")
 from gi.repository import Adw, Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, avisos, elevar, jerarquia, puertos, servicio, usbinfo  # noqa: E402
+from . import APP_ID, avisos, elevar, jerarquia, puertos, sandbox, servicio, usbinfo, vigilante  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import _  # noqa: E402
 from .ui import DeviceWindow, DevicesWindow  # noqa: E402
@@ -31,6 +31,7 @@ class ConfusbApp(Adw.Application):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.windows: dict[str, DeviceWindow] = {}
         self.client: GUdev.Client | None = None
+        self.vigilante: vigilante.Vigilante | None = None
         self.devices_win: DevicesWindow | None = None
         self.almacen = avisos.Almacen()
         self._monitor: Gio.FileMonitor | None = None
@@ -43,12 +44,19 @@ class ConfusbApp(Adw.Application):
     # --------------------------------------------------------- ciclo de vida
     def do_startup(self):
         Adw.Application.do_startup(self)
-        self.client = GUdev.Client(subsystems=["usb"])      # para mantener la lista al día mientras hay ventanas
-        self.client.connect("uevent", self.on_uevent)
+        if sandbox.en_flatpak():             # sin red, el sandbox no recibe los eventos del kernel: se mira sysfs
+            self.vigilante = vigilante.Vigilante()
+            GLib.timeout_add_seconds(vigilante.INTERVALO_S, self._sondear)
+        else:
+            self.client = GUdev.Client(subsystems=["usb"])      # para mantener la lista al día mientras hay ventanas
+            self.client.connect("uevent", self.on_uevent)
         self._vigilar_avisos()
         self.retirar_de_la_version_anterior()
         # Sin servicio no hay notificaciones: si está activado pero parado (justo tras instalar), se arranca.
-        threading.Thread(target=servicio.arrancar_si_hace_falta, daemon=True).start()
+        if sandbox.en_flatpak():
+            servicio.arrancar_en_flatpak()
+        else:
+            threading.Thread(target=servicio.arrancar_si_hace_falta, daemon=True).start()
 
     def do_command_line(self, cmdline):
         opts = cmdline.get_options_dict().end().unpack()
@@ -157,14 +165,23 @@ class ConfusbApp(Adw.Application):
     def on_uevent(self, _client, action: str, device: GUdev.Device):
         if device.get_devtype() != "usb_device":
             return
-        path = device.get_sysfs_path()
-        if (device.get_property("ID_VENDOR_ID") or device.get_sysfs_attr("idVendor") or "") in IGNORED_VIDS:
+        self.al_cambio(action, device.get_sysfs_path(),
+                       device.get_property("ID_VENDOR_ID") or device.get_sysfs_attr("idVendor") or "",
+                       device.get_property("ID_MODEL_FROM_DATABASE") or device.get_property("ID_MODEL") or "")
+
+    def _sondear(self) -> bool:
+        for c in self.vigilante.sondear():
+            self.al_cambio(c.accion, c.ruta, c.vid, c.nombre)
+        return True
+
+    def al_cambio(self, action: str, path: str, vid: str, modelo: str):
+        """Un dispositivo se ha conectado («add») o desconectado («remove»)."""
+        if vid in IGNORED_VIDS:
             return
         if action == "add":
             GLib.timeout_add(SETTLE_MS, self.conectado, path)
         elif action == "remove":
-            nombre = (device.get_property("ID_MODEL_FROM_DATABASE") or device.get_property("ID_MODEL")
-                      or _("USB device")).replace("_", " ")
+            nombre = (modelo or _("USB device")).replace("_", " ")
             if path in self.windows:
                 self.windows[path].mark_disconnected()
             if self.devices_win:

@@ -8,6 +8,7 @@ usr/lib/python3*/dist-packages/confusb/elevar.py
 usr/lib/python3*/dist-packages/confusb/fondo.py
 usr/lib/python3*/dist-packages/confusb/grafica.py
 usr/lib/python3*/dist-packages/confusb/panelinferior.py
+usr/lib/python3*/dist-packages/confusb/segundoplano.py
 usr/lib/python3*/dist-packages/confusb/servicio.py
 usr/lib/python3*/dist-packages/confusb/ui.py
 usr/lib/python3*/dist-packages/confusb/vistaarbol.py

@@ -22,6 +22,7 @@ import socket
 import subprocess
 import sys
 
+from . import sandbox
 from .i18n import _
 
 CARPETA = os.environ.get("CONFUSB_WEB_CARPETA") or "/etc/confusb"
@@ -194,6 +195,10 @@ def servicio_activo() -> str:
 
 def falta_paquete(paquete: str) -> int:
     """Una parte de confusb vive en otro paquete (confusb, confusb-common y confusb-web) que no está instalado."""
+    if sandbox.en_flatpak():        # el Flatpak no lleva el acceso web: instalar el paquete de dentro no se puede
+        print("confusb: " + _("The web access for servers is not available in the Flatpak version: use the package "
+                              "of your distribution."), file=sys.stderr)
+        return 1
     print("confusb: " + _("This needs the package {package}, which is not installed.").format(package=paquete),
           file=sys.stderr)
     return 1
@@ -225,6 +230,8 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
             if estado:
                 print(_("Service {unit}: {state}").format(unit=UNIDAD, state=estado))
         return 0
+    if sandbox.en_flatpak():
+        return falta_paquete("confusb-web")
     if os.geteuid() != 0:
         return _hace_falta_root()
     if accion == "enable" and not servicio_instalado():       # habilitarlo sin el servicio no serviría de nada

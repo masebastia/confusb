@@ -25,7 +25,7 @@ import gi
 gi.require_version("GUdev", "1.0")
 from gi.repository import Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, almacenamiento, avisos, camara, conexion, puertos, usbinfo  # noqa: E402
+from . import APP_ID, almacenamiento, avisos, camara, conexion, puertos, sandbox, segundoplano, usbinfo, vigilante  # noqa: E402
 from .i18n import _  # noqa: E402
 from .preferencias import Preferencias  # noqa: E402
 
@@ -92,6 +92,32 @@ def arrancar_si_hace_falta() -> bool:
     return True
 
 
+def lanzar() -> bool:
+    """Arranca el servicio como proceso propio, sin systemd (lo que se hace dentro de Flatpak)."""
+    try:
+        hijo = subprocess.Popen([sys.executable, "-m", "confusb"], start_new_session=True, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError:
+        return False
+    GLib.child_watch_add(GLib.PRIORITY_DEFAULT, hijo.pid, lambda *_: None)      # recoge su estado al terminar
+    return True
+
+
+def arrancar_en_flatpak() -> None:
+    """Dentro de Flatpak: pide al sistema que deje a confusb seguir en segundo plano y arrancar con la sesión (la primera
+    vez le pregunta al usuario) y, si lo permite, arranca el servicio. Si el usuario dijo que no, no se toca."""
+    if os.environ.get("CONFUSB_APP_ID") or os.geteuid() == 0 or esta_en_marcha():
+        return
+
+    def respuesta(permitido: bool | None):
+        if permitido is False:
+            print("confusb: background activity is not allowed; the service is not started", flush=True)
+        elif not esta_en_marcha() and lanzar():
+            print("confusb: the service was not running; started it", flush=True)
+
+    segundoplano.solicitar(["confusb"], respuesta)
+
+
 class ServicioApp(Gio.Application):
     def __init__(self, prefs: Preferencias | None = None, registro: conexion.Registro | None = None,
                  almacen: avisos.Almacen | None = None):
@@ -100,6 +126,7 @@ class ServicioApp(Gio.Application):
         self.registro = registro or conexion.REGISTRO
         self.avisos = almacen or avisos.Almacen()
         self.client: GUdev.Client | None = None
+        self.vigilante: vigilante.Vigilante | None = None
         self._token: str | None = None       # permiso para que la ventana que se abra tome el foco
         self._comprobando: set[str] = set()  # cámaras que se están comprobando (ajuste «camara_auto»)
         self._avisos_camara: set[str] = set()   # notificaciones sobre cámaras enviadas y aún sin retirar
@@ -113,8 +140,12 @@ class ServicioApp(Gio.Application):
     def do_startup(self):
         Gio.Application.do_startup(self)
         self.hold()                          # sigue en marcha sin ventanas
-        self.client = GUdev.Client(subsystems=["usb"])
-        self.client.connect("uevent", self.on_uevent)
+        if sandbox.en_flatpak():             # sin red, el sandbox no recibe los eventos del kernel: se mira sysfs
+            self.vigilante = vigilante.Vigilante()
+            GLib.timeout_add_seconds(vigilante.INTERVALO_S, self._sondear)
+        else:
+            self.client = GUdev.Client(subsystems=["usb"])
+            self.client.connect("uevent", self.on_uevent)
         if not self.registro.existe:         # primer arranque: lo que ya está conectado cuenta como conocido
             self.registro.sembrar(usbinfo.list_usb_devices())
         self.avisos.podar()                  # fuera los avisos de dispositivos que ya no están
@@ -137,9 +168,18 @@ class ServicioApp(Gio.Application):
     def on_uevent(self, _client, action: str, device: GUdev.Device):
         if device.get_devtype() != "usb_device":
             return
-        if (device.get_property("ID_VENDOR_ID") or device.get_sysfs_attr("idVendor") or "") in IGNORED_VIDS:
+        self.al_cambio(action, device.get_sysfs_path(),
+                       device.get_property("ID_VENDOR_ID") or device.get_sysfs_attr("idVendor") or "")
+
+    def _sondear(self) -> bool:
+        for c in self.vigilante.sondear():
+            self.al_cambio(c.accion, c.ruta, c.vid)
+        return True
+
+    def al_cambio(self, action: str, path: str, vid: str):
+        """Un dispositivo se ha conectado («add») o desconectado («remove»)."""
+        if vid in IGNORED_VIDS:
             return
-        path = device.get_sysfs_path()
         if action == "add":
             GLib.timeout_add(SETTLE_MS, self.conectado, path)
         elif action == "remove":
@@ -177,7 +217,8 @@ class ServicioApp(Gio.Application):
             previo = self.registro.buscar(info)
             dec = conexion.decidir(info, activa=activa, previo=previo, modo=self.prefs.al_conectar,
                                    solo_nuevos=self.prefs.solo_nuevos,
-                                   abrir_almacenamiento=self.prefs.abrir_almacenamiento, automount_open=gnome_abre)
+                                   abrir_almacenamiento=self.prefs.abrir_almacenamiento and not sandbox.en_flatpak(),
+                                   automount_open=gnome_abre)
             print(f"confusb: {info.usb_id} {info.title}: {dec.accion} ({dec.motivo})", flush=True)
             if activa and not info.is_hub:
                 self.registro.anotar(info)   # ya ha estado conectado: la próxima vez no es nuevo

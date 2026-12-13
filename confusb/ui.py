@@ -808,7 +808,7 @@ class DeviceWindow(VentanaBase):
         if item.actions:
             flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=6,
                                column_spacing=8, row_spacing=8, homogeneous=False)
-            for act in item.actions:
+            for act in map(resolver.adaptar_al_sandbox, item.actions):
                 b = boton(act.label, enabled=act.enabled, tip=act.tooltip)
                 b.connect("clicked", self.al_accionar, act)
                 flow.append(b)

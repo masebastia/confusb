@@ -24,6 +24,8 @@ import tempfile
 import threading
 from typing import Callable
 
+from . import sandbox
+
 MARCA = "CONFUSB-LISTO"
 AVISAR = "CONFUSB_AVISAR_LISTO"          # variable que pide al proceso elevado que escriba MARCA
 ORIGEN = "CONFUSB_AJUSTES_ORIGEN"        # ajustes del usuario que se copian al arrancar como administrador
@@ -46,6 +48,8 @@ def _sudo_sin_clave() -> bool:
 
 def metodo() -> list[str] | None:
     """El comando que antecede al programa para ejecutarlo como administrador, o None si no hay manera."""
+    if sandbox.en_flatpak():              # un sandbox no pide permisos al sistema: sin sudo ni pkexec
+        return None
     if shutil.which("sudo") and _sudo_sin_clave():
         return ["sudo", "-n"]
     if shutil.which("pkexec"):

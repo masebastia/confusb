@@ -13,6 +13,7 @@ No se envía nada a Internet salvo que el usuario pulse un enlace.
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -20,7 +21,7 @@ import urllib.parse
 from dataclasses import dataclass, field
 from typing import Callable
 
-from . import aplicaciones, jerarquia, kb, paquetes
+from . import aplicaciones, jerarquia, kb, paquetes, sandbox
 from .i18n import N_, _
 from .usbinfo import CLASS_NAMES, ENV, DeviceInfo, run
 
@@ -83,7 +84,25 @@ def pkg_version(pkg: str) -> str:
     return paquetes.version(pkg)
 
 
+SIN_SANDBOX = N_("Not available inside the Flatpak sandbox.")
+
+
+def adaptar_al_sandbox(act: Action) -> Action:
+    """Lo que una acción puede hacer dentro de un sandbox de Flatpak: no puede lanzar programas del sistema ni instalar
+    paquetes (se ven desactivadas, con la razón) y para instalar una aplicación de Flatpak enseña su página en Flathub."""
+    if not sandbox.en_flatpak():
+        return act
+    if act.kind in ("launch", "terminal", "capture", "pkg"):
+        return Action(act.label, act.kind, act.payload, enabled=False, tooltip=_(SIN_SANDBOX))
+    if act.kind == "flatpak" and isinstance(act.payload, str):
+        return Action(_("View {id} on Flathub").format(id=act.payload), "url", "https://flathub.org/apps/" + act.payload)
+    return act
+
+
 def flatpaks_instalados() -> set[str]:
+    if sandbox.en_flatpak():              # sin la orden «flatpak»: las aplicaciones exportadas son las instaladas
+        return {f[:-8] for c in sandbox.exports_de_flatpak() for f in os.listdir(os.path.join(c, "applications"))
+                if f.endswith(".desktop")}
     if not shutil.which("flatpak"):
         return set()
     return set(run(["flatpak", "list", "--app", "--columns=application"], timeout=10).split())
@@ -122,7 +141,10 @@ def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | 
             item.actions.append(Action(_("Install {packages}").format(packages=", ".join(missing)), "pkg", missing))
 
     ext = entry.get("externa")
-    if ext:
+    if ext and sandbox.en_flatpak():
+        # No se puede saber si está instalada (sus órdenes no se ven desde el sandbox): solo se ofrece su descarga
+        item.actions.append(Action(_("Download {name}").format(name=ext["nombre"]), "url", ext["url"]))
+    elif ext:
         puesta, version = detectar_externa(ext, states)
         if puesta:
             notas.append(_("The application is already installed on your computer (version {version}).").format(version=version)
@@ -150,7 +172,7 @@ def make_item_from_kb(entry: dict, states: dict[str, str], flatpaks: set[str] | 
         item.status = "Needs installing"
     elif unavailable:
         item.status = "Not in the repositories"
-    elif pkgs or ext or fp:
+    elif (pkgs or fp) or (ext and not sandbox.en_flatpak()):
         item.status = "Installed"
     if item.status == "Installed" and pkgs and not ext and not fp:
         notas.append(_("Already installed on your computer."))

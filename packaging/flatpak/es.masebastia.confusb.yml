@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# confusb como Flatpak. Un sandbox sin acceso al sistema más allá de lo que se declara aquí: confusb lee el hardware (sysfs,
+# la base de datos de udev, la cámara) y enseña lo que encuentra, pero no instala paquetes de la distribución, no lanza
+# programas del sistema ni se reabre como administrador (ver docs/otras-distribuciones.md).
+#
+# Construir e instalar para el usuario (con org.flatpak.Builder y org.gnome.Sdk//51 instalados):
+#   flatpak run org.flatpak.Builder --user --install --force-clean build-flatpak packaging/flatpak/es.masebastia.confusb.yml
+app-id: es.masebastia.confusb
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: confusb
+# Las traducciones (.mo) se quedan en /app/share/locale, donde las busca el programa (no en una extensión aparte)
+separate-locales: false
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  # Los nodos de dispositivo: /dev/video* (la comprobación de la cámara), /dev/bus/usb (la salida completa de lsusb) y la GPU
+  - --device=all
+  # Lo que udev ha averiguado de cada dispositivo (fabricante y modelo según hwdb, número de serie…): solo lectura
+  - --filesystem=/run/udev:ro
+  # /usr del sistema, en /run/host/usr y solo lectura: los alias de módulos del núcleo (qué módulo atiende cada dispositivo)
+  # y las aplicaciones instaladas (los .desktop) con las que se relaciona cada dispositivo
+  - --filesystem=host-os:ro
+  # Las aplicaciones de Flatpak ya instaladas (solo los .desktop que exportan)
+  - --filesystem=/var/lib/flatpak/exports/share:ro
+  - --filesystem=xdg-data/flatpak/exports/share:ro
+
+modules:
+  # lsusb: la salida completa de los descriptores de cada dispositivo
+  - name: usbutils
+    buildsystem: meson
+    sources:
+      - type: archive
+        url: https://mirrors.edge.kernel.org/pub/linux/utils/usb/usbutils/usbutils-020.tar.xz
+        sha256: 20287d68fcd9ebb50a05ba0645a4af7583bd8dfc7307215ba121e4bc6d057aa1
+    cleanup:
+      - /bin/lsusb.py
+      - /bin/usbhid-dump
+      - /share/man
+
+  - name: confusb
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --prefix=${FLATPAK_DEST} --no-build-isolation --no-deps .
+      - |
+        set -e
+        for po in po/*.po; do
+          lang=$(basename "$po" .po)
+          install -d "${FLATPAK_DEST}/share/locale/$lang/LC_MESSAGES"
+          msgfmt --check-format -o "${FLATPAK_DEST}/share/locale/$lang/LC_MESSAGES/confusb.mo" "$po"
+        done
+      - install -Dm644 data/es.masebastia.confusb.desktop -t ${FLATPAK_DEST}/share/applications
+      - install -Dm644 data/es.masebastia.confusb.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo
+      - install -Dm644 confusb/recursos/icono.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/es.masebastia.confusb.svg
+      - install -Dm644 data/confusb.1 -t ${FLATPAK_DEST}/share/man/man1
+    sources:
+      # Para publicar: el tarball de la etiqueta (type: archive, con su sha256) en lugar de la carpeta de trabajo
+      - type: dir
+        path: ../..
+        skip: [.git, debian, docs, packaging, tests, tools]

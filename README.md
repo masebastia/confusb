@@ -208,6 +208,12 @@ When run from the source tree the `.po` files are read directly, without compili
   and the main window was drawn. The three packages were also built there and installed on a clean system (they
   start, the service units work, `rpmlint` and `namcap` are clean). It has not been tried on a real desktop of those
   distributions, with real USB devices, or with the service running on a user session.
+- **Flatpak:** `packaging/flatpak/` has a manifest. It is a sandbox with no way out to the system, so it shows
+  the same devices, descriptors, drivers, ports, storage and activity, but it cannot install packages, open the
+  system's applications, reopen as administrator or offer the web access for servers, and `lsusb` shows no vendor or
+  class names. Without access to the udev events, the service looks for plugged and unplugged devices every 2 seconds.
+  It builds and runs, and its windows were drawn; a real plug and unplug with its service has not been tried. Details
+  and permissions in [docs/otras-distribuciones.md](docs/otras-distribuciones.md#flatpak). Not published (no Flathub).
 - **Desktop:** designed for GNOME; other desktops have not been tried.
 
 ## Installation

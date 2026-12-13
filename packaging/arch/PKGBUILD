@@ -23,9 +23,10 @@ sha256sums=(SKIP)
 
 # Python modules of each package (the byte-code goes with them)
 _comun=(__init__ __main__ actividad almacenamiento aplicaciones cli color conexion configuracion funciones i18n
-        jerarquia kb paquetes preferencias puertos resolver sistema sondas soporte usbinfo webconf)
-_ventana=(ajustes app avisos camara componentes cristal elevar fondo grafica panelinferior servicio ui vistaarbol
-          vistapuertos)
+        jerarquia kb modulos paquetes preferencias puertos resolver sandbox sistema sondas soporte udevdb usbinfo
+        vigilante webconf)
+_ventana=(ajustes app avisos camara componentes cristal elevar fondo grafica panelinferior segundoplano servicio ui
+          vistaarbol vistapuertos)
 _web=(web webservicio)
 
 _sitelib() { python -c 'import sysconfig; print(sysconfig.get_path("purelib"))'; }

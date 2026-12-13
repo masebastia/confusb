@@ -18,7 +18,7 @@ import shutil
 import subprocess
 from dataclasses import dataclass
 
-from . import i18n, kb
+from . import i18n, kb, sandbox
 from .usbinfo import DeviceInfo
 
 MAX_SUGERENCIAS = 3                    # lo más adecuado, no una lista
@@ -137,6 +137,8 @@ def carpetas_de_aplicaciones() -> list[str]:
     sistema = (os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share").split(":")
     bases = [datos_usuario, *sistema, os.path.expanduser("~/.local/share/flatpak/exports/share"),
              "/var/lib/flatpak/exports/share", "/var/lib/snapd/desktop"]
+    if sandbox.en_flatpak():                # lo que el sistema tiene instalado, visto desde el sandbox
+        bases += sandbox.carpetas_de_aplicaciones()
     salida: list[str] = []
     for base in bases:
         carpeta = os.path.join(base, "applications")

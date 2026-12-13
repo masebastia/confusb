@@ -16,7 +16,7 @@ gi.require_version("Graphene", "1.0")
 gi.require_version("Gsk", "4.0")
 from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
-from . import __version__, conexion, elevar, fondo, sistema, webconf  # noqa: E402
+from . import __version__, conexion, elevar, fondo, sandbox, sistema, webconf  # noqa: E402
 from .ajustes import AJUSTES, AL_CONECTAR, COLORES, DEFECTOS, FONDOS, MARCOS  # noqa: E402
 from .cristal import Tarjeta  # noqa: E402
 from .i18n import IDIOMAS, N_, _, etiqueta, mayusculas  # noqa: E402
@@ -430,6 +430,8 @@ class InfoSistema(Gtk.Box):
         self.boton = None
         if sistema.es_administrador():
             self.append(label("✔  " + _("Running as administrator"), "admin-ok", wrap=False))
+        elif sandbox.en_flatpak():
+            pass                     # un sandbox no puede reabrirse como administrador: no se avisa de lo que no se arregla
         else:
             self.aviso = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=1)
             fila = Gtk.Box(spacing=10)
@@ -782,7 +784,8 @@ class InterfazDialogo(CristalDialogo):
                                               active=AJUSTES.abrir_almacenamiento)
         self.almacenamiento.connect("toggled", lambda w: not self._ignorar and
                                     AJUSTES.cambiar(abrir_almacenamiento=w.get_active()))
-        c.append(self.almacenamiento)
+        if not sandbox.en_flatpak():        # en el sandbox no se ven los montajes del sistema: no hay qué abrir
+            c.append(self.almacenamiento)
         self.camara_auto = Gtk.CheckButton(label=_("Check cameras and fix them when they do not work"),
                                            active=AJUSTES.camara_auto,
                                            tooltip_text=_("When the session starts and when a camera is connected. "
@@ -795,8 +798,9 @@ class InterfazDialogo(CristalDialogo):
         olvidar.connect("clicked", self._olvidar)
         c.append(olvidar)
 
-        c.append(rubrica(_("Web access (for servers)")))
-        self._seccion_web(c)
+        if not sandbox.en_flatpak():         # el acceso web es un servicio de sistema, para servidores: no cabe en un sandbox
+            c.append(rubrica(_("Web access (for servers)")))
+            self._seccion_web(c)
 
         self.anadir_botones([(_("Reset"), self._restablecer), (_("Close"), al_cerrar)])
 

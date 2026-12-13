@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 
 from gi.repository import Gio, GLib
 
-from . import paquetes
+from . import paquetes, sandbox
 from .almacenamiento import formatear
 from .i18n import N_, _
 from .usbinfo import DeviceInfo, read, run
@@ -247,6 +247,9 @@ def sonda_android(info: DeviceInfo, res: Resultado):
     if not tiene_adb(info):
         return
     adb = shutil.which("adb")
+    if not adb and sandbox.en_flatpak():     # el adb del sistema no se alcanza desde el sandbox: instalarlo no serviría
+        res.consejos.append(_("Reading the phone's data through adb is not available inside the Flatpak sandbox."))
+        return
     if not adb:
         res.consejos.append(_("Install adb ({command}) to read the phone's hardware data.").format(
             command=paquetes.texto_instalar(["adb"])))
@@ -306,7 +309,7 @@ def almacenamientos_mtp(montaje: Gio.Mount, segundos: int = 8) -> list[tuple[str
 
 
 def sonda_mtp(info: DeviceInfo, res: Resultado):
-    if not es_mtp(info):
+    if not es_mtp(info) or sandbox.en_flatpak():        # el sandbox no ve los volúmenes de GVfs: ni los hay ni se pueden pedir
         return
     volumen = volumen_mtp(info)
     montaje = volumen.get_mount() if volumen else None
@@ -322,6 +325,8 @@ def sonda_mtp(info: DeviceInfo, res: Resultado):
 
 # ---------------------------------------------------------------------- udev
 def sonda_udev(info: DeviceInfo, res: Resultado):
+    if not shutil.which("udevadm"):      # un sandbox de Flatpak no lo trae: sin él, esta sección simplemente no sale
+        return
     texto = run(["udevadm", "info", "-a", "-p", info.syspath]).strip()
     if texto:
         res.crudos.append((_("udev attributes (udevadm info -a)"), texto))

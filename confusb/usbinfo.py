@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from dataclasses import dataclass, field
 
-from . import almacenamiento, sistema
+from . import almacenamiento, modulos, sistema, udevdb
 from .i18n import N_, _
 
 ENV = {**os.environ, "LC_ALL": "C"}
@@ -255,6 +255,8 @@ def find_modprobe() -> str | None:
 
 def resolve_modules(modalias: str | None) -> list[str]:
     mp = find_modprobe()
+    if modalias and not mp:
+        return modulos.resolver(modalias)      # sin «modprobe» (un sandbox de Flatpak): se lee modules.alias
     if not modalias or not mp:
         return []
     out = run([mp, "--resolve-alias", modalias], timeout=5)
@@ -312,6 +314,18 @@ def collect_nodes(root: str) -> list[tuple[str, str]]:
     return sorted(set(nodes))
 
 
+def propiedades_udev(syspath: str) -> dict[str, str]:
+    """Las propiedades de udev del dispositivo: de «udevadm» y, si no hay (un sandbox de Flatpak), de la base de datos
+    de udev leída directamente."""
+    props: dict[str, str] = {}
+    if shutil.which("udevadm"):
+        for line in run(["udevadm", "info", "-q", "property", "-p", syspath]).splitlines():
+            if "=" in line:
+                k, v = line.split("=", 1)
+                props[k] = v
+    return props or udevdb.propiedades(syspath)
+
+
 def collect(syspath: str, with_lsusb: bool = True) -> DeviceInfo:
     syspath = os.path.realpath(syspath)
     info = DeviceInfo(syspath=syspath)
@@ -325,10 +339,7 @@ def collect(syspath: str, with_lsusb: bool = True) -> DeviceInfo:
     info.usb_version = read(f"{syspath}/version") or ""
 
     # --- udev ---
-    for line in run(["udevadm", "info", "-q", "property", "-p", syspath]).splitlines():
-        if "=" in line:
-            k, v = line.split("=", 1)
-            info.props[k] = v
+    info.props = propiedades_udev(syspath)
     p = info.props
     info.vendor = (
         p.get("ID_VENDOR_FROM_DATABASE")

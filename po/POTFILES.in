@@ -11,6 +11,7 @@ confusb/panelinferior.py
 confusb/preferencias.py
 confusb/puertos.py
 confusb/resolver.py
+confusb/segundoplano.py
 confusb/servicio.py
 confusb/sondas.py
 confusb/ui.py

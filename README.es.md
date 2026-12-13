@@ -208,6 +208,13 @@ Al ejecutar desde el código fuente se leen los `.po` directamente, sin compilar
   paquetes y se instalaron en un sistema limpio (arrancan, las unidades de systemd funcionan, `rpmlint` y `namcap`
   salen limpios). No se ha probado en un escritorio real de esas distribuciones, con dispositivos USB de verdad ni con
   el servicio en marcha en una sesión de usuario.
+- **Flatpak:** `packaging/flatpak/` trae un manifiesto. Es un sandbox sin salidas al sistema: enseña los mismos
+  dispositivos, descriptores, controladores, puertos, almacenamiento y actividad, pero no puede instalar paquetes, abrir
+  las aplicaciones del sistema, reabrirse como administrador ni ofrecer el acceso web para servidores, y `lsusb` no
+  muestra nombres de fabricante ni de clase. Sin acceso a los eventos de udev, el servicio busca cada 2 segundos los
+  dispositivos conectados y desconectados. Compila y arranca, y se dibujaron sus ventanas; no se ha probado una conexión
+  y desconexión real con su servicio. Detalles y permisos en
+  [docs/otras-distribuciones.md](docs/otras-distribuciones.md#flatpak). No está publicado (no hay Flathub).
 - **Escritorio:** pensado para GNOME; otros escritorios no se han probado.
 
 ## Instalación

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 14:52+0100\n"
+"POT-Creation-Date: 2026-12-13 18:08+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Íslenska\n"
@@ -17,54 +17,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n%10!=1 || n%100==11);\n"
 
-#: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
+#: confusb/almacenamiento.py:180 confusb/almacenamiento.py:182
+#: confusb/funciones.py:175 confusb/ui.py:445 confusb/ui.py:559
 msgid "Capacity"
 msgstr "Geymslurými"
 
-#: confusb/almacenamiento.py:155 confusb/funciones.py:173
+#: confusb/almacenamiento.py:182 confusb/funciones.py:173
 msgid "No media inserted"
 msgstr "Enginn miðill í drifinu"
 
-#: confusb/almacenamiento.py:158 confusb/funciones.py:175
+#: confusb/almacenamiento.py:185 confusb/funciones.py:175
 msgid "Drive model"
 msgstr "Gerð drifs"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Access"
 msgstr "Aðgangur"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Read-only"
 msgstr "Skrifvarið"
 
-#: confusb/almacenamiento.py:162
+#: confusb/almacenamiento.py:189
 msgid "Partition table"
 msgstr "Disksneiðatafla"
 
-#: confusb/almacenamiento.py:164
+#: confusb/almacenamiento.py:191
 msgid "File system"
 msgstr "Skráakerfi"
 
-#: confusb/almacenamiento.py:166
+#: confusb/almacenamiento.py:193
 msgid "Mounted at"
 msgstr "Tengt við"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:320
+#: confusb/almacenamiento.py:201 confusb/sondas.py:226 confusb/sondas.py:320
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} laust"
 
-#: confusb/almacenamiento.py:176
+#: confusb/almacenamiento.py:203
 #, python-brace-format
 msgid "mounted at {path}"
 msgstr "tengt við {path}"
 
-#: confusb/almacenamiento.py:178
+#: confusb/almacenamiento.py:205
 msgid "not mounted"
 msgstr "ekki tengt"
 
-#: confusb/almacenamiento.py:179
+#: confusb/almacenamiento.py:206
 #, python-brace-format
 msgid "Partition {name}"
 msgstr "Disksneið {name}"
@@ -82,16 +82,16 @@ msgstr ""
 msgid "Device «{name}» not found"
 msgstr "Tækið «{name}» fannst ekki"
 
-#: confusb/app.py:184
+#: confusb/app.py:191
 msgid "USB device"
 msgstr "USB-tæki"
 
-#: confusb/app.py:188
+#: confusb/app.py:195
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Aftengt: {name}"
 
-#: confusb/app.py:205
+#: confusb/app.py:212
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Tengt: {name}"
@@ -299,19 +299,19 @@ msgstr "Fletta til vinstri"
 msgid "Scroll right"
 msgstr "Fletta til hægri"
 
-#: confusb/componentes.py:432
+#: confusb/componentes.py:439
 msgid "Running as administrator"
 msgstr "Keyrt sem kerfisstjóri"
 
-#: confusb/componentes.py:438
+#: confusb/componentes.py:445
 msgid "Not running as administrator"
 msgstr "Ekki keyrt sem kerfisstjóri"
 
-#: confusb/componentes.py:442
+#: confusb/componentes.py:449
 msgid "Reopen as administrator"
 msgstr "Opna aftur sem kerfisstjóri"
 
-#: confusb/componentes.py:445
+#: confusb/componentes.py:452
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -319,12 +319,12 @@ msgstr ""
 "Lokar þessum glugga og opnar confusb aftur með kerfisstjóraréttindum. Þú "
 "gætir verið beðin(n) um lykilorðið þitt."
 
-#: confusb/componentes.py:450
+#: confusb/componentes.py:457
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Mælt er með að keyra það sem kerfisstjóri: þá er hægt að lesa fleiri gögn."
 
-#: confusb/componentes.py:452
+#: confusb/componentes.py:459
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -334,83 +334,83 @@ msgstr ""
 "lsusb -v (öll USB-lýsigögn hvers tækis). Til að lesa þau skaltu ræsa confusb "
 "sem kerfisstjóri (til dæmis með sudo úr skipanalínu)."
 
-#: confusb/componentes.py:533
+#: confusb/componentes.py:540
 msgid "Close the notice"
 msgstr "Loka tilkynningu"
 
-#: confusb/componentes.py:720 confusb/ui.py:111
+#: confusb/componentes.py:727 confusb/ui.py:113
 msgid "Settings"
 msgstr "Stillingar"
 
-#: confusb/componentes.py:724
+#: confusb/componentes.py:731
 msgid "Cards"
 msgstr "Spjöld"
 
-#: confusb/componentes.py:725
+#: confusb/componentes.py:732
 msgid "Card opacity"
 msgstr "Ógegnsæi spjalda"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:735
 msgid "Corners"
 msgstr "Horn"
 
-#: confusb/componentes.py:731
+#: confusb/componentes.py:738
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Glerjaáhrif (spjöldin sýna óskýran bakgrunn)"
 
-#: confusb/componentes.py:735
+#: confusb/componentes.py:742
 msgid "Blur"
 msgstr "Óskýrleiki"
 
-#: confusb/componentes.py:741
+#: confusb/componentes.py:748
 msgid "Title color"
 msgstr "Litur titla"
 
-#: confusb/componentes.py:751
+#: confusb/componentes.py:758
 msgid "Frame"
 msgstr "Rammi"
 
-#: confusb/componentes.py:753
+#: confusb/componentes.py:760
 msgid "Shadow under the cards"
 msgstr "Skuggi undir spjöldum"
 
-#: confusb/componentes.py:756
+#: confusb/componentes.py:763
 msgid "Show «View information →» on the cards"
 msgstr "Sýna «Skoða upplýsingar →» á spjöldum"
 
-#: confusb/componentes.py:759
+#: confusb/componentes.py:766
 msgid "Show the device activity graph"
 msgstr "Sýna virknirit tækjanna"
 
-#: confusb/componentes.py:762 confusb/panelinferior.py:34
+#: confusb/componentes.py:769 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Sýna laus USB-tengi"
 
-#: confusb/componentes.py:766
+#: confusb/componentes.py:773
 msgid "Main window background"
 msgstr "Bakgrunnur aðalgluggans"
 
-#: confusb/componentes.py:769 confusb/componentes.py:771
+#: confusb/componentes.py:776 confusb/componentes.py:778
 msgid "Background color"
 msgstr "Bakgrunnslitur"
 
-#: confusb/componentes.py:778
+#: confusb/componentes.py:785
 msgid "When a device is connected"
 msgstr "Þegar tæki er tengt"
 
-#: confusb/componentes.py:780
+#: confusb/componentes.py:787
 msgid "Only for devices not seen before"
 msgstr "Aðeins fyrir tæki sem hafa ekki sést áður"
 
-#: confusb/componentes.py:783
+#: confusb/componentes.py:790
 msgid "Open storage drives with the default application"
 msgstr "Opna geymsludrif með sjálfgefna forritinu"
 
-#: confusb/componentes.py:788
+#: confusb/componentes.py:796
 msgid "Check cameras and fix them when they do not work"
 msgstr "Athuga myndavélar og laga þær þegar þær virka ekki"
 
-#: confusb/componentes.py:790
+#: confusb/componentes.py:798
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -418,31 +418,31 @@ msgstr ""
 "Þegar lotan hefst og þegar myndavél er tengd. Það getur endurræst "
 "WirePlumber, sem rýfur hljóðið í um það bil eina sekúndu"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "Forget known devices"
 msgstr "Gleyma þekktum tækjum"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "The next time they are connected they will count as new"
 msgstr "Næst þegar þau eru tengd teljast þau ný"
 
-#: confusb/componentes.py:801
+#: confusb/componentes.py:809
 msgid "Web access (for servers)"
 msgstr "Vefaðgangur (fyrir netþjóna)"
 
-#: confusb/componentes.py:804
+#: confusb/componentes.py:812
 msgid "Reset"
 msgstr "Endurstilla"
 
-#: confusb/componentes.py:804 confusb/componentes.py:969
+#: confusb/componentes.py:812 confusb/componentes.py:983
 msgid "Close"
 msgstr "Loka"
 
-#: confusb/componentes.py:811
+#: confusb/componentes.py:819
 msgid "Allow access from a web browser"
 msgstr "Leyfa aðgang úr vafra"
 
-#: confusb/componentes.py:812
+#: confusb/componentes.py:820
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -450,43 +450,50 @@ msgstr ""
 "Krefst stjórnandaréttinda. Vafrinn biður alltaf um lykilorð sem aðeins "
 "stjórnandi getur lesið."
 
-#: confusb/componentes.py:816
+#: confusb/componentes.py:824
 msgid "Let the browser install what confusb suggests"
 msgstr "Leyfa vafranum að setja upp það sem confusb stingur upp á"
 
-#: confusb/componentes.py:820
+#: confusb/componentes.py:828
 msgid "Copy access link"
 msgstr "Afrita aðgangstengil"
 
-#: confusb/componentes.py:821
+#: confusb/componentes.py:829
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Afritar vistfangið ásamt lykilorðinu. Krefst stjórnandaréttinda."
 
-#: confusb/componentes.py:842 confusb/webconf.py:227
+#: confusb/componentes.py:851 confusb/webconf.py:270
 msgid "The confusb-web service is not installed."
 msgstr "Þjónustan confusb-web er ekki uppsett."
 
-#: confusb/componentes.py:844
+#: confusb/componentes.py:853
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Vefaðgangur er virkur: {url}"
 
-#: confusb/componentes.py:846
+#: confusb/componentes.py:855
 msgid "Web access is off."
 msgstr "Vefaðgangur er óvirkur."
 
-#: confusb/componentes.py:852 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/componentes.py:859
+#, python-brace-format
+msgid ""
+"It listens on the network: allow port {port}/tcp in the firewall of this "
+"server, only for your local network (confusb does not change the firewall)."
+msgstr "Hún hlustar á netinu: leyfðu gátt {port}/tcp í eldvegg þessa netþjóns, aðeins fyrir staðarnetið þitt (confusb breytir ekki eldveggnum)."
+
+#: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
 msgid "Working…"
 msgstr "Er að vinna…"
 
-#: confusb/componentes.py:866 confusb/componentes.py:871 confusb/ui.py:833
-#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:274
+#: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Villa: {error}"
 
-#: confusb/componentes.py:868
+#: confusb/componentes.py:882
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -494,20 +501,20 @@ msgstr ""
 "Ekki er hægt að biðja um stjórnandaréttindi héðan: keyrðu «sudo confusb --"
 "web enable» í skel."
 
-#: confusb/componentes.py:880
+#: confusb/componentes.py:894
 msgid "Access link copied."
 msgstr "Aðgangstengillinn var afritaður."
 
-#: confusb/componentes.py:953
+#: confusb/componentes.py:967
 msgid "About confusb"
 msgstr "Um confusb"
 
-#: confusb/componentes.py:960
+#: confusb/componentes.py:974
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Útgáfa {version}"
 
-#: confusb/componentes.py:961
+#: confusb/componentes.py:975
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -515,11 +522,11 @@ msgstr ""
 "Lætur vita þegar USB-tæki er tengt, sýnir upplýsingar um það og leitar að "
 "reklinum og forritunum til að nota það."
 
-#: confusb/componentes.py:965
+#: confusb/componentes.py:979
 msgid "License GPL-3.0-or-later"
 msgstr "Leyfi GPL-3.0-or-later"
 
-#: confusb/componentes.py:966
+#: confusb/componentes.py:980
 msgid "Source code on GitHub"
 msgstr "Frumkóði á GitHub"
 
@@ -775,20 +782,20 @@ msgstr "Biðja libratbag um að styðja hana"
 msgid "Configuration tools"
 msgstr "Stillingarverkfæri"
 
-#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
+#: confusb/configuracion.py:523 confusb/ui.py:451 confusb/ui.py:504
 msgid "Configuration"
 msgstr "Stillingar"
 
-#: confusb/configuracion.py:523 confusb/ui.py:653
+#: confusb/configuracion.py:523 confusb/ui.py:677
 msgid "Can it be configured?"
 msgstr "Er hægt að stilla það?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:512
 #: confusb/web.py:63
 msgid "Connected"
 msgstr "Tengt"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:915
 #: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Aftengt"
@@ -805,7 +812,7 @@ msgstr "MAC-vistfang"
 msgid "Speed"
 msgstr "Hraði"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:449
 msgid "Driver"
 msgstr "Rekill"
 
@@ -1477,12 +1484,12 @@ msgstr "USB-tengibox"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Stýrt af «hub»-reklinum í kjarnanum."
 
-#: confusb/resolver.py:199 confusb/ui.py:554
+#: confusb/resolver.py:199 confusb/ui.py:578
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Viðmót {number} · {label}"
 
-#: confusb/resolver.py:200 confusb/ui.py:559
+#: confusb/resolver.py:200 confusb/ui.py:583
 msgid "none found"
 msgstr "ekkert fannst"
 
@@ -1649,19 +1656,19 @@ msgid "Watch the USB connections and tell you about each device you plug in."
 msgstr ""
 "Fylgist með USB-tengingum og lætur þig vita af hverju tæki sem þú tengir."
 
-#: confusb/servicio.py:251
+#: confusb/servicio.py:252
 msgid "USB device connected"
 msgstr "USB-tæki tengt"
 
-#: confusb/servicio.py:255 confusb/servicio.py:332 confusb/ui.py:280
+#: confusb/servicio.py:256 confusb/servicio.py:333 confusb/ui.py:295
 msgid "View information"
 msgstr "Sýna upplýsingar"
 
-#: confusb/servicio.py:314
+#: confusb/servicio.py:315
 msgid "Camera fixed"
 msgstr "Myndavélin lagfærð"
 
-#: confusb/servicio.py:315
+#: confusb/servicio.py:316
 #, python-brace-format
 msgid ""
 "{camera}: PipeWire and WirePlumber were not running. confusb started them "
@@ -1670,7 +1677,7 @@ msgstr ""
 "{camera}: PipeWire og WirePlumber voru ekki í gangi. confusb ræsti þau og nú "
 "virkar myndavélin."
 
-#: confusb/servicio.py:317
+#: confusb/servicio.py:318
 #, python-brace-format
 msgid ""
 "{camera}: the applications could not see it. confusb restarted WirePlumber "
@@ -1679,11 +1686,11 @@ msgstr ""
 "{camera}: forritin sáu hana ekki. confusb endurræsti WirePlumber og nú sjá "
 "þau hana."
 
-#: confusb/servicio.py:320 confusb/servicio.py:324
+#: confusb/servicio.py:321 confusb/servicio.py:325
 msgid "The camera does not work"
 msgstr "Myndavélin virkar ekki"
 
-#: confusb/servicio.py:321
+#: confusb/servicio.py:322
 #, python-brace-format
 msgid ""
 "{camera}: the applications cannot see it. Restarting WirePlumber would fix "
@@ -1694,7 +1701,7 @@ msgstr ""
 "en myndi rjúfa hljóðið sem er í spilun. Opnaðu upplýsingarnar til að gera "
 "það þegar þér hentar."
 
-#: confusb/servicio.py:325
+#: confusb/servicio.py:326
 #, python-brace-format
 msgid ""
 "{camera}: it is connected but the applications cannot use it. Open the "
@@ -1910,39 +1917,39 @@ msgstr ""
 "þegar þau virka um USB-C-snúruna sér skjákortið um þau og DisplayLink-"
 "úttökin býr þeirra eigin rekill til. Leitaðu að þeim í Stillingar → Skjáir."
 
-#: confusb/ui.py:112
+#: confusb/ui.py:114
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Útlit forritsins og hvað gerist þegar tæki er tengt"
 
-#: confusb/ui.py:113
+#: confusb/ui.py:115
 msgid "About"
 msgstr "Um"
 
-#: confusb/ui.py:182
+#: confusb/ui.py:196
 msgid "(no output)"
 msgstr "(ekkert úttak)"
 
-#: confusb/ui.py:200 confusb/web.py:59
+#: confusb/ui.py:215 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Tengd USB-tæki"
 
-#: confusb/ui.py:200
+#: confusb/ui.py:215
 msgid "USB devices"
 msgstr "USB-tæki"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Refresh"
 msgstr "Endurnýja"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Read the connected devices again"
 msgstr "Lesa tengd tæki aftur"
 
-#: confusb/ui.py:245
+#: confusb/ui.py:260
 msgid "Could not reopen as administrator."
 msgstr "Ekki tókst að opna aftur sem kerfisstjóri."
 
-#: confusb/ui.py:251
+#: confusb/ui.py:266
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1950,183 +1957,183 @@ msgstr ""
 "pkexec er ekki uppsett, svo ekki er hægt að biðja um kerfisstjóraréttindi "
 "héðan. Ræstu confusb með sudo úr skipanalínu."
 
-#: confusb/ui.py:264
+#: confusb/ui.py:279
 msgid "Notices"
 msgstr "Tilkynningar"
 
-#: confusb/ui.py:268
+#: confusb/ui.py:283
 msgid "Dismiss all"
 msgstr "Hunsa allt"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:293
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Tengt kl. {time}"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:297
 msgid "Dismiss"
 msgstr "Hunsa"
 
-#: confusb/ui.py:303 confusb/web.py:63
+#: confusb/ui.py:318 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Engin USB-tæki tengd"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:319
 msgid "Connect one and it will appear here automatically."
 msgstr "Tengdu eitt og það birtist hér sjálfkrafa."
 
-#: confusb/ui.py:339
+#: confusb/ui.py:354
 msgid "Reading devices…"
 msgstr "Les tæki…"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:375
 msgid "Could not read the devices"
 msgstr "Ekki tókst að lesa tækin"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:376
 msgid "Error reading the devices"
 msgstr "Villa við lestur tækja"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:383
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Tengd USB-tæki: {n}"
 
-#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
+#: confusb/ui.py:415 confusb/ui.py:623 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Tengt við þetta tengibox"
 
-#: confusb/ui.py:409 confusb/ui.py:605
+#: confusb/ui.py:424 confusb/ui.py:629
 msgid "Nothing is connected to this hub."
 msgstr "Ekkert er tengt við þetta tengibox."
 
-#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
+#: confusb/ui.py:440 confusb/ui.py:508 confusb/ui.py:557
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Óþekktur framleiðandi"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:443
 msgid "Type"
 msgstr "Gerð"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:449
 msgid "Port"
 msgstr "Tengi"
 
-#: confusb/ui.py:434 confusb/ui.py:558
+#: confusb/ui.py:449 confusb/ui.py:582
 msgid "none"
 msgstr "enginn"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:457
 msgid "View information →"
 msgstr "Skoða upplýsingar →"
 
-#: confusb/ui.py:476 confusb/web.py:60
+#: confusb/ui.py:493 confusb/web.py:60
 msgid "Back"
 msgstr "Til baka"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:493
 msgid "Back to the list of devices"
 msgstr "Aftur á tækjalistann"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy"
 msgstr "Afrita"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy all the information to the clipboard"
 msgstr "Afrita allar upplýsingar á klippiborðið"
 
-#: confusb/ui.py:486
+#: confusb/ui.py:503
 msgid "Information"
 msgstr "Upplýsingar"
 
-#: confusb/ui.py:486 confusb/web.py:60
+#: confusb/ui.py:503 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Reklar og forrit"
 
-#: confusb/ui.py:519
+#: confusb/ui.py:543
 msgid "Information copied to the clipboard"
 msgstr "Upplýsingar afritaðar á klippiborðið"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:576 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Viðmót"
 
-#: confusb/ui.py:552
+#: confusb/ui.py:576
 msgid "Each interface can have its own driver"
 msgstr "Hvert viðmót getur haft sinn eigin rekil"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:580
 msgid "Class"
 msgstr "Flokkur"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:581
 msgid "Subclass / protocol"
 msgstr "Undirflokkur / samskiptaregla"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:582
 msgid "Bound driver"
 msgstr "Bundinn rekill"
 
-#: confusb/ui.py:559
+#: confusb/ui.py:583
 msgid "Kernel modules"
 msgstr "Kjarnaeiningar"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:590
 msgid "Nodes created in the system"
 msgstr "Hnútar sem búnir eru til í kerfinu"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:594
 msgid "Raw data"
 msgstr "Hrá gögn"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-eiginleikar ({n})"
 
-#: confusb/ui.py:577 confusb/web.py:69
+#: confusb/ui.py:601 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Úttak lsusb -v (fullar USB-lýsingar)"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Hvað þetta tengibox býður upp á"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Hvað það býður upp á"
 
-#: confusb/ui.py:639
+#: confusb/ui.py:663
 msgid "Checking what can be configured…"
 msgstr "Athuga hvað er hægt að stilla…"
 
-#: confusb/ui.py:679
+#: confusb/ui.py:703
 msgid "Reading more information from the device…"
 msgstr "Les frekari upplýsingar úr tækinu…"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:721
 msgid "Tips"
 msgstr "Ábendingar"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:746
 msgid "Looking for drivers and applications…"
 msgstr "Leita að reklum og forritum…"
 
-#: confusb/ui.py:745
+#: confusb/ui.py:769
 msgid "Checking that the camera reaches the applications…"
 msgstr "Athuga hvort myndavélin nái til forritanna…"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Camera check"
 msgstr "Athugun á myndavél"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Athugar skref fyrir skref hvort myndavélin nái til forritanna"
 
-#: confusb/ui.py:760
+#: confusb/ui.py:784
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2134,58 +2141,58 @@ msgstr ""
 "Allt er í lagi. Ef forrit sem þegar var opið sýnir ekki myndavélina skaltu "
 "loka því og opna það aftur."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:786
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Vandamál fannst. Notaðu hnappinn við hliðina til að laga það."
 
-#: confusb/ui.py:763
+#: confusb/ui.py:787
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Ekkert vandamál fannst en ekki var hægt að athuga sum skref."
 
-#: confusb/ui.py:771 confusb/ui.py:777
+#: confusb/ui.py:795 confusb/ui.py:801
 msgid "Check again"
 msgstr "Athuga aftur"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid "Still not working?"
 msgstr "Virkar það enn ekki?"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Reyndu að endurræsa WirePlumber. Hljóðið rofnar í um það bil eina sekúndu."
 
-#: confusb/ui.py:837
+#: confusb/ui.py:861
 msgid "Done. Checking the camera again…"
 msgstr "Lokið. Athuga myndavélina aftur…"
 
-#: confusb/ui.py:839
+#: confusb/ui.py:863
 msgid "The camera could not be fixed"
 msgstr "Ekki tókst að laga myndavélina"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:873
 msgid "No terminal emulator found"
 msgstr "Enginn skjáhermir fannst"
 
-#: confusb/ui.py:851
+#: confusb/ui.py:875
 msgid "Press Enter to close…"
 msgstr "Ýttu á Enter til að loka…"
 
-#: confusb/ui.py:874
+#: confusb/ui.py:898
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(skilakóði {code})"
 
-#: confusb/ui.py:878 confusb/web.py:70
+#: confusb/ui.py:902 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Uppsetningu lokið"
 
-#: confusb/ui.py:882 confusb/web.py:70
+#: confusb/ui.py:906 confusb/web.py:70
 msgid "The installation failed"
 msgstr "Uppsetning mistókst"
 
-#: confusb/ui.py:892 confusb/web.py:69
+#: confusb/ui.py:916 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Tækið var aftengt"
 
@@ -2629,96 +2636,119 @@ msgstr "Þessi netþjónn leyfir ekki aðgerðir: tillögurnar eru skrifvarðar.
 msgid "Connection with the server lost"
 msgstr "Tengingin við netþjóninn rofnaði"
 
-#: confusb/webconf.py:199
+#: confusb/webconf.py:96
+#, python-brace-format
+msgid ""
+"It listens on the network, on port {port}/tcp. confusb does not change the "
+"firewall: if this server has one, allow that port only for your local "
+"network ({network})."
+msgstr "Hún hlustar á netinu, á gátt {port}/tcp. confusb breytir ekki eldveggnum: ef þessi netþjónn er með einn, leyfðu þá aðeins þá gátt fyrir staðarnetið þitt ({network})."
+
+#: confusb/webconf.py:99
+msgid ""
+"(That network is only an example: write the one the administrators connect "
+"from.)"
+msgstr "(Það net er aðeins dæmi: skrifaðu það sem kerfisstjórarnir tengjast frá.)"
+
+#: confusb/webconf.py:104
+#, python-brace-format
+msgid ""
+"nftables, iptables or another one: a rule that accepts TCP port {port} "
+"coming from {network}."
+msgstr "nftables, iptables eða annað: regla sem tekur við TCP-gátt {port} frá {network}."
+
+#: confusb/webconf.py:240
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
-msgstr "Vefaðgangur fyrir netþjóna er ekki í boði í Flatpak-útgáfunni: notaðu pakka dreifingarinnar þinnar."
+msgstr ""
+"Vefaðgangur fyrir netþjóna er ekki í boði í Flatpak-útgáfunni: notaðu pakka "
+"dreifingarinnar þinnar."
 
-#: confusb/webconf.py:202
+#: confusb/webconf.py:243
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Þetta krefst pakkans {package}, sem er ekki uppsettur."
 
-#: confusb/webconf.py:208
+#: confusb/webconf.py:249
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Þetta krefst stjórnandaréttinda: keyrðu það með sudo."
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Vefaðgangur: {state}"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "enabled"
 msgstr "virkur"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "disabled"
 msgstr "óvirkur"
 
-#: confusb/webconf.py:219
+#: confusb/webconf.py:260
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Vistfang: {url}"
 
-#: confusb/webconf.py:221
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Hún hlustar á netinu: {how}."
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "encrypted (HTTPS)"
 msgstr "dulkóðað (HTTPS)"
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "ódulkóðað (HTTP): notaðu SSH-göng eða skilríki"
 
-#: confusb/webconf.py:224
+#: confusb/webconf.py:267
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Aðgerðir (setja upp það sem confusb stingur upp á): {state}"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "allowed"
 msgstr "leyfðar"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "not allowed"
 msgstr "ekki leyfðar"
 
-#: confusb/webconf.py:231
+#: confusb/webconf.py:274
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Þjónusta {unit}: {state}"
 
-#: confusb/webconf.py:242
+#: confusb/webconf.py:285
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» er ekki IP-tala."
 
-#: confusb/webconf.py:247
+#: confusb/webconf.py:290
 msgid "The port must be between 1 and 65535."
 msgstr "Gáttin verður að vera á milli 1 og 65535."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access enabled."
 msgstr "Vefaðgangur virkjaður."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access disabled."
 msgstr "Vefaðgangur afvirkjaður."
 
-#: confusb/webconf.py:258
+#: confusb/webconf.py:301
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Opnaðu {url} og notaðu lykilorðið úr «confusb --web token»."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions allowed."
 msgstr "Aðgerðir leyfðar."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions not allowed: read only."
 msgstr "Aðgerðir ekki leyfðar: skrifvarið."

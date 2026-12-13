@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 14:52+0100\n"
+"POT-Creation-Date: 2026-12-13 18:08+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Lietuvių\n"
@@ -18,54 +18,54 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "(n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
+#: confusb/almacenamiento.py:180 confusb/almacenamiento.py:182
+#: confusb/funciones.py:175 confusb/ui.py:445 confusb/ui.py:559
 msgid "Capacity"
 msgstr "Talpa"
 
-#: confusb/almacenamiento.py:155 confusb/funciones.py:173
+#: confusb/almacenamiento.py:182 confusb/funciones.py:173
 msgid "No media inserted"
 msgstr "Laikmena neįdėta"
 
-#: confusb/almacenamiento.py:158 confusb/funciones.py:175
+#: confusb/almacenamiento.py:185 confusb/funciones.py:175
 msgid "Drive model"
 msgstr "Disko modelis"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Access"
 msgstr "Prieiga"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Read-only"
 msgstr "Tik skaitymui"
 
-#: confusb/almacenamiento.py:162
+#: confusb/almacenamiento.py:189
 msgid "Partition table"
 msgstr "Skaidinių lentelė"
 
-#: confusb/almacenamiento.py:164
+#: confusb/almacenamiento.py:191
 msgid "File system"
 msgstr "Failų sistema"
 
-#: confusb/almacenamiento.py:166
+#: confusb/almacenamiento.py:193
 msgid "Mounted at"
 msgstr "Prijungta prie"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:320
+#: confusb/almacenamiento.py:201 confusb/sondas.py:226 confusb/sondas.py:320
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} laisva"
 
-#: confusb/almacenamiento.py:176
+#: confusb/almacenamiento.py:203
 #, python-brace-format
 msgid "mounted at {path}"
 msgstr "prijungta prie {path}"
 
-#: confusb/almacenamiento.py:178
+#: confusb/almacenamiento.py:205
 msgid "not mounted"
 msgstr "neprijungta"
 
-#: confusb/almacenamiento.py:179
+#: confusb/almacenamiento.py:206
 #, python-brace-format
 msgid "Partition {name}"
 msgstr "Skaidinys {name}"
@@ -83,16 +83,16 @@ msgstr ""
 msgid "Device «{name}» not found"
 msgstr "Įrenginys «{name}» nerastas"
 
-#: confusb/app.py:184
+#: confusb/app.py:191
 msgid "USB device"
 msgstr "USB įrenginys"
 
-#: confusb/app.py:188
+#: confusb/app.py:195
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Atjungta: {name}"
 
-#: confusb/app.py:205
+#: confusb/app.py:212
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Prijungta: {name}"
@@ -297,19 +297,19 @@ msgstr "Slinkti kairėn"
 msgid "Scroll right"
 msgstr "Slinkti dešinėn"
 
-#: confusb/componentes.py:432
+#: confusb/componentes.py:439
 msgid "Running as administrator"
 msgstr "Veikia kaip administratorius"
 
-#: confusb/componentes.py:438
+#: confusb/componentes.py:445
 msgid "Not running as administrator"
 msgstr "Nepaleista kaip administratorius"
 
-#: confusb/componentes.py:442
+#: confusb/componentes.py:449
 msgid "Reopen as administrator"
 msgstr "Atidaryti iš naujo kaip administratorių"
 
-#: confusb/componentes.py:445
+#: confusb/componentes.py:452
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -317,13 +317,13 @@ msgstr ""
 "Uždaro šį langą ir iš naujo atidaro confusb su administratoriaus teisėmis. "
 "Gali būti paprašyta slaptažodžio."
 
-#: confusb/componentes.py:450
+#: confusb/componentes.py:457
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Rekomenduojama paleisti kaip administratorių: taip galima perskaityti "
 "daugiau duomenų."
 
-#: confusb/componentes.py:452
+#: confusb/componentes.py:459
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -334,83 +334,83 @@ msgstr ""
 "deskriptorių). Norėdami juos perskaityti, paleiskite confusb kaip "
 "administratorių (pavyzdžiui, naudodami sudo terminale)."
 
-#: confusb/componentes.py:533
+#: confusb/componentes.py:540
 msgid "Close the notice"
 msgstr "Uždaryti pranešimą"
 
-#: confusb/componentes.py:720 confusb/ui.py:111
+#: confusb/componentes.py:727 confusb/ui.py:113
 msgid "Settings"
 msgstr "Nustatymai"
 
-#: confusb/componentes.py:724
+#: confusb/componentes.py:731
 msgid "Cards"
 msgstr "Kortelės"
 
-#: confusb/componentes.py:725
+#: confusb/componentes.py:732
 msgid "Card opacity"
 msgstr "Kortelių nepermatomumas"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:735
 msgid "Corners"
 msgstr "Kampai"
 
-#: confusb/componentes.py:731
+#: confusb/componentes.py:738
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Stiklo efektas (kortelės rodo sulietą foną)"
 
-#: confusb/componentes.py:735
+#: confusb/componentes.py:742
 msgid "Blur"
 msgstr "Suliejimas"
 
-#: confusb/componentes.py:741
+#: confusb/componentes.py:748
 msgid "Title color"
 msgstr "Antraščių spalva"
 
-#: confusb/componentes.py:751
+#: confusb/componentes.py:758
 msgid "Frame"
 msgstr "Rėmelis"
 
-#: confusb/componentes.py:753
+#: confusb/componentes.py:760
 msgid "Shadow under the cards"
 msgstr "Šešėlis po kortelėmis"
 
-#: confusb/componentes.py:756
+#: confusb/componentes.py:763
 msgid "Show «View information →» on the cards"
 msgstr "Rodyti «Peržiūrėti informaciją →» kortelėse"
 
-#: confusb/componentes.py:759
+#: confusb/componentes.py:766
 msgid "Show the device activity graph"
 msgstr "Rodyti įrenginių veiklos grafiką"
 
-#: confusb/componentes.py:762 confusb/panelinferior.py:34
+#: confusb/componentes.py:769 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Rodyti laisvus USB prievadus"
 
-#: confusb/componentes.py:766
+#: confusb/componentes.py:773
 msgid "Main window background"
 msgstr "Pagrindinio lango fonas"
 
-#: confusb/componentes.py:769 confusb/componentes.py:771
+#: confusb/componentes.py:776 confusb/componentes.py:778
 msgid "Background color"
 msgstr "Fono spalva"
 
-#: confusb/componentes.py:778
+#: confusb/componentes.py:785
 msgid "When a device is connected"
 msgstr "Kai prijungiamas įrenginys"
 
-#: confusb/componentes.py:780
+#: confusb/componentes.py:787
 msgid "Only for devices not seen before"
 msgstr "Tik anksčiau nematytiems įrenginiams"
 
-#: confusb/componentes.py:783
+#: confusb/componentes.py:790
 msgid "Open storage drives with the default application"
 msgstr "Atverti duomenų saugojimo diskus numatytąja programa"
 
-#: confusb/componentes.py:788
+#: confusb/componentes.py:796
 msgid "Check cameras and fix them when they do not work"
 msgstr "Tikrinti kameras ir taisyti jas, kai neveikia"
 
-#: confusb/componentes.py:790
+#: confusb/componentes.py:798
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -418,31 +418,31 @@ msgstr ""
 "Pradedant seansą ir prijungus kamerą. Gali iš naujo paleisti „WirePlumber“, "
 "o tai nutraukia garsą maždaug sekundei"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "Forget known devices"
 msgstr "Pamiršti žinomus įrenginius"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "The next time they are connected they will count as new"
 msgstr "Kitą kartą prijungus jie bus laikomi naujais"
 
-#: confusb/componentes.py:801
+#: confusb/componentes.py:809
 msgid "Web access (for servers)"
 msgstr "Žiniatinklio prieiga (serveriams)"
 
-#: confusb/componentes.py:804
+#: confusb/componentes.py:812
 msgid "Reset"
 msgstr "Atstatyti"
 
-#: confusb/componentes.py:804 confusb/componentes.py:969
+#: confusb/componentes.py:812 confusb/componentes.py:983
 msgid "Close"
 msgstr "Uždaryti"
 
-#: confusb/componentes.py:811
+#: confusb/componentes.py:819
 msgid "Allow access from a web browser"
 msgstr "Leisti prieigą iš naršyklės"
 
-#: confusb/componentes.py:812
+#: confusb/componentes.py:820
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -450,44 +450,51 @@ msgstr ""
 "Reikalingos administratoriaus teisės. Naršyklė visada prašo slaptažodžio, "
 "kurį gali perskaityti tik administratorius."
 
-#: confusb/componentes.py:816
+#: confusb/componentes.py:824
 msgid "Let the browser install what confusb suggests"
 msgstr "Leisti naršyklei įdiegti tai, ką siūlo confusb"
 
-#: confusb/componentes.py:820
+#: confusb/componentes.py:828
 msgid "Copy access link"
 msgstr "Kopijuoti prieigos nuorodą"
 
-#: confusb/componentes.py:821
+#: confusb/componentes.py:829
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr ""
 "Nukopijuoja adresą kartu su slaptažodžiu. Prašo administratoriaus teisių."
 
-#: confusb/componentes.py:842 confusb/webconf.py:227
+#: confusb/componentes.py:851 confusb/webconf.py:270
 msgid "The confusb-web service is not installed."
 msgstr "Tarnyba confusb-web neįdiegta."
 
-#: confusb/componentes.py:844
+#: confusb/componentes.py:853
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Žiniatinklio prieiga įjungta: {url}"
 
-#: confusb/componentes.py:846
+#: confusb/componentes.py:855
 msgid "Web access is off."
 msgstr "Žiniatinklio prieiga išjungta."
 
-#: confusb/componentes.py:852 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/componentes.py:859
+#, python-brace-format
+msgid ""
+"It listens on the network: allow port {port}/tcp in the firewall of this "
+"server, only for your local network (confusb does not change the firewall)."
+msgstr "Klausosi tinkle: leiskite prievadą {port}/tcp šio serverio užkardoje tik savo vietiniam tinklui (confusb nekeičia užkardos)."
+
+#: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
 msgid "Working…"
 msgstr "Dirbama…"
 
-#: confusb/componentes.py:866 confusb/componentes.py:871 confusb/ui.py:833
-#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:274
+#: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Klaida: {error}"
 
-#: confusb/componentes.py:868
+#: confusb/componentes.py:882
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -495,20 +502,20 @@ msgstr ""
 "Iš čia administratoriaus teisių paprašyti negalima: terminale paleiskite "
 "«sudo confusb --web enable»."
 
-#: confusb/componentes.py:880
+#: confusb/componentes.py:894
 msgid "Access link copied."
 msgstr "Prieigos nuoroda nukopijuota."
 
-#: confusb/componentes.py:953
+#: confusb/componentes.py:967
 msgid "About confusb"
 msgstr "Apie confusb"
 
-#: confusb/componentes.py:960
+#: confusb/componentes.py:974
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versija {version}"
 
-#: confusb/componentes.py:961
+#: confusb/componentes.py:975
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -516,11 +523,11 @@ msgstr ""
 "Praneša, kai prijungiamas USB įrenginys, parodo jo informaciją ir ieško jo "
 "tvarkyklės bei programų jam naudoti."
 
-#: confusb/componentes.py:965
+#: confusb/componentes.py:979
 msgid "License GPL-3.0-or-later"
 msgstr "Licencija GPL-3.0-or-later"
 
-#: confusb/componentes.py:966
+#: confusb/componentes.py:980
 msgid "Source code on GitHub"
 msgstr "Šaltinio kodas GitHub"
 
@@ -777,20 +784,20 @@ msgstr "Paprašyti libratbag jį palaikyti"
 msgid "Configuration tools"
 msgstr "Konfigūravimo įrankiai"
 
-#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
+#: confusb/configuracion.py:523 confusb/ui.py:451 confusb/ui.py:504
 msgid "Configuration"
 msgstr "Konfigūracija"
 
-#: confusb/configuracion.py:523 confusb/ui.py:653
+#: confusb/configuracion.py:523 confusb/ui.py:677
 msgid "Can it be configured?"
 msgstr "Ar jį galima konfigūruoti?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:512
 #: confusb/web.py:63
 msgid "Connected"
 msgstr "Prijungta"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:915
 #: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Atjungta"
@@ -807,7 +814,7 @@ msgstr "MAC adresas"
 msgid "Speed"
 msgstr "Sparta"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:449
 msgid "Driver"
 msgstr "Tvarkyklė"
 
@@ -1483,12 +1490,12 @@ msgstr "USB šakotuvas"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Valdo branduolio «hub» tvarkyklė."
 
-#: confusb/resolver.py:199 confusb/ui.py:554
+#: confusb/resolver.py:199 confusb/ui.py:578
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Sąsaja {number} · {label}"
 
-#: confusb/resolver.py:200 confusb/ui.py:559
+#: confusb/resolver.py:200 confusb/ui.py:583
 msgid "none found"
 msgstr "nerasta nė vieno"
 
@@ -1656,19 +1663,19 @@ msgstr "Užklausos klaida"
 msgid "Watch the USB connections and tell you about each device you plug in."
 msgstr "Stebi USB jungtis ir praneša jums apie kiekvieną prijungiamą įrenginį."
 
-#: confusb/servicio.py:251
+#: confusb/servicio.py:252
 msgid "USB device connected"
 msgstr "USB įrenginys prijungtas"
 
-#: confusb/servicio.py:255 confusb/servicio.py:332 confusb/ui.py:280
+#: confusb/servicio.py:256 confusb/servicio.py:333 confusb/ui.py:295
 msgid "View information"
 msgstr "Rodyti informaciją"
 
-#: confusb/servicio.py:314
+#: confusb/servicio.py:315
 msgid "Camera fixed"
 msgstr "Kamera sutaisyta"
 
-#: confusb/servicio.py:315
+#: confusb/servicio.py:316
 #, python-brace-format
 msgid ""
 "{camera}: PipeWire and WirePlumber were not running. confusb started them "
@@ -1677,7 +1684,7 @@ msgstr ""
 "{camera}: „PipeWire“ ir „WirePlumber“ neveikė. „confusb“ juos paleido, ir "
 "dabar kamera veikia."
 
-#: confusb/servicio.py:317
+#: confusb/servicio.py:318
 #, python-brace-format
 msgid ""
 "{camera}: the applications could not see it. confusb restarted WirePlumber "
@@ -1686,11 +1693,11 @@ msgstr ""
 "{camera}: programos jos nematė. „confusb“ iš naujo paleido „WirePlumber“, ir "
 "dabar jos ją mato."
 
-#: confusb/servicio.py:320 confusb/servicio.py:324
+#: confusb/servicio.py:321 confusb/servicio.py:325
 msgid "The camera does not work"
 msgstr "Kamera neveikia"
 
-#: confusb/servicio.py:321
+#: confusb/servicio.py:322
 #, python-brace-format
 msgid ""
 "{camera}: the applications cannot see it. Restarting WirePlumber would fix "
@@ -1701,7 +1708,7 @@ msgstr ""
 "ištaisyta, bet būtų nutrauktas šiuo metu grojamas garsas. Atidarykite "
 "informaciją, kad tai padarytumėte, kai norėsite."
 
-#: confusb/servicio.py:325
+#: confusb/servicio.py:326
 #, python-brace-format
 msgid ""
 "{camera}: it is connected but the applications cannot use it. Open the "
@@ -1922,39 +1929,39 @@ msgstr ""
 "išvestis sukuria jų pačių tvarkyklė. Ieškokite jų skiltyje Nustatymai → "
 "Ekranai."
 
-#: confusb/ui.py:112
+#: confusb/ui.py:114
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Programos išvaizda ir kas turi vykti prijungus įrenginį"
 
-#: confusb/ui.py:113
+#: confusb/ui.py:115
 msgid "About"
 msgstr "Apie"
 
-#: confusb/ui.py:182
+#: confusb/ui.py:196
 msgid "(no output)"
 msgstr "(nėra išvesties)"
 
-#: confusb/ui.py:200 confusb/web.py:59
+#: confusb/ui.py:215 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Prijungti USB įrenginiai"
 
-#: confusb/ui.py:200
+#: confusb/ui.py:215
 msgid "USB devices"
 msgstr "USB įrenginiai"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Read the connected devices again"
 msgstr "Iš naujo nuskaityti prijungtus įrenginius"
 
-#: confusb/ui.py:245
+#: confusb/ui.py:260
 msgid "Could not reopen as administrator."
 msgstr "Nepavyko iš naujo atidaryti kaip administratoriaus."
 
-#: confusb/ui.py:251
+#: confusb/ui.py:266
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1962,183 +1969,183 @@ msgstr ""
 "pkexec neįdiegtas, todėl iš čia administratoriaus teisių paprašyti "
 "neįmanoma. Paleiskite confusb naudodami sudo terminale."
 
-#: confusb/ui.py:264
+#: confusb/ui.py:279
 msgid "Notices"
 msgstr "Pranešimai"
 
-#: confusb/ui.py:268
+#: confusb/ui.py:283
 msgid "Dismiss all"
 msgstr "Atmesti visus"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:293
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Prijungta {time}"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:297
 msgid "Dismiss"
 msgstr "Atmesti"
 
-#: confusb/ui.py:303 confusb/web.py:63
+#: confusb/ui.py:318 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Neprijungta jokių USB įrenginių"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:319
 msgid "Connect one and it will appear here automatically."
 msgstr "Prijunkite vieną ir jis automatiškai atsiras čia."
 
-#: confusb/ui.py:339
+#: confusb/ui.py:354
 msgid "Reading devices…"
 msgstr "Skaitomi įrenginiai…"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:375
 msgid "Could not read the devices"
 msgstr "Nepavyko nuskaityti įrenginių"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:376
 msgid "Error reading the devices"
 msgstr "Įrenginių skaitymo klaida"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:383
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Prijungti USB įrenginiai: {n}"
 
-#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
+#: confusb/ui.py:415 confusb/ui.py:623 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Prijungta prie šio šakotuvo"
 
-#: confusb/ui.py:409 confusb/ui.py:605
+#: confusb/ui.py:424 confusb/ui.py:629
 msgid "Nothing is connected to this hub."
 msgstr "Prie šio šakotuvo nieko neprijungta."
 
-#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
+#: confusb/ui.py:440 confusb/ui.py:508 confusb/ui.py:557
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Nežinomas gamintojas"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:443
 msgid "Type"
 msgstr "Tipas"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:449
 msgid "Port"
 msgstr "Prievadas"
 
-#: confusb/ui.py:434 confusb/ui.py:558
+#: confusb/ui.py:449 confusb/ui.py:582
 msgid "none"
 msgstr "nėra"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:457
 msgid "View information →"
 msgstr "Peržiūrėti informaciją →"
 
-#: confusb/ui.py:476 confusb/web.py:60
+#: confusb/ui.py:493 confusb/web.py:60
 msgid "Back"
 msgstr "Atgal"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:493
 msgid "Back to the list of devices"
 msgstr "Atgal į įrenginių sąrašą"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy"
 msgstr "Kopijuoti"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy all the information to the clipboard"
 msgstr "Nukopijuoti visą informaciją į iškarpinę"
 
-#: confusb/ui.py:486
+#: confusb/ui.py:503
 msgid "Information"
 msgstr "Informacija"
 
-#: confusb/ui.py:486 confusb/web.py:60
+#: confusb/ui.py:503 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Tvarkyklės ir programos"
 
-#: confusb/ui.py:519
+#: confusb/ui.py:543
 msgid "Information copied to the clipboard"
 msgstr "Informacija nukopijuota į iškarpinę"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:576 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Sąsajos"
 
-#: confusb/ui.py:552
+#: confusb/ui.py:576
 msgid "Each interface can have its own driver"
 msgstr "Kiekviena sąsaja gali turėti savo tvarkyklę"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:580
 msgid "Class"
 msgstr "Klasė"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:581
 msgid "Subclass / protocol"
 msgstr "Poklasis / protokolas"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:582
 msgid "Bound driver"
 msgstr "Susieta tvarkyklė"
 
-#: confusb/ui.py:559
+#: confusb/ui.py:583
 msgid "Kernel modules"
 msgstr "Branduolio moduliai"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:590
 msgid "Nodes created in the system"
 msgstr "Sistemoje sukurti mazgai"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:594
 msgid "Raw data"
 msgstr "Neapdoroti duomenys"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev savybės ({n})"
 
-#: confusb/ui.py:577 confusb/web.py:69
+#: confusb/ui.py:601 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "lsusb -v išvestis (pilni USB deskriptoriai)"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Ką siūlo šis šakotuvas"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Ką siūlo"
 
-#: confusb/ui.py:639
+#: confusb/ui.py:663
 msgid "Checking what can be configured…"
 msgstr "Tikrinama, ką galima konfigūruoti…"
 
-#: confusb/ui.py:679
+#: confusb/ui.py:703
 msgid "Reading more information from the device…"
 msgstr "Skaitoma daugiau informacijos iš įrenginio…"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:721
 msgid "Tips"
 msgstr "Patarimai"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:746
 msgid "Looking for drivers and applications…"
 msgstr "Ieškoma tvarkyklių ir programų…"
 
-#: confusb/ui.py:745
+#: confusb/ui.py:769
 msgid "Checking that the camera reaches the applications…"
 msgstr "Tikrinama, ar kamera pasiekia programas…"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Camera check"
 msgstr "Kameros patikra"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Žingsnis po žingsnio tikrina, ar kamera pasiekia programas"
 
-#: confusb/ui.py:760
+#: confusb/ui.py:784
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2146,59 +2153,59 @@ msgstr ""
 "Viskas gerai. Jei jau atidaryta programa kameros nerodo, uždarykite ją ir "
 "atidarykite iš naujo."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:786
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Rasta problema. Pataisykite ją šalia esančiu mygtuku."
 
-#: confusb/ui.py:763
+#: confusb/ui.py:787
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Problemų nerasta, bet kai kurių žingsnių nepavyko patikrinti."
 
-#: confusb/ui.py:771 confusb/ui.py:777
+#: confusb/ui.py:795 confusb/ui.py:801
 msgid "Check again"
 msgstr "Tikrinti iš naujo"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid "Still not working?"
 msgstr "Vis dar neveikia?"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Pabandykite iš naujo paleisti „WirePlumber“. Garsas bus nutrauktas maždaug "
 "sekundei."
 
-#: confusb/ui.py:837
+#: confusb/ui.py:861
 msgid "Done. Checking the camera again…"
 msgstr "Atlikta. Kamera tikrinama iš naujo…"
 
-#: confusb/ui.py:839
+#: confusb/ui.py:863
 msgid "The camera could not be fixed"
 msgstr "Kameros nepavyko pataisyti"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:873
 msgid "No terminal emulator found"
 msgstr "Terminalo emuliatoriaus nerasta"
 
-#: confusb/ui.py:851
+#: confusb/ui.py:875
 msgid "Press Enter to close…"
 msgstr "Paspauskite Enter, kad uždarytumėte…"
 
-#: confusb/ui.py:874
+#: confusb/ui.py:898
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(išėjimo kodas {code})"
 
-#: confusb/ui.py:878 confusb/web.py:70
+#: confusb/ui.py:902 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Diegimas baigtas"
 
-#: confusb/ui.py:882 confusb/web.py:70
+#: confusb/ui.py:906 confusb/web.py:70
 msgid "The installation failed"
 msgstr "Diegimas nepavyko"
 
-#: confusb/ui.py:892 confusb/web.py:69
+#: confusb/ui.py:916 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Įrenginys buvo atjungtas"
 
@@ -2642,96 +2649,119 @@ msgstr "Šis serveris neleidžia veiksmų: pasiūlymai tik skaitomi."
 msgid "Connection with the server lost"
 msgstr "Ryšys su serveriu prarastas"
 
-#: confusb/webconf.py:199
+#: confusb/webconf.py:96
+#, python-brace-format
+msgid ""
+"It listens on the network, on port {port}/tcp. confusb does not change the "
+"firewall: if this server has one, allow that port only for your local "
+"network ({network})."
+msgstr "Klausosi tinkle, prievadu {port}/tcp. confusb nekeičia užkardos: jei šiame serveryje ji yra, leiskite tą prievadą tik savo vietiniam tinklui ({network})."
+
+#: confusb/webconf.py:99
+msgid ""
+"(That network is only an example: write the one the administrators connect "
+"from.)"
+msgstr "(Šis tinklas yra tik pavyzdys: įrašykite tą, iš kurio jungiasi administratoriai.)"
+
+#: confusb/webconf.py:104
+#, python-brace-format
+msgid ""
+"nftables, iptables or another one: a rule that accepts TCP port {port} "
+"coming from {network}."
+msgstr "nftables, iptables ar kita: taisyklė, priimanti TCP prievadą {port} iš {network}."
+
+#: confusb/webconf.py:240
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
-msgstr "Serverių žiniatinklio prieiga neprieinama Flatpak versijoje: naudokite savo distribucijos paketą."
+msgstr ""
+"Serverių žiniatinklio prieiga neprieinama Flatpak versijoje: naudokite savo "
+"distribucijos paketą."
 
-#: confusb/webconf.py:202
+#: confusb/webconf.py:243
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Tam reikia paketo {package}, kuris neįdiegtas."
 
-#: confusb/webconf.py:208
+#: confusb/webconf.py:249
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Tam reikia administratoriaus teisių: paleiskite su sudo."
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Žiniatinklio prieiga: {state}"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "enabled"
 msgstr "įjungta"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "disabled"
 msgstr "išjungta"
 
-#: confusb/webconf.py:219
+#: confusb/webconf.py:260
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adresas: {url}"
 
-#: confusb/webconf.py:221
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Klausosi tinkle: {how}."
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "encrypted (HTTPS)"
 msgstr "šifruota (HTTPS)"
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "nešifruota (HTTP): naudokite SSH tunelį arba sertifikatą"
 
-#: confusb/webconf.py:224
+#: confusb/webconf.py:267
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Veiksmai (diegti tai, ką siūlo confusb): {state}"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "allowed"
 msgstr "leidžiami"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "not allowed"
 msgstr "neleidžiami"
 
-#: confusb/webconf.py:231
+#: confusb/webconf.py:274
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Tarnyba {unit}: {state}"
 
-#: confusb/webconf.py:242
+#: confusb/webconf.py:285
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» nėra IP adresas."
 
-#: confusb/webconf.py:247
+#: confusb/webconf.py:290
 msgid "The port must be between 1 and 65535."
 msgstr "Prievadas turi būti nuo 1 iki 65535."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access enabled."
 msgstr "Žiniatinklio prieiga įjungta."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access disabled."
 msgstr "Žiniatinklio prieiga išjungta."
 
-#: confusb/webconf.py:258
+#: confusb/webconf.py:301
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Atidarykite {url} ir naudokite slaptažodį iš «confusb --web token»."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions allowed."
 msgstr "Veiksmai leidžiami."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions not allowed: read only."
 msgstr "Veiksmai neleidžiami: tik skaitymas."

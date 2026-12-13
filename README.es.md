@@ -231,6 +231,9 @@ masebastia, que se actualiza con `apt upgrade`:
     sudo apt update && sudo apt install confusb          # un escritorio: la aplicación con sus ventanas
     sudo apt update && sudo apt install confusb-web      # un servidor sin pantalla: el acceso web (ver más abajo)
 
+**Es el mismo repositorio para el escritorio y para el servidor**: se añade igual (por ssh en un servidor sin pantalla) y
+solo cambia el paquete que se instala.
+
 `confusb-web` no instala el entorno gráfico: solo necesita `confusb-common`, que trae la línea de órdenes y el
 conocimiento de los dispositivos (la aplicación de escritorio también depende de él).
 
@@ -292,6 +295,16 @@ las mismas sugerencias de controladores y aplicaciones que la ventana.
   (`--listen ::` para IPv6, o una de las direcciones del servidor). Sin certificado el tráfico **no va cifrado** (la
   contraseña viaja en claro): usa un túnel SSH, un proxy inverso con TLS o pon `"certificado"` y `"clave"` (rutas del
   certificado y su clave) en `/etc/confusb/web.json` para tener HTTPS.
+- **Cortafuegos.** Para ver la página desde otro equipo de la red local hay que dejar pasar su puerto (8420/tcp, o el
+  de `--port`) en el cortafuegos **del servidor**, si tiene uno. confusb **no lo toca**: `--web enable` con una dirección
+  de red, `--web status` y el diálogo de Configuración dicen qué puerto es y dan la orden con la red del servidor, para
+  abrirlo solo a tu red local y no a todo el mundo. Por ejemplo, con ufw o con firewalld:
+
+        sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
+        sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
+
+  (Cambia la red por la tuya.) Si el servidor no tiene cortafuegos activo no hay que hacer nada, y con un túnel SSH
+  tampoco: el puerto no se abre a la red. No lo abras a Internet: sin HTTPS la contraseña viaja en claro.
 - **Lectura y acciones.** La página también puede instalar lo que confusb sugiere (paquetes de apt, aplicaciones
   Flatpak) y lanzar sus diagnósticos de solo lectura, **como root**. Eso es administración remota: trata la
   contraseña como la de root. El navegador nunca manda una orden: solo el identificador de una acción que el
@@ -301,7 +314,8 @@ las mismas sugerencias de controladores y aplicaciones que la ventana.
 - `sudo confusb --web disable` vuelve a cerrar el puerto (sin reiniciar nada). `confusb --web status` dice cómo está.
   El estado está en `/etc/confusb/` y `/var/lib/confusb/`; ambos se borran al purgar el paquete.
 
-Solo se ha probado en Debian 13 con el navegador en el mismo equipo; las secciones de la página que dependen de
+Solo se ha probado en Debian 13 con el navegador en el mismo equipo (ni desde otro equipo de la red, ni las órdenes del
+cortafuegos en uno real); las secciones de la página que dependen de
 herramientas del sistema (apt, Flatpak, fwupd) solo aparecen si existen.
 
 ## Uso desde la terminal

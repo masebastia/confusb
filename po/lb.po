@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 14:52+0100\n"
+"POT-Creation-Date: 2026-12-13 18:08+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Lëtzebuergesch\n"
@@ -17,54 +17,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
+#: confusb/almacenamiento.py:180 confusb/almacenamiento.py:182
+#: confusb/funciones.py:175 confusb/ui.py:445 confusb/ui.py:559
 msgid "Capacity"
 msgstr "Kapazitéit"
 
-#: confusb/almacenamiento.py:155 confusb/funciones.py:173
+#: confusb/almacenamiento.py:182 confusb/funciones.py:173
 msgid "No media inserted"
 msgstr "Kee Medium agesat"
 
-#: confusb/almacenamiento.py:158 confusb/funciones.py:175
+#: confusb/almacenamiento.py:185 confusb/funciones.py:175
 msgid "Drive model"
 msgstr "Laufwierksmodell"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Access"
 msgstr "Zougrëff"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Read-only"
 msgstr "Nëmme liesbar"
 
-#: confusb/almacenamiento.py:162
+#: confusb/almacenamiento.py:189
 msgid "Partition table"
 msgstr "Partitiounstabell"
 
-#: confusb/almacenamiento.py:164
+#: confusb/almacenamiento.py:191
 msgid "File system"
 msgstr "Dateisystem"
 
-#: confusb/almacenamiento.py:166
+#: confusb/almacenamiento.py:193
 msgid "Mounted at"
 msgstr "Montéiert op"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:320
+#: confusb/almacenamiento.py:201 confusb/sondas.py:226 confusb/sondas.py:320
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} fräi"
 
-#: confusb/almacenamiento.py:176
+#: confusb/almacenamiento.py:203
 #, python-brace-format
 msgid "mounted at {path}"
 msgstr "montéiert op {path}"
 
-#: confusb/almacenamiento.py:178
+#: confusb/almacenamiento.py:205
 msgid "not mounted"
 msgstr "net montéiert"
 
-#: confusb/almacenamiento.py:179
+#: confusb/almacenamiento.py:206
 #, python-brace-format
 msgid "Partition {name}"
 msgstr "Partitioun {name}"
@@ -82,16 +82,16 @@ msgstr ""
 msgid "Device «{name}» not found"
 msgstr "Den Apparat «{name}» gouf net fonnt"
 
-#: confusb/app.py:184
+#: confusb/app.py:191
 msgid "USB device"
 msgstr "USB-Apparat"
 
-#: confusb/app.py:188
+#: confusb/app.py:195
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Getrennt: {name}"
 
-#: confusb/app.py:205
+#: confusb/app.py:212
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Verbonnen: {name}"
@@ -299,19 +299,19 @@ msgstr "No lénks scrollen"
 msgid "Scroll right"
 msgstr "No riets scrollen"
 
-#: confusb/componentes.py:432
+#: confusb/componentes.py:439
 msgid "Running as administrator"
 msgstr "Leeft als Administrateur"
 
-#: confusb/componentes.py:438
+#: confusb/componentes.py:445
 msgid "Not running as administrator"
 msgstr "Leeft net als Administrateur"
 
-#: confusb/componentes.py:442
+#: confusb/componentes.py:449
 msgid "Reopen as administrator"
 msgstr "Als Administrateur nei opmaachen"
 
-#: confusb/componentes.py:445
+#: confusb/componentes.py:452
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -319,13 +319,13 @@ msgstr ""
 "Mécht dëse Fënster zou an mécht confusb nei mat Administrateurrechter op. Et "
 "kéint sinn, datt däi Passwuert gefrot gëtt."
 
-#: confusb/componentes.py:450
+#: confusb/componentes.py:457
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr ""
 "Et ass unzeroden, et als Administrateur auszeféieren: da kënne méi Donnéeë "
 "gelies ginn."
 
-#: confusb/componentes.py:452
+#: confusb/componentes.py:459
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -336,83 +336,83 @@ msgstr ""
 "ze liesen, start confusb als Administrateur (zum Beispill mat sudo an engem "
 "Terminal)."
 
-#: confusb/componentes.py:533
+#: confusb/componentes.py:540
 msgid "Close the notice"
 msgstr "Notifikatioun zoumaachen"
 
-#: confusb/componentes.py:720 confusb/ui.py:111
+#: confusb/componentes.py:727 confusb/ui.py:113
 msgid "Settings"
 msgstr "Astellungen"
 
-#: confusb/componentes.py:724
+#: confusb/componentes.py:731
 msgid "Cards"
 msgstr "Kaarten"
 
-#: confusb/componentes.py:725
+#: confusb/componentes.py:732
 msgid "Card opacity"
 msgstr "Duerchsiichtegkeet vun de Kaarten"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:735
 msgid "Corners"
 msgstr "Eck"
 
-#: confusb/componentes.py:731
+#: confusb/componentes.py:738
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Glaseffekt (d’Kaarte weisen den ongeschäerften Hannergrond)"
 
-#: confusb/componentes.py:735
+#: confusb/componentes.py:742
 msgid "Blur"
 msgstr "Onschärft"
 
-#: confusb/componentes.py:741
+#: confusb/componentes.py:748
 msgid "Title color"
 msgstr "Faarf vun den Titelen"
 
-#: confusb/componentes.py:751
+#: confusb/componentes.py:758
 msgid "Frame"
 msgstr "Rummen"
 
-#: confusb/componentes.py:753
+#: confusb/componentes.py:760
 msgid "Shadow under the cards"
 msgstr "Schiet ënner de Kaarten"
 
-#: confusb/componentes.py:756
+#: confusb/componentes.py:763
 msgid "Show «View information →» on the cards"
 msgstr "«Informatioune kucken →» op de Kaarte weisen"
 
-#: confusb/componentes.py:759
+#: confusb/componentes.py:766
 msgid "Show the device activity graph"
 msgstr "Aktivitéitsgrafik vun den Apparater weisen"
 
-#: confusb/componentes.py:762 confusb/panelinferior.py:34
+#: confusb/componentes.py:769 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Fräi USB-Ports uweisen"
 
-#: confusb/componentes.py:766
+#: confusb/componentes.py:773
 msgid "Main window background"
 msgstr "Hannergrond vum Haaptfënster"
 
-#: confusb/componentes.py:769 confusb/componentes.py:771
+#: confusb/componentes.py:776 confusb/componentes.py:778
 msgid "Background color"
 msgstr "Hannergrondfaarf"
 
-#: confusb/componentes.py:778
+#: confusb/componentes.py:785
 msgid "When a device is connected"
 msgstr "Wann en Apparat ugeschloss gëtt"
 
-#: confusb/componentes.py:780
+#: confusb/componentes.py:787
 msgid "Only for devices not seen before"
 msgstr "Nëmme fir Apparater, déi nach net gesi goufen"
 
-#: confusb/componentes.py:783
+#: confusb/componentes.py:790
 msgid "Open storage drives with the default application"
 msgstr "Späicherlaufwierker mat der Standardapplikatioun opmaachen"
 
-#: confusb/componentes.py:788
+#: confusb/componentes.py:796
 msgid "Check cameras and fix them when they do not work"
 msgstr "Kamerae kontrolléieren a reparéieren, wa se net funktionéieren"
 
-#: confusb/componentes.py:790
+#: confusb/componentes.py:798
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -420,31 +420,31 @@ msgstr ""
 "Beim Start vun der Sëtzung a wann eng Kamera ugeschloss gëtt. WirePlumber ka "
 "nei gestart ginn, wat den Toun ongeféier eng Sekonn ënnerbrécht"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "Forget known devices"
 msgstr "Bekannt Apparater vergiessen"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "The next time they are connected they will count as new"
 msgstr "Beim nächste Verbanne gi si als nei ugesinn"
 
-#: confusb/componentes.py:801
+#: confusb/componentes.py:809
 msgid "Web access (for servers)"
 msgstr "Webzougrëff (fir Serveren)"
 
-#: confusb/componentes.py:804
+#: confusb/componentes.py:812
 msgid "Reset"
 msgstr "Zrécksetzen"
 
-#: confusb/componentes.py:804 confusb/componentes.py:969
+#: confusb/componentes.py:812 confusb/componentes.py:983
 msgid "Close"
 msgstr "Zoumaachen"
 
-#: confusb/componentes.py:811
+#: confusb/componentes.py:819
 msgid "Allow access from a web browser"
 msgstr "Zougrëff vun engem Webbrowser erlaben"
 
-#: confusb/componentes.py:812
+#: confusb/componentes.py:820
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -452,43 +452,50 @@ msgstr ""
 "Brauch Administrateurrechter. De Browser freet ëmmer no engem Passwuert, dat "
 "nëmmen en Administrateur ka liesen."
 
-#: confusb/componentes.py:816
+#: confusb/componentes.py:824
 msgid "Let the browser install what confusb suggests"
 msgstr "De Browser installéiere loossen, wat confusb virschléit"
 
-#: confusb/componentes.py:820
+#: confusb/componentes.py:828
 msgid "Copy access link"
 msgstr "Zougangslink kopéieren"
 
-#: confusb/componentes.py:821
+#: confusb/componentes.py:829
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopéiert d'Adress mam Passwuert. Freet Administrateurrechter un."
 
-#: confusb/componentes.py:842 confusb/webconf.py:227
+#: confusb/componentes.py:851 confusb/webconf.py:270
 msgid "The confusb-web service is not installed."
 msgstr "De Service confusb-web ass net installéiert."
 
-#: confusb/componentes.py:844
+#: confusb/componentes.py:853
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "De Webzougrëff ass ageschalt: {url}"
 
-#: confusb/componentes.py:846
+#: confusb/componentes.py:855
 msgid "Web access is off."
 msgstr "De Webzougrëff ass ausgeschalt."
 
-#: confusb/componentes.py:852 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/componentes.py:859
+#, python-brace-format
+msgid ""
+"It listens on the network: allow port {port}/tcp in the firewall of this "
+"server, only for your local network (confusb does not change the firewall)."
+msgstr "Et lauschtert am Netzwierk: erlaab de Port {port}/tcp an der Firewall vun dësem Server, nëmme fir däi lokaalt Netzwierk (confusb ännert d'Firewall net)."
+
+#: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
 msgid "Working…"
 msgstr "Et gëtt geschafft…"
 
-#: confusb/componentes.py:866 confusb/componentes.py:871 confusb/ui.py:833
-#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:274
+#: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Feeler: {error}"
 
-#: confusb/componentes.py:868
+#: confusb/componentes.py:882
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -496,20 +503,20 @@ msgstr ""
 "Administrateurrechter kënnen hei net ugefrot ginn: féiert «sudo confusb --"
 "web enable» an engem Terminal aus."
 
-#: confusb/componentes.py:880
+#: confusb/componentes.py:894
 msgid "Access link copied."
 msgstr "Den Zougangslink gouf kopéiert."
 
-#: confusb/componentes.py:953
+#: confusb/componentes.py:967
 msgid "About confusb"
 msgstr "Iwwer confusb"
 
-#: confusb/componentes.py:960
+#: confusb/componentes.py:974
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Versioun {version}"
 
-#: confusb/componentes.py:961
+#: confusb/componentes.py:975
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -517,11 +524,11 @@ msgstr ""
 "Mellt, wann en USB-Apparat ugeschloss gëtt, weist seng Informatiounen an "
 "sicht säin Treiber an d'Uwendunge fir en ze benotzen."
 
-#: confusb/componentes.py:965
+#: confusb/componentes.py:979
 msgid "License GPL-3.0-or-later"
 msgstr "Lizenz GPL-3.0-or-later"
 
-#: confusb/componentes.py:966
+#: confusb/componentes.py:980
 msgid "Source code on GitHub"
 msgstr "Quellcode op GitHub"
 
@@ -783,20 +790,20 @@ msgstr "libratbag froen, et z'ënnerstëtzen"
 msgid "Configuration tools"
 msgstr "Konfiguratiounswerkzeuger"
 
-#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
+#: confusb/configuracion.py:523 confusb/ui.py:451 confusb/ui.py:504
 msgid "Configuration"
 msgstr "Konfiguratioun"
 
-#: confusb/configuracion.py:523 confusb/ui.py:653
+#: confusb/configuracion.py:523 confusb/ui.py:677
 msgid "Can it be configured?"
 msgstr "Kann et konfiguréiert ginn?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:512
 #: confusb/web.py:63
 msgid "Connected"
 msgstr "Verbonnen"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:915
 #: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Getrennt"
@@ -813,7 +820,7 @@ msgstr "MAC-Adress"
 msgid "Speed"
 msgstr "Geschwindegkeet"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:449
 msgid "Driver"
 msgstr "Treiber"
 
@@ -1491,12 +1498,12 @@ msgstr "USB-Hub"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Vum «hub»-Treiber vum Kär verwalt."
 
-#: confusb/resolver.py:199 confusb/ui.py:554
+#: confusb/resolver.py:199 confusb/ui.py:578
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Interface {number} · {label}"
 
-#: confusb/resolver.py:200 confusb/ui.py:559
+#: confusb/resolver.py:200 confusb/ui.py:583
 msgid "none found"
 msgstr "keen fonnt"
 
@@ -1667,19 +1674,19 @@ msgstr ""
 "Iwwerwaacht d'USB-Verbindungen a seet dir Bescheed iwwer all Apparat, dat s "
 "du uschléisst."
 
-#: confusb/servicio.py:251
+#: confusb/servicio.py:252
 msgid "USB device connected"
 msgstr "USB-Apparat verbonnen"
 
-#: confusb/servicio.py:255 confusb/servicio.py:332 confusb/ui.py:280
+#: confusb/servicio.py:256 confusb/servicio.py:333 confusb/ui.py:295
 msgid "View information"
 msgstr "Informatioune weisen"
 
-#: confusb/servicio.py:314
+#: confusb/servicio.py:315
 msgid "Camera fixed"
 msgstr "Kamera repariert"
 
-#: confusb/servicio.py:315
+#: confusb/servicio.py:316
 #, python-brace-format
 msgid ""
 "{camera}: PipeWire and WirePlumber were not running. confusb started them "
@@ -1688,7 +1695,7 @@ msgstr ""
 "{camera}: PipeWire a WirePlumber hu net gelof. confusb huet se gestart an "
 "elo funktionéiert d'Kamera."
 
-#: confusb/servicio.py:317
+#: confusb/servicio.py:318
 #, python-brace-format
 msgid ""
 "{camera}: the applications could not see it. confusb restarted WirePlumber "
@@ -1697,11 +1704,11 @@ msgstr ""
 "{camera}: D'Uwendunge konnten se net gesinn. confusb huet WirePlumber nei "
 "gestart an elo gesinn se se."
 
-#: confusb/servicio.py:320 confusb/servicio.py:324
+#: confusb/servicio.py:321 confusb/servicio.py:325
 msgid "The camera does not work"
 msgstr "D'Kamera funktionéiert net"
 
-#: confusb/servicio.py:321
+#: confusb/servicio.py:322
 #, python-brace-format
 msgid ""
 "{camera}: the applications cannot see it. Restarting WirePlumber would fix "
@@ -1712,7 +1719,7 @@ msgstr ""
 "beheben, awer den Toun, dee grad spillt, ënnerbrieche. Maach "
 "d'Informatiounen op, fir et ze maachen, wann s de wëlls."
 
-#: confusb/servicio.py:325
+#: confusb/servicio.py:326
 #, python-brace-format
 msgid ""
 "{camera}: it is connected but the applications cannot use it. Open the "
@@ -1930,41 +1937,41 @@ msgstr ""
 "d'Grafikkaart, an déi vun DisplayLink erstellt hiren eegenen Treiber. Sich "
 "se ënner Astellungen → Bildschirmer."
 
-#: confusb/ui.py:112
+#: confusb/ui.py:114
 msgid "Look of the application and what to do when a device is connected"
 msgstr ""
 "Ausgesinn vun der Uwendung a wat soll geschéien, wann en Apparat ugeschloss "
 "gëtt"
 
-#: confusb/ui.py:113
+#: confusb/ui.py:115
 msgid "About"
 msgstr "Iwwer"
 
-#: confusb/ui.py:182
+#: confusb/ui.py:196
 msgid "(no output)"
 msgstr "(keng Ausgab)"
 
-#: confusb/ui.py:200 confusb/web.py:59
+#: confusb/ui.py:215 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Verbonnen USB-Apparater"
 
-#: confusb/ui.py:200
+#: confusb/ui.py:215
 msgid "USB devices"
 msgstr "USB-Apparater"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Refresh"
 msgstr "Aktualiséieren"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Read the connected devices again"
 msgstr "Déi verbonnen Apparater nach eng Kéier liesen"
 
-#: confusb/ui.py:245
+#: confusb/ui.py:260
 msgid "Could not reopen as administrator."
 msgstr "Konnt net als Administrateur nei opgemaach ginn."
 
-#: confusb/ui.py:251
+#: confusb/ui.py:266
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1972,184 +1979,184 @@ msgstr ""
 "pkexec ass net installéiert, dofir kënnen Administrateurrechter vun hei aus "
 "net ugefrot ginn. Start confusb mat sudo an engem Terminal."
 
-#: confusb/ui.py:264
+#: confusb/ui.py:279
 msgid "Notices"
 msgstr "Notifikatiounen"
 
-#: confusb/ui.py:268
+#: confusb/ui.py:283
 msgid "Dismiss all"
 msgstr "Alles ofleenen"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:293
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Verbonnen um {time}"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:297
 msgid "Dismiss"
 msgstr "Ofleenen"
 
-#: confusb/ui.py:303 confusb/web.py:63
+#: confusb/ui.py:318 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Keng USB-Apparater verbonnen"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:319
 msgid "Connect one and it will appear here automatically."
 msgstr "Schléis een un an en erschéngt hei automatesch."
 
-#: confusb/ui.py:339
+#: confusb/ui.py:354
 msgid "Reading devices…"
 msgstr "Apparater gi gelies…"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:375
 msgid "Could not read the devices"
 msgstr "D'Apparater konnten net gelies ginn"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:376
 msgid "Error reading the devices"
 msgstr "Feeler beim Liese vun den Apparater"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:383
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Verbonnen USB-Apparater: {n}"
 
-#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
+#: confusb/ui.py:415 confusb/ui.py:623 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Un dësen Hub ugeschloss"
 
-#: confusb/ui.py:409 confusb/ui.py:605
+#: confusb/ui.py:424 confusb/ui.py:629
 msgid "Nothing is connected to this hub."
 msgstr "Un dësen Hub ass näischt ugeschloss."
 
-#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
+#: confusb/ui.py:440 confusb/ui.py:508 confusb/ui.py:557
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Onbekannte Fabrikant"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:443
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:449
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:434 confusb/ui.py:558
+#: confusb/ui.py:449 confusb/ui.py:582
 msgid "none"
 msgstr "keen"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:457
 msgid "View information →"
 msgstr "Informatioune kucken →"
 
-#: confusb/ui.py:476 confusb/web.py:60
+#: confusb/ui.py:493 confusb/web.py:60
 msgid "Back"
 msgstr "Zréck"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:493
 msgid "Back to the list of devices"
 msgstr "Zréck op d'Lëscht vun den Apparater"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy"
 msgstr "Kopéieren"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy all the information to the clipboard"
 msgstr "All Informatiounen an den Tëschespäicher kopéieren"
 
-#: confusb/ui.py:486
+#: confusb/ui.py:503
 msgid "Information"
 msgstr "Informatiounen"
 
-#: confusb/ui.py:486 confusb/web.py:60
+#: confusb/ui.py:503 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Treiber an Uwendungen"
 
-#: confusb/ui.py:519
+#: confusb/ui.py:543
 msgid "Information copied to the clipboard"
 msgstr "Informatiounen an den Tëschespäicher kopéiert"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:576 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Interfaces"
 
-#: confusb/ui.py:552
+#: confusb/ui.py:576
 msgid "Each interface can have its own driver"
 msgstr "All Interface ka säin eegenen Treiber hunn"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:580
 msgid "Class"
 msgstr "Klass"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:581
 msgid "Subclass / protocol"
 msgstr "Ënnerklass / Protokoll"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:582
 msgid "Bound driver"
 msgstr "Verbonnenen Treiber"
 
-#: confusb/ui.py:559
+#: confusb/ui.py:583
 msgid "Kernel modules"
 msgstr "Kärmoduler"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:590
 msgid "Nodes created in the system"
 msgstr "Am System erstallt Knäpp"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:594
 msgid "Raw data"
 msgstr "Rohdaten"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "udev-Eegeschaften ({n})"
 
-#: confusb/ui.py:577 confusb/web.py:69
+#: confusb/ui.py:601 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Ausgab vu lsusb -v (komplett USB-Deskriptoren)"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Wat dësen Hub bitt"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Wat et bitt"
 
-#: confusb/ui.py:639
+#: confusb/ui.py:663
 msgid "Checking what can be configured…"
 msgstr "Et gëtt gepréift, wat sech konfiguréieren léisst…"
 
-#: confusb/ui.py:679
+#: confusb/ui.py:703
 msgid "Reading more information from the device…"
 msgstr "Méi Informatioune vum Apparat ginn gelies…"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:721
 msgid "Tips"
 msgstr "Tipps"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:746
 msgid "Looking for drivers and applications…"
 msgstr "Treiber an Uwendunge ginn gesicht…"
 
-#: confusb/ui.py:745
+#: confusb/ui.py:769
 msgid "Checking that the camera reaches the applications…"
 msgstr "Et gëtt kontrolléiert, ob d'Kamera bei d'Applikatioune kënnt …"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Camera check"
 msgstr "Kamerakontroll"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr ""
 "Kontrolléiert Schrëtt fir Schrëtt, ob d'Kamera bei d'Applikatioune kënnt"
 
-#: confusb/ui.py:760
+#: confusb/ui.py:784
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2157,62 +2164,62 @@ msgstr ""
 "Alles an der Rei. Wann eng Applikatioun, déi scho opwar, d'Kamera net weist, "
 "maacht se zou a mécht se nei op."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:786
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr ""
 "Et gouf e Problem fonnt. Benotzt de Knäppchen niewendrun, fir et ze beheben."
 
-#: confusb/ui.py:763
+#: confusb/ui.py:787
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Et gouf kee Problem fonnt, awer e puer Schrëtt konnten net kontrolléiert "
 "ginn."
 
-#: confusb/ui.py:771 confusb/ui.py:777
+#: confusb/ui.py:795 confusb/ui.py:801
 msgid "Check again"
 msgstr "Nei kontrolléieren"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid "Still not working?"
 msgstr "Funktionéiert et ëmmer nach net?"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Probéier WirePlumber nei ze starten. Den Toun gëtt ongeféier eng Sekonn "
 "ënnerbrach."
 
-#: confusb/ui.py:837
+#: confusb/ui.py:861
 msgid "Done. Checking the camera again…"
 msgstr "Fäerdeg. D'Kamera gëtt nei kontrolléiert …"
 
-#: confusb/ui.py:839
+#: confusb/ui.py:863
 msgid "The camera could not be fixed"
 msgstr "D'Kamera konnt net reparéiert ginn"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:873
 msgid "No terminal emulator found"
 msgstr "Keen Terminalemulator fonnt"
 
-#: confusb/ui.py:851
+#: confusb/ui.py:875
 msgid "Press Enter to close…"
 msgstr "Dréckt Enter fir zouzemaachen…"
 
-#: confusb/ui.py:874
+#: confusb/ui.py:898
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(Sortiescode {code})"
 
-#: confusb/ui.py:878 confusb/web.py:70
+#: confusb/ui.py:902 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Installatioun ofgeschloss"
 
-#: confusb/ui.py:882 confusb/web.py:70
+#: confusb/ui.py:906 confusb/web.py:70
 msgid "The installation failed"
 msgstr "D'Installatioun ass feelgeschloen"
 
-#: confusb/ui.py:892 confusb/web.py:69
+#: confusb/ui.py:916 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Den Apparat gouf getrennt"
 
@@ -2656,96 +2663,119 @@ msgstr "Dëse Server erlaabt keng Aktiounen: d'Virschléi si schreifgeschützt."
 msgid "Connection with the server lost"
 msgstr "D'Verbindung mam Server ass ofgebrach"
 
-#: confusb/webconf.py:199
+#: confusb/webconf.py:96
+#, python-brace-format
+msgid ""
+"It listens on the network, on port {port}/tcp. confusb does not change the "
+"firewall: if this server has one, allow that port only for your local "
+"network ({network})."
+msgstr "Et lauschtert am Netzwierk um Port {port}/tcp. confusb ännert d'Firewall net: wann dësen Server eng huet, erlaab dëse Port nëmme fir däi lokaalt Netzwierk ({network})."
+
+#: confusb/webconf.py:99
+msgid ""
+"(That network is only an example: write the one the administrators connect "
+"from.)"
+msgstr "(Dat Netzwierk ass just e Beispill: schreif dat, vun deem sech d'Administrateure verbannen.)"
+
+#: confusb/webconf.py:104
+#, python-brace-format
+msgid ""
+"nftables, iptables or another one: a rule that accepts TCP port {port} "
+"coming from {network}."
+msgstr "nftables, iptables oder en anert: eng Regel, déi den TCP-Port {port} vun {network} akzeptéiert."
+
+#: confusb/webconf.py:240
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
-msgstr "De Webzougrëff fir Serveren ass an der Flatpak-Versioun net verfügbar: benotz de Package vun denger Distributioun."
+msgstr ""
+"De Webzougrëff fir Serveren ass an der Flatpak-Versioun net verfügbar: "
+"benotz de Package vun denger Distributioun."
 
-#: confusb/webconf.py:202
+#: confusb/webconf.py:243
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Dofir ass de Package {package} néideg, deen net installéiert ass."
 
-#: confusb/webconf.py:208
+#: confusb/webconf.py:249
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Dofir brauch et Administrateurrechter: féiert et mat sudo aus."
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webzougrëff: {state}"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "enabled"
 msgstr "ageschalt"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "disabled"
 msgstr "ausgeschalt"
 
-#: confusb/webconf.py:219
+#: confusb/webconf.py:260
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adress: {url}"
 
-#: confusb/webconf.py:221
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Et lauschtert am Netzwierk: {how}."
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "encrypted (HTTPS)"
 msgstr "verschlësselt (HTTPS)"
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "net verschlësselt (HTTP): benotzt en SSH-Tunnel oder en Zertifikat"
 
-#: confusb/webconf.py:224
+#: confusb/webconf.py:267
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Aktiounen (installéieren, wat confusb virschléit): {state}"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "allowed"
 msgstr "erlaabt"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "not allowed"
 msgstr "net erlaabt"
 
-#: confusb/webconf.py:231
+#: confusb/webconf.py:274
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Service {unit}: {state}"
 
-#: confusb/webconf.py:242
+#: confusb/webconf.py:285
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» ass keng IP-Adress."
 
-#: confusb/webconf.py:247
+#: confusb/webconf.py:290
 msgid "The port must be between 1 and 65535."
 msgstr "De Port muss tëscht 1 a 65535 leien."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access enabled."
 msgstr "Webzougrëff ageschalt."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access disabled."
 msgstr "Webzougrëff ausgeschalt."
 
-#: confusb/webconf.py:258
+#: confusb/webconf.py:301
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Maacht {url} op a benotzt d'Passwuert aus «confusb --web token»."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions allowed."
 msgstr "Aktioune erlaabt."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions not allowed: read only."
 msgstr "Aktioune net erlaabt: nëmmen Liesen."

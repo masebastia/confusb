@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 14:52+0100\n"
+"POT-Creation-Date: 2026-12-13 18:08+0100\n"
 "PO-Revision-Date: 2026-11-22 13:31+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Slovenčina\n"
@@ -17,54 +17,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:430 confusb/ui.py:535
+#: confusb/almacenamiento.py:180 confusb/almacenamiento.py:182
+#: confusb/funciones.py:175 confusb/ui.py:445 confusb/ui.py:559
 msgid "Capacity"
 msgstr "Kapacita"
 
-#: confusb/almacenamiento.py:155 confusb/funciones.py:173
+#: confusb/almacenamiento.py:182 confusb/funciones.py:173
 msgid "No media inserted"
 msgstr "Nie je vložené médium"
 
-#: confusb/almacenamiento.py:158 confusb/funciones.py:175
+#: confusb/almacenamiento.py:185 confusb/funciones.py:175
 msgid "Drive model"
 msgstr "Model jednotky"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Access"
 msgstr "Prístup"
 
-#: confusb/almacenamiento.py:160
+#: confusb/almacenamiento.py:187
 msgid "Read-only"
 msgstr "Iba na čítanie"
 
-#: confusb/almacenamiento.py:162
+#: confusb/almacenamiento.py:189
 msgid "Partition table"
 msgstr "Tabuľka oddielov"
 
-#: confusb/almacenamiento.py:164
+#: confusb/almacenamiento.py:191
 msgid "File system"
 msgstr "Súborový systém"
 
-#: confusb/almacenamiento.py:166
+#: confusb/almacenamiento.py:193
 msgid "Mounted at"
 msgstr "Pripojené do"
 
-#: confusb/almacenamiento.py:174 confusb/sondas.py:226 confusb/sondas.py:320
+#: confusb/almacenamiento.py:201 confusb/sondas.py:226 confusb/sondas.py:320
 #, python-brace-format
 msgid "{free} free"
 msgstr "{free} voľných"
 
-#: confusb/almacenamiento.py:176
+#: confusb/almacenamiento.py:203
 #, python-brace-format
 msgid "mounted at {path}"
 msgstr "pripojené do {path}"
 
-#: confusb/almacenamiento.py:178
+#: confusb/almacenamiento.py:205
 msgid "not mounted"
 msgstr "nepripojené"
 
-#: confusb/almacenamiento.py:179
+#: confusb/almacenamiento.py:206
 #, python-brace-format
 msgid "Partition {name}"
 msgstr "Oddiel {name}"
@@ -82,16 +82,16 @@ msgstr ""
 msgid "Device «{name}» not found"
 msgstr "Zariadenie «{name}» sa nenašlo"
 
-#: confusb/app.py:184
+#: confusb/app.py:191
 msgid "USB device"
 msgstr "zariadenie USB"
 
-#: confusb/app.py:188
+#: confusb/app.py:195
 #, python-brace-format
 msgid "Disconnected: {name}"
 msgstr "Odpojené: {name}"
 
-#: confusb/app.py:205
+#: confusb/app.py:212
 #, python-brace-format
 msgid "Connected: {name}"
 msgstr "Pripojené: {name}"
@@ -295,19 +295,19 @@ msgstr "Posunúť doľava"
 msgid "Scroll right"
 msgstr "Posunúť doprava"
 
-#: confusb/componentes.py:432
+#: confusb/componentes.py:439
 msgid "Running as administrator"
 msgstr "Beží ako správca"
 
-#: confusb/componentes.py:438
+#: confusb/componentes.py:445
 msgid "Not running as administrator"
 msgstr "Nebeží ako správca"
 
-#: confusb/componentes.py:442
+#: confusb/componentes.py:449
 msgid "Reopen as administrator"
 msgstr "Znova otvoriť ako správca"
 
-#: confusb/componentes.py:445
+#: confusb/componentes.py:452
 msgid ""
 "Closes this window and opens confusb again with administrator rights. You "
 "may be asked for your password."
@@ -315,11 +315,11 @@ msgstr ""
 "Zatvorí toto okno a znova otvorí confusb s oprávnením správcu. Možno vás "
 "požiadajú o heslo."
 
-#: confusb/componentes.py:450
+#: confusb/componentes.py:457
 msgid "It is advisable to run it as administrator: more data can be read."
 msgstr "Odporúča sa spustiť ho ako správca: dá sa tak prečítať viac údajov."
 
-#: confusb/componentes.py:452
+#: confusb/componentes.py:459
 msgid ""
 "Without administrator rights some data cannot be read, such as the full "
 "output of lsusb -v (all the USB descriptors of each device). To read it, "
@@ -330,83 +330,83 @@ msgstr ""
 "chcete prečítať, spustite confusb ako správca (napríklad pomocou sudo v "
 "termináli)."
 
-#: confusb/componentes.py:533
+#: confusb/componentes.py:540
 msgid "Close the notice"
 msgstr "Zavrieť oznámenie"
 
-#: confusb/componentes.py:720 confusb/ui.py:111
+#: confusb/componentes.py:727 confusb/ui.py:113
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: confusb/componentes.py:724
+#: confusb/componentes.py:731
 msgid "Cards"
 msgstr "Karty"
 
-#: confusb/componentes.py:725
+#: confusb/componentes.py:732
 msgid "Card opacity"
 msgstr "Nepriehľadnosť kariet"
 
-#: confusb/componentes.py:728
+#: confusb/componentes.py:735
 msgid "Corners"
 msgstr "Rohy"
 
-#: confusb/componentes.py:731
+#: confusb/componentes.py:738
 msgid "Glass effect (the cards show the blurred background)"
 msgstr "Efekt skla (karty zobrazujú rozmazané pozadie)"
 
-#: confusb/componentes.py:735
+#: confusb/componentes.py:742
 msgid "Blur"
 msgstr "Rozmazanie"
 
-#: confusb/componentes.py:741
+#: confusb/componentes.py:748
 msgid "Title color"
 msgstr "Farba nadpisov"
 
-#: confusb/componentes.py:751
+#: confusb/componentes.py:758
 msgid "Frame"
 msgstr "Rámik"
 
-#: confusb/componentes.py:753
+#: confusb/componentes.py:760
 msgid "Shadow under the cards"
 msgstr "Tieň pod kartami"
 
-#: confusb/componentes.py:756
+#: confusb/componentes.py:763
 msgid "Show «View information →» on the cards"
 msgstr "Zobrazovať «Zobraziť informácie →» na kartách"
 
-#: confusb/componentes.py:759
+#: confusb/componentes.py:766
 msgid "Show the device activity graph"
 msgstr "Zobraziť graf aktivity zariadení"
 
-#: confusb/componentes.py:762 confusb/panelinferior.py:34
+#: confusb/componentes.py:769 confusb/panelinferior.py:34
 msgid "Show the free USB ports"
 msgstr "Zobraziť voľné porty USB"
 
-#: confusb/componentes.py:766
+#: confusb/componentes.py:773
 msgid "Main window background"
 msgstr "Pozadie hlavného okna"
 
-#: confusb/componentes.py:769 confusb/componentes.py:771
+#: confusb/componentes.py:776 confusb/componentes.py:778
 msgid "Background color"
 msgstr "Farba pozadia"
 
-#: confusb/componentes.py:778
+#: confusb/componentes.py:785
 msgid "When a device is connected"
 msgstr "Pri pripojení zariadenia"
 
-#: confusb/componentes.py:780
+#: confusb/componentes.py:787
 msgid "Only for devices not seen before"
 msgstr "Iba pre zariadenia, ktoré sa doteraz nevideli"
 
-#: confusb/componentes.py:783
+#: confusb/componentes.py:790
 msgid "Open storage drives with the default application"
 msgstr "Otvárať úložné jednotky vo východiskovej aplikácii"
 
-#: confusb/componentes.py:788
+#: confusb/componentes.py:796
 msgid "Check cameras and fix them when they do not work"
 msgstr "Kontrolovať kamery a opraviť ich, keď nefungujú"
 
-#: confusb/componentes.py:790
+#: confusb/componentes.py:798
 msgid ""
 "When the session starts and when a camera is connected. It may restart "
 "WirePlumber, which interrupts the sound for about a second"
@@ -414,31 +414,31 @@ msgstr ""
 "Pri spustení relácie a pri pripojení kamery. Môže reštartovať WirePlumber, "
 "čo preruší zvuk približne na sekundu"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "Forget known devices"
 msgstr "Zabudnúť známe zariadenia"
 
-#: confusb/componentes.py:795
+#: confusb/componentes.py:803
 msgid "The next time they are connected they will count as new"
 msgstr "Pri ďalšom pripojení sa budú považovať za nové"
 
-#: confusb/componentes.py:801
+#: confusb/componentes.py:809
 msgid "Web access (for servers)"
 msgstr "Webový prístup (pre servery)"
 
-#: confusb/componentes.py:804
+#: confusb/componentes.py:812
 msgid "Reset"
 msgstr "Obnoviť predvolené"
 
-#: confusb/componentes.py:804 confusb/componentes.py:969
+#: confusb/componentes.py:812 confusb/componentes.py:983
 msgid "Close"
 msgstr "Zavrieť"
 
-#: confusb/componentes.py:811
+#: confusb/componentes.py:819
 msgid "Allow access from a web browser"
 msgstr "Povoliť prístup z webového prehliadača"
 
-#: confusb/componentes.py:812
+#: confusb/componentes.py:820
 msgid ""
 "Needs administrator rights. The browser always asks for a password that only "
 "an administrator can read."
@@ -446,43 +446,50 @@ msgstr ""
 "Vyžaduje oprávnenia správcu. Prehliadač vždy žiada heslo, ktoré môže "
 "prečítať iba správca."
 
-#: confusb/componentes.py:816
+#: confusb/componentes.py:824
 msgid "Let the browser install what confusb suggests"
 msgstr "Nechať prehliadač inštalovať to, čo confusb navrhuje"
 
-#: confusb/componentes.py:820
+#: confusb/componentes.py:828
 msgid "Copy access link"
 msgstr "Kopírovať odkaz na prístup"
 
-#: confusb/componentes.py:821
+#: confusb/componentes.py:829
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Skopíruje adresu s heslom. Vyžaduje oprávnenia správcu."
 
-#: confusb/componentes.py:842 confusb/webconf.py:227
+#: confusb/componentes.py:851 confusb/webconf.py:270
 msgid "The confusb-web service is not installed."
 msgstr "Služba confusb-web nie je nainštalovaná."
 
-#: confusb/componentes.py:844
+#: confusb/componentes.py:853
 #, python-brace-format
 msgid "Web access is on: {url}"
 msgstr "Webový prístup je zapnutý: {url}"
 
-#: confusb/componentes.py:846
+#: confusb/componentes.py:855
 msgid "Web access is off."
 msgstr "Webový prístup je vypnutý."
 
-#: confusb/componentes.py:852 confusb/ui.py:827 confusb/ui.py:865
+#: confusb/componentes.py:859
+#, python-brace-format
+msgid ""
+"It listens on the network: allow port {port}/tcp in the firewall of this "
+"server, only for your local network (confusb does not change the firewall)."
+msgstr "Počúva v sieti: povoľte port {port}/tcp vo firewalle tohto servera iba pre svoju miestnu sieť (confusb firewall nemení)."
+
+#: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
 msgid "Working…"
 msgstr "Pracuje sa…"
 
-#: confusb/componentes.py:866 confusb/componentes.py:871 confusb/ui.py:833
-#: confusb/ui.py:871 confusb/web.py:68 confusb/webconf.py:274
+#: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Chyba: {error}"
 
-#: confusb/componentes.py:868
+#: confusb/componentes.py:882
 msgid ""
 "Administrator rights cannot be requested from here: run «sudo confusb --web "
 "enable» in a terminal."
@@ -490,20 +497,20 @@ msgstr ""
 "Odtiaľto sa nedá požiadať o oprávnenia správcu: spustite v termináli «sudo "
 "confusb --web enable»."
 
-#: confusb/componentes.py:880
+#: confusb/componentes.py:894
 msgid "Access link copied."
 msgstr "Odkaz na prístup bol skopírovaný."
 
-#: confusb/componentes.py:953
+#: confusb/componentes.py:967
 msgid "About confusb"
 msgstr "O aplikácii confusb"
 
-#: confusb/componentes.py:960
+#: confusb/componentes.py:974
 #, python-brace-format
 msgid "Version {version}"
 msgstr "Verzia {version}"
 
-#: confusb/componentes.py:961
+#: confusb/componentes.py:975
 msgid ""
 "Notifies when a USB device is connected, shows its information and looks for "
 "its driver and the applications to use it."
@@ -511,11 +518,11 @@ msgstr ""
 "Upozorní na pripojenie zariadenia USB, zobrazí jeho informácie a vyhľadá "
 "jeho ovládač a aplikácie na jeho používanie."
 
-#: confusb/componentes.py:965
+#: confusb/componentes.py:979
 msgid "License GPL-3.0-or-later"
 msgstr "Licencia GPL-3.0-or-later"
 
-#: confusb/componentes.py:966
+#: confusb/componentes.py:980
 msgid "Source code on GitHub"
 msgstr "Zdrojový kód na GitHube"
 
@@ -773,20 +780,20 @@ msgstr "Požiadať libratbag o podporu"
 msgid "Configuration tools"
 msgstr "Nástroje na konfiguráciu"
 
-#: confusb/configuracion.py:523 confusb/ui.py:436 confusb/ui.py:487
+#: confusb/configuracion.py:523 confusb/ui.py:451 confusb/ui.py:504
 msgid "Configuration"
 msgstr "Konfigurácia"
 
-#: confusb/configuracion.py:523 confusb/ui.py:653
+#: confusb/configuracion.py:523 confusb/ui.py:677
 msgid "Can it be configured?"
 msgstr "Dá sa konfigurovať?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:495
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:512
 #: confusb/web.py:63
 msgid "Connected"
 msgstr "Pripojené"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:891
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:915
 #: confusb/web.py:64
 msgid "Disconnected"
 msgstr "Odpojené"
@@ -803,7 +810,7 @@ msgstr "Adresa MAC"
 msgid "Speed"
 msgstr "Rýchlosť"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:434
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:449
 msgid "Driver"
 msgstr "Ovládač"
 
@@ -1477,12 +1484,12 @@ msgstr "Rozbočovač USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Spravované ovládačom «hub» v jadre."
 
-#: confusb/resolver.py:199 confusb/ui.py:554
+#: confusb/resolver.py:199 confusb/ui.py:578
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Rozhranie {number} · {label}"
 
-#: confusb/resolver.py:200 confusb/ui.py:559
+#: confusb/resolver.py:200 confusb/ui.py:583
 msgid "none found"
 msgstr "žiadny nenájdený"
 
@@ -1650,19 +1657,19 @@ msgid "Watch the USB connections and tell you about each device you plug in."
 msgstr ""
 "Sleduje pripojenia USB a upozorní vás na každé zariadenie, ktoré pripojíte."
 
-#: confusb/servicio.py:251
+#: confusb/servicio.py:252
 msgid "USB device connected"
 msgstr "Zariadenie USB pripojené"
 
-#: confusb/servicio.py:255 confusb/servicio.py:332 confusb/ui.py:280
+#: confusb/servicio.py:256 confusb/servicio.py:333 confusb/ui.py:295
 msgid "View information"
 msgstr "Zobraziť informácie"
 
-#: confusb/servicio.py:314
+#: confusb/servicio.py:315
 msgid "Camera fixed"
 msgstr "Kamera opravená"
 
-#: confusb/servicio.py:315
+#: confusb/servicio.py:316
 #, python-brace-format
 msgid ""
 "{camera}: PipeWire and WirePlumber were not running. confusb started them "
@@ -1671,7 +1678,7 @@ msgstr ""
 "{camera}: PipeWire a WirePlumber nebežali. confusb ich spustil a kamera "
 "teraz funguje."
 
-#: confusb/servicio.py:317
+#: confusb/servicio.py:318
 #, python-brace-format
 msgid ""
 "{camera}: the applications could not see it. confusb restarted WirePlumber "
@@ -1680,11 +1687,11 @@ msgstr ""
 "{camera}: aplikácie ju nevideli. confusb reštartoval WirePlumber a teraz ju "
 "vidia."
 
-#: confusb/servicio.py:320 confusb/servicio.py:324
+#: confusb/servicio.py:321 confusb/servicio.py:325
 msgid "The camera does not work"
 msgstr "Kamera nefunguje"
 
-#: confusb/servicio.py:321
+#: confusb/servicio.py:322
 #, python-brace-format
 msgid ""
 "{camera}: the applications cannot see it. Restarting WirePlumber would fix "
@@ -1695,7 +1702,7 @@ msgstr ""
 "prerušil by zvuk, ktorý práve hrá. Otvorte informácie a urobte to, keď "
 "budete chcieť."
 
-#: confusb/servicio.py:325
+#: confusb/servicio.py:326
 #, python-brace-format
 msgid ""
 "{camera}: it is connected but the applications cannot use it. Open the "
@@ -1914,39 +1921,39 @@ msgstr ""
 "DisplayLink vytvára ich vlastný ovládač. Hľadajte ich v Nastavenia → "
 "Displeje."
 
-#: confusb/ui.py:112
+#: confusb/ui.py:114
 msgid "Look of the application and what to do when a device is connected"
 msgstr "Vzhľad aplikácie a čo urobiť pri pripojení zariadenia"
 
-#: confusb/ui.py:113
+#: confusb/ui.py:115
 msgid "About"
 msgstr "O aplikácii"
 
-#: confusb/ui.py:182
+#: confusb/ui.py:196
 msgid "(no output)"
 msgstr "(žiadny výstup)"
 
-#: confusb/ui.py:200 confusb/web.py:59
+#: confusb/ui.py:215 confusb/web.py:59
 msgid "Connected USB devices"
 msgstr "Pripojené zariadenia USB"
 
-#: confusb/ui.py:200
+#: confusb/ui.py:215
 msgid "USB devices"
 msgstr "Zariadenia USB"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Refresh"
 msgstr "Obnoviť"
 
-#: confusb/ui.py:206
+#: confusb/ui.py:221
 msgid "Read the connected devices again"
 msgstr "Znova načítať pripojené zariadenia"
 
-#: confusb/ui.py:245
+#: confusb/ui.py:260
 msgid "Could not reopen as administrator."
 msgstr "Nepodarilo sa znova otvoriť ako správca."
 
-#: confusb/ui.py:251
+#: confusb/ui.py:266
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1954,183 +1961,183 @@ msgstr ""
 "pkexec nie je nainštalovaný, a preto odtiaľto nemožno požiadať o oprávnenia "
 "správcu. Spustite confusb pomocou sudo v termináli."
 
-#: confusb/ui.py:264
+#: confusb/ui.py:279
 msgid "Notices"
 msgstr "Oznámenia"
 
-#: confusb/ui.py:268
+#: confusb/ui.py:283
 msgid "Dismiss all"
 msgstr "Zavrieť všetko"
 
-#: confusb/ui.py:278
+#: confusb/ui.py:293
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Pripojené o {time}"
 
-#: confusb/ui.py:282
+#: confusb/ui.py:297
 msgid "Dismiss"
 msgstr "Zavrieť"
 
-#: confusb/ui.py:303 confusb/web.py:63
+#: confusb/ui.py:318 confusb/web.py:63
 msgid "No USB devices connected"
 msgstr "Nie sú pripojené žiadne zariadenia USB"
 
-#: confusb/ui.py:304
+#: confusb/ui.py:319
 msgid "Connect one and it will appear here automatically."
 msgstr "Pripojte nejaké a zobrazí sa tu automaticky."
 
-#: confusb/ui.py:339
+#: confusb/ui.py:354
 msgid "Reading devices…"
 msgstr "Načítavajú sa zariadenia…"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:375
 msgid "Could not read the devices"
 msgstr "Zariadenia sa nepodarilo načítať"
 
-#: confusb/ui.py:361
+#: confusb/ui.py:376
 msgid "Error reading the devices"
 msgstr "Chyba pri načítavaní zariadení"
 
-#: confusb/ui.py:368
+#: confusb/ui.py:383
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Pripojené zariadenia USB: {n}"
 
-#: confusb/ui.py:400 confusb/ui.py:599 confusb/usbinfo.py:228
+#: confusb/ui.py:415 confusb/ui.py:623 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Pripojené k tomuto rozbočovaču"
 
-#: confusb/ui.py:409 confusb/ui.py:605
+#: confusb/ui.py:424 confusb/ui.py:629
 msgid "Nothing is connected to this hub."
 msgstr "K tomuto rozbočovaču nie je nič pripojené."
 
-#: confusb/ui.py:425 confusb/ui.py:491 confusb/ui.py:533
+#: confusb/ui.py:440 confusb/ui.py:508 confusb/ui.py:557
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Neznámy výrobca"
 
-#: confusb/ui.py:428
+#: confusb/ui.py:443
 msgid "Type"
 msgstr "Typ"
 
-#: confusb/ui.py:434
+#: confusb/ui.py:449
 msgid "Port"
 msgstr "Port"
 
-#: confusb/ui.py:434 confusb/ui.py:558
+#: confusb/ui.py:449 confusb/ui.py:582
 msgid "none"
 msgstr "žiadny"
 
-#: confusb/ui.py:442
+#: confusb/ui.py:457
 msgid "View information →"
 msgstr "Zobraziť informácie →"
 
-#: confusb/ui.py:476 confusb/web.py:60
+#: confusb/ui.py:493 confusb/web.py:60
 msgid "Back"
 msgstr "Späť"
 
-#: confusb/ui.py:476
+#: confusb/ui.py:493
 msgid "Back to the list of devices"
 msgstr "Späť na zoznam zariadení"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy"
 msgstr "Kopírovať"
 
-#: confusb/ui.py:477
+#: confusb/ui.py:494
 msgid "Copy all the information to the clipboard"
 msgstr "Skopírovať všetky informácie do schránky"
 
-#: confusb/ui.py:486
+#: confusb/ui.py:503
 msgid "Information"
 msgstr "Informácie"
 
-#: confusb/ui.py:486 confusb/web.py:60
+#: confusb/ui.py:503 confusb/web.py:60
 msgid "Drivers and applications"
 msgstr "Ovládače a aplikácie"
 
-#: confusb/ui.py:519
+#: confusb/ui.py:543
 msgid "Information copied to the clipboard"
 msgstr "Informácie skopírované do schránky"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:576 confusb/web.py:70
 msgid "Interfaces"
 msgstr "Rozhrania"
 
-#: confusb/ui.py:552
+#: confusb/ui.py:576
 msgid "Each interface can have its own driver"
 msgstr "Každé rozhranie môže mať vlastný ovládač"
 
-#: confusb/ui.py:556
+#: confusb/ui.py:580
 msgid "Class"
 msgstr "Trieda"
 
-#: confusb/ui.py:557
+#: confusb/ui.py:581
 msgid "Subclass / protocol"
 msgstr "Podtrieda / protokol"
 
-#: confusb/ui.py:558
+#: confusb/ui.py:582
 msgid "Bound driver"
 msgstr "Priradený ovládač"
 
-#: confusb/ui.py:559
+#: confusb/ui.py:583
 msgid "Kernel modules"
 msgstr "Moduly jadra"
 
-#: confusb/ui.py:566
+#: confusb/ui.py:590
 msgid "Nodes created in the system"
 msgstr "Uzly vytvorené v systéme"
 
-#: confusb/ui.py:570
+#: confusb/ui.py:594
 msgid "Raw data"
 msgstr "Nespracované údaje"
 
-#: confusb/ui.py:571
+#: confusb/ui.py:595
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Vlastnosti udev ({n})"
 
-#: confusb/ui.py:577 confusb/web.py:69
+#: confusb/ui.py:601 confusb/web.py:69
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Výstup lsusb -v (úplné deskriptory USB)"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Čo tento rozbočovač ponúka"
 
-#: confusb/ui.py:592 confusb/usbinfo.py:222
+#: confusb/ui.py:616 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Čo ponúka"
 
-#: confusb/ui.py:639
+#: confusb/ui.py:663
 msgid "Checking what can be configured…"
 msgstr "Zisťuje sa, čo možno konfigurovať…"
 
-#: confusb/ui.py:679
+#: confusb/ui.py:703
 msgid "Reading more information from the device…"
 msgstr "Načítavajú sa ďalšie informácie o zariadení…"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:721
 msgid "Tips"
 msgstr "Tipy"
 
-#: confusb/ui.py:722
+#: confusb/ui.py:746
 msgid "Looking for drivers and applications…"
 msgstr "Hľadanie ovládačov a aplikácií…"
 
-#: confusb/ui.py:745
+#: confusb/ui.py:769
 msgid "Checking that the camera reaches the applications…"
 msgstr "Kontroluje sa, či kamera dosiahne k aplikáciám…"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Camera check"
 msgstr "Kontrola kamery"
 
-#: confusb/ui.py:759
+#: confusb/ui.py:783
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Krok za krokom kontroluje, či kamera dosiahne k aplikáciám"
 
-#: confusb/ui.py:760
+#: confusb/ui.py:784
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2138,58 +2145,58 @@ msgstr ""
 "Všetko je v poriadku. Ak už otvorená aplikácia kameru nezobrazuje, zatvorte "
 "ju a otvorte znova."
 
-#: confusb/ui.py:762
+#: confusb/ui.py:786
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Bol nájdený problém. Opravíte ho tlačidlom vedľa neho."
 
-#: confusb/ui.py:763
+#: confusb/ui.py:787
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Nebol nájdený žiadny problém, ale niektoré kroky sa nepodarilo skontrolovať."
 
-#: confusb/ui.py:771 confusb/ui.py:777
+#: confusb/ui.py:795 confusb/ui.py:801
 msgid "Check again"
 msgstr "Skontrolovať znova"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid "Still not working?"
 msgstr "Stále to nefunguje?"
 
-#: confusb/ui.py:774
+#: confusb/ui.py:798
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr "Skúste reštartovať WirePlumber. Zvuk sa preruší približne na sekundu."
 
-#: confusb/ui.py:837
+#: confusb/ui.py:861
 msgid "Done. Checking the camera again…"
 msgstr "Hotovo. Kamera sa kontroluje znova…"
 
-#: confusb/ui.py:839
+#: confusb/ui.py:863
 msgid "The camera could not be fixed"
 msgstr "Kameru sa nepodarilo opraviť"
 
-#: confusb/ui.py:849
+#: confusb/ui.py:873
 msgid "No terminal emulator found"
 msgstr "Nenašiel sa žiadny emulátor terminálu"
 
-#: confusb/ui.py:851
+#: confusb/ui.py:875
 msgid "Press Enter to close…"
 msgstr "Zatvorte stlačením klávesu Enter…"
 
-#: confusb/ui.py:874
+#: confusb/ui.py:898
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(návratový kód {code})"
 
-#: confusb/ui.py:878 confusb/web.py:70
+#: confusb/ui.py:902 confusb/web.py:70
 msgid "Installation completed"
 msgstr "Inštalácia dokončená"
 
-#: confusb/ui.py:882 confusb/web.py:70
+#: confusb/ui.py:906 confusb/web.py:70
 msgid "The installation failed"
 msgstr "Inštalácia zlyhala"
 
-#: confusb/ui.py:892 confusb/web.py:69
+#: confusb/ui.py:916 confusb/web.py:69
 msgid "The device has been disconnected"
 msgstr "Zariadenie bolo odpojené"
 
@@ -2633,96 +2640,119 @@ msgstr "Tento server akcie nepovoľuje: návrhy sú iba na čítanie."
 msgid "Connection with the server lost"
 msgstr "Spojenie so serverom sa stratilo"
 
-#: confusb/webconf.py:199
+#: confusb/webconf.py:96
+#, python-brace-format
+msgid ""
+"It listens on the network, on port {port}/tcp. confusb does not change the "
+"firewall: if this server has one, allow that port only for your local "
+"network ({network})."
+msgstr "Počúva v sieti na porte {port}/tcp. confusb nemení firewall: ak ho tento server má, povoľte tento port iba pre vašu miestnu sieť ({network})."
+
+#: confusb/webconf.py:99
+msgid ""
+"(That network is only an example: write the one the administrators connect "
+"from.)"
+msgstr "(Táto sieť je len príklad: uveďte tú, z ktorej sa pripájajú správcovia.)"
+
+#: confusb/webconf.py:104
+#, python-brace-format
+msgid ""
+"nftables, iptables or another one: a rule that accepts TCP port {port} "
+"coming from {network}."
+msgstr "nftables, iptables alebo iný: pravidlo, ktoré prijíma TCP port {port} zo siete {network}."
+
+#: confusb/webconf.py:240
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
-msgstr "Webový prístup pre servery nie je vo verzii Flatpak dostupný: použite balík svojej distribúcie."
+msgstr ""
+"Webový prístup pre servery nie je vo verzii Flatpak dostupný: použite balík "
+"svojej distribúcie."
 
-#: confusb/webconf.py:202
+#: confusb/webconf.py:243
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Na to je potrebný balík {package}, ktorý nie je nainštalovaný."
 
-#: confusb/webconf.py:208
+#: confusb/webconf.py:249
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Vyžaduje to oprávnenia správcu: spustite to cez sudo."
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webový prístup: {state}"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "enabled"
 msgstr "zapnutý"
 
-#: confusb/webconf.py:218
+#: confusb/webconf.py:259
 msgid "disabled"
 msgstr "vypnutý"
 
-#: confusb/webconf.py:219
+#: confusb/webconf.py:260
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adresa: {url}"
 
-#: confusb/webconf.py:221
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Počúva v sieti: {how}."
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "encrypted (HTTPS)"
 msgstr "šifrovane (HTTPS)"
 
-#: confusb/webconf.py:222
+#: confusb/webconf.py:263
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "nešifrovane (HTTP): použite tunel SSH alebo certifikát"
 
-#: confusb/webconf.py:224
+#: confusb/webconf.py:267
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Akcie (inštalácia toho, čo confusb navrhuje): {state}"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "allowed"
 msgstr "povolené"
 
-#: confusb/webconf.py:225
+#: confusb/webconf.py:268
 msgid "not allowed"
 msgstr "nepovolené"
 
-#: confusb/webconf.py:231
+#: confusb/webconf.py:274
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Služba {unit}: {state}"
 
-#: confusb/webconf.py:242
+#: confusb/webconf.py:285
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» nie je IP adresa."
 
-#: confusb/webconf.py:247
+#: confusb/webconf.py:290
 msgid "The port must be between 1 and 65535."
 msgstr "Port musí byť medzi 1 a 65535."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access enabled."
 msgstr "Webový prístup zapnutý."
 
-#: confusb/webconf.py:256
+#: confusb/webconf.py:299
 msgid "Web access disabled."
 msgstr "Webový prístup vypnutý."
 
-#: confusb/webconf.py:258
+#: confusb/webconf.py:301
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Otvorte {url} a použite heslo z «confusb --web token»."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions allowed."
 msgstr "Akcie povolené."
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:307
 msgid "Actions not allowed: read only."
 msgstr "Akcie nepovolené: iba čítanie."

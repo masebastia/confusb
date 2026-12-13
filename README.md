@@ -230,6 +230,9 @@ When run from the source tree the `.po` files are read directly, without compili
     sudo apt update && sudo apt install confusb          # a desktop: the application with its windows
     sudo apt update && sudo apt install confusb-web      # a server without a screen: the web access (see below)
 
+**It is the same repository for the desktop and for the server**: it is added the same way (over ssh on a server
+without a screen) and only the package you install changes.
+
 `confusb-web` does not install the graphical toolkit: it only needs `confusb-common`, which has the command line and
 the knowledge about the devices (the desktop application depends on it too).
 
@@ -290,6 +293,17 @@ same drivers and applications suggestions as the window.
   (`--listen ::` for IPv6, or one of the addresses of the server). Without a certificate the traffic is **not
   encrypted** (the password travels in clear text): use an SSH tunnel, a reverse proxy with TLS or put
   `"certificado"` and `"clave"` (paths to a certificate and its key) in `/etc/confusb/web.json` to get HTTPS.
+- **Firewall.** To see the page from another computer of the local network, its port (8420/tcp, or the one of `--port`)
+  has to be allowed in the firewall **of the server**, if it has one. confusb **does not change it**: `--web enable`
+  with a network address, `--web status` and the Settings dialog say which port it is and give the command with the
+  network of the server, to open it only to your local network and not to everyone. For example, with ufw or firewalld:
+
+        sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
+        sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload
+
+  (Change the network for yours.) If the server has no active firewall there is nothing to do, and with an SSH tunnel
+  neither: the port is not opened to the network. Do not open it to the Internet: without HTTPS the password travels in
+  clear text.
 - **Read and actions.** The page can also install what confusb suggests (apt packages, Flatpak applications) and run
   its read-only diagnostics, **as root**. That is remote administration: treat the password as the root password.
   The browser never sends a command: only the identifier of an action the server offered (packages found by the
@@ -298,7 +312,8 @@ same drivers and applications suggestions as the window.
 - `sudo confusb --web disable` closes the port again (no restart needed). `confusb --web status` says how it is.
   The state is in `/etc/confusb/` and `/var/lib/confusb/`; both are removed when the package is purged.
 
-It has only been tested on Debian 13 with a browser on the same machine; the sections of the page that depend on the
+It has only been tested on Debian 13 with a browser on the same machine (neither from another computer of the network, nor
+the firewall commands on a real firewall); the sections of the page that depend on the
 tools of the system (apt, Flatpak, fwupd) are only there when they exist.
 
 ## Command-line use

@@ -66,6 +66,47 @@ def es_local(direccion: str) -> bool:
         return False
 
 
+def redes_locales(salida: str | None = None) -> list[str]:
+    """Las redes privadas (192.168.1.0/24…) a las que está conectado este equipo, para dar la orden del cortafuegos con la
+    de verdad. «salida» es lo que imprime «ip -j -4 addr»; sin ella se pregunta al sistema. Vacía si no se sabe."""
+    if salida is None:
+        try:
+            salida = subprocess.run(["ip", "-j", "-4", "addr", "show", "scope", "global"], capture_output=True, text=True,
+                                    timeout=5).stdout
+        except (OSError, subprocess.SubprocessError):
+            return []
+    try:
+        interfaces = json.loads(salida or "[]")
+        redes = []
+        for i in interfaces:
+            for a in i.get("addr_info", []):
+                red = ipaddress.ip_interface(f"{a['local']}/{a['prefixlen']}").network
+                if red.is_private and str(red) not in redes:
+                    redes.append(str(red))
+        return redes
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return []
+
+
+def aviso_de_red(puerto: int, redes: list[str] | None = None) -> list[str]:
+    """Qué hay que abrir en el cortafuegos para ver la página desde otro equipo. confusb no toca el cortafuegos: dice qué
+    puerto y da las órdenes de ufw y firewalld, con la red de este equipo como origen (los administradores, en la LAN)."""
+    redes = redes_locales() if redes is None else redes
+    red = redes[0] if redes else "192.168.1.0/24"
+    lineas = [_("It listens on the network, on port {port}/tcp. confusb does not change the firewall: if this server has "
+                "one, allow that port only for your local network ({network}).").format(port=puerto, network=red)]
+    if not redes:
+        lineas.append(_("(That network is only an example: write the one the administrators connect from.)"))
+    lineas += [
+        f"    ufw:       sudo ufw allow from {red} to any port {puerto} proto tcp",
+        f"    firewalld: sudo firewall-cmd --permanent --add-rich-rule='rule family=\"ipv4\" source address=\"{red}\" "
+        f"port port=\"{puerto}\" protocol=\"tcp\" accept' && sudo firewall-cmd --reload",
+        "    " + _("nftables, iptables or another one: a rule that accepts TCP port {port} coming from {network}.").format(
+            port=puerto, network=red),
+    ]
+    return lineas
+
+
 class Configuracion:
     def __init__(self, carpeta: str | None = None):
         self.carpeta = carpeta or CARPETA
@@ -221,6 +262,8 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
             print(_("It listens on the network: {how}.").format(
                 how=_("encrypted (HTTPS)") if c.https else _("not encrypted (HTTP): use an SSH tunnel or a "
                                                             "certificate")))
+            if v["habilitado"]:
+                print("\n".join(aviso_de_red(v["puerto"])))
         print(_("Actions (install what confusb suggests): {state}").format(
             state=_("allowed") if v["acciones"] else _("not allowed")))
         if not servicio_instalado():
@@ -256,6 +299,8 @@ def orden(accion: str, direccion: str | None = None, puerto: int | None = None, 
             print(_("Web access enabled.") if accion == "enable" else _("Web access disabled."))
             if accion == "enable":
                 print(_("Open {url} and use the password from «confusb --web token».").format(url=c.url()))
+                if not c.local:
+                    print("\n".join(aviso_de_red(c.valores["puerto"])))
             return 0
         if accion == "actions-on" or accion == "actions-off":
             c.guardar(acciones=accion == "actions-on", **cambios)

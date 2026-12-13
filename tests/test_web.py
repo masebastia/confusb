@@ -153,6 +153,49 @@ class PruebasOrdenes(Base):
         self.assertEqual(self.ejecutar("enable", None, 70000)[0], 2)
         self.assertFalse(webconf.Configuracion(self.conf_dir).habilitado)
 
+    IP_JSON = ('[{"ifname": "lo", "addr_info": []}, {"ifname": "enp3s0", "addr_info": [{"local": "192.168.1.10", '
+               '"prefixlen": 24}]}, {"ifname": "wg0", "addr_info": [{"local": "10.8.0.1", "prefixlen": 24}]}, '
+               '{"ifname": "eth1", "addr_info": [{"local": "93.184.216.34", "prefixlen": 24}]}]')
+
+    def test_las_redes_son_las_privadas_del_equipo(self):
+        self.assertEqual(webconf.redes_locales(self.IP_JSON), ["192.168.1.0/24", "10.8.0.0/24"])    # la pública no
+        self.assertEqual(webconf.redes_locales("no es json"), [])
+        self.assertEqual(webconf.redes_locales("[]"), [])
+        self.assertEqual(webconf.redes_locales('[{"addr_info": [{"local": "x"}]}]'), [])
+
+    def test_el_aviso_dice_el_puerto_y_da_las_ordenes_con_la_red_del_equipo(self):
+        texto = "\n".join(webconf.aviso_de_red(9100, ["192.168.1.0/24"]))
+        self.assertIn("9100/tcp", texto)
+        self.assertIn("sudo ufw allow from 192.168.1.0/24 to any port 9100 proto tcp", texto)
+        self.assertIn('source address="192.168.1.0/24" port port="9100" protocol="tcp" accept', texto)
+        self.assertIn("confusb does not change the firewall", texto)
+        self.assertNotIn("only an example", texto)
+
+    def test_sin_saber_la_red_el_aviso_la_da_como_ejemplo(self):
+        texto = "\n".join(webconf.aviso_de_red(8420, []))
+        self.assertIn("192.168.1.0/24", texto)
+        self.assertIn("only an example", texto)
+
+    def test_habilitar_para_la_red_avisa_del_cortafuegos_y_en_local_no(self):
+        with mock.patch.object(webconf, "redes_locales", return_value=["192.168.1.0/24"]):
+            codigo, texto = self.ejecutar("enable", "0.0.0.0", 9100)
+            self.assertEqual(codigo, 0)
+            self.assertIn("sudo ufw allow from 192.168.1.0/24 to any port 9100 proto tcp", texto)
+            _c, texto = self.ejecutar("status")
+            self.assertIn("9100/tcp", texto)               # y el estado lo vuelve a decir
+            self.ejecutar("enable", "127.0.0.1")
+            _c, texto = self.ejecutar("status")
+            self.assertNotIn("firewall", texto)
+            self.assertNotIn("ufw", texto)
+
+    def test_habilitar_solo_en_local_no_habla_del_cortafuegos(self):
+        _c, texto = self.ejecutar("enable")
+        self.assertNotIn("firewall", texto)
+
+    def test_el_aviso_solo_cuenta_y_no_ejecuta_nada_del_cortafuegos(self):
+        with mock.patch.object(webconf.subprocess, "run", side_effect=lambda cmd, **kw: self.fail(f"ejecutó {cmd}")):
+            webconf.aviso_de_red(8420, ["10.0.0.0/8"])
+
     def test_cambiar_hace_falta_ser_administrador(self):
         codigo, _s = self.ejecutar("enable", root=False)
         self.assertEqual(codigo, 1)

@@ -830,7 +830,8 @@ class InterfazDialogo(CristalDialogo):
         self.web_enlace.set_halign(Gtk.Align.START)
         self.web_enlace.connect("clicked", self._copiar_enlace_web)
         self.web_estado = label("", "dim")
-        for w in (self.web_activar, self.web_acciones, self.web_enlace, self.web_estado):
+        self.web_red = label("", "dim")       # solo si escucha en la red: el puerto que hay que abrir en el cortafuegos
+        for w in (self.web_activar, self.web_acciones, self.web_enlace, self.web_estado, self.web_red):
             c.append(w)
         self._pintar_web()
 
@@ -853,6 +854,11 @@ class InterfazDialogo(CristalDialogo):
             else:
                 texto = _("Web access is off.")
         self.web_estado.set_label(texto)
+        en_red = usable and self.web.habilitado and not self.web.local
+        self.web_red.set_visible(en_red)
+        self.web_red.set_label(_("It listens on the network: allow port {port}/tcp in the firewall of this server, only "
+                                 "for your local network (confusb does not change the firewall).").format(
+                                     port=self.web.puerto) if en_red else "")
 
     def _web_ocupado(self):
         for w in (self.web_activar, self.web_acciones, self.web_enlace):

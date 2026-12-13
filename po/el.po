@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Ελληνικά\n"
@@ -467,7 +467,7 @@ msgid "Copies the address with the password. It asks for administrator rights."
 msgstr ""
 "Αντιγράφει τη διεύθυνση μαζί με τον κωδικό. Ζητά δικαιώματα διαχειριστή."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Η υπηρεσία confusb-web δεν είναι εγκατεστημένη."
 
@@ -483,9 +483,10 @@ msgstr "Η πρόσβαση μέσω web είναι ανενεργή."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Ακούει στο δίκτυο: επιτρέψτε τη θύρα {port}/tcp στο τείχος προστασίας αυτού του διακομιστή, μόνο για το τοπικό σας δίκτυο (το confusb δεν αλλάζει το τείχος προστασίας)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Ακούει στο δίκτυο: αν αυτός ο διακομιστής διαθέτει τείχος προστασίας, ο διαχειριστής πρέπει να ανοίξει με το χέρι τη θύρα {port}/tcp, μόνο για το τοπικό σας δίκτυο. Το confusb δεν αλλάζει τα τείχη προστασίας, επειδή είναι ευαίσθητο κομμάτι του συστήματος."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -493,7 +494,7 @@ msgid "Working…"
 msgstr "Σε εξέλιξη…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Σφάλμα: {error}"
@@ -2682,28 +2683,33 @@ msgstr ""
 msgid "Connection with the server lost"
 msgstr "Χάθηκε η σύνδεση με τον διακομιστή"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Ακούει στο δίκτυο, στη θύρα {port}/tcp. Το confusb δεν αλλάζει το τείχος προστασίας: αν αυτός ο διακομιστής διαθέτει, επιτρέψτε τη θύρα μόνο για το τοπικό σας δίκτυο ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Ακούει στο δίκτυο, στη θύρα {port}/tcp. Αν αυτός ο διακομιστής διαθέτει τείχος προστασίας, τη θύρα πρέπει να την ανοίξει με το χέρι ο διαχειριστής του διακομιστή ή του δικτύου: το confusb δεν αλλάζει τα τείχη προστασίας, επειδή είναι ευαίσθητο κομμάτι του συστήματος. Ανοίξτε την μόνο για το τοπικό σας δίκτυο ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Αυτό το δίκτυο είναι μόνο ένα παράδειγμα: γράψτε εκείνο από το οποίο συνδέονται οι διαχειριστές.)"
+msgstr ""
+"(Αυτό το δίκτυο είναι μόνο ένα παράδειγμα: γράψτε εκείνο από το οποίο "
+"συνδέονται οι διαχειριστές.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables ή άλλο: ένας κανόνας που δέχεται τη θύρα TCP {port} από το {network}."
+msgstr ""
+"nftables, iptables ή άλλο: ένας κανόνας που δέχεται τη θύρα TCP {port} από "
+"το {network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2711,91 +2717,91 @@ msgstr ""
 "Η πρόσβαση μέσω web για διακομιστές δεν είναι διαθέσιμη στην έκδοση Flatpak: "
 "χρησιμοποιήστε το πακέτο της διανομής σας."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Αυτό απαιτεί το πακέτο {package}, το οποίο δεν είναι εγκατεστημένο."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Αυτό απαιτεί δικαιώματα διαχειριστή: εκτελέστε το με sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Πρόσβαση μέσω web: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "ενεργή"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "ανενεργή"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Διεύθυνση: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Ακούει στο δίκτυο: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "κρυπτογραφημένη (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "μη κρυπτογραφημένη (HTTP): χρησιμοποιήστε σήραγγα SSH ή πιστοποιητικό"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Ενέργειες (εγκατάσταση όσων προτείνει το confusb): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "επιτρέπονται"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "δεν επιτρέπονται"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Υπηρεσία {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "Το «{value}» δεν είναι διεύθυνση IP."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Η θύρα πρέπει να είναι μεταξύ 1 και 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Η πρόσβαση μέσω web ενεργοποιήθηκε."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Η πρόσβαση μέσω web απενεργοποιήθηκε."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr ""
 "Ανοίξτε το {url} και χρησιμοποιήστε τον κωδικό από το «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Οι ενέργειες επιτρέπονται."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Οι ενέργειες δεν επιτρέπονται: μόνο ανάγνωση."

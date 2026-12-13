@@ -295,10 +295,13 @@ las mismas sugerencias de controladores y aplicaciones que la ventana.
   (`--listen ::` para IPv6, o una de las direcciones del servidor). Sin certificado el tráfico **no va cifrado** (la
   contraseña viaja en claro): usa un túnel SSH, un proxy inverso con TLS o pon `"certificado"` y `"clave"` (rutas del
   certificado y su clave) en `/etc/confusb/web.json` para tener HTTPS.
-- **Cortafuegos.** Para ver la página desde otro equipo de la red local hay que dejar pasar su puerto (8420/tcp, o el
-  de `--port`) en el cortafuegos **del servidor**, si tiene uno. confusb **no lo toca**: `--web enable` con una dirección
-  de red, `--web status` y el diálogo de Configuración dicen qué puerto es y dan la orden con la red del servidor, para
-  abrirlo solo a tu red local y no a todo el mundo. Por ejemplo, con ufw o con firewalld:
+- **Cortafuegos: un paso manual.** Para ver la página desde otro equipo de la red local hay que dejar pasar su puerto
+  (8420/tcp, o el de `--port`) en el cortafuegos **del servidor**, si tiene uno, y **lo tiene que hacer a mano el
+  administrador del servidor o de la red**. confusb **no lo abre ni lo cambia, y no lo hará**: un cortafuegos es una parte
+  delicada del sistema y la responsabilidad de tocarlo es de quien lo administra, no de un programa. Lo que sí hace es
+  avisar: `--web enable` con una dirección de red, `--web status` y el diálogo de Configuración dicen que ese paso falta,
+  qué puerto es y dan la orden con la red del servidor, para abrirlo solo a tu red local y no a todo el mundo. Por
+  ejemplo, con ufw o con firewalld:
 
         sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
         sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Bosanski\n"
@@ -460,7 +460,7 @@ msgstr "Kopiraj vezu za pristup"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopira adresu zajedno s lozinkom. Traži administratorska prava."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Usluga confusb-web nije instalirana."
 
@@ -476,9 +476,10 @@ msgstr "Web pristup je isključen."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Sluša na mreži: dopustite port {port}/tcp u vatrozidu ovog servera, samo za svoju lokalnu mrežu (confusb ne mijenja vatrozid)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Sluša na mreži: ako ovaj server ima vatrozid, administrator mora ručno otvoriti port {port}/tcp, samo za svoju lokalnu mrežu. confusb ne mijenja vatrozide jer su osjetljivi."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -486,7 +487,7 @@ msgid "Working…"
 msgstr "Radim…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Greška: {error}"
@@ -2645,28 +2646,32 @@ msgstr "Ovaj server ne dozvoljava radnje: prijedlozi su samo za čitanje."
 msgid "Connection with the server lost"
 msgstr "Veza sa serverom je izgubljena"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Sluša na mreži, na portu {port}/tcp. confusb ne mijenja vatrozid: ako ovaj server ima vatrozid, dopustite taj port samo za vašu lokalnu mrežu ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Sluša na mreži, na portu {port}/tcp. Ako ovaj server ima vatrozid, taj port mora ručno otvoriti administrator servera ili mreže: confusb ne mijenja vatrozide jer su osjetljivi. Otvorite ga samo za svoju lokalnu mrežu ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Ta mreža je samo primjer: upišite onu s koje se administratori povezuju.)"
+msgstr ""
+"(Ta mreža je samo primjer: upišite onu s koje se administratori povezuju.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables ili drugi: pravilo koje prihvaća TCP port {port} s mreže {network}."
+msgstr ""
+"nftables, iptables ili drugi: pravilo koje prihvaća TCP port {port} s mreže "
+"{network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2674,90 +2679,90 @@ msgstr ""
 "Web pristup za servere nije dostupan u Flatpak verziji: koristite paket "
 "svoje distribucije."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Za ovo je potreban paket {package}, koji nije instaliran."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Za ovo su potrebna administratorska prava: pokrenite sa sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Web pristup: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "uključen"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "isključen"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adresa: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Sluša na mreži: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "šifrirano (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "nešifrirano (HTTP): koristite SSH tunel ili certifikat"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Radnje (instaliranje onoga što confusb predlaže): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "dozvoljene"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "nedozvoljene"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Usluga {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» nije IP adresa."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Port mora biti između 1 i 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Web pristup uključen."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Web pristup isključen."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Otvorite {url} i koristite lozinku iz «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Radnje dozvoljene."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Radnje nisu dozvoljene: samo čitanje."

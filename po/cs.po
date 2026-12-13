@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Čeština\n"
@@ -457,7 +457,7 @@ msgstr "Kopírovat odkaz pro přístup"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Zkopíruje adresu s heslem. Vyžaduje oprávnění správce."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Služba confusb-web není nainstalována."
 
@@ -473,9 +473,10 @@ msgstr "Webový přístup je vypnutý."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Naslouchá v síti: povolte port {port}/tcp ve firewallu tohoto serveru jen pro svou místní síť (confusb firewall nemění)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Naslouchá v síti: pokud tento server má firewall, musí správce ručně otevřít port {port}/tcp, jen pro vaši místní síť. confusb firewally nemění, protože jsou citlivou součástí systému."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -483,7 +484,7 @@ msgid "Working…"
 msgstr "Pracuje se…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Chyba: {error}"
@@ -2635,28 +2636,31 @@ msgstr "Tento server akce nepovoluje: návrhy jsou jen pro čtení."
 msgid "Connection with the server lost"
 msgstr "Spojení se serverem bylo ztraceno"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Naslouchá v síti na portu {port}/tcp. confusb firewall nemění: pokud ho tento server má, povolte tento port jen pro svou místní síť ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Naslouchá v síti na portu {port}/tcp. Pokud tento server má firewall, musí tento port otevřít ručně správce serveru nebo sítě: confusb firewally nemění, protože jsou citlivou součástí systému. Povolte ho jen pro svou místní síť ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
 msgstr "(Tato síť je jen příklad: uveďte tu, ze které se připojují správci.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables nebo jiný: pravidlo, které přijímá TCP port {port} ze sítě {network}."
+msgstr ""
+"nftables, iptables nebo jiný: pravidlo, které přijímá TCP port {port} ze "
+"sítě {network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2664,90 +2668,90 @@ msgstr ""
 "Webový přístup pro servery není ve verzi Flatpak dostupný: použijte balíček "
 "své distribuce."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "K tomu je potřebný balíček {package}, který není nainstalován."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "To vyžaduje oprávnění správce: spusťte to pomocí sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webový přístup: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "zapnutý"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "vypnutý"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adresa: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Naslouchá v síti: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "šifrovaně (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "nešifrovaně (HTTP): použijte tunel SSH nebo certifikát"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Akce (instalace toho, co confusb navrhuje): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "povoleny"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "nepovoleny"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Služba {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» není IP adresa."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Port musí být mezi 1 a 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Webový přístup zapnut."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Webový přístup vypnut."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Otevřete {url} a použijte heslo z «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Akce povoleny."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Akce nepovoleny: jen čtení."

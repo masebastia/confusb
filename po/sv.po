@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Svenska\n"
@@ -460,7 +460,7 @@ msgstr "Kopiera åtkomstlänken"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopierar adressen med lösenordet. Kräver administratörsbehörighet."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Tjänsten confusb-web är inte installerad."
 
@@ -476,9 +476,10 @@ msgstr "Webbåtkomst är avstängd."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Den lyssnar på nätverket: tillåt port {port}/tcp i den här serverns brandvägg, bara för ditt lokala nätverk (confusb ändrar inte brandväggen)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Den lyssnar på nätverket: om den här servern har en brandvägg måste administratören öppna port {port}/tcp manuellt, bara för ditt lokala nätverk. confusb ändrar inte brandväggar eftersom de är känsliga."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -486,7 +487,7 @@ msgid "Working…"
 msgstr "Arbetar…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Fel: {error}"
@@ -2634,28 +2635,33 @@ msgstr "Den här servern tillåter inte åtgärder: förslagen är skrivskyddade
 msgid "Connection with the server lost"
 msgstr "Anslutningen till servern bröts"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Den lyssnar på nätverket, på port {port}/tcp. confusb ändrar inte brandväggen: om den här servern har en, tillåt bara den porten för ditt lokala nätverk ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Den lyssnar på nätverket, på port {port}/tcp. Om den här servern har en brandvägg måste serverns eller nätverkets administratör öppna porten manuellt: confusb ändrar inte brandväggar eftersom de är känsliga. Öppna den bara för ditt lokala nätverk ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Det nätverket är bara ett exempel: skriv det som administratörerna ansluter från.)"
+msgstr ""
+"(Det nätverket är bara ett exempel: skriv det som administratörerna ansluter "
+"från.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables eller en annan: en regel som tar emot TCP-port {port} från {network}."
+msgstr ""
+"nftables, iptables eller en annan: en regel som tar emot TCP-port {port} "
+"från {network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2663,90 +2669,90 @@ msgstr ""
 "Webbåtkomst för servrar finns inte i Flatpak-versionen: använd paketet från "
 "din distribution."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Detta kräver paketet {package}, som inte är installerat."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Det kräver administratörsbehörighet: kör det med sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Webbåtkomst: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "påslagen"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "avstängd"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adress: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Den lyssnar på nätverket: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "krypterad (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "okrypterad (HTTP): använd en SSH-tunnel eller ett certifikat"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Åtgärder (installera det som confusb föreslår): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "tillåtna"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "inte tillåtna"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Tjänst {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» är inte en IP-adress."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Porten måste vara mellan 1 och 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Webbåtkomst påslagen."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Webbåtkomst avstängd."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Öppna {url} och använd lösenordet från «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Åtgärder tillåtna."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Åtgärder inte tillåtna: skrivskyddat."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:39+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Türkçe\n"
@@ -459,7 +459,7 @@ msgstr "Erişim bağlantısını kopyala"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Adresi parolayla birlikte kopyalar. Yönetici hakları ister."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "confusb-web hizmeti kurulu değil."
 
@@ -475,9 +475,10 @@ msgstr "Web erişimi kapalı."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Ağı dinliyor: bu sunucunun güvenlik duvarında {port}/tcp bağlantı noktasına yalnızca yerel ağınız için izin verin (confusb güvenlik duvarını değiştirmez)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Ağı dinliyor: bu sunucuda bir güvenlik duvarı varsa, yönetici {port}/tcp bağlantı noktasını elle açmalıdır; yalnızca yerel ağınız için. confusb güvenlik duvarlarını değiştirmez, çünkü bunlar hassastır."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -485,7 +486,7 @@ msgid "Working…"
 msgstr "Çalışıyor…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Hata: {error}"
@@ -2639,28 +2640,31 @@ msgstr "Bu sunucu eylemlere izin vermiyor: öneriler salt okunurdur."
 msgid "Connection with the server lost"
 msgstr "Sunucuyla bağlantı kesildi"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Ağı {port}/tcp bağlantı noktasında dinliyor. confusb güvenlik duvarını değiştirmez: bu sunucuda varsa, o bağlantı noktasına yalnızca yerel ağınız ({network}) için izin verin."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Ağı {port}/tcp bağlantı noktasında dinliyor. Bu sunucuda bir güvenlik duvarı varsa, o bağlantı noktasını sunucunun veya ağın yöneticisi elle açmalıdır: confusb güvenlik duvarlarını değiştirmez, çünkü bunlar hassastır. Yalnızca yerel ağınız için ({network}) açın."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
 msgstr "(Bu ağ yalnızca bir örnektir: yöneticilerin bağlandığı ağı yazın.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables veya başka biri: {network} ağından gelen TCP {port} bağlantı noktasını kabul eden bir kural."
+msgstr ""
+"nftables, iptables veya başka biri: {network} ağından gelen TCP {port} "
+"bağlantı noktasını kabul eden bir kural."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2668,91 +2672,91 @@ msgstr ""
 "Sunucular için web erişimi Flatpak sürümünde kullanılamaz: dağıtımınızın "
 "paketini kullanın."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Bunun için kurulu olmayan {package} paketi gerekir."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Bunun için yönetici hakları gerekir: sudo ile çalıştırın."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Web erişimi: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "açık"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "kapalı"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adres: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Ağı dinliyor: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "şifreli (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "şifresiz (HTTP): bir SSH tüneli veya sertifika kullanın"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Eylemler (confusb'un önerdiklerini kurma): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "izinli"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "izinli değil"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Hizmet {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» bir IP adresi değil."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Bağlantı noktası 1 ile 65535 arasında olmalıdır."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Web erişimi açıldı."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Web erişimi kapatıldı."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr ""
 "{url} adresini açın ve «confusb --web token» komutundaki parolayı kullanın."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Eylemlere izin verildi."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Eylemlere izin verilmiyor: salt okunur."

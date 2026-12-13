@@ -293,10 +293,13 @@ same drivers and applications suggestions as the window.
   (`--listen ::` for IPv6, or one of the addresses of the server). Without a certificate the traffic is **not
   encrypted** (the password travels in clear text): use an SSH tunnel, a reverse proxy with TLS or put
   `"certificado"` and `"clave"` (paths to a certificate and its key) in `/etc/confusb/web.json` to get HTTPS.
-- **Firewall.** To see the page from another computer of the local network, its port (8420/tcp, or the one of `--port`)
-  has to be allowed in the firewall **of the server**, if it has one. confusb **does not change it**: `--web enable`
-  with a network address, `--web status` and the Settings dialog say which port it is and give the command with the
-  network of the server, to open it only to your local network and not to everyone. For example, with ufw or firewalld:
+- **Firewall: a manual step.** To see the page from another computer of the local network, its port (8420/tcp, or the
+  one of `--port`) has to be allowed in the firewall **of the server**, if it has one, and **the administrator of the
+  server or of the network has to do it by hand**. confusb **does not open or change it, and will not**: a firewall is a
+  delicate part of the system and the responsibility of touching it belongs to whoever administers it, not to a
+  program. What it does is warn: `--web enable` with a network address, `--web status` and the Settings dialog say that
+  this step is missing, which port it is and give the command with the network of the server, to open it only to your
+  local network and not to everyone. For example, with ufw or firewalld:
 
         sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
         sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8420" protocol="tcp" accept' && sudo firewall-cmd --reload

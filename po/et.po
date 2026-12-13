@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Eesti\n"
@@ -461,7 +461,7 @@ msgstr "Kopeeri juurdepääsulink"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Kopeerib aadressi koos parooliga. Nõuab administraatoriõigusi."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Teenus confusb-web ei ole installitud."
 
@@ -477,9 +477,10 @@ msgstr "Veebipöördus on väljas."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "See kuulab võrgus: lubage port {port}/tcp selle serveri tulemüüris ainult oma kohtvõrgule (confusb ei muuda tulemüüri)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "See kuulab võrgus: kui sellel serveril on tulemüür, peab administraator pordi {port}/tcp käsitsi avama, ainult teie kohtvõrgule. confusb ei muuda tulemüüre, sest need on tundlik osa süsteemist."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -487,7 +488,7 @@ msgid "Working…"
 msgstr "Töötan…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Viga: {error}"
@@ -2636,28 +2637,32 @@ msgstr "See server ei luba toiminguid: soovitused on kirjutuskaitstud."
 msgid "Connection with the server lost"
 msgstr "Ühendus serveriga katkes"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "See kuulab võrgus pordil {port}/tcp. confusb ei muuda tulemüüri: kui sellel serveril on tulemüür, lubage see port ainult oma kohtvõrgule ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "See kuulab võrgus pordil {port}/tcp. Kui sellel serveril on tulemüür, peab selle pordi käsitsi avama serveri või võrgu administraator: confusb ei muuda tulemüüre, sest need on tundlik osa süsteemist. Avage see ainult oma kohtvõrgule ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(See võrk on ainult näide: kirjutage see, kust administraatorid ühenduvad.)"
+msgstr ""
+"(See võrk on ainult näide: kirjutage see, kust administraatorid ühenduvad.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables või muu: reegel, mis võtab vastu TCP-pordi {port} võrgust {network}."
+msgstr ""
+"nftables, iptables või muu: reegel, mis võtab vastu TCP-pordi {port} võrgust "
+"{network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2665,90 +2670,90 @@ msgstr ""
 "Serverite veebipöördus pole Flatpaki versioonis saadaval: kasutage oma "
 "distributsiooni paketti."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Selleks on vaja paketti {package}, mis ei ole paigaldatud."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "See nõuab administraatoriõigusi: käivita sudoga."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Veebipöördus: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "sees"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "väljas"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Aadress: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "See kuulab võrgus: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "krüptitud (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "krüptimata (HTTP): kasuta SSH-tunnelit või sertifikaati"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Toimingud (installi see, mida confusb soovitab): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "lubatud"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "keelatud"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Teenus {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» ei ole IP-aadress."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Port peab olema vahemikus 1 kuni 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Veebipöördus lülitati sisse."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Veebipöördus lülitati välja."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Ava {url} ja kasuta parooli käsust «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Toimingud lubatud."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Toiminguid ei lubata: ainult lugemine."

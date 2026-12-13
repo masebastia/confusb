@@ -89,12 +89,15 @@ def redes_locales(salida: str | None = None) -> list[str]:
 
 
 def aviso_de_red(puerto: int, redes: list[str] | None = None) -> list[str]:
-    """Qué hay que abrir en el cortafuegos para ver la página desde otro equipo. confusb no toca el cortafuegos: dice qué
-    puerto y da las órdenes de ufw y firewalld, con la red de este equipo como origen (los administradores, en la LAN)."""
+    """Qué hay que abrir en el cortafuegos para ver la página desde otro equipo. Decisión: confusb nunca lo abre ni lo cambia
+    (un cortafuegos es delicado y la responsabilidad es de quien administra el servidor o la red): lo anuncia como un paso
+    manual, dice el puerto y da las órdenes de ufw y firewalld con la red de este equipo como origen."""
     redes = redes_locales() if redes is None else redes
     red = redes[0] if redes else "192.168.1.0/24"
-    lineas = [_("It listens on the network, on port {port}/tcp. confusb does not change the firewall: if this server has "
-                "one, allow that port only for your local network ({network}).").format(port=puerto, network=red)]
+    lineas = [_("It listens on the network, on port {port}/tcp. If this server has a firewall, that port has to be opened "
+                "by hand by the administrator of the server or of the network: confusb does not change firewalls "
+                "because they are delicate. Allow it only for your local network ({network}).").format(
+                    port=puerto, network=red)]
     if not redes:
         lineas.append(_("(That network is only an example: write the one the administrators connect from.)"))
     lineas += [

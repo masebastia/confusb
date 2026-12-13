@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Беларуская\n"
@@ -460,7 +460,7 @@ msgstr "Скапіяваць спасылку для доступу"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Капіюе адрас разам з паролем. Просіць правы адміністратара."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Служба confusb-web не ўсталявана."
 
@@ -476,9 +476,10 @@ msgstr "Вэб-доступ выключаны."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Праслухоўвае сетку: адкрыйце порт {port}/tcp у брандмаўэры гэтага сервера толькі для вашай лакальнай сеткі (confusb не змяняе брандмаўэр)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Праслухоўвае сетку: калі на гэтым серверы ёсць брандмаўэр, адміністратар павінен уручную адкрыць порт {port}/tcp толькі для вашай лакальнай сеткі. confusb не змяняе брандмаўэры, бо яны далікатныя."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -486,7 +487,7 @@ msgid "Working…"
 msgstr "Выконваецца…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Памылка: {error}"
@@ -2644,28 +2645,33 @@ msgstr ""
 msgid "Connection with the server lost"
 msgstr "Страчана злучэнне з серверам"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Праслухоўвае сетку на порце {port}/tcp. confusb не змяняе брандмаўэр: калі ён ёсць на гэтым серверы, адкрыйце гэты порт толькі для вашай лакальнай сеткі ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Праслухоўвае сетку на порце {port}/tcp. Калі на гэтым серверы ёсць брандмаўэр, адміністратар сервера або сеткі павінен адкрыць гэты порт уручную: confusb не змяняе брандмаўэры, бо яны далікатныя. Адкрыйце яго толькі для вашай лакальнай сеткі ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Гэта сетка — толькі прыклад: упішыце тую, з якой падключаюцца адміністратары.)"
+msgstr ""
+"(Гэта сетка — толькі прыклад: упішыце тую, з якой падключаюцца "
+"адміністратары.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables або іншы: правіла, якое прымае TCP-порт {port} ад {network}."
+msgstr ""
+"nftables, iptables або іншы: правіла, якое прымае TCP-порт {port} ад "
+"{network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2673,90 +2679,90 @@ msgstr ""
 "Вэб-доступ для сервераў недаступны ў версіі Flatpak: выкарыстоўвайце пакет "
 "вашага дыстрыбутыва."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Для гэтага патрэбны пакет {package}, які не ўсталяваны."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Для гэтага патрэбны правы адміністратара: запусціце праз sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Вэб-доступ: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "уключаны"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "выключаны"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Адрас: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Праслухоўвае сетку: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "зашыфравана (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "не зашыфравана (HTTP): выкарыстоўвайце SSH-тунэль або сертыфікат"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Дзеянні (усталяванне таго, што прапануе confusb): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "дазволены"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "не дазволены"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Служба {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» не з'яўляецца IP-адрасам."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Порт павінен быць ад 1 да 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Вэб-доступ уключаны."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Вэб-доступ выключаны."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Адкрыйце {url} і выкарыстайце пароль з «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Дзеянні дазволены."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Дзеянні не дазволены: толькі чытанне."

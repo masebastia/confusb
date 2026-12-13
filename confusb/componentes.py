@@ -856,9 +856,9 @@ class InterfazDialogo(CristalDialogo):
         self.web_estado.set_label(texto)
         en_red = usable and self.web.habilitado and not self.web.local
         self.web_red.set_visible(en_red)
-        self.web_red.set_label(_("It listens on the network: allow port {port}/tcp in the firewall of this server, only "
-                                 "for your local network (confusb does not change the firewall).").format(
-                                     port=self.web.puerto) if en_red else "")
+        self.web_red.set_label(_("It listens on the network: if this server has a firewall, the administrator has to open "
+                                 "port {port}/tcp by hand, only for your local network. confusb does not change "
+                                 "firewalls because they are delicate.").format(port=self.web.puerto) if en_red else "")
 
     def _web_ocupado(self):
         for w in (self.web_activar, self.web_acciones, self.web_enlace):

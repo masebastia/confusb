@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:36+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Latviešu\n"
@@ -459,7 +459,7 @@ msgstr "Kopēt piekļuves saiti"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Nokopē adresi kopā ar paroli. Pieprasa administratora tiesības."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Pakalpojums confusb-web nav instalēts."
 
@@ -475,9 +475,10 @@ msgstr "Tīmekļa piekļuve ir izslēgta."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Tas klausās tīklā: atļaujiet portu {port}/tcp šī servera ugunsmūrī tikai savam vietējam tīklam (confusb nemaina ugunsmūri)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Tas klausās tīklā: ja šim serverim ir ugunsmūris, administratoram ar roku jāatver ports {port}/tcp, tikai jūsu vietējam tīklam. confusb nemaina ugunsmūrus, jo tie ir jutīga sistēmas daļa."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -485,7 +486,7 @@ msgid "Working…"
 msgstr "Darbojas…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Kļūda: {error}"
@@ -2638,28 +2639,33 @@ msgstr "Šis serveris neatļauj darbības: ieteikumi ir tikai lasāmi."
 msgid "Connection with the server lost"
 msgstr "Savienojums ar serveri pārtrūka"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Tas klausās tīklā, portā {port}/tcp. confusb nemaina ugunsmūri: ja šim serverim tāds ir, atļaujiet šo portu tikai savam vietējam tīklam ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Tas klausās tīklā, portā {port}/tcp. Ja šim serverim ir ugunsmūris, šo portu ar roku jāatver servera vai tīkla administratoram: confusb nemaina ugunsmūrus, jo tie ir jutīga sistēmas daļa. Atveriet to tikai savam vietējam tīklam ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Šis tīkls ir tikai piemērs: ierakstiet to, no kura pieslēdzas administratori.)"
+msgstr ""
+"(Šis tīkls ir tikai piemērs: ierakstiet to, no kura pieslēdzas "
+"administratori.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables vai cits: noteikums, kas pieņem TCP portu {port} no {network}."
+msgstr ""
+"nftables, iptables vai cits: noteikums, kas pieņem TCP portu {port} no "
+"{network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2667,90 +2673,90 @@ msgstr ""
 "Serveru tīmekļa piekļuve nav pieejama Flatpak versijā: izmantojiet savas "
 "distribūcijas pakotni."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Tam ir nepieciešama pakotne {package}, kas nav instalēta."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Tam nepieciešamas administratora tiesības: palaidiet ar sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Tīmekļa piekļuve: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "ieslēgta"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "izslēgta"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Adrese: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Tas klausās tīklā: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "šifrēts (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "nešifrēts (HTTP): izmantojiet SSH tuneli vai sertifikātu"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Darbības (instalēt to, ko iesaka confusb): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "atļautas"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "neatļautas"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Pakalpojums {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» nav IP adrese."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Portam jābūt starp 1 un 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Tīmekļa piekļuve ieslēgta."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Tīmekļa piekļuve izslēgta."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Atveriet {url} un izmantojiet paroli no «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Darbības atļautas."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Darbības nav atļautas: tikai lasīšana."

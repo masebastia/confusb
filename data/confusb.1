@@ -237,13 +237,15 @@ time and are recorded in the journal. Without a certificate the traffic is not e
 network, use an SSH tunnel, a reverse proxy with TLS, or a certificate and key in
 .IR web.json .
 .PP
-To see the page from another computer, the port (TCP 8420 by default) has to be allowed in the firewall of the server.
+To see the page from another computer, the port (TCP 8420 by default) has to be opened by hand in the firewall of the
+server, if it has one, by the administrator of the server or of the network.
 .B confusb
-does not change the firewall: when it listens on the network,
+does not open or change firewalls, because they are a delicate part of the system: when it listens on the network,
 .B enable
 and
 .B status
-print the port and the commands for ufw and firewalld, with the network of the server as the source.
+only warn about it and print the port and the commands for ufw and firewalld, with the network of the server as the
+source.
 .SH ENVIRONMENT
 The interface language is chosen in the application (language drop-down); by
 default it follows the language of the desktop.

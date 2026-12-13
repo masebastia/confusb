@@ -168,7 +168,8 @@ class PruebasOrdenes(Base):
         self.assertIn("9100/tcp", texto)
         self.assertIn("sudo ufw allow from 192.168.1.0/24 to any port 9100 proto tcp", texto)
         self.assertIn('source address="192.168.1.0/24" port port="9100" protocol="tcp" accept', texto)
-        self.assertIn("confusb does not change the firewall", texto)
+        self.assertIn("opened by hand by the administrator", texto)     # es un paso manual, de quien administra
+        self.assertIn("confusb does not change firewalls", texto)
         self.assertNotIn("only an example", texto)
 
     def test_sin_saber_la_red_el_aviso_la_da_como_ejemplo(self):

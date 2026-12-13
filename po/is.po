@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 18:08+0100\n"
+"POT-Creation-Date: 2026-12-13 18:19+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Íslenska\n"
@@ -462,7 +462,7 @@ msgstr "Afrita aðgangstengil"
 msgid "Copies the address with the password. It asks for administrator rights."
 msgstr "Afritar vistfangið ásamt lykilorðinu. Krefst stjórnandaréttinda."
 
-#: confusb/componentes.py:851 confusb/webconf.py:270
+#: confusb/componentes.py:851 confusb/webconf.py:273
 msgid "The confusb-web service is not installed."
 msgstr "Þjónustan confusb-web er ekki uppsett."
 
@@ -478,9 +478,10 @@ msgstr "Vefaðgangur er óvirkur."
 #: confusb/componentes.py:859
 #, python-brace-format
 msgid ""
-"It listens on the network: allow port {port}/tcp in the firewall of this "
-"server, only for your local network (confusb does not change the firewall)."
-msgstr "Hún hlustar á netinu: leyfðu gátt {port}/tcp í eldvegg þessa netþjóns, aðeins fyrir staðarnetið þitt (confusb breytir ekki eldveggnum)."
+"It listens on the network: if this server has a firewall, the administrator "
+"has to open port {port}/tcp by hand, only for your local network. confusb "
+"does not change firewalls because they are delicate."
+msgstr "Hún hlustar á netinu: ef þessi netþjónn er með eldvegg þarf kerfisstjórinn að opna gátt {port}/tcp handvirkt, aðeins fyrir staðarnetið þitt. confusb breytir ekki eldveggjum því þeir eru viðkvæmir."
 
 #: confusb/componentes.py:866 confusb/ui.py:851 confusb/ui.py:889
 #: confusb/web.py:65
@@ -488,7 +489,7 @@ msgid "Working…"
 msgstr "Er að vinna…"
 
 #: confusb/componentes.py:880 confusb/componentes.py:885 confusb/ui.py:857
-#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:319
+#: confusb/ui.py:895 confusb/web.py:68 confusb/webconf.py:322
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Villa: {error}"
@@ -2636,28 +2637,32 @@ msgstr "Þessi netþjónn leyfir ekki aðgerðir: tillögurnar eru skrifvarðar.
 msgid "Connection with the server lost"
 msgstr "Tengingin við netþjóninn rofnaði"
 
-#: confusb/webconf.py:96
+#: confusb/webconf.py:97
 #, python-brace-format
 msgid ""
-"It listens on the network, on port {port}/tcp. confusb does not change the "
-"firewall: if this server has one, allow that port only for your local "
-"network ({network})."
-msgstr "Hún hlustar á netinu, á gátt {port}/tcp. confusb breytir ekki eldveggnum: ef þessi netþjónn er með einn, leyfðu þá aðeins þá gátt fyrir staðarnetið þitt ({network})."
+"It listens on the network, on port {port}/tcp. If this server has a "
+"firewall, that port has to be opened by hand by the administrator of the "
+"server or of the network: confusb does not change firewalls because they are "
+"delicate. Allow it only for your local network ({network})."
+msgstr "Hún hlustar á netinu, á gátt {port}/tcp. Ef þessi netþjónn er með eldvegg þarf kerfisstjóri netþjónsins eða netsins að opna þá gátt handvirkt: confusb breytir ekki eldveggjum því þeir eru viðkvæmir. Opnaðu hana aðeins fyrir staðarnetið þitt ({network})."
 
-#: confusb/webconf.py:99
+#: confusb/webconf.py:102
 msgid ""
 "(That network is only an example: write the one the administrators connect "
 "from.)"
-msgstr "(Það net er aðeins dæmi: skrifaðu það sem kerfisstjórarnir tengjast frá.)"
+msgstr ""
+"(Það net er aðeins dæmi: skrifaðu það sem kerfisstjórarnir tengjast frá.)"
 
-#: confusb/webconf.py:104
+#: confusb/webconf.py:107
 #, python-brace-format
 msgid ""
 "nftables, iptables or another one: a rule that accepts TCP port {port} "
 "coming from {network}."
-msgstr "nftables, iptables eða annað: regla sem tekur við TCP-gátt {port} frá {network}."
+msgstr ""
+"nftables, iptables eða annað: regla sem tekur við TCP-gátt {port} frá "
+"{network}."
 
-#: confusb/webconf.py:240
+#: confusb/webconf.py:243
 msgid ""
 "The web access for servers is not available in the Flatpak version: use the "
 "package of your distribution."
@@ -2665,90 +2670,90 @@ msgstr ""
 "Vefaðgangur fyrir netþjóna er ekki í boði í Flatpak-útgáfunni: notaðu pakka "
 "dreifingarinnar þinnar."
 
-#: confusb/webconf.py:243
+#: confusb/webconf.py:246
 #, python-brace-format
 msgid "This needs the package {package}, which is not installed."
 msgstr "Þetta krefst pakkans {package}, sem er ekki uppsettur."
 
-#: confusb/webconf.py:249
+#: confusb/webconf.py:252
 msgid "This needs administrator rights: run it with sudo."
 msgstr "Þetta krefst stjórnandaréttinda: keyrðu það með sudo."
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 #, python-brace-format
 msgid "Web access: {state}"
 msgstr "Vefaðgangur: {state}"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "enabled"
 msgstr "virkur"
 
-#: confusb/webconf.py:259
+#: confusb/webconf.py:262
 msgid "disabled"
 msgstr "óvirkur"
 
-#: confusb/webconf.py:260
+#: confusb/webconf.py:263
 #, python-brace-format
 msgid "Address: {url}"
 msgstr "Vistfang: {url}"
 
-#: confusb/webconf.py:262
+#: confusb/webconf.py:265
 #, python-brace-format
 msgid "It listens on the network: {how}."
 msgstr "Hún hlustar á netinu: {how}."
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "encrypted (HTTPS)"
 msgstr "dulkóðað (HTTPS)"
 
-#: confusb/webconf.py:263
+#: confusb/webconf.py:266
 msgid "not encrypted (HTTP): use an SSH tunnel or a certificate"
 msgstr "ódulkóðað (HTTP): notaðu SSH-göng eða skilríki"
 
-#: confusb/webconf.py:267
+#: confusb/webconf.py:270
 #, python-brace-format
 msgid "Actions (install what confusb suggests): {state}"
 msgstr "Aðgerðir (setja upp það sem confusb stingur upp á): {state}"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "allowed"
 msgstr "leyfðar"
 
-#: confusb/webconf.py:268
+#: confusb/webconf.py:271
 msgid "not allowed"
 msgstr "ekki leyfðar"
 
-#: confusb/webconf.py:274
+#: confusb/webconf.py:277
 #, python-brace-format
 msgid "Service {unit}: {state}"
 msgstr "Þjónusta {unit}: {state}"
 
-#: confusb/webconf.py:285
+#: confusb/webconf.py:288
 #, python-brace-format
 msgid "«{value}» is not an IP address."
 msgstr "«{value}» er ekki IP-tala."
 
-#: confusb/webconf.py:290
+#: confusb/webconf.py:293
 msgid "The port must be between 1 and 65535."
 msgstr "Gáttin verður að vera á milli 1 og 65535."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access enabled."
 msgstr "Vefaðgangur virkjaður."
 
-#: confusb/webconf.py:299
+#: confusb/webconf.py:302
 msgid "Web access disabled."
 msgstr "Vefaðgangur afvirkjaður."
 
-#: confusb/webconf.py:301
+#: confusb/webconf.py:304
 #, python-brace-format
 msgid "Open {url} and use the password from «confusb --web token»."
 msgstr "Opnaðu {url} og notaðu lykilorðið úr «confusb --web token»."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions allowed."
 msgstr "Aðgerðir leyfðar."
 
-#: confusb/webconf.py:307
+#: confusb/webconf.py:310
 msgid "Actions not allowed: read only."
 msgstr "Aðgerðir ekki leyfðar: skrifvarið."

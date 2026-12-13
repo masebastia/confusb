@@ -115,7 +115,8 @@ Description: USB devices in the web browser, for servers
  computer, and it always asks for a password (a token only root can read).
  Optionally it serves HTTPS.
  .
- To see it from another computer, allow its port in the firewall of the
- server: confusb does not change the firewall, it prints the commands.
+ To see it from another computer, the administrator has to open its port by
+ hand in the firewall of the server: confusb never changes firewalls, it only
+ warns and prints the commands.
  .
  It does not need a graphical toolkit: only the files of confusb-common.

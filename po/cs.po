@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Čeština\n"
@@ -413,7 +413,7 @@ msgstr "Zapomenout známá zařízení"
 msgid "The next time they are connected they will count as new"
 msgstr "Při příštím připojení budou považována za nová"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "Porty USB"
@@ -422,12 +422,12 @@ msgstr "Porty USB"
 msgid "Web access (for servers)"
 msgstr "Webový přístup (pro servery)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Obnovit výchozí"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Zavřít"
 
@@ -435,7 +435,9 @@ msgstr "Zavřít"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Určete, které porty jsou fyzické konektory, které můžete používat, a kde jsou: vpředu, nebo vzadu. Porty, které nejsou fyzické, se nezobrazují."
+msgstr ""
+"Určete, které porty jsou fyzické konektory, které můžete používat, a kde "
+"jsou: vpředu, nebo vzadu. Porty, které nejsou fyzické, se nezobrazují."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -786,37 +788,60 @@ msgstr "Konfigurace"
 msgid "Can it be configured?"
 msgstr "Lze jej konfigurovat?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "Počítač uvádí všechny linky USB, které mají jeho čipy, i ty, které nemají na desce konektor nebo se používají jen uvnitř počítače. Zrušte zaškrtnutí «Fyzický port» u těch, do kterých nic nezapojíte: nebudou se zobrazovat. Zapojte zařízení a uvidíte, o který port jde."
+msgstr ""
+"Počítač uvádí všechny linky USB, které mají jeho čipy, i ty, které nemají na "
+"desce konektor nebo se používají jen uvnitř počítače. Zrušte zaškrtnutí "
+"«Fyzický port» u těch, do kterých nic nezapojíte: nebudou se zobrazovat. "
+"Zapojte zařízení a uvidíte, o který port jde."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Rozpoznat port"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Fyzický port"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Umístění"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Neuvedeno"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Přední strana"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Zadní strana"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Volný"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Zapojte zařízení do portu, který chcete rozpoznat, nebo nějaké odpojte: jeho řádek se zvýrazní."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Tento port je {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

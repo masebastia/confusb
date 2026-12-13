@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Português\n"
@@ -418,7 +418,7 @@ msgstr "Esquecer os dispositivos conhecidos"
 msgid "The next time they are connected they will count as new"
 msgstr "Da próxima vez que forem ligados, contarão como novos"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "Portas USB"
@@ -427,12 +427,12 @@ msgstr "Portas USB"
 msgid "Web access (for servers)"
 msgstr "Acesso web (para servidores)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Repor"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Fechar"
 
@@ -440,7 +440,9 @@ msgstr "Fechar"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Indique quais portas são conectores físicos que pode usar e onde estão: à frente ou atrás. As portas que não são físicas não são mostradas."
+msgstr ""
+"Indique quais portas são conectores físicos que pode usar e onde estão: à "
+"frente ou atrás. As portas que não são físicas não são mostradas."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -797,37 +799,60 @@ msgstr "Configuração"
 msgid "Can it be configured?"
 msgstr "Pode ser configurado?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "O computador lista todas as linhas USB dos seus chips, mesmo as que não têm conector na placa ou que só são usadas dentro do computador. Desmarque «Porta física» nas que não consegue ligar nada: não serão mostradas. Ligue um dispositivo para ver que porta é."
+msgstr ""
+"O computador lista todas as linhas USB dos seus chips, mesmo as que não têm "
+"conector na placa ou que só são usadas dentro do computador. Desmarque "
+"«Porta física» nas que não consegue ligar nada: não serão mostradas. Ligue "
+"um dispositivo para ver que porta é."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Identificar uma porta"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Porta física"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Localização"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Não indicada"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Frontal"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Traseira"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Livre"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Ligue um dispositivo à porta que quer identificar, ou desligue um: a linha dela será realçada."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Essa porta é {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

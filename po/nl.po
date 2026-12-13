@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:27+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Nederlands\n"
@@ -422,7 +422,7 @@ msgstr "Bekende apparaten vergeten"
 msgid "The next time they are connected they will count as new"
 msgstr "De volgende keer dat ze worden aangesloten, tellen ze als nieuw"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB-poorten"
@@ -431,12 +431,12 @@ msgstr "USB-poorten"
 msgid "Web access (for servers)"
 msgstr "Webtoegang (voor servers)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Herstellen"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Sluiten"
 
@@ -444,7 +444,10 @@ msgstr "Sluiten"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Geef aan welke poorten fysieke aansluitingen zijn die u kunt gebruiken en waar ze zitten: aan de voor- of achterkant. Poorten die niet fysiek zijn, worden niet getoond."
+msgstr ""
+"Geef aan welke poorten fysieke aansluitingen zijn die u kunt gebruiken en "
+"waar ze zitten: aan de voor- of achterkant. Poorten die niet fysiek zijn, "
+"worden niet getoond."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -801,37 +804,60 @@ msgstr "Configuratie"
 msgid "Can it be configured?"
 msgstr "Kan het worden geconfigureerd?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "De computer toont alle USB-lijnen van zijn chips, ook die zonder aansluiting op het moederbord of die alleen binnen in de computer worden gebruikt. Haal het vinkje weg bij «Fysieke poort» voor poorten waarin u niets kunt steken: ze worden niet getoond. Steek een apparaat in om te zien welke poort het is."
+msgstr ""
+"De computer toont alle USB-lijnen van zijn chips, ook die zonder aansluiting "
+"op het moederbord of die alleen binnen in de computer worden gebruikt. Haal "
+"het vinkje weg bij «Fysieke poort» voor poorten waarin u niets kunt steken: "
+"ze worden niet getoond. Steek een apparaat in om te zien welke poort het is."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Poort identificeren"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Fysieke poort"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Locatie"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Niet opgegeven"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Voorkant"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Achterkant"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Vrij"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Steek een apparaat in de poort die u wilt identificeren, of haal er een uit: de rij ervan wordt gemarkeerd."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Die poort is {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

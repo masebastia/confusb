@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:41+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Gaeilge\n"
@@ -422,7 +422,7 @@ msgstr "Déan dearmad ar ghléasanna aitheanta"
 msgid "The next time they are connected they will count as new"
 msgstr "An chéad uair eile a nascfar iad, áireofar mar nua iad"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "Calafoirt USB"
@@ -431,12 +431,12 @@ msgstr "Calafoirt USB"
 msgid "Web access (for servers)"
 msgstr "Rochtain ghréasáin (do fhreastalaithe)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Athshocraigh"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Dún"
 
@@ -444,7 +444,10 @@ msgstr "Dún"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Cuir in iúl cé na calafoirt atá ina soicéid fhisiciúla is féidir leat a úsáid agus cá bhfuil siad: chun tosaigh nó chun cúil. Ní thaispeántar na calafoirt nach bhfuil fisiciúil."
+msgstr ""
+"Cuir in iúl cé na calafoirt atá ina soicéid fhisiciúla is féidir leat a "
+"úsáid agus cá bhfuil siad: chun tosaigh nó chun cúil. Ní thaispeántar na "
+"calafoirt nach bhfuil fisiciúil."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -800,37 +803,61 @@ msgstr "Cumraíocht"
 msgid "Can it be configured?"
 msgstr "An féidir é a chumrú?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "Liostálann an ríomhaire gach líne USB atá ag a sceallóga, fiú iad siúd nach bhfuil soicéad acu ar an mbunchlár nó nach n-úsáidtear ach taobh istigh den ríomhaire. Díthiceáil «Calafort fisiciúil» do na cinn nach féidir leat aon rud a phlocáil isteach iontu: ní thaispeánfar iad. Plocáil feiste isteach le feiceáil cén calafort é."
+msgstr ""
+"Liostálann an ríomhaire gach líne USB atá ag a sceallóga, fiú iad siúd nach "
+"bhfuil soicéad acu ar an mbunchlár nó nach n-úsáidtear ach taobh istigh den "
+"ríomhaire. Díthiceáil «Calafort fisiciúil» do na cinn nach féidir leat aon "
+"rud a phlocáil isteach iontu: ní thaispeánfar iad. Plocáil feiste isteach le "
+"feiceáil cén calafort é."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Aithin calafort"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Calafort fisiciúil"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Suíomh"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Gan socrú"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Tosaigh"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Cúl"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Saor"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Cealaigh"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Plocáil feiste isteach sa chalafort ba mhaith leat a aithint, nó bain ceann amach: aibhseofar a shraith."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Is é {name} an calafort sin."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

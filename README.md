@@ -52,7 +52,8 @@ confusb detects that and offers to install it.
   connector on the board either (the chipset declares all its USB lines and the firmware marks them all as pluggable,
   and some are only used inside the computer), so the total can include ports that do not exist. **Settings → USB
   ports → Describe the ports** lists every port the application reads, with a **Physical port** box (ticked by
-  default) and a **Location** (front or rear) for each one. Plug a device in and you see which row it falls in. The
+  default) and a **Location** (front or rear) for each one. The **Identify a port** button waits for you to plug a
+  device in (or unplug one) and highlights the row of the port where it happened. The
   ports you untick are not shown in the card, not counted as free and not suggested in the tips, even if something
   inside the computer talks to them (they are not there for you to use); the card says how many are hidden, and the
   same dialog brings them back. Whatever you plug into them still shows up as a device.

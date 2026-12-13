@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:25+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Deutsch\n"
@@ -421,7 +421,7 @@ msgstr "Bekannte Geräte vergessen"
 msgid "The next time they are connected they will count as new"
 msgstr "Beim nächsten Anschließen gelten sie wieder als neu"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB-Anschlüsse"
@@ -430,12 +430,12 @@ msgstr "USB-Anschlüsse"
 msgid "Web access (for servers)"
 msgstr "Webzugriff (für Server)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Schließen"
 
@@ -443,7 +443,10 @@ msgstr "Schließen"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Geben Sie an, welche Anschlüsse echte Buchsen sind, die Sie benutzen können, und wo sie sitzen: vorn oder hinten. Anschlüsse, die nicht physisch vorhanden sind, werden nicht angezeigt."
+msgstr ""
+"Geben Sie an, welche Anschlüsse echte Buchsen sind, die Sie benutzen können, "
+"und wo sie sitzen: vorn oder hinten. Anschlüsse, die nicht physisch "
+"vorhanden sind, werden nicht angezeigt."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -801,37 +804,61 @@ msgstr "Konfiguration"
 msgid "Can it be configured?"
 msgstr "Lässt es sich konfigurieren?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "Der Computer listet alle USB-Leitungen seiner Chips auf, auch solche ohne Buchse auf dem Mainboard oder die nur im Inneren des Computers verwendet werden. Entfernen Sie das Häkchen bei «Physischer Anschluss» für alle, in die sich nichts stecken lässt: Sie werden nicht angezeigt. Stecken Sie ein Gerät an, um zu sehen, welcher Anschluss es ist."
+msgstr ""
+"Der Computer listet alle USB-Leitungen seiner Chips auf, auch solche ohne "
+"Buchse auf dem Mainboard oder die nur im Inneren des Computers verwendet "
+"werden. Entfernen Sie das Häkchen bei «Physischer Anschluss» für alle, in "
+"die sich nichts stecken lässt: Sie werden nicht angezeigt. Stecken Sie ein "
+"Gerät an, um zu sehen, welcher Anschluss es ist."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Anschluss identifizieren"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Physischer Anschluss"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Position"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Nicht angegeben"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Vorderseite"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Rückseite"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Frei"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Stecken Sie ein Gerät in den Anschluss, den Sie identifizieren möchten, oder ziehen Sie eines ab: Die Zeile des Anschlusses wird hervorgehoben."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Dieser Anschluss ist {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

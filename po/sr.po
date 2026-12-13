@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:34+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Српски\n"
@@ -416,7 +416,7 @@ msgstr "Заборави познате уређаје"
 msgid "The next time they are connected they will count as new"
 msgstr "Следећи пут када се прикључе, сматраће се новим"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB прикључци"
@@ -425,12 +425,12 @@ msgstr "USB прикључци"
 msgid "Web access (for servers)"
 msgstr "Веб приступ (за сервере)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Врати подразумевано"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Затвори"
 
@@ -438,7 +438,9 @@ msgstr "Затвори"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Означите који су прикључци физички конектори које можете да користите и где се налазе: спреда или позади. Прикључци који нису физички не приказују се."
+msgstr ""
+"Означите који су прикључци физички конектори које можете да користите и где "
+"се налазе: спреда или позади. Прикључци који нису физички не приказују се."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -792,37 +794,60 @@ msgstr "Конфигурација"
 msgid "Can it be configured?"
 msgstr "Може ли се конфигурисати?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "Рачунар наводи све USB линије које имају његови чипови, чак и оне које немају конектор на матичној плочи или се користе само унутар рачунара. Искључите «Физички прикључак» за оне у које не можете ништа да укључите: неће се приказивати. Укључите уређај да видите о ком је прикључку реч."
+msgstr ""
+"Рачунар наводи све USB линије које имају његови чипови, чак и оне које "
+"немају конектор на матичној плочи или се користе само унутар рачунара. "
+"Искључите «Физички прикључак» за оне у које не можете ништа да укључите: "
+"неће се приказивати. Укључите уређај да видите о ком је прикључку реч."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Препознај прикључак"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Физички прикључак"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Положај"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Није наведено"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Спреда"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Позади"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Слободан"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Откажи"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Укључите уређај у прикључак који желите да препознате или искључите неки: његов ред ће бити истакнут."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Тај прикључак је {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

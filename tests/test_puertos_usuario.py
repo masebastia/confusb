@@ -33,6 +33,10 @@ def enchufar(s: SysfsFalso, hub: str, n: int, ocupante: str, producto: str = "Pe
     os.symlink(f"../../{ocupante}", f"{base}/device")
 
 
+def desenchufar(s: SysfsFalso, hub: str, n: int):
+    os.remove(f"{s.raiz}/{hub}/{s._interfaz(hub)}/{hub}-port{n}/device")
+
+
 def equipo_pci() -> SysfsFalso:
     """El equipo de las pruebas de puertos (puertos 2, 3 y 5 de usuario, el 1 cableado por dentro) con los hubs raíz
     colgando de un controlador PCI."""
@@ -322,6 +326,104 @@ class PruebasDialogo(GtkBase):
         enchufar(self.s, "usb1", 2, "1-2", "Flash drive")
         self.assertTrue(d._sondear())
         self.assertEqual(d.filas[P2]["hay"].get_label(), "Flash drive")
+
+    # ----------------------------------------------------- «Identificar un puerto»
+    def _identificar(self):
+        self.dialogo.identificar.emit("clicked")
+
+    def test_identificar_espera_y_dice_que_hacer(self):
+        d = self.dialogo
+        self.assertFalse(d.estado.get_visible())
+        self._identificar()
+        self.assertTrue(d.buscando)
+        self.assertEqual(d.identificar.get_label(), "Cancel")
+        self.assertTrue(d.estado.get_visible())
+        self.assertIn("Plug a device", d.estado.get_label())
+        self.assertTrue(d._sondear())                      # sin cambios sigue esperando
+        self.assertTrue(d.buscando)
+        self.assertEqual(d.encontrado, "")
+
+    def test_al_enchufar_algo_marca_la_fila_de_ese_puerto_y_dice_cual_es(self):
+        d = self.dialogo
+        self._identificar()
+        enchufar(self.s, "usb1", 2, "1-2", "Flash drive")
+        d._sondear()
+        self.assertFalse(d.buscando)
+        self.assertEqual(d.encontrado, P2)
+        self.assertTrue(d.filas[P2]["caja"].has_css_class("encontrada"))
+        self.assertFalse(d.filas[P3]["caja"].has_css_class("encontrada"))
+        self.assertEqual(d.estado.get_label(), "That port is USB 3.1 · Bus 1, port 2.")
+        self.assertTrue(d.estado.get_visible())
+        self.assertEqual(d.identificar.get_label(), "Identify a port")
+
+    def test_al_desenchufar_algo_tambien_lo_identifica(self):
+        d = self.dialogo
+        self._identificar()
+        desenchufar(self.s, "usb1", 5)
+        d._sondear()
+        self.assertEqual(d.encontrado, P5)
+        self.assertEqual(d.filas[P5]["hay"].get_label(), "Free")
+
+    def test_lo_que_ya_estaba_enchufado_no_cuenta_y_tras_encontrar_ya_no_busca(self):
+        d = self.dialogo
+        self._identificar()
+        d._sondear()
+        self.assertEqual(d.encontrado, "")                 # el SSD y el teclado ya estaban: no es un cambio
+        enchufar(self.s, "usb1", 2, "1-2", "Flash drive")
+        d._sondear()
+        desenchufar(self.s, "usb1", 5)
+        d._sondear()
+        self.assertEqual(d.encontrado, P2)                 # el segundo cambio llega con la búsqueda ya terminada
+
+    def test_un_cambio_en_un_puerto_interno_no_se_toma_por_el_buscado(self):
+        d = self.dialogo
+        self._identificar()
+        enchufar(self.s, "usb1", 1, "1-1", "Bluetooth")     # el 1 es el cableado por dentro: no está en la lista
+        d._sondear()
+        self.assertTrue(d.buscando)
+        self.assertEqual(d.encontrado, "")
+
+    def test_cancelar_deja_el_boton_y_el_texto_como_estaban(self):
+        d = self.dialogo
+        self._identificar()
+        self._identificar()
+        self.assertEqual((d.buscando, d.identificar.get_label(), d.estado.get_visible()),
+                         (False, "Identify a port", False))
+        enchufar(self.s, "usb1", 2, "1-2")
+        d._sondear()
+        self.assertEqual(d.encontrado, "")                 # ya no se estaba buscando
+
+    def test_buscar_otra_vez_quita_la_marca_anterior(self):
+        d = self.dialogo
+        self._identificar()
+        enchufar(self.s, "usb1", 2, "1-2")
+        d._sondear()
+        self.assertTrue(d.filas[P2]["caja"].has_css_class("encontrada"))
+        self._identificar()
+        self.assertFalse(d.filas[P2]["caja"].has_css_class("encontrada"))
+        self.assertEqual(d.encontrado, "")
+        desenchufar(self.s, "usb1", 3)
+        d._sondear()
+        self.assertEqual(d.encontrado, P3)
+        self.assertTrue(d.filas[P3]["caja"].has_css_class("encontrada"))
+
+    def test_si_un_puerto_estaba_sin_marcar_como_fisico_tambien_se_identifica(self):
+        d = self.dialogo
+        d.filas[P2]["fisico"].set_active(False)
+        self._identificar()
+        enchufar(self.s, "usb1", 2, "1-2")
+        d._sondear()
+        self.assertEqual(d.encontrado, P2)
+        self.assertFalse(d.filas[P2]["fisico"].get_active())          # identificarlo no cambia lo que se dijo
+        self.assertEqual(self.ajustes.puertos_usuario, {P2: {"fisico": False}})
+
+    def test_si_leer_los_puertos_falla_mientras_se_busca_no_se_rompe(self):
+        d = self.dialogo
+        self._identificar()
+        d.leer = mock.Mock(side_effect=OSError("sin sysfs"))
+        self.assertTrue(d._sondear())
+        self.assertTrue(d.buscando)
+
 
     def test_cerrar_vuelve_a_configuracion_y_para_el_reloj(self):
         d = self.dialogo

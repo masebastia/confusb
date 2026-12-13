@@ -53,7 +53,8 @@ interfaz en inglés.*
   en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables, y algunas son solo
   de uso interno), así que el total puede incluir puertos que no existen. **Configuración → Puertos USB → Describir los
   puertos** enseña todos los puertos que lee la aplicación, cada uno con una casilla **Puerto físico** (marcada por
-  defecto) y una **Ubicación** (frontal o trasera). Si enchufas algo, ves en qué fila cae. Los puertos que desmarques no
+  defecto) y una **Ubicación** (frontal o trasera). El botón **Identificar un puerto** espera a que enchufes
+  (o desenchufes) algo y resalta la fila del puerto donde ha pasado. Los puertos que desmarques no
   se muestran en la tarjeta, no cuentan como libres ni salen en los consejos, aunque algo interno del equipo se comunique
   con ellos (no están para que los uses); la tarjeta dice cuántos hay ocultos y el mismo diálogo los devuelve. Lo que
   se enchufe en ellos sigue saliendo como dispositivo.

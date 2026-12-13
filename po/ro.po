@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:28+0100\n"
+"POT-Creation-Date: 2026-12-13 08:41+0100\n"
 "PO-Revision-Date: 2026-11-22 13:29+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Română\n"
@@ -417,7 +417,7 @@ msgstr "Uită dispozitivele cunoscute"
 msgid "The next time they are connected they will count as new"
 msgstr "La următoarea conectare vor fi considerate noi"
 
-#: confusb/componentes.py:664 confusb/editorpuertos.py:42
+#: confusb/componentes.py:664 confusb/editorpuertos.py:43
 #: confusb/panelinferior.py:34 confusb/vistapuertos.py:64 confusb/web.py:60
 msgid "USB ports"
 msgstr "Porturi USB"
@@ -426,12 +426,12 @@ msgstr "Porturi USB"
 msgid "Web access (for servers)"
 msgstr "Acces web (pentru servere)"
 
-#: confusb/componentes.py:670 confusb/editorpuertos.py:57
+#: confusb/componentes.py:670 confusb/editorpuertos.py:68
 msgid "Reset"
 msgstr "Resetează"
 
 #: confusb/componentes.py:670 confusb/componentes.py:845
-#: confusb/editorpuertos.py:57
+#: confusb/editorpuertos.py:68
 msgid "Close"
 msgstr "Închide"
 
@@ -439,7 +439,9 @@ msgstr "Închide"
 msgid ""
 "Say which ports are physical connectors that you can use and where they are, "
 "front or rear. The ports that are not physical are not shown."
-msgstr "Indicați care porturi sunt conectori fizici pe care îi puteți folosi și unde se află: în față sau în spate. Porturile care nu sunt fizice nu sunt afișate."
+msgstr ""
+"Indicați care porturi sunt conectori fizici pe care îi puteți folosi și unde "
+"se află: în față sau în spate. Porturile care nu sunt fizice nu sunt afișate."
 
 #: confusb/componentes.py:676
 msgid "Describe the ports…"
@@ -795,37 +797,60 @@ msgstr "Configurare"
 msgid "Can it be configured?"
 msgstr "Poate fi configurat?"
 
-#: confusb/editorpuertos.py:50
+#: confusb/editorpuertos.py:54
 msgid ""
 "The computer lists every USB line its chips have, even those with no "
 "connector on the board or that are only used inside the computer. Untick "
 "«Physical port» for the ones you cannot plug anything into: they will not be "
 "shown. Plug a device in to see which port it is."
-msgstr "Calculatorul listează toate liniile USB ale cipurilor sale, chiar și pe cele fără conector pe placa de bază sau folosite doar în interiorul calculatorului. Debifați «Port fizic» pentru cele în care nu puteți conecta nimic: nu vor fi afișate. Conectați un dispozitiv ca să vedeți ce port este."
+msgstr ""
+"Calculatorul listează toate liniile USB ale cipurilor sale, chiar și pe cele "
+"fără conector pe placa de bază sau folosite doar în interiorul "
+"calculatorului. Debifați «Port fizic» pentru cele în care nu puteți conecta "
+"nimic: nu vor fi afișate. Conectați un dispozitiv ca să vedeți ce port este."
 
-#: confusb/editorpuertos.py:79
+#: confusb/editorpuertos.py:58 confusb/editorpuertos.py:165
+msgid "Identify a port"
+msgstr "Identificați un port"
+
+#: confusb/editorpuertos.py:90
 msgid "Physical port"
 msgstr "Port fizic"
 
-#: confusb/editorpuertos.py:83
+#: confusb/editorpuertos.py:94
 msgid "Location"
 msgstr "Locație"
 
-#: confusb/editorpuertos.py:84
+#: confusb/editorpuertos.py:95
 msgid "Not set"
 msgstr "Nespecificată"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Front"
 msgstr "Față"
 
-#: confusb/editorpuertos.py:84 confusb/puertos.py:30
+#: confusb/editorpuertos.py:95 confusb/puertos.py:30
 msgid "Rear"
 msgstr "Spate"
 
-#: confusb/editorpuertos.py:107 confusb/vistapuertos.py:29 confusb/web.py:65
+#: confusb/editorpuertos.py:118 confusb/vistapuertos.py:29 confusb/web.py:65
 msgid "Free"
 msgstr "Liber"
+
+#: confusb/editorpuertos.py:157
+msgid "Cancel"
+msgstr "Anulați"
+
+#: confusb/editorpuertos.py:158
+msgid ""
+"Plug a device into the port you want to identify, or unplug one: its row "
+"will be highlighted."
+msgstr "Conectați un dispozitiv la portul pe care doriți să-l identificați sau deconectați unul: rândul lui va fi evidențiat."
+
+#: confusb/editorpuertos.py:180
+#, python-brace-format
+msgid "That port is {name}."
+msgstr "Acel port este {name}."
 
 #: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:464
 #: confusb/web.py:64

@@ -13,7 +13,7 @@
 %global app_id es.masebastia.confusb
 
 Name:           confusb
-Version:        0.2.15
+Version:        0.2.16
 Release:        1%{?dist}
 Summary:        USB device information and driver finder for the desktop
 License:        GPL-3.0-or-later
@@ -326,5 +326,7 @@ fi
 %{_unitdir}/confusb-web.service
 
 %changelog
+* Sun Dec 13 2026 Marcos Sebastiá - 0.2.16-1
+- New upstream version (see the Debian changelog for the details).
 * Sun Dec 13 2026 Marcos Sebastiá - 0.2.15-1
 - First RPM package: confusb-common, confusb and confusb-web.

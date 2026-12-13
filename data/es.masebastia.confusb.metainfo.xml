@@ -82,6 +82,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.16" date="2026-12-13">
+      <description>
+        <p>The main window shows the devices in a single row with an arrow on each side, and each occupied port inside the card of its device; the ports card is now "Free USB ports". The related applications come from what the device is, not from words of its name. The detail of a device and the output of a command are sub windows that stay on top of the main window, one at a time, without the logo. Reopening as administrator keeps the theme and opens applications as the user. confusb talks to the package manager of the distribution (apt, dnf, pacman or zypper), and the sources carry the recipes for RPM, Arch and Flatpak. The web access for servers warns that the firewall port has to be opened by hand.</p>
+        <p xml:lang="es">La ventana principal enseña los dispositivos en una sola fila con una flecha a cada lado, y cada puerto ocupado dentro de la tarjeta de su dispositivo; la tarjeta de puertos pasa a ser «Puertos USB libres». Las aplicaciones relacionadas salen de lo que es el dispositivo, no de palabras de su nombre. El detalle de un dispositivo y la salida de una orden son subventanas que van siempre encima de la principal, de una en una y sin logo. Reabrir como administrador mantiene el tema y abre las aplicaciones como el usuario. confusb habla con el gestor de paquetes de la distribución (apt, dnf, pacman o zypper) y las fuentes traen las recetas para RPM, Arch y Flatpak. El acceso web para servidores avisa de que el puerto del cortafuegos hay que abrirlo a mano.</p>
+      </description>
+    </release>
     <release version="0.2.15" date="2026-12-13">
       <description>
         <p>The USB ports card only shows, and counts, the ports where something has been plugged in: the computer lists USB lines that have no connector on the board and cannot say which are real, so a port that has been used is a port and one that has never been used is left out (the card says how many). Each port has a Location selector (front or rear). The activity card shrinks its rows and text when many devices are connected.</p>

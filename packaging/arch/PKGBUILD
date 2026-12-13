@@ -10,7 +10,7 @@
 
 pkgbase=confusb
 pkgname=(confusb-common confusb confusb-web)
-pkgver=0.2.15
+pkgver=0.2.16
 pkgrel=1
 arch=(any)
 url=https://github.com/masebastia/confusb

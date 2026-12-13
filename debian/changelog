@@ -1,3 +1,33 @@
+confusb (0.2.16-1) unstable; urgency=medium
+
+  * Main window: the device cards go in a single row that scrolls
+    horizontally with an arrow on each side, all of the same height, and each
+    occupied port is shown inside the card of its device ("Plugged into": type
+    of port, speed it works at, where it is and the "Location" selector). The
+    ports card is now "Free USB ports" and only lists the free ones.
+  * Fixed: the "Location" selector of a device card could not be used.
+  * "Related applications" now come from what the device is (webcam, card
+    reader, drive, Bluetooth, audio, printer, keyboard and mouse), not from
+    the words of its name: the installed applications that serve for it, with
+    an "Open" button, or else the most suitable ones that Software offers.
+    OBS Studio is known as a webcam application.
+  * Reopening as administrator keeps the theme of the user and opens the
+    applications as that user.
+  * Other distributions: confusb talks to the package manager of the
+    distribution (apt, dnf, pacman or zypper). The sources now carry the
+    recipes for an RPM (Fedora, openSUSE), an Arch PKGBUILD and a Flatpak
+    manifest; none of them is published as a package yet.
+  * The detail of a device and the output of a command are sub windows: they
+    stay on top of the main window, which cannot be used meanwhile, there is
+    only one at a time and they carry no logo.
+  * Web access for servers: when it listens on the network, "confusb --web
+    enable", "--web status" and the settings dialog say that the port has to
+    be opened by hand in the firewall by the administrator. confusb never
+    changes firewalls.
+  * New texts translated in all the languages.
+
+ -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 18:30:00 +0100
+
 confusb (0.2.15-1) unstable; urgency=medium
 
   * The USB ports card no longer counts ports that do not exist. The computer

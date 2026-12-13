@@ -10,6 +10,7 @@ let estado = null;                // la última respuesta de /api/estado
 let vista = { tipo: "lista" };    // lista | detalle
 let temporizador = null;
 let fallos = 0;
+let idiomaDePagina = "";          // el idioma en que se pidieron los textos: si el servicio cambia de idioma, la página se recarga
 
 // ------------------------------------------------------------------------------------------------- utilidades
 function h(etiqueta, atributos, ...hijos) {
@@ -56,10 +57,10 @@ async function api(ruta, cuerpo) {
 }
 
 // ------------------------------------------------------------------------------------------ marco de las vistas
-// El emblema o el logo, con la variante de colores para el tema claro (como hace la ventana de escritorio).
+// El emblema o el logo, con la variante de colores para el tema claro (como hace la ventana de escritorio). Van las dos
+// imágenes y la hoja de estilos enseña la del tema que toca: el del sistema o el que fuerza un fondo de color liso.
 function imagenMarca(clase, oscuro = "/icono.svg", claro = "/icono-claro.svg") {
-  return h("picture", null, h("source", { media: "(prefers-color-scheme: light)", srcset: claro }),
-           h("img", { class: clase, src: oscuro, alt: "" }));
+  return [h("img", { class: clase + " marca-oscura", src: oscuro, alt: "" }), h("img", { class: clase + " marca-clara", src: claro, alt: "" })];
 }
 
 async function salir() {
@@ -88,12 +89,14 @@ function pintarEntrada(mensaje) {
 // ------------------------------------------------------------------------------------------------ cabecera
 let cab = null;
 function cabecera() {
-  cab = { admin: h("div"), equipo: h("div", { class: "marca-sub equipo" }) };
+  cab = { admin: h("div"), equipo: h("div", { class: "marca-sub equipo" }), idioma: selectorIdioma() };
   return h("header", { class: "cabecera" },
     imagenMarca("emblema"),
     h("div", { class: "marca" }, h("b", null, "CONFUSB"), h("span", { class: "marca-sub" }, T.subtitulo)),
     h("div", { class: "sistema" }, cab.admin, cab.equipo),
     h("div", { class: "botones-cabecera" },
+      h("button", { class: "suave", id: "boton-ajustes", onclick: abrirAjustes }, "🎨  " + T.ajustes),
+      cab.idioma,
       h("button", { onclick: () => refrescar() }, "🔄  " + T.actualizar),
       h("button", { class: "suave", onclick: salir }, T.salir)));
 }
@@ -104,7 +107,193 @@ function actualizarCabecera() {
   cab.admin.textContent = (estado.administrador ? "✔  " + T.administrador : "⚠  " + T.no_administrador);
   const [usada, total] = estado.ram;
   cab.equipo.textContent = [estado.cpu, total ? T.ram + " " + tam(usada) + " / " + tam(total) : ""].filter(Boolean).join("  ·  ");
+  cab.idioma.disabled = !estado.acciones;                  // cambiar el idioma se guarda en el servidor: con acciones apagadas, no
+  cab.idioma.title = estado.acciones ? T.idioma : T.solo_lectura;
+  if (cab.idioma.value !== estado.idioma && document.activeElement !== cab.idioma) cab.idioma.value = estado.idioma;
 }
+
+// ----------------------------------------------------------------------------------- idioma y ajustes de aspecto
+// El idioma es el del servicio (el de lo que el servidor traduce): cambiarlo se guarda en su configuración, como
+// «confusb --web enable --lang». Los ajustes de aspecto (ajustes.js) son de cada navegador y no se mandan a ningún sitio.
+let apariencia = null;            // lo que ofrece /api/apariencia: los idiomas y los nombres de las opciones
+let aparienciaPendiente = null;
+
+function cargarApariencia() {
+  if (!aparienciaPendiente) {
+    aparienciaPendiente = api("/api/apariencia").then((d) => { apariencia = d; return d; }, (e) => { aparienciaPendiente = null; throw e; });
+  }
+  return aparienciaPendiente;
+}
+
+function selectorIdioma() {
+  const sel = h("select", { class: "idioma", title: T.idioma, "aria-label": T.idioma, disabled: true });
+  const poblar = (d) => {
+    sel.replaceChildren(...d.idiomas.map(([codigo, bandera, nombre]) => h("option", { value: codigo }, bandera + " " + codigo.toUpperCase() + "   " + nombre)));
+    if (estado) sel.value = estado.idioma;
+    if (estado) sel.disabled = !estado.acciones;
+  };
+  if (apariencia) poblar(apariencia); else cargarApariencia().then(poblar, () => {});
+  sel.addEventListener("change", async () => {
+    const antes = estado ? estado.idioma : "";
+    sel.disabled = true;
+    try { await api("/api/idioma", { idioma: sel.value }); location.reload(); }                  // todos los textos se piden de nuevo
+    catch (e) {
+      if (e.sesion) return pintarEntrada();
+      sel.value = antes;
+      sel.disabled = !(estado && estado.acciones);
+      avisar(texto(T.error, { error: e.message }));
+    }
+  });
+  return sel;
+}
+
+let ajustes = cargarAjustes();
+let variablesDePaleta = [];       // las variables que el fondo de color liso tiene puestas ahora en <html>
+let pedidoPaleta = 0;
+const PALETA_GUARDADA = "confusb.paleta";
+
+function cargarAjustes() {
+  try { return limpiar(JSON.parse(localStorage.getItem(AJ.CLAVE))); } catch (e) { return limpiar(null); }
+}
+
+function guardarAjustes() {
+  try { localStorage.setItem(AJ.CLAVE, JSON.stringify(ajustes)); } catch (e) { /* sin almacenamiento: valen mientras esté la página */ }
+}
+
+// Pone (o quita, con null) la paleta de un fondo de color liso: el tema que hace falta para leer sobre él y sus colores.
+function ponerPaleta(p) {
+  const raizHtml = document.documentElement;
+  for (const n of variablesDePaleta) raizHtml.style.removeProperty(n);
+  variablesDePaleta = [];
+  raizHtml.classList.toggle("tema-oscuro", !!p && p.oscuro);
+  raizHtml.classList.toggle("tema-claro", !!p && !p.oscuro);
+  if (p) for (const [n, v] of Object.entries({ ...p.variables, "--fondo": "none" })) { raizHtml.style.setProperty(n, v); variablesDePaleta.push(n); }
+  coloresCache = null;                                       // el dibujo de la actividad lee los colores de la hoja de estilos
+  if (lista && lista.lienzo) lista.lienzo.dibujo.sucio = true;
+}
+
+// La paleta de un color la deduce el servidor, con la cuenta de la ventana de escritorio (color.derivar). La última se
+// guarda para que la página nazca ya con ella y no cambie de color al cargar.
+async function pedirPaleta(colorFondo) {
+  const pedido = ++pedidoPaleta;
+  try {
+    const p = await api("/api/paleta?color=" + encodeURIComponent(colorFondo));
+    if (pedido !== pedidoPaleta || ajustes.fondo !== "color" || ajustes.color_fondo !== colorFondo) return;
+    ponerPaleta(p);
+    try { localStorage.setItem(PALETA_GUARDADA, JSON.stringify({ color: colorFondo, ...p })); } catch (e) { /* no se guarda */ }
+  } catch (e) { /* sin sesión todavía: se vuelve a pedir al entrar */ }
+}
+
+function aplicarAspecto() {
+  const a = aspecto(ajustes), raizHtml = document.documentElement;
+  for (const [n, v] of Object.entries(a.variables)) { if (v === null) raizHtml.style.removeProperty(n); else raizHtml.style.setProperty(n, v); }
+  for (const [c, puesta] of Object.entries(a.clases)) raizHtml.classList.toggle(c, puesta);
+  if (ajustes.fondo !== "color") { pedidoPaleta++; return ponerPaleta(null); }
+  let guardada = null;
+  try { guardada = JSON.parse(localStorage.getItem(PALETA_GUARDADA)); } catch (e) { /* nada guardado */ }
+  if (guardada && guardada.color === ajustes.color_fondo && guardada.variables) ponerPaleta(guardada);
+  pedirPaleta(ajustes.color_fondo);
+}
+
+function cambiarAjustes(cambio) {
+  ajustes = limpiar({ ...ajustes, ...cambio });
+  guardarAjustes();
+  aplicarAspecto();
+  if (vista.tipo === "lista" && estado) actualizarLista();       // las lengüetas del panel de abajo salen o no
+  if (panelAjustes) panelAjustes.refrescar();                     // lo que depende de lo elegido (el desenfoque, el color del fondo)
+}
+
+function restablecerAjustes() {
+  ajustes = limpiar(null);
+  guardarAjustes();
+  aplicarAspecto();
+  if (vista.tipo === "lista" && estado) actualizarLista();
+  const nuevo = pintarAjustes();
+  panelAjustes.replaceWith(nuevo);
+  panelAjustes = nuevo;
+}
+
+let panelAjustes = null;
+
+function cerrarAjustes() {
+  if (!panelAjustes) return;
+  panelAjustes.remove();
+  panelAjustes = null;
+  document.removeEventListener("keydown", teclaAjustes);
+  document.getElementById("boton-ajustes")?.focus();
+}
+
+function teclaAjustes(ev) { if (ev.key === "Escape") cerrarAjustes(); }
+
+async function abrirAjustes() {
+  if (panelAjustes) return cerrarAjustes();
+  try { await cargarApariencia(); } catch (e) { /* sin los nombres de las opciones sale con sus claves */ }
+  if (panelAjustes) return;
+  panelAjustes = pintarAjustes();
+  document.body.append(panelAjustes);
+  document.addEventListener("keydown", teclaAjustes);
+  panelAjustes.querySelector("input, select").focus();
+}
+
+// El diálogo «Settings» de la ventana, con lo que tiene sentido en una página: el aspecto de las tarjetas y del fondo.
+// Lo de avisar al conectar un dispositivo, las cámaras y el propio acceso web son de la ventana (de la sesión del usuario).
+function pintarAjustes() {
+  const casilla = (texto_, clave, inactiva = false) => {
+    const caja = h("input", { type: "checkbox", checked: ajustes[clave], onchange: () => cambiarAjustes({ [clave]: caja.checked }) });
+    return h("label", { class: "casilla" + (inactiva ? " inactiva" : "") }, caja, h("span", null, texto_));
+  };
+  const deslizador = (texto_, clave, sufijo, inactivo = false) => {
+    const [min, max] = AJ.LIMITES[clave];
+    const valor = h("span", { class: "ajuste-valor" }, ajustes[clave] + sufijo);
+    const campo = h("input", { type: "range", min, max, value: ajustes[clave], disabled: inactivo, "aria-label": texto_, oninput: () => {
+      valor.textContent = campo.value + sufijo;
+      cambiarAjustes({ [clave]: Number(campo.value) });
+    } });
+    return h("div", { class: "ajuste-fila deslizador" + (inactivo ? " inactiva" : "") }, h("span", null, texto_), campo, valor);
+  };
+  const radios = (nombre, claves, etiquetas, elegida) => claves.map((k) => {
+    const r = h("input", { type: "radio", name: nombre, value: k, checked: k === elegida, onchange: () => { if (r.checked) cambiarAjustes({ [nombre]: k }); } });
+    return h("label", { class: "casilla" }, r, h("span", null, etiquetas[k] || k));
+  });
+  const nombres = (lista_) => Object.fromEntries((lista_ || []).map(([k, t]) => [k, t]));
+  const ap = apariencia || { colores: Object.keys(AJ.TITULOS).map((k) => [k, k, AJ.TITULOS[k]]), marcos: [], fondos: [] };
+  const colorTitulo = h("select", { "aria-label": T.color_titulo, onchange: () => cambiarAjustes({ titulo: colorTitulo.value }) },
+    ap.colores.map(([k, t]) => h("option", { value: k, selected: k === ajustes.titulo }, t)));
+  const colorFondo = h("input", { type: "color", value: ajustes.color_fondo, disabled: ajustes.fondo !== "color", "aria-label": T.color_fondo,
+                                  onchange: () => cambiarAjustes({ color_fondo: colorFondo.value }) });
+  const desenfoque = deslizador(T.desenfoque, "cristal_desenfoque", " px", !ajustes.cristal);
+  const filaColor = h("div", { class: "ajuste-fila" + (ajustes.fondo === "color" ? "" : " inactiva") }, h("span", null, T.color_fondo), colorFondo);
+  const cuerpo = h("div", { class: "ajustes-cuerpo" },
+    h("div", { class: "rubrica" }, T.ajustes_tarjetas.toLocaleUpperCase()),
+    deslizador(T.opacidad, "opacidad", " %"),
+    deslizador(T.esquinas, "esquinas", " px"),
+    casilla(T.cristal, "cristal"),
+    desenfoque,
+    h("div", { class: "ajuste-fila" }, h("span", null, T.color_titulo), colorTitulo),
+    h("div", null, T.marco),
+    radios("marco", AJ.MARCOS, nombres(ap.marcos), ajustes.marco),
+    casilla(T.sombra, "sombra"),
+    casilla(T.pie_tarjetas, "pie"),
+    casilla(T.ver_actividad, "actividad"),
+    casilla(T.ver_puertos, "puertos"),
+    h("div", { class: "rubrica" }, T.fondo_ventana.toLocaleUpperCase()),
+    radios("fondo", AJ.FONDOS, nombres(ap.fondos), ajustes.fondo),
+    filaColor);
+  const panel = h("aside", { class: "ajustes", role: "dialog", "aria-label": T.ajustes },
+    h("div", { class: "ajustes-cabeza" }, "🎨  " + T.ajustes),
+    cuerpo,
+    h("div", { class: "ajustes-pie" },
+      h("button", { class: "suave", onclick: restablecerAjustes }, T.restablecer),
+      h("button", { onclick: cerrarAjustes }, T.cerrar)));
+  panel.refrescar = () => {              // el desenfoque solo vale con el cristal y el color solo con el fondo de color
+    desenfoque.querySelector("input").disabled = !ajustes.cristal;
+    desenfoque.classList.toggle("inactiva", !ajustes.cristal);
+    colorFondo.disabled = ajustes.fondo !== "color";
+    filaColor.classList.toggle("inactiva", ajustes.fondo !== "color");
+  };
+  return panel;
+}
+
 
 // La barra de abajo: etiqueta de color, cuántos dispositivos hay y, a la derecha, qué servidor es.
 let barra = null;
@@ -398,7 +587,7 @@ function actualizarLista() {
   actualizarFlechas();
   // como en la ventana, una lengüeta sin nada que enseñar no se ofrece (el registro es solo de la web y siempre está)
   const conectados = estado.dispositivos.filter((d) => !d.raiz);
-  const hay = { actividad: conectados.length > 0, puertos: estado.puertos.hay, registro: true };
+  const hay = { actividad: conectados.length > 0 && ajustes.actividad, puertos: estado.puertos.hay && ajustes.puertos, registro: true };
   for (const [clave, boton] of lista.lenguetas) boton.hidden = !hay[clave];
   if (lista.pagina && !hay[lista.pagina]) { lista.tarjetaPanel.hidden = true; return; }
   lista.tarjetaPanel.hidden = !lista.pagina;
@@ -663,6 +852,7 @@ async function refrescar() {
   try {
     estado = await api("/api/estado");
     fallos = 0;
+    if (idiomaDePagina && estado.idioma !== idiomaDePagina) return location.reload();     // lo cambió otra pestaña u otro navegador
     document.documentElement.lang = estado.idioma || "en";
     document.title = "confusb · " + estado.equipo;
     vista.tipo === "detalle" ? actualizarDetalle() : actualizarLista();
@@ -678,6 +868,8 @@ async function refrescar() {
 
 async function arrancar() {
   try { estado = await api("/api/estado"); } catch (e) { return pintarEntrada(); }
+  idiomaDePagina = estado.idioma;
+  aplicarAspecto();                 // con un fondo de color, ya hay sesión para pedir su paleta
   enrutar();
   temporizador = setTimeout(refrescar, 2000);
 }
@@ -700,4 +892,5 @@ async function iniciar() {
   if (await entrarConFragmento()) arrancar();      // el token viaja tras «#»: no llega al servidor ni a ningún registro
 }
 
+aplicarAspecto();                    // lo guardado en este navegador, antes de dibujar nada
 iniciar();

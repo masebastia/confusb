@@ -184,7 +184,10 @@ Generate a new password; every open session stops being valid.
 Print the address with the password, to open it in the browser.
 .TP
 .BR actions\-on ", " actions\-off
-Allow or forbid installing what confusb suggests from the browser (read only).
+Allow or forbid installing what confusb suggests from the browser (read only). The same switch covers what the page
+writes about the server itself: where each USB port is and the language of the page, which the language selector of
+the page saves in
+.IR web.json .
 .RE
 .TP
 .B \-\-version

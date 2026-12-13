@@ -403,7 +403,17 @@ suggestions of drivers and applications as the window.
   never sends a command: only the identifier of an action that the server offered it (packages that came out of the
   search); they run one at a time and are recorded in the log (`journalctl -u confusb-web`). To make the page read-only:
   `sudo confusb --web actions-off` (allowed again with `actions-on`). The same switch covers the one thing the page
-  writes about the server itself: where each USB port is (front or rear), chosen in the "Location" selector.
+  writes about the server itself: where each USB port is (front or rear), chosen in the "Location" selector, and the
+  language of the page.
+- **Language and appearance.** The language selector of the page's header is the one of the window, but it changes the
+  language **of the service** (the same as `confusb --web enable --lang`): it is saved in `/etc/confusb/web.json` and
+  everything the server translates (the suggestions, what each device offers) changes with it, for everyone who has
+  the page open. The **Settings** button opens the same options as the window's dialog that make sense in a page: the
+  cards (opacity, corners, glass effect and blur, title color, frame, shadow, the "View information →" footer, whether
+  to show the activity and free-ports panels) and the background (the circuit board or a solid color; with a solid color
+  the dark or light theme is chosen to read on it, with the same calculation as the window). These are saved by **each
+  browser** (`localStorage`) and sent nowhere. What is about the desktop session is not in the page: what to do when a
+  device is connected, the cameras and the web access itself.
 - **USB ports.** As in the window, the "Free USB ports" panel lists the ports that something has been plugged into at
   least once: the computer declares USB lines that have no connector, and they only show by being used. The service
   learns them by itself and remembers them in `/var/lib/confusb/puertos.json`, so on a server that has just been

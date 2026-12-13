@@ -20,7 +20,7 @@ class PruebasColor(unittest.TestCase):
     def test_validacion(self):
         for bueno in ("#000000", "#FFFFFF", "#0a1120"):
             self.assertTrue(color.valido(bueno), bueno)
-        for malo in ("0a1120", "#0a112", "#0a11200", "#gggggg", "rojo", None, 5, ""):
+        for malo in ("0a1120", "#0a112", "#0a11200", "#gggggg", "rojo", None, 5, "", "#0a1120\n", " #0a1120"):
             self.assertFalse(color.valido(malo), malo)
 
     def test_claros_y_oscuros(self):

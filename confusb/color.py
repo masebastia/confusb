@@ -12,7 +12,7 @@ TEXTO_OSCURO: RGB = (22, 26, 31)       # texto sobre fondos claros
 
 
 def valido(texto) -> bool:
-    return isinstance(texto, str) and bool(PATRON.match(texto))
+    return isinstance(texto, str) and bool(PATRON.fullmatch(texto))      # (fullmatch: «$» dejaría pasar un salto de línea al final)
 
 
 def analizar(texto: str) -> RGB:

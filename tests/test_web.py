@@ -541,7 +541,7 @@ class PruebasPagina(unittest.TestCase):
 
     def test_la_pagina_no_usa_innerhtml_ni_estilos_en_linea(self):
         import re
-        for archivo in ("app.js", "lienzo.js"):
+        for archivo in ("app.js", "lienzo.js", "ajustes.js"):
             js = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.leer(archivo), flags=re.S)       # sin los comentarios
             for peligroso in (".innerHTML", ".outerHTML", "insertAdjacentHTML", "document.write", "eval("):
                 self.assertNotIn(peligroso, js, archivo)       # lo que dicta un aparato USB nunca se interpreta como HTML
@@ -557,7 +557,7 @@ class PruebasPagina(unittest.TestCase):
     def test_los_colores_que_lee_el_dibujo_estan_en_la_hoja_de_estilos(self):
         import re
         css = self.leer("estilo.css")
-        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")[:2]
         pedidos = set(re.findall(r'v\("(--[a-z]+)"\)', self.leer("app.js")))
         self.assertEqual(pedidos, {"--texto", "--tenue", "--borde", "--nodo", "--entrada", "--salida"})
         for variable in pedidos:
@@ -571,7 +571,7 @@ class PruebasPagina(unittest.TestCase):
     def test_el_dibujo_usa_los_colores_del_escritorio(self):
         import re
         css = self.leer("estilo.css")
-        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")[:2]
         with open(os.path.join(os.path.dirname(web.RECURSOS), "grafica.py"), encoding="utf-8") as f:
             azul_oscuro, azul_claro = re.search(r'return "(#[0-9a-f]{6})" if AJUSTES.oscuro else "(#[0-9a-f]{6})"', f.read()).groups()
         self.assertIn(f"--entrada: {azul_oscuro};", oscuro)           # hacia el dispositivo: el azul de la ventana
@@ -583,7 +583,7 @@ class PruebasPagina(unittest.TestCase):
 
     def test_la_paleta_de_la_web_es_la_de_la_ventana(self):
         css = self.leer("estilo.css")
-        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")[:2]
         for nombre, valores in (("oscuro", oscuro), ("claro", claro)):
             p = paleta.OSCURO if nombre == "oscuro" else paleta.CLARO
             for clave, variable in (("bg", "--bg"), ("bg2", "--bg2"), ("panel", "--panel"), ("border", "--borde"),

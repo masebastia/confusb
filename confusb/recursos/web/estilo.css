@@ -1,23 +1,39 @@
 /* confusb: interfaz web. Sin dependencias ni recursos externos.
    Es el estilo de la ventana de escritorio (recursos/estilo.css y paleta.py) llevado al navegador: la misma paleta
    (oscura o clara según el sistema), el mismo fondo de placa de circuito, tarjetas, cabecera, lengüetas y barra de estado. */
-:root {
+/* Los dos temas. Sin más, el del sistema; con un fondo de color liso (Settings) la página pone la clase «tema-oscuro» o
+   «tema-claro» según lo que haga falta para leer sobre ese color, como la ventana. El tema claro está dos veces: para el
+   sistema claro y para la clase (tests/test_web.py comprueba que son el mismo). */
+:root, :root.tema-oscuro {
   --bg: #0a1120; --bg2: #10203a; --panel: #111c2e; --panel-hover: #16243a; --borde: #1f3049;
   --texto: #e6edf3; --tenue: #8b9bb0; --ok: #3fb950; --aviso: #e3b341; --error: #f85149;
-  --tarjeta: rgba(17, 28, 46, 0.80); --tarjeta-hover: rgba(22, 36, 58, 0.88); --icono: transparent;
+  --tarjeta-rgb: 17 28 46; --tarjeta-hover-rgb: 22 36 58; --icono: transparent; --borde-cristal: rgba(255, 255, 255, 0.18);
   --acento-bg: #3584e4; --acento-fg: #ffffff; --acento: #78aeed;
   --entrada: #4da3ff; --salida: #3fb950; --nodo: var(--panel);
   --fondo: url(/fondo-oscuro.svg); --bg-sec: #0b1628;       /* el fondo liso de las ventanas secundarias (color.fondo_secundario) */
   --mono: "DejaVu Sans Mono", Consolas, "Liberation Mono", monospace;
+  /* lo que cambian los ajustes: la opacidad del tinte de las tarjetas y el redondeo de las esquinas */
+  --op: 0.80; --esquinas: 12px; --desenfoque: 18px;
+  --tarjeta: rgb(var(--tarjeta-rgb) / var(--op));
+  --tarjeta-hover: rgb(var(--tarjeta-hover-rgb) / min(1, calc(var(--op) + 0.08)));
 }
+:root.tema-oscuro { color-scheme: dark; }
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not(.tema-oscuro) {
     --bg: #f6f8fa; --bg2: #e8f0fb; --panel: #ffffff; --panel-hover: #f3f8ff; --borde: #d0d7de;
     --texto: #1f2328; --tenue: #656d76; --ok: #1a7f37; --aviso: #9a6700; --error: #cf222e;
-    --tarjeta: rgba(255, 255, 255, 0.80); --tarjeta-hover: rgba(243, 248, 255, 0.88); --icono: #3d4b61;
+    --tarjeta-rgb: 255 255 255; --tarjeta-hover-rgb: 243 248 255; --icono: #3d4b61; --borde-cristal: rgba(255, 255, 255, 0.86);
     --acento: #1c71d8; --entrada: #1c6fe0; --salida: #1a7f37; --nodo: #3d4b61;
     --fondo: url(/fondo-claro.svg); --bg-sec: #e8edf3;
   }
+}
+:root.tema-claro {
+  color-scheme: light;
+  --bg: #f6f8fa; --bg2: #e8f0fb; --panel: #ffffff; --panel-hover: #f3f8ff; --borde: #d0d7de;
+  --texto: #1f2328; --tenue: #656d76; --ok: #1a7f37; --aviso: #9a6700; --error: #cf222e;
+  --tarjeta-rgb: 255 255 255; --tarjeta-hover-rgb: 243 248 255; --icono: #3d4b61; --borde-cristal: rgba(255, 255, 255, 0.86);
+  --acento: #1c71d8; --entrada: #1c6fe0; --salida: #1a7f37; --nodo: #3d4b61;
+  --fondo: url(/fondo-claro.svg); --bg-sec: #e8edf3;
 }
 * { box-sizing: border-box; scrollbar-color: color-mix(in srgb, var(--texto) 30%, transparent) transparent; }
 html, body { margin: 0; height: 100%; color: var(--texto); background-color: var(--bg);
@@ -59,9 +75,18 @@ input[type=password] { font: inherit; color: var(--texto); background: var(--pan
 .cabecera .botones-cabecera { display: flex; gap: 8px; margin-left: auto; align-items: center; }
 
 /* ---- tarjetas ---- */
-.card, .modcard { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; }
+.card, .modcard { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--esquinas); padding: 14px 16px; }
 .modcard { cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
-.modcard:hover { background: var(--tarjeta-hover); border-color: var(--acento-bg); box-shadow: 0 0 14px color-mix(in srgb, var(--acento-bg) 35%, transparent); }
+.modcard:hover { background: var(--tarjeta-hover); }
+/* Settings: el marco (resaltado, suave o sin), la sombra, el cristal, el color de los títulos y el pie de las tarjetas */
+html:not(.marco-suave):not(.marco-sin) .modcard:hover { border-color: var(--acento-bg); box-shadow: 0 0 14px color-mix(in srgb, var(--acento-bg) 35%, transparent); }
+html.marco-sin .card, html.marco-sin .modcard, html.marco-sin .modcard:hover { border-color: transparent; }
+html.cristal .card, html.cristal .modcard { -webkit-backdrop-filter: blur(var(--desenfoque)); backdrop-filter: blur(var(--desenfoque));
+  border-color: var(--borde-cristal); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.26); }
+html.cristal.marco-sin .card, html.cristal.marco-sin .modcard { border-color: transparent; }
+html.sombra .card, html.sombra .modcard { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+html.titulo-color .mod-name, html.titulo-color .seccion { color: var(--color-titulo); }
+html.sin-pie .mod-pie { display: none; }
 .modcard:focus-visible { outline: 2px solid var(--acento-bg); outline-offset: 2px; }
 .cab { display: flex; align-items: center; gap: 10px; }
 .mod-icon { font-size: 22px; line-height: 1.2; background: var(--icono); border-radius: 10px; padding: 3px 6px; }
@@ -227,3 +252,32 @@ pre { background: color-mix(in srgb, var(--texto) 6%, transparent); border: 1px 
   .panel { padding: 0 8px; }
   .mejoras { margin: 8px 8px 0; }
 }
+
+/* ---- el emblema y el logo con los colores de cada tema: el del sistema o el que fuerza el fondo de color liso ---- */
+img.marca-clara { display: none !important; }
+@media (prefers-color-scheme: light) {
+  :root:not(.tema-oscuro) img.marca-oscura { display: none !important; }
+  :root:not(.tema-oscuro) img.marca-clara { display: block !important; }
+}
+:root.tema-claro img.marca-oscura { display: none !important; }
+:root.tema-claro img.marca-clara { display: block !important; }
+
+/* ---- el selector de idioma de la cabecera y el panel de «Settings» (a la derecha, como el diálogo de la ventana) ---- */
+select.idioma, .ajustes select { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 7px;
+  padding: 5px 8px; }
+select.idioma:disabled { opacity: .6; }
+.ajustes { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: min(400px, 100vw); display: flex; flex-direction: column;
+  background: var(--panel); border-left: 1px solid var(--borde); box-shadow: -8px 0 28px rgba(0, 0, 0, 0.35); }
+.ajustes-cabeza { padding: 16px 16px 0; font-size: 15px; font-weight: 700; }
+.ajustes-cuerpo { flex: 1 1 auto; overflow: auto; padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ajustes-pie { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--borde); }
+.ajustes .rubrica { margin-top: 14px; }
+.ajustes .rubrica:first-child { margin-top: 0; }
+.ajuste-fila { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.ajuste-fila.deslizador { display: grid; grid-template-columns: auto 1fr auto; }
+.ajuste-fila input[type=range] { width: 100%; accent-color: var(--acento-bg); }
+.ajuste-valor { min-width: 4.5em; text-align: right; font-family: var(--mono); font-size: 12px; color: var(--tenue); }
+.ajustes label.casilla { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.ajustes input[type=checkbox], .ajustes input[type=radio] { accent-color: var(--acento-bg); }
+.ajustes label.casilla.inactiva, .ajuste-fila.inactiva { opacity: .5; }
+.ajustes input[type=color] { width: 44px; height: 28px; padding: 0; border: 1px solid var(--borde); border-radius: 6px; background: var(--panel); }

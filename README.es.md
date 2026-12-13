@@ -406,7 +406,17 @@ abierta) y las mismas sugerencias de controladores y aplicaciones que la ventana
   servidor le ofreció (paquetes que salieron de la búsqueda), se ejecutan de una en una y quedan en el registro
   (`journalctl -u confusb-web`). Para que la página sea de solo lectura: `sudo confusb --web actions-off` (se
   vuelve a permitir con `actions-on`). El mismo interruptor cubre lo único que la página apunta sobre el propio
-  servidor: dónde está cada puerto USB (delante o detrás), que se elige en el desplegable «Ubicación».
+  servidor: dónde está cada puerto USB (delante o detrás), que se elige en el desplegable «Ubicación», y el idioma de la
+  página.
+- **Idioma y aspecto.** El selector de idioma de la cabecera de la página es el de la ventana, pero cambia el idioma
+  **del servicio** (lo mismo que `confusb --web enable --lang`): se guarda en `/etc/confusb/web.json` y cambia todo lo
+  que traduce el servidor (las sugerencias, lo que ofrece cada dispositivo), para todo el que tenga la página abierta.
+  El botón **Configuración** abre las opciones del diálogo de la ventana que tienen sentido en una página: las tarjetas
+  (opacidad, esquinas, efecto cristal y desenfoque, color del título, marco, sombra, el pie «Ver información →», si se
+  enseñan los paneles de actividad y de puertos libres) y el fondo (la placa de circuito o un color liso; con un color
+  liso se elige el tema oscuro o claro que haga falta para leer sobre él, con la misma cuenta que la ventana). Los
+  guarda **cada navegador** (`localStorage`) y no se mandan a ningún sitio. Lo que es de la sesión de escritorio no
+  está en la página: qué hacer al conectar un dispositivo, las cámaras y el propio acceso web.
 - **Puertos USB.** Como en la ventana, el panel «Puertos USB libres» enseña los puertos que han tenido algo enchufado
   alguna vez: el equipo declara líneas USB que no llevan conector y solo se ve cuáles son usándolas. El servicio los
   aprende solo y los recuerda en `/var/lib/confusb/puertos.json`, así que en un servidor recién instalado la lista se

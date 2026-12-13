@@ -31,8 +31,8 @@ import time
 from collections import deque
 from urllib.parse import parse_qs, urlsplit
 
-from . import (__version__, actividad, conexion, configuracion, fondosvg, funciones, i18n, iconos, jerarquia, paleta,
-               paquetes, puertos, resolver, sistema, sondas, usbinfo, webconf)
+from . import (__version__, actividad, color, conexion, configuracion, fondosvg, funciones, i18n, iconos, jerarquia, paleta,
+               paquetes, preferencias, puertos, resolver, sistema, sondas, usbinfo, webconf)
 from .i18n import N_, _
 
 INTERVALO = 2.0            # cada cuánto mira el servicio los dispositivos y lo que mueven
@@ -45,6 +45,7 @@ IGNORADOS = {"1d6b"}       # los hubs raíz de Linux Foundation no cuentan como 
 RECURSOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recursos")
 ESTATICOS = {"/": ("web/pagina.plantilla", "text/html; charset=utf-8"), "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
              "/lienzo.js": ("web/lienzo.js", "text/javascript; charset=utf-8"),
+             "/ajustes.js": ("web/ajustes.js", "text/javascript; charset=utf-8"),
              "/estilo.css": ("web/estilo.css", "text/css; charset=utf-8"), "/logo.svg": ("logo.svg", "image/svg+xml"),
              "/icono.svg": ("icono.svg", "image/svg+xml")}
 FONDOS = {"/fondo-oscuro.svg": True, "/fondo-claro.svg": False}       # el mismo fondo que la ventana, generado al pedirlo
@@ -71,6 +72,12 @@ TEXTOS = {
     "solo_lectura": N_("This server does not allow actions: the suggestions are read only."),
     "sin_conexion": N_("Connection with the server lost"), "error": N_("Error: {error}"),
     "ya_no_esta": N_("The device has been disconnected"), "lsusb": N_("lsusb -v output (full USB descriptors)"),
+    "ajustes": N_("Settings"), "ajustes_tarjetas": N_("Cards"), "opacidad": N_("Card opacity"), "esquinas": N_("Corners"),
+    "cristal": N_("Glass effect (the cards show the blurred background)"), "desenfoque": N_("Blur"),
+    "color_titulo": N_("Title color"), "marco": N_("Frame"), "sombra": N_("Shadow under the cards"),
+    "pie_tarjetas": N_("Show «View information →» on the cards"), "ver_actividad": N_("Show the device activity graph"),
+    "ver_puertos": N_("Show the free USB ports"), "fondo_ventana": N_("Main window background"),
+    "color_fondo": N_("Background color"), "restablecer": N_("Reset"), "cerrar": N_("Close"), "idioma": N_("Language"),
     "interfaces": N_("Interfaces"), "terminado": N_("Installation completed"), "fallo": N_("The installation failed"),
     "funciona_a": N_("Running at {speed}"), "mejoras": N_("Could be better connected"),
     "con_driver": N_("Has driver"),
@@ -191,6 +198,34 @@ def datos_software(grupo: resolver.Group, acciones: dict) -> dict:
     return {"titulo": grupo.title, "subtitulo": grupo.subtitle, "items": items}
 
 
+# Las variables del CSS que cambian con un fondo de color liso, y de qué entrada de la paleta sale cada una (las mismas
+# que lee la hoja de estilos para el tema oscuro y el claro: tests/test_web.py lo comprueba)
+VARIABLES_PALETA = (("bg", "--bg"), ("bg2", "--bg2"), ("panel", "--panel"), ("panel_hover", "--panel-hover"),
+                    ("border", "--borde"), ("text", "--texto"), ("dim", "--tenue"), ("ok", "--ok"), ("warn", "--aviso"),
+                    ("danger", "--error"), ("icono", "--icono"), ("glass_border", "--borde-cristal"))
+
+
+def datos_apariencia() -> dict:
+    """Lo que ofrecen el selector de idioma y el diálogo de «Settings» de la página: las mismas opciones que la ventana de
+    escritorio (preferencias.py), con el texto en el idioma del servicio. Los valores los guarda cada navegador."""
+    return {"idiomas": [[c, bandera, nombre] for c, (bandera, nombre) in sorted(i18n.IDIOMAS.items())],
+            "colores": [[k, _(t), c] for k, (t, c) in preferencias.COLORES.items()],
+            "marcos": [[k, _(t)] for k, t in preferencias.MARCOS.items()],
+            "fondos": [[k, _(t)] for k, t in preferencias.FONDOS.items()]}
+
+
+def datos_paleta(fondo: str) -> dict:
+    """La paleta que sale de un color de fondo liso (color.derivar), como la ventana: si el tema es oscuro o claro y los
+    valores de las variables del CSS. La deducción es la del escritorio y no se repite en JavaScript."""
+    oscuro = color.es_oscuro(fondo)
+    p = {**(paleta.OSCURO if oscuro else paleta.CLARO), **color.derivar(fondo, oscuro)}
+    v = {css: p[clave] for clave, css in VARIABLES_PALETA}
+    v["--tarjeta-rgb"], v["--tarjeta-hover-rgb"] = (" ".join(str(n) for n in p[k]) for k in ("card", "card_hover"))
+    v["--nodo"] = p["panel"] if oscuro else p["icono"]
+    v["--bg-sec"] = color.fondo_secundario(p["bg"], p["bg2"], oscuro)
+    return {"oscuro": oscuro, "variables": v}
+
+
 def comando_de(tipo: str, carga) -> tuple[list[str], float] | None:
     """La orden que ejecuta una acción de las que ofrece el servidor, o None si no es una de las admitidas."""
     if tipo == "pkg" and isinstance(carga, list) and carga and all(isinstance(p, str) for p in carga):
@@ -265,6 +300,14 @@ class Vigilante:
             except Exception:  # noqa: BLE001
                 pass
         return info
+
+    def retraducir(self):
+        """Los textos que cada dispositivo lleva calculados (lo que ofrece) están en el idioma de cuando se leyó: se
+        calculan de nuevo."""
+        with self.bloqueo:
+            infos = list(self.infos.values())
+        for info in infos:
+            self.completar(info)
 
     def ciclo(self, listar=usbinfo.list_usb_devices, leer_info=usbinfo.collect):
         """Una pasada: altas, bajas, relecturas de los recién llegados, actividad y puertos."""
@@ -459,6 +502,11 @@ class Busquedas:
         ve ha cambiado y no debe esperar a que caduque)."""
         with self.bloqueo:
             self.por_ruta.pop(nombre, None)
+
+    def vaciar(self):
+        """Tira todo lo buscado (cambió el idioma: lo ya buscado está en el anterior)."""
+        with self.bloqueo:
+            self.por_ruta.clear()
 
     def vista(self, b: dict) -> dict:
         with self.bloqueo:
@@ -677,6 +725,15 @@ class Aplicacion:
     def textos(self) -> dict:
         return {k: _(v) for k, v in TEXTOS.items()}
 
+    def cambiar_idioma(self, codigo: str):
+        """Pasa el servicio a otro idioma y lo guarda en la configuración (como «confusb --web enable --lang»). Lo que el
+        servidor tiene ya traducido (búsquedas, lo que ofrece cada dispositivo) se rehace en el idioma nuevo."""
+        self.conf.guardar(idioma=codigo)
+        i18n.activar(codigo)
+        for cache in (self.busquedas, self.configuraciones, self.sondeos):
+            cache.vaciar()
+        self.vigilante.retraducir()
+
 
 class Manejador(http.server.BaseHTTPRequestHandler):
     server_version = "confusb"
@@ -784,7 +841,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
         consulta = {k: v[0] for k, v in parse_qs(url.query).items()}
         ruta = {"/api/sesion": self.get_sesion, "/api/estado": self.get_estado, "/api/dispositivo": self.get_dispositivo,
                 "/api/software": self.get_software, "/api/configuracion": self.get_configuracion,
-                "/api/sondeo": self.get_sondeo, "/api/trabajo": self.get_trabajo}.get(url.path)
+                "/api/sondeo": self.get_sondeo, "/api/trabajo": self.get_trabajo,
+                "/api/apariencia": self.get_apariencia, "/api/paleta": self.get_paleta}.get(url.path)
         if ruta is None:
             return self.error(404)
         ruta(consulta)
@@ -794,6 +852,15 @@ class Manejador(http.server.BaseHTTPRequestHandler):
 
     def get_estado(self, _c):
         self.json({**self.app.sistema(), **self.app.vigilante.estado()})
+
+    def get_apariencia(self, _c):
+        self.json(datos_apariencia())
+
+    def get_paleta(self, consulta):
+        fondo = consulta.get("color", "")
+        if not color.valido(fondo):
+            return self.error(400)
+        self.json(datos_paleta(fondo))
 
     def info(self, consulta: dict) -> usbinfo.DeviceInfo | None:
         return self.app.vigilante.info_de(consulta.get("ruta", ""))
@@ -852,6 +919,8 @@ class Manejador(http.server.BaseHTTPRequestHandler):
             return self.post_accion(datos)
         if url.path == "/api/puerto":
             return self.post_puerto(datos)
+        if url.path == "/api/idioma":
+            return self.post_idioma(datos)
         self.error(404)
 
     def post_entrar(self, datos: dict):
@@ -881,6 +950,21 @@ class Manejador(http.server.BaseHTTPRequestHandler):
             return self.error(404)
         self.auditar(f"port location: {clave} = {lugar or '-'}")
         self.json({"ok": True})
+
+    def post_idioma(self, datos: dict):
+        """El idioma del servicio (el de la página y el de todo lo que el servidor traduce). Se guarda en la configuración
+        del servidor, así que con el servidor en solo lectura (actions-off) tampoco se permite."""
+        if not self.app.conf.acciones:
+            return self.error(403, "Actions are not allowed")
+        codigo = datos.get("idioma")
+        if not isinstance(codigo, str) or codigo not in i18n.IDIOMAS:
+            return self.error(400)
+        try:
+            self.app.cambiar_idioma(codigo)
+        except OSError as e:
+            return self.error(500, str(e))
+        self.auditar(f"language: {codigo}")
+        self.json({"idioma": codigo})
 
     def post_accion(self, datos: dict):
         if not self.app.conf.acciones:

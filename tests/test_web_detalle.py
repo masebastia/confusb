@@ -419,7 +419,7 @@ class PruebasPagina(unittest.TestCase):
 
     def test_el_fondo_de_las_ventanas_secundarias_es_el_del_escritorio(self):
         css = self.leer("estilo.css")
-        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")[:2]
         for valores, p, es_oscuro in ((oscuro, paleta.OSCURO, True), (claro, paleta.CLARO, False)):
             esperado = color.fondo_secundario(p["bg"], p["bg2"], es_oscuro)
             self.assertIn(f"--bg-sec: {esperado};", valores)

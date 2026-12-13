@@ -16,7 +16,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, GLib, Gtk  # noqa: E402
 
-from . import color  # noqa: E402
+from . import color, elevar  # noqa: E402
 from .preferencias import (AL_CONECTAR, COLORES, DEFECTOS, ESQUEMA, FONDOS, MARCOS, Preferencias)  # noqa: E402,F401
 
 RES = os.path.join(os.path.dirname(__file__), "recursos")
@@ -65,11 +65,14 @@ class Ajustes(Preferencias):
 
     def _aplicar_esquema(self):
         """Con un color liso se fuerza el tema claro u oscuro de libadwaita (botones, barra de título…) para que
-        combine con él; con la imagen, se sigue el del sistema."""
+        combine con él; con la imagen, se sigue el del sistema. Un confusb reabierto como administrador no ve el tema del
+        sistema (es el de la sesión del usuario): usa el que le dijo la ventana original."""
         esquema = Adw.ColorScheme.DEFAULT
         if self.valores["fondo"] == "color":
             esquema = Adw.ColorScheme.FORCE_DARK if color.es_oscuro(self.valores["color_fondo"]) \
                 else Adw.ColorScheme.FORCE_LIGHT
+        elif (heredado := elevar.esquema_forzado()) is not None:
+            esquema = Adw.ColorScheme.FORCE_DARK if heredado == "dark" else Adw.ColorScheme.FORCE_LIGHT
         gestor = Adw.StyleManager.get_default()
         if gestor.get_color_scheme() != esquema:
             gestor.set_color_scheme(esquema)

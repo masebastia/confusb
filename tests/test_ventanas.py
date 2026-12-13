@@ -40,6 +40,42 @@ class PruebasTema(unittest.TestCase):
                 self.assertIn("color: #4fa3ff", cargado["css"])        # el color de los títulos sigue funcionando
 
 
+class PruebasEsquemaHeredado(unittest.TestCase):
+    """Un confusb reabierto como administrador no ve el tema del sistema: usa el que le dijo la ventana original."""
+
+    def aplicar(self, valores, entorno):
+        import os
+        from unittest import mock
+
+        from gi.repository import Adw
+
+        from confusb import ajustes
+        a = ajustes.Ajustes.__new__(ajustes.Ajustes)
+        a.valores = {**ajustes.DEFECTOS, **valores}
+        gestor = mock.Mock(get_color_scheme=lambda: None)
+        with mock.patch.dict(os.environ, entorno), mock.patch.object(Adw.StyleManager, "get_default", return_value=gestor):
+            a._aplicar_esquema()
+        return gestor, Adw
+
+    def test_con_la_imagen_de_fondo_manda_el_tema_heredado(self):
+        gestor, Adw = self.aplicar({"fondo": "imagen"}, {"CONFUSB_ESQUEMA": "dark"})
+        gestor.set_color_scheme.assert_called_once_with(Adw.ColorScheme.FORCE_DARK)
+        gestor, Adw = self.aplicar({"fondo": "imagen"}, {"CONFUSB_ESQUEMA": "light"})
+        gestor.set_color_scheme.assert_called_once_with(Adw.ColorScheme.FORCE_LIGHT)
+
+    def test_sin_tema_heredado_se_sigue_el_del_sistema(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ):
+            os.environ.pop("CONFUSB_ESQUEMA", None)
+            gestor, Adw = self.aplicar({"fondo": "imagen"}, {})
+        gestor.set_color_scheme.assert_called_once_with(Adw.ColorScheme.DEFAULT)
+
+    def test_con_un_color_liso_manda_el_color_no_el_heredado(self):
+        gestor, Adw = self.aplicar({"fondo": "color", "color_fondo": "#ffffff"}, {"CONFUSB_ESQUEMA": "dark"})
+        gestor.set_color_scheme.assert_called_once_with(Adw.ColorScheme.FORCE_LIGHT)
+
+
 class PruebasTitulo(unittest.TestCase):
     """El título de las ventanas lleva la versión de confusb."""
 

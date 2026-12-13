@@ -245,7 +245,8 @@ class DevicesWindow(VentanaBase):
             self.toasts.add_toast(Adw.Toast(title=_("Could not reopen as administrator.")))
             return False
 
-        if not elevar.lanzar(lambda: GLib.idle_add(app.quit), lambda c, t: GLib.idle_add(no_se_pudo, c, t), ajustes):
+        if not elevar.lanzar(lambda: GLib.idle_add(app.quit), lambda c, t: GLib.idle_add(no_se_pudo, c, t), ajustes,
+                             esquema="dark" if AJUSTES.oscuro else "light"):
             self.info_sistema.esperando(False)
             self.toasts.add_toast(Adw.Toast(title=_("pkexec is not installed, so administrator rights cannot be "
                                                     "requested from here. Start confusb with sudo from a terminal.")))
@@ -840,7 +841,8 @@ class DeviceWindow(VentanaBase):
 
             in_thread(lambda: camara.reparar(p, self.info), reparado)
         elif k == "launch":
-            subprocess.Popen(p, start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(elevar.como_usuario(p), start_new_session=True, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL)
         elif k == "terminal":
             term = resolver.terminal_cmd()
             if not term:

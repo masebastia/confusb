@@ -149,7 +149,7 @@ APLICACIONES: dict[str, dict] = {
     "webcam": {
         "clases": {0x0E}, "palabras": {"webcam"}, "buscar": "webcam",
         "conocidas": ["org.gnome.Snapshot", "org.gnome.Cheese", "guvcview", "io.github.webcamoid.Webcamoid",
-                      "org.kde.kamoso"],
+                      "org.kde.kamoso", "com.obsproject.Studio", "hu.irl.cameractrls", "qv4l2"],
     },
     "tarjetas": {
         "clases": {0x0B}, "palabras": {"smartcard", "smart card", "pcsc"}, "buscar": "smartcard",

@@ -153,6 +153,55 @@ class PruebasElevar(Base):
         self.assertTrue([x for x in resto if x.startswith("HOME=/")])                           # el de root, no el del usuario
         self.assertNotIn("HOME=/home/u", resto)
 
+    def test_el_proceso_de_root_recibe_el_tema_del_usuario_y_quien_es(self):
+        """Root no ve la sesión del usuario: sin esto la ventana reabierta salía en tema claro aunque el sistema
+        estuviera en oscuro."""
+        oscuro = elevar.orden(["sudo", "-n"], "/x", self.ENTORNO, esquema="dark")
+        self.assertIn(f"{elevar.ESQUEMA}=dark", oscuro)
+        self.assertIn(f"{elevar.USUARIO}={os.getuid()}", oscuro)
+        self.assertIn(f"{elevar.ESQUEMA}=light", elevar.orden(["sudo", "-n"], "/x", self.ENTORNO, esquema="light"))
+        sin = elevar.orden(["sudo", "-n"], "/x", self.ENTORNO)
+        self.assertFalse([x for x in sin if x.startswith(elevar.ESQUEMA)])          # si no se sabe, no se inventa
+        raro = elevar.orden(["sudo", "-n"], "/x", self.ENTORNO, esquema="morado")
+        self.assertFalse([x for x in raro if x.startswith(elevar.ESQUEMA)])
+
+    def test_esquema_forzado_solo_vale_dark_o_light(self):
+        for valor, esperado in (("dark", "dark"), ("light", "light"), ("morado", None), ("", None)):
+            with mock.patch.dict(os.environ, {elevar.ESQUEMA: valor}):
+                self.assertEqual(elevar.esquema_forzado(), esperado, valor)
+        with mock.patch.dict(os.environ):
+            os.environ.pop(elevar.ESQUEMA, None)
+            self.assertIsNone(elevar.esquema_forzado())
+
+    def test_como_usuario_no_toca_el_comando_si_no_se_es_root(self):
+        cmd = ["gnome-control-center", "sound"]
+        with mock.patch.dict(os.environ, {elevar.USUARIO: "1000"}), mock.patch.object(elevar.os, "geteuid", return_value=1000):
+            self.assertEqual(elevar.como_usuario(cmd), cmd)
+
+    def test_como_usuario_abre_la_aplicacion_como_el_usuario_que_reabrio_confusb(self):
+        cmd = ["gnome-control-center", "sound"]
+        entorno = {elevar.USUARIO: "1000", "XDG_RUNTIME_DIR": "/run/user/1000"}
+        quien = mock.Mock(pw_name="marcos")
+        with mock.patch.dict(os.environ, entorno), mock.patch.object(elevar.os, "geteuid", return_value=0), \
+                mock.patch.object(elevar.pwd, "getpwuid", return_value=quien), \
+                mock.patch.object(elevar.shutil, "which", side_effect={"runuser": "/usr/sbin/runuser", "env": "/usr/bin/env"}.get):
+            esperado = ["/usr/sbin/runuser", "-u", "marcos", "--", "/usr/bin/env",
+                        "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus", *cmd]
+            self.assertEqual(elevar.como_usuario(cmd), esperado)
+
+    def test_como_usuario_sin_dato_o_sin_runuser_deja_el_comando_como_estaba(self):
+        cmd = ["gnome-control-center", "sound"]
+        with mock.patch.object(elevar.os, "geteuid", return_value=0):
+            with mock.patch.dict(os.environ):
+                os.environ.pop(elevar.USUARIO, None)
+                self.assertEqual(elevar.como_usuario(cmd), cmd)             # root «de verdad» (sudo confusb)
+            with mock.patch.dict(os.environ, {elevar.USUARIO: "0"}):
+                self.assertEqual(elevar.como_usuario(cmd), cmd)
+            with mock.patch.dict(os.environ, {elevar.USUARIO: "1000"}), \
+                    mock.patch.object(elevar.pwd, "getpwuid", return_value=mock.Mock(pw_name="marcos")), \
+                    mock.patch.object(elevar.shutil, "which", return_value=None):
+                self.assertEqual(elevar.como_usuario(cmd), cmd)
+
     def test_abre_la_ventana_y_no_el_servicio(self):
         cmd = elevar.orden(["pkexec"], "/x", self.ENTORNO)
         self.assertEqual(cmd[-1], "--devices")          # sin argumentos, confusb arranca el servicio, no la ventana

@@ -123,6 +123,13 @@ class PruebasRelacionadas(Base):
         r = aplicaciones.relacionadas(kb.APLICACIONES["webcam"], self.instaladas())
         self.assertEqual([e.id for e in r], ["org.gnome.Snapshot", "org.gnome.Cheese"])
 
+    def test_obs_studio_es_de_la_camara_aunque_su_menu_no_lo_diga(self):
+        """OBS Studio no declara palabras clave (solo «AudioVideo;Recorder»): se conoce por su id."""
+        escritorio(self.carpeta, "com.obsproject.Studio", "OBS Studio", "Categories=AudioVideo;Recorder;\n")
+        escritorio(self.carpeta, "org.gnome.SoundRecorder", "Sound Recorder", "Categories=AudioVideo;Recorder;\n")
+        r = aplicaciones.relacionadas(kb.APLICACIONES["webcam"], self.instaladas())
+        self.assertEqual([e.nombre for e in r], ["OBS Studio"])          # y una grabadora de sonido, no
+
     def test_tambien_las_que_declaran_en_sus_palabras_clave_que_son_para_esto(self):
         escritorio(self.carpeta, "gscriptor", "Gscriptor", "Keywords=smartcard;apdu;\n")
         escritorio(self.carpeta, "otro", "Otro", "Keywords=smartcard;\nNoDisplay=true\n")          # oculta: no

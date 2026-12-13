@@ -25,7 +25,7 @@ import gi
 gi.require_version("GUdev", "1.0")
 from gi.repository import Gio, GLib, GUdev  # noqa: E402
 
-from . import APP_ID, almacenamiento, avisos, camara, conexion, usbinfo  # noqa: E402
+from . import APP_ID, almacenamiento, avisos, camara, conexion, puertos, usbinfo  # noqa: E402
 from .i18n import _  # noqa: E402
 from .preferencias import Preferencias  # noqa: E402
 
@@ -118,6 +118,7 @@ class ServicioApp(Gio.Application):
         if not self.registro.existe:         # primer arranque: lo que ya está conectado cuenta como conocido
             self.registro.sembrar(usbinfo.list_usb_devices())
         self.avisos.podar()                  # fuera los avisos de dispositivos que ya no están
+        threading.Thread(target=self.aprender_puertos, daemon=True).start()     # los puertos que ya se están usando
         GLib.timeout_add_seconds(CAMARA_AL_ARRANCAR_S, self.revisar_camaras)
         print("confusb: watching USB connections…", flush=True)
 
@@ -163,6 +164,7 @@ class ServicioApp(Gio.Application):
                 res = (usbinfo.collect(path, with_lsusb=False), conexion.sesion_activa(), almacenamiento.automount_open())
             except Exception as e:  # noqa: BLE001
                 res = e
+            self.aprender_puertos()          # el puerto donde se acaba de enchufar es un conector de verdad
             GLib.idle_add(hecho, res)
 
         def hecho(res):
@@ -191,6 +193,14 @@ class ServicioApp(Gio.Application):
 
         threading.Thread(target=trabajo, daemon=True).start()
         return False
+
+    def aprender_puertos(self):
+        """Da por físicos los puertos donde hay algo enchufado (ver «puertos.aprender»), aunque la ventana esté cerrada: así
+        se saben los que se usan sin que haga falta abrirla justo entonces. Corre en un hilo."""
+        try:
+            self.prefs.aprender_puertos(puertos.leer_puertos())
+        except Exception as e:  # noqa: BLE001 - es un añadido: si falla, el servicio sigue
+            print(f"confusb: could not learn the ports: {e}", flush=True)
 
     # ------------------------------------------------------------ reacciones
     def notificar(self, info: usbinfo.DeviceInfo, path: str):

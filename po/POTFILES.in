@@ -4,7 +4,6 @@ confusb/camara.py
 confusb/cli.py
 confusb/componentes.py
 confusb/configuracion.py
-confusb/editorpuertos.py
 confusb/funciones.py
 confusb/grafica.py
 confusb/kb.py

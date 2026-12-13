@@ -579,11 +579,10 @@ class InterfazDialogo(CristalDialogo):
     """«🎨 Configuración»: los ajustes de aspecto de Contabilizando y qué hacer al conectar un dispositivo.
     Los cambios se ven al momento."""
 
-    def __init__(self, anfitrion, al_cerrar, al_describir: Callable[[], None] | None = None):
+    def __init__(self, anfitrion, al_cerrar):
         super().__init__(anfitrion, "🎨  " + _("Settings"), al_cerrar, derecha=True)
         self.cuerpo.set_size_request(380, -1)
         self._ignorar = False
-        self.al_describir = al_describir
         c = self.cuerpo
         c.append(rubrica(_("Cards")))
         self.opacidad = _con_valor(_("Card opacity"), 20, 100, AJUSTES.opacidad, " %",
@@ -661,23 +660,10 @@ class InterfazDialogo(CristalDialogo):
         olvidar.connect("clicked", self._olvidar)
         c.append(olvidar)
 
-        c.append(rubrica(_("USB ports")))
-        self._seccion_puertos(c)
-
         c.append(rubrica(_("Web access (for servers)")))
         self._seccion_web(c)
 
         self.anadir_botones([(_("Reset"), self._restablecer), (_("Close"), al_cerrar)])
-
-    # ---- los puertos: cuáles son conectores de verdad y dónde están (lo dice el usuario en su propio diálogo)
-    def _seccion_puertos(self, c: Gtk.Box):
-        c.append(label(_("Say which ports are physical connectors that you can use and where they are, front or rear. "
-                         "The ports that are not physical are not shown."), "dim"))
-        describir = boton(_("Describe the ports…"))
-        describir.set_halign(Gtk.Align.START)
-        describir.set_sensitive(self.al_describir is not None)
-        describir.connect("clicked", lambda *_: self.al_describir and self.al_describir())
-        c.append(describir)
 
     # ---- acceso web (confusb-web.service): lo cambia un administrador, así que cada cambio pide permisos
     def _seccion_web(self, c: Gtk.Box):

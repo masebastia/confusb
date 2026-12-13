@@ -90,6 +90,9 @@ class FalsasPreferencias:
     def recargar(self):
         pass
 
+    def aprender_puertos(self, lista):
+        pass
+
 
 class PruebasServicio(Base):
     def setUp(self):

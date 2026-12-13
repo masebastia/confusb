@@ -47,8 +47,7 @@ button.lengueta.activa { background-color: @cx_card_bg; color: @cx_text; border-
 /* ---- Puertos USB: una casilla por conector; verde si está libre ---- */
 .puerto { border: 1px solid @cx_border; border-radius: 10px; padding: 8px 10px; background-color: alpha(@cx_text, 0.05); }
 .puerto.libre { border-color: alpha(@cx_ok, 0.65); background-color: alpha(@cx_ok, 0.10); }
-.fila-puerto { padding: 4px 6px; margin-top: 2px; border: 1px solid transparent; border-radius: 10px; }
-.fila-puerto.encontrada { border-color: alpha(@accent_color, 0.85); background-color: alpha(@accent_bg_color, 0.20); }
+.puerto.no-fisico { opacity: 0.6; }
 .puerto-tipo { font-family: "DejaVu Sans Mono", "SF Mono", Consolas, monospace; font-weight: 700; font-size: 13px; }
 .puerto.usb3 .puerto-tipo { color: @accent_color; }
 .puerto-libre { color: @cx_ok; font-weight: 700; }

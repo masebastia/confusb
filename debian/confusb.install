@@ -4,7 +4,6 @@ usr/lib/python3*/dist-packages/confusb/avisos.py
 usr/lib/python3*/dist-packages/confusb/camara.py
 usr/lib/python3*/dist-packages/confusb/componentes.py
 usr/lib/python3*/dist-packages/confusb/cristal.py
-usr/lib/python3*/dist-packages/confusb/editorpuertos.py
 usr/lib/python3*/dist-packages/confusb/elevar.py
 usr/lib/python3*/dist-packages/confusb/fondo.py
 usr/lib/python3*/dist-packages/confusb/grafica.py

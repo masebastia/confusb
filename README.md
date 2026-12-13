@@ -49,14 +49,16 @@ confusb detects that and offers to install it.
   `/sys/bus/usb/devices`, with no special permissions. The shape of the connector (A or C) is not reported by the
   computer, so the type is the speed the port supports. Ports wired inside the computer (a built-in camera or
   Bluetooth) are left out, since they cannot be used. The computer cannot say which of its ports have a real
-  connector on the board either (the chipset declares all its USB lines and the firmware marks them all as pluggable,
-  and some are only used inside the computer), so the total can include ports that do not exist. **Settings → USB
-  ports → Describe the ports** lists every port the application reads, with a **Physical port** box (ticked by
-  default) and a **Location** (front or rear) for each one. The **Identify a port** button waits for you to plug a
-  device in (or unplug one) and highlights the row of the port where it happened. The
-  ports you untick are not shown in the card, not counted as free and not suggested in the tips, even if something
-  inside the computer talks to them (they are not there for you to use); the card says how many are hidden, and the
-  same dialog brings them back. Whatever you plug into them still shows up as a device.
+  connector on the board (the chipset declares all its USB lines and the firmware marks them all as pluggable, and
+  some are only used inside the computer), so a port is counted only once something has been seen plugged into it.
+  Each port's tile has two controls: **Physical port** and **Location** (front or rear). The box ticks itself as soon
+  as something is plugged in (the service notes it even with the window closed), and the port stays once the device is
+  gone; a port that has never been used is not shown. Untick the box on one that is not for you to use (a header with
+  something built in) and it is hidden: not shown, not counted as free and not suggested in the tips, even if
+  something inside the computer talks to it. The button in the card header says how many are hidden or unused
+  and shows them again (dimmed, to tick them back). The location is the one the firmware declares, when it does (many
+  boards only do it for some ports), or the one you choose. Whatever is plugged into a hidden port still shows up as a
+  device.
 - **Could be better connected** (a card that only appears when there is something to say): devices that work below
   what they could. Without administrator rights it is not possible to read whether a device really is USB 3, so it
   goes by clues (the USB 2.1 version in its descriptor, its name, being a drive) and says "may be": a drive that

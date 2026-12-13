@@ -31,7 +31,8 @@ import time
 from collections import deque
 from urllib.parse import parse_qs, urlsplit
 
-from . import __version__, actividad, conexion, i18n, paquetes, puertos, resolver, sistema, usbinfo, webconf
+from . import (__version__, actividad, conexion, configuracion, fondosvg, funciones, i18n, iconos, paleta, paquetes,
+               puertos, resolver, sistema, usbinfo, webconf)
 from .i18n import N_, _
 
 INTERVALO = 2.0            # cada cuánto mira el servicio los dispositivos y lo que mueven
@@ -46,6 +47,9 @@ RECURSOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recursos")
 ESTATICOS = {"/": ("web/pagina.plantilla", "text/html; charset=utf-8"), "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
              "/estilo.css": ("web/estilo.css", "text/css; charset=utf-8"), "/logo.svg": ("logo.svg", "image/svg+xml"),
              "/icono.svg": ("icono.svg", "image/svg+xml")}
+FONDOS = {"/fondo-oscuro.svg": True, "/fondo-claro.svg": False}       # el mismo fondo que la ventana, generado al pedirlo
+# el emblema y el logo con los colores del tema claro (la ventana los recolorea igual: fondo.textura_svg)
+RECOLOREADOS = {"/icono-claro.svg": "icono.svg", "/logo-claro.svg": "logo.svg"}
 APLICACION = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_\-]*(\.[A-Za-z0-9][A-Za-z0-9_\-]*)+$")
 CABECERAS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
@@ -56,12 +60,12 @@ CABECERAS = {
 
 # Los textos de la página (el HTML y el JS no llevan ninguno): se traducen aquí, con el idioma del servicio
 TEXTOS = {
-    "dispositivos": N_("Connected USB devices"), "puertos": N_("USB ports"), "registro": N_("Connection log"),
+    "registro": N_("Connection log"),
     "software": N_("Drivers and applications"), "volver": N_("Back"),
     "acceso": N_("Access to confusb"), "contrasena": N_("Access password"), "entrar": N_("Sign in"),
     "salir": N_("Sign out"), "mal": N_("Wrong password"), "demasiados": N_("Too many attempts. Try again in a minute."),
     "ninguno": N_("No USB devices connected"), "nuevo": N_("New device"), "conectado": N_("Connected"),
-    "desconectado": N_("Disconnected"), "libre": N_("Free"), "interno": N_("Internal port"),
+    "desconectado": N_("Disconnected"), "libre": N_("Free"),
     "ver_hubs": N_("Show hubs"), "ram": N_("RAM"), "trabajando": N_("Working…"),
     "buscando": N_("Searching for drivers and applications…"), "salida": N_("Command output"),
     "solo_lectura": N_("This server does not allow actions: the suggestions are read only."),
@@ -69,7 +73,15 @@ TEXTOS = {
     "ya_no_esta": N_("The device has been disconnected"), "lsusb": N_("lsusb -v output (full USB descriptors)"),
     "interfaces": N_("Interfaces"), "terminado": N_("Installation completed"), "fallo": N_("The installation failed"),
     "funciona_a": N_("Running at {speed}"), "mejoras": N_("Could be better connected"),
-    "con_driver": N_("Has driver"), "sin_driver": N_("No driver"),
+    "con_driver": N_("Has driver"),
+    "tipo": N_("Type"), "puerto": N_("Port"), "driver": N_("Driver"), "configuracion": N_("Configuration"),
+    "capacidad": N_("Capacity"), "ninguno_driver": N_("none"), "fabricante_desconocido": N_("Unknown manufacturer"),
+    "ver_info": N_("View information →"), "subtitulo": N_("USB devices"), "administrador": N_("Running as administrator"),
+    "no_administrador": N_("Not running as administrator"),
+    "actualizar": N_("Refresh"), "actividad": N_("Device activity"), "puertos_libres": N_("Free USB ports"),
+    "conectados_n": N_("Connected USB devices: {n}"), "izquierda": N_("Scroll left"), "derecha": N_("Scroll right"),
+    "al_dispositivo": N_("To the device"), "del_dispositivo": N_("From the device"), "equipo": N_("Computer"),
+    "todos_ocupados": N_("Every port is in use."), "peticiones": N_("{n} requests/s"),
 }
 
 
@@ -189,6 +201,17 @@ class Vigilante:
         print(f"confusb-web: {e['id']} {e['titulo']}: {tipo}" + (" (new)" if nuevo else ""), flush=True)
 
     # ------------------------------------------------------------------ ciclo
+    @staticmethod
+    def completar(info: usbinfo.DeviceInfo) -> usbinfo.DeviceInfo:
+        """Lo que la ventana calcula al leer cada dispositivo y las tarjetas enseñan: si se puede configurar y lo que hace
+        (el icono depende de ello). Si algo falla, la tarjeta sale sin ese dato."""
+        for campo, calcular in (("nivel_config", configuracion.nivel_rapido), ("funciones", funciones.funciones_de)):
+            try:
+                setattr(info, campo, calcular(info))
+            except Exception:  # noqa: BLE001
+                pass
+        return info
+
     def ciclo(self, listar=usbinfo.list_usb_devices, leer_info=usbinfo.collect):
         """Una pasada: altas, bajas, relecturas de los recién llegados, actividad y puertos."""
         ahora = self.reloj()
@@ -205,7 +228,7 @@ class Vigilante:
                 continue
             self.pendientes.pop(nombre, None)
             try:
-                info = leer_info(rutas[nombre], with_lsusb=False)
+                info = self.completar(leer_info(rutas[nombre], with_lsusb=False))
             except Exception as e:  # noqa: BLE001
                 print(f"confusb-web: error reading {rutas[nombre]}: {e}", flush=True)
                 continue
@@ -233,7 +256,7 @@ class Vigilante:
             n = self.releidos.get(nombre, 2)
             if n < 2 and ahora - self.vistos[nombre] >= (3.0, REPOSO)[n]:
                 try:
-                    info = leer_info(rutas[nombre], with_lsusb=False)
+                    info = self.completar(leer_info(rutas[nombre], with_lsusb=False))
                     with self.bloqueo:
                         self.infos[nombre] = info
                 except Exception:  # noqa: BLE001
@@ -285,6 +308,8 @@ class Vigilante:
                 p = en.get(nombre)
                 dispositivos.append({
                     "ruta": nombre, "id": info.usb_id, "titulo": info.title, "fabricante": info.vendor,
+                    "emoji": iconos.emoji_de(info),
+                    "configuracion": _(configuracion.NIVELES[info.nivel_config]) if info.nivel_config in configuracion.NIVELES else "",
                     "hub": info.is_hub, "clases": nombre_clases(info), "drivers": info.drivers,
                     "controlador": usbinfo.tiene_controlador(info), "capacidad": info.capacidad,
                     "velocidad": puertos.nombre_velocidad(info.velocidad) if info.velocidad else "",
@@ -592,6 +617,15 @@ class Manejador(http.server.BaseHTTPRequestHandler):
                     return self.responder(200, f.read(), tipo)
             except OSError:
                 return self.error(404)
+        if url.path in FONDOS:
+            return self.responder(200, fondosvg.svg(FONDOS[url.path]).encode(), "image/svg+xml")
+        if url.path in RECOLOREADOS:
+            try:
+                with open(os.path.join(RECURSOS, RECOLOREADOS[url.path]), encoding="utf-8") as f:
+                    claro = f.read().replace("#3fb950", paleta.CLARO["brand"]).replace("#e6edf3", paleta.CLARO["text"])
+            except OSError:
+                return self.error(404)
+            return self.responder(200, claro.encode(), "image/svg+xml")
         if url.path == "/api/textos":
             return self.json(self.app.textos())
         if not url.path.startswith("/api/"):

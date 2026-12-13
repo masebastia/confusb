@@ -8,6 +8,15 @@ confusb (0.2.17-1) UNRELEASED; urgency=medium
     are listed with their interface so that the administrator uses the one
     that his or her computer can reach. If the addresses cannot be read, the
     name of the server is used as before.
+  * Web access for servers, first step of a new look that follows the desktop
+    window: the same colors (dark or light according to the system), the same
+    circuit-board background, the same header with the system data, the device
+    cards in a single scrolling row with an arrow on each side (icon, "Has
+    driver", vendor, big VID:PID, type, port, driver and configuration), the
+    bottom panel with tabs (device activity, free USB ports and, only on the
+    web, the connection log) and the status bar. The palette, the background
+    and the icon of each device are shared with the window, in modules that
+    need no GTK.
   * New text translated in all the languages.
 
  -- Marcos Sebastiá <msebastia@protonmail.com>  Sun, 13 Dec 2026 20:40:00 +0100

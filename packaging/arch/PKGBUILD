@@ -22,9 +22,9 @@ source=("$pkgbase-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
 sha256sums=(SKIP)
 
 # Python modules of each package (the byte-code goes with them)
-_comun=(__init__ __main__ actividad almacenamiento aplicaciones cli color conexion configuracion funciones i18n
-        jerarquia kb modulos paquetes preferencias puertos resolver sandbox sistema sondas soporte udevdb usbinfo
-        vigilante webconf)
+_comun=(__init__ __main__ actividad almacenamiento aplicaciones cli color conexion configuracion fondosvg funciones
+        i18n iconos jerarquia kb modulos paleta paquetes preferencias puertos resolver sandbox sistema sondas soporte
+        udevdb usbinfo vigilante webconf)
 _ventana=(ajustes app avisos camara componentes cristal elevar fondo grafica panelinferior segundoplano servicio ui
           vistaarbol vistapuertos)
 _web=(web webservicio)

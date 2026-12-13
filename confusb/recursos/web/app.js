@@ -80,7 +80,21 @@ function velocidades(a) {
   return a.bytes ? "↓ " + tam(a.entrada) + "/s   ↑ " + tam(a.salida) + "/s" : (a.urbs > 0 ? a.urbs + " URB/s" : "");
 }
 
-// --------------------------------------------------------------------------------------------------- entrada
+// ------------------------------------------------------------------------------------------ marco de las vistas
+// El emblema o el logo, con la variante de colores para el tema claro (como hace la ventana de escritorio).
+function imagenMarca(clase, oscuro = "/icono.svg", claro = "/icono-claro.svg") {
+  return h("picture", null, h("source", { media: "(prefers-color-scheme: light)", srcset: claro }),
+           h("img", { class: clase, src: oscuro, alt: "" }));
+}
+
+async function salir() {
+  try { await api("/api/salir", {}); } catch (e) { /* ya no hay sesión */ }
+  pintarEntrada();
+}
+
+// La ventana: cabecera arriba, el contenido en medio, y (en la lista) el panel de abajo y la barra de estado.
+function ventana(...partes) { return h("div", { class: "ventana" }, partes); }
+
 function pintarEntrada(mensaje) {
   clearTimeout(temporizador);
   const campo = h("input", { type: "password", autocomplete: "current-password", autofocus: true, "aria-label": T.contrasena, placeholder: T.contrasena });
@@ -91,87 +105,156 @@ function pintarEntrada(mensaje) {
     try { await api("/api/entrar", { token: campo.value }); arrancar(); }
     catch (e) { aviso.textContent = e.estado === 429 ? T.demasiados : T.mal; campo.select(); }
   } }, campo, h("button", { type: "submit" }, T.entrar), aviso);
-  raiz.replaceChildren(h("main", { class: "entrada" }, h("img", { src: "/logo.svg", alt: "" }), h("h1", null, T.acceso), formulario));
+  raiz.replaceChildren(h("main", { class: "entrada" }, imagenMarca("emblema", "/logo.svg", "/logo-claro.svg"), h("h1", null, T.acceso), formulario));
   campo.focus();
 }
 
 // ------------------------------------------------------------------------------------------------ cabecera
 let cab = null;
 function cabecera() {
-  cab = { equipo: h("span", { class: "tenue pequeno" }), cpu: h("span", { class: "ficha" }), barra: h("i"), ram: h("span", { class: "ficha" }) };
-  cab.ram.append(h("span", { class: "texto" }), h("span", { class: "barra" }, cab.barra));
+  cab = { admin: h("div"), equipo: h("div", { class: "marca-sub equipo" }) };
   return h("header", { class: "cabecera" },
-    h("img", { src: "/icono.svg", alt: "" }),
-    h("div", { class: "marca" }, h("b", null, "confusb"), cab.equipo),
-    h("div", { class: "datos" }, cab.cpu, cab.ram,
-      h("button", { class: "suave", onclick: async () => { try { await api("/api/salir", {}); } catch (e) { /* ya no hay sesión */ } pintarEntrada(); } }, T.salir)));
+    imagenMarca("emblema"),
+    h("div", { class: "marca" }, h("b", null, "CONFUSB"), h("span", { class: "marca-sub" }, T.subtitulo)),
+    h("div", { class: "sistema" }, cab.admin, cab.equipo),
+    h("div", { class: "botones-cabecera" },
+      h("button", { onclick: () => refrescar() }, "🔄  " + T.actualizar),
+      h("button", { class: "suave", onclick: salir }, T.salir)));
 }
 
 function actualizarCabecera() {
   if (!cab || !estado) return;
-  cab.equipo.textContent = "v" + estado.version + " · " + estado.equipo;
-  cab.cpu.textContent = estado.cpu || "";
-  cab.cpu.hidden = !estado.cpu;
+  cab.admin.className = estado.administrador ? "admin-ok" : "aviso-admin";
+  cab.admin.textContent = (estado.administrador ? "✔  " + T.administrador : "⚠  " + T.no_administrador);
   const [usada, total] = estado.ram;
-  cab.ram.hidden = !total;
-  cab.ram.firstChild.textContent = T.ram + " " + tam(usada) + " / " + tam(total);
-  cab.barra.style.width = total ? Math.min(100, Math.round((usada / total) * 100)) + "%" : "0%";
+  cab.equipo.textContent = [estado.cpu, total ? T.ram + " " + tam(usada) + " / " + tam(total) : ""].filter(Boolean).join("  ·  ");
+}
+
+// La barra de abajo: etiqueta de color, cuántos dispositivos hay y, a la derecha, qué servidor es.
+let barra = null;
+function barraEstado() {
+  barra = { texto: h("span"), servidor: h("span", { class: "derecha" }) };
+  return h("footer", { class: "barra-estado" }, h("span", { class: "barra-etiqueta" }, "USB"), barra.texto, barra.servidor);
+}
+
+function actualizarBarra() {
+  if (!barra || !estado) return;
+  barra.texto.textContent = texto(T.conectados_n, { n: estado.dispositivos.filter((d) => !d.hub).length });
+  barra.servidor.textContent = estado.equipo + " · confusb " + estado.version;
 }
 
 // ------------------------------------------------------------------------------------------------ la lista
 let lista = null;
 const tarjetas = new Map();
+const filasActividad = new Map();
+const PAGINAS = [["actividad", () => T.actividad], ["puertos", () => T.puertos_libres], ["registro", () => T.registro]];
+
+function flecha(signo, ayuda, sentido) {
+  return h("button", { class: "flecha", title: ayuda, "aria-label": ayuda, onclick: () => {
+    const c = lista.carril, una = c.firstElementChild ? c.firstElementChild.getBoundingClientRect().width + 12 : 340;
+    c.scrollBy({ left: sentido * una, behavior: "smooth" });
+  } }, signo);
+}
+
+function actualizarFlechas() {
+  if (!lista) return;
+  const c = lista.carril;
+  lista.izquierda.disabled = c.scrollLeft <= 4;
+  lista.derecha.disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4;
+}
+
+function elegirPagina(clave) {
+  lista.pagina = lista.pagina === clave ? "" : clave;           // pulsar la abierta la recoge
+  localStorage.setItem("confusb.panel", lista.pagina);
+  pintarPanel();
+  actualizarLista();
+}
+
+function pintarPanel() {
+  lista.tarjetaPanel.hidden = !lista.pagina;
+  lista.tarjetaPanel.replaceChildren();
+  filasActividad.clear();
+  if (lista.pagina === "actividad") {
+    lista.filas = h("div");
+    lista.tarjetaPanel.append(h("div", { class: "leyenda" },
+      h("span", { class: "hacia" }, h("i"), T.al_dispositivo), h("span", { class: "desde" }, h("i"), T.del_dispositivo)),
+      h("div", { class: "seccion" }, T.actividad), lista.filas);
+  } else if (lista.pagina === "puertos") {
+    lista.rejillaPuertos = h("div", { class: "puertos" });
+    lista.mejoras = h("div");
+    lista.tarjetaPanel.append(h("div", { class: "seccion" }, T.puertos_libres), lista.rejillaPuertos, lista.mejoras);
+  } else if (lista.pagina === "registro") {        // solo en la web: lo que se conectó y desconectó aunque nadie mirase
+    lista.eventos = h("div", { class: "lista" });
+    lista.tarjetaPanel.append(h("div", { class: "seccion" }, T.registro), lista.eventos);
+  }
+  for (const [clave, boton] of lista.lenguetas) boton.classList.toggle("activa", clave === lista.pagina);
+}
 
 function pintarLista() {
   tarjetas.clear();
   const mostrarHubs = h("input", { type: "checkbox", id: "hubs", onchange: () => { localStorage.setItem("confusb.hubs", mostrarHubs.checked ? "1" : ""); actualizarLista(); } });
   mostrarHubs.checked = localStorage.getItem("confusb.hubs") === "1";
-  lista = { rejilla: h("div", { class: "rejilla" }), vacio: h("p", { class: "tenue" }, T.ninguno), hubs: mostrarHubs,
-            puertos: h("div", { class: "tarjeta" }), registro: h("div", { class: "tarjeta" }), resumen: h("span", { class: "tenue pequeno" }) };
-  raiz.replaceChildren(h("main", null, cabecera(),
-    h("h2", null, T.dispositivos, " ", h("label", { class: "tenue pequeno", for: "hubs" }, mostrarHubs, " ", T.ver_hubs)),
-    lista.rejilla, lista.vacio,
-    h("div", { class: "dos" },
-      h("section", null, h("h2", null, T.puertos, " ", lista.resumen), lista.puertos),
-      h("section", null, h("h2", null, T.registro), lista.registro))));
+  const guardada = localStorage.getItem("confusb.panel");
+  lista = { carril: h("div", { class: "carril", onscroll: () => actualizarFlechas() }), vacio: h("p", { class: "tenue vacio" }, T.ninguno), hubs: mostrarHubs,
+            izquierda: flecha("‹", T.izquierda, -1), derecha: flecha("›", T.derecha, 1),
+            pagina: guardada === null ? "actividad" : guardada, tarjetaPanel: h("div", { class: "card tarjeta-panel" }), lenguetas: new Map() };
+  for (const [clave, titulo] of PAGINAS) {
+    lista.lenguetas.set(clave, h("button", { class: "lengueta", onclick: () => elegirPagina(clave) }, titulo()));
+  }
+  new ResizeObserver(() => actualizarFlechas()).observe(lista.carril);
+  raiz.replaceChildren(ventana(cabecera(),
+    h("div", { class: "cuerpo" },
+      h("div", { class: "barra-hubs" }, h("label", { for: "hubs" }, mostrarHubs, " ", T.ver_hubs)),
+      h("div", { class: "fila-tarjetas" }, lista.izquierda, lista.carril, lista.derecha), lista.vacio),
+    h("div", { class: "panel" }, lista.tarjetaPanel, h("div", { class: "lenguetas" }, [...lista.lenguetas.values()])),
+    barraEstado()));
+  pintarPanel();
   actualizarLista();
 }
 
 function tarjetaDe(d) {
-  const e = { el: null, titulo: h("div", { class: "titulo" }), sub: h("div", { class: "tenue pequeno" }), fichas: h("div", { class: "fichas" }),
-              lienzo: h("canvas", { class: "actividad" }), vel: h("div", { class: "velocidades" }, h("span"), h("span")) };
-  e.el = h("div", { class: "tarjeta dispositivo", role: "link", tabindex: "0", onclick: () => { location.hash = "#/d/" + d.ruta; },
+  const e = { el: null, icono: h("span", { class: "mod-icon" }), titulo: h("span", { class: "mod-name" }), driver: h("span", { class: "estado ok" }, T.con_driver),
+              fabricante: h("div", { class: "dim" }), id: h("div", { class: "mod-big" }), datos: h("dl", { class: "datos" }),
+              pie: h("div", { class: "mod-pie" }, T.ver_info) };
+  e.el = h("div", { class: "modcard", role: "link", tabindex: "0", onclick: () => { location.hash = "#/d/" + d.ruta; },
                     onkeydown: (ev) => { if (ev.key === "Enter") location.hash = "#/d/" + d.ruta; } },
-    e.titulo, e.sub, e.fichas, e.lienzo, e.vel);
+    h("div", { class: "cab" }, e.icono, e.titulo, e.driver), e.fabricante, e.id, e.datos, e.pie);
   return e;
 }
 
-function fichasDe(d) {
-  const f = [];
-  if (d.hub) f.push(h("span", { class: "etiqueta" }, "Hub"));
-  if (d.velocidad) f.push(h("span", { class: "etiqueta" }, d.velocidad));
-  for (const c of d.clases.slice(0, 2)) f.push(h("span", { class: "etiqueta" }, c));
-  if (!d.hub) f.push(h("span", { class: "etiqueta " + (d.controlador ? "ok" : "error") }, d.controlador ? T.con_driver : T.sin_driver));
-  if (d.capacidad) f.push(h("span", { class: "etiqueta" }, tam(d.capacidad)));
+function filasDe(d) {
+  const f = [[T.tipo, d.clases.join(", ") || "—"]];
+  if (d.capacidad) f.push([T.capacidad, tam(d.capacidad)]);
+  f.push([T.puerto, d.ruta], [T.driver, d.drivers.join(", ") || T.ninguno_driver]);
+  if (d.configuracion) f.push([T.configuracion, d.configuracion]);
   return f;
 }
 
 function actualizarTarjeta(e, d) {
+  e.icono.textContent = d.emoji;
   e.titulo.textContent = d.titulo;
-  e.sub.textContent = [d.fabricante, d.id, d.puerto].filter(Boolean).join(" · ");
-  e.fichas.replaceChildren(...fichasDe(d));
-  e.vel.firstChild.textContent = velocidades(d.actividad);
-  e.vel.lastChild.textContent = d.drivers.join(", ");
-  dibujar(e.lienzo, d.historial, d.actividad.bytes);
+  e.driver.hidden = !d.controlador;
+  e.fabricante.textContent = d.fabricante || T.fabricante_desconocido;
+  e.id.textContent = d.id;
+  e.datos.replaceChildren(...filasDe(d).flatMap(([k, v]) => [h("dt", null, k), h("dd", null, v)]));
 }
 
 function filaPuerto(p) {
-  const quien = p.interno ? T.interno : (p.libre ? T.libre : p.dispositivo);
-  return h("div", { class: "fila" },
-    h("span", { class: "quien" }, h("b", null, p.etiqueta), " ", h("span", { class: "tenue" }, p.hub ? "· " + p.hub : "")),
-    h("span", { class: "etiqueta" }, p.tipo),
-    h("span", { class: p.libre ? "libre" : "" }, quien),
-    p.funciona_a ? h("span", { class: "tenue pequeno" }, texto(T.funciona_a, { speed: p.funciona_a })) : null);
+  return h("div", { class: "puerto libre" + (p.usb3 ? " usb3" : "") },
+    h("span", { class: "puerto-tipo" }, p.tipo),
+    h("span", { class: "dim" }, p.etiqueta + (p.hub ? " · " + p.hub : "")),
+    h("span", { class: "puerto-libre" }, T.libre));
+}
+
+function filaActividad(d) {
+  const e = { canvas: h("canvas", { class: "actividad" }), tasa: h("span", { class: "tasa" }) };
+  e.el = h("div", { class: "actividad-fila" }, h("div", { class: "quien" }, h("span", { class: "mod-icon" }, d.emoji), h("span", null, d.titulo)), e.canvas, e.tasa);
+  return e;
+}
+
+function tasaTexto(a) {
+  if (a.bytes) return "↓ " + tam(a.entrada) + "/s   ↑ " + tam(a.salida) + "/s";
+  return a.urbs > 0 ? texto(T.peticiones, { n: Math.round(a.urbs) }) : "—";
 }
 
 function filaEvento(e) {
@@ -186,6 +269,7 @@ function filaEvento(e) {
 function actualizarLista() {
   if (!estado || vista.tipo !== "lista" || !lista) return;
   actualizarCabecera();
+  actualizarBarra();
   const verHubs = lista.hubs.checked;
   const visibles = estado.dispositivos.filter((d) => verHubs || !d.hub);
   const claves = new Set(visibles.map((d) => d.ruta));
@@ -193,15 +277,28 @@ function actualizarLista() {
   visibles.forEach((d, i) => {
     let e = tarjetas.get(d.ruta);
     if (!e) { e = tarjetaDe(d); tarjetas.set(d.ruta, e); }
-    if (lista.rejilla.children[i] !== e.el) lista.rejilla.insertBefore(e.el, lista.rejilla.children[i] || null);
+    if (lista.carril.children[i] !== e.el) lista.carril.insertBefore(e.el, lista.carril.children[i] || null);
     actualizarTarjeta(e, d);
   });
   lista.vacio.hidden = visibles.length > 0;
-  lista.resumen.textContent = estado.puertos.resumen;
-  const ps = estado.puertos.lista.map(filaPuerto);
-  const mejoras = estado.puertos.mejoras.map((m) => h("div", { class: "consejo" }, h("b", null, m.titulo), h("div", { class: "tenue pequeno" }, m.texto)));
-  poner(lista.puertos, h("div", { class: "lista" }, ps), mejoras.length ? h("div", null, h("div", { class: "pequeno tenue" }, T.mejoras), mejoras) : null);
-  poner(lista.registro, h("div", { class: "lista" }, estado.eventos.length ? estado.eventos.map(filaEvento) : h("span", { class: "tenue" }, "—")));
+  actualizarFlechas();
+  if (lista.pagina === "actividad") {
+    for (const [ruta, e] of filasActividad) if (!claves.has(ruta)) { e.el.remove(); filasActividad.delete(ruta); }
+    visibles.forEach((d, i) => {
+      let e = filasActividad.get(d.ruta);
+      if (!e) { e = filaActividad(d); filasActividad.set(d.ruta, e); }
+      if (lista.filas.children[i] !== e.el) lista.filas.insertBefore(e.el, lista.filas.children[i] || null);
+      e.tasa.textContent = tasaTexto(d.actividad);
+      dibujar(e.canvas, d.historial, d.actividad.bytes);
+    });
+  } else if (lista.pagina === "puertos") {
+    const libres = estado.puertos.lista.filter((p) => p.libre && !p.interno);
+    poner(lista.rejillaPuertos, libres.length ? libres.map(filaPuerto) : h("span", { class: "tenue" }, T.todos_ocupados));
+    const mejoras = estado.puertos.mejoras.map((m) => h("div", { class: "consejo" }, h("b", null, m.titulo), h("div", { class: "tenue pequeno" }, m.texto)));
+    poner(lista.mejoras, mejoras.length ? h("div", null, h("div", { class: "pequeno tenue" }, T.mejoras), mejoras) : null);
+  } else if (lista.pagina === "registro") {
+    poner(lista.eventos, estado.eventos.length ? estado.eventos.map(filaEvento) : h("span", { class: "tenue" }, "—"));
+  }
 }
 
 // ----------------------------------------------------------------------------------------------- el detalle
@@ -210,11 +307,14 @@ let detalle = null;
 async function pintarDetalle(ruta) {
   detalle = { ruta, lienzo: h("canvas", { class: "actividad" }), vel: h("span", { class: "tenue pequeno" }), baja: h("div", { class: "aviso-barra error-barra", hidden: true }, T.ya_no_esta),
               cuerpo: h("div"), software: h("div", null, h("p", { class: "tenue" }, T.buscando)), trabajo: h("div") };
-  raiz.replaceChildren(h("main", null, cabecera(),
-    h("div", { class: "encabezado" }, h("button", { class: "suave", onclick: () => { location.hash = "#/"; } }, "← " + T.volver), h("h1", { id: "titulo-detalle" })),
-    detalle.baja, h("div", { class: "tarjeta" }, detalle.lienzo, detalle.vel),
-    detalle.cuerpo, h("h2", null, T.software), detalle.trabajo, detalle.software));
+  raiz.replaceChildren(ventana(cabecera(),
+    h("div", { class: "cuerpo" }, h("main", { class: "contenido" },
+      h("div", { class: "encabezado" }, h("button", { class: "suave", onclick: () => { location.hash = "#/"; } }, "← " + T.volver), h("h1", { id: "titulo-detalle" })),
+      detalle.baja, h("div", { class: "tarjeta" }, detalle.lienzo, detalle.vel),
+      detalle.cuerpo, h("h2", null, T.software), detalle.trabajo, detalle.software)),
+    barraEstado()));
   actualizarCabecera();
+  actualizarBarra();
   actualizarDetalle();
   try {
     const d = await api("/api/dispositivo?ruta=" + encodeURIComponent(ruta));
@@ -251,6 +351,7 @@ function cuerpoDetalle(d) {
 function actualizarDetalle() {
   if (!estado || vista.tipo !== "detalle" || !detalle) return;
   actualizarCabecera();
+  actualizarBarra();
   const d = estado.dispositivos.find((x) => x.ruta === detalle.ruta);
   detalle.baja.hidden = !!d;
   if (!d) return;
@@ -329,7 +430,7 @@ async function refrescar() {
     vista.tipo === "detalle" ? actualizarDetalle() : actualizarLista();
   } catch (e) {
     if (e.sesion) return pintarEntrada();
-    if (++fallos === 3) raiz.prepend(h("div", { class: "aviso-barra error-barra", id: "sin-conexion" }, T.sin_conexion));
+    if (++fallos === 3) (document.querySelector(".ventana") || raiz).prepend(h("div", { class: "sin-conexion", id: "sin-conexion" }, T.sin_conexion));
     temporizador = setTimeout(refrescar, 5000);
     return;
   }

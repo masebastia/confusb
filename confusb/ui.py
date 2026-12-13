@@ -18,11 +18,12 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import (__version__, almacenamiento, camara, configuracion, elevar, fondo, funciones, jerarquia,  # noqa: E402
-               kb, paquetes, puertos, resolver, sondas, usbinfo, vistaarbol, vistapuertos)
+               paquetes, puertos, resolver, sondas, usbinfo, vistaarbol, vistapuertos)
 from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import N_, _  # noqa: E402
+from .iconos import emoji_de  # noqa: E402,F401
 from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, FilaDeTarjetas, InfoSistema,  # noqa: E402
                           InterfazDialogo, Masonry, SelectorIdioma, boton, bruto, datos, desplazable, estado, icono,
                           in_thread, label, pastillas, pila, rubrica, run_capture, tarjeta)
@@ -38,26 +39,6 @@ NOTA_VIDEO = N_("The video outputs of a dock (HDMI, DisplayPort, VGA…) may not
 def titulo_ventana(texto: str) -> str:
     """El título de una ventana: «confusb 0.2.10 · …», para ver de un vistazo qué versión es."""
     return f"confusb {__version__} · {texto}"
-
-
-def emoji_de(info: DeviceInfo) -> str:
-    n = f"{info.product} {info.vendor}".lower()
-    c = info.classes
-    if "mouse" in n or "ratón" in n:
-        return "🖱️"
-    if "keyboard" in n or "teclado" in n:
-        return "⌨️"
-    if sondas.es_mtp(info) or sondas.tiene_adb(info):      # teléfonos y tabletas (MTP o ADB)
-        return "📱"
-    for clase, e in ((0x0B, "💳"), (0x0E, "📷"), (0x08, "💾"), (0x07, "🖨️"), (0xE0, "📶"), (0x01, "🔊"),
-                     (0x09, "🔀"), (0x03, "🕹️")):
-        if clase in c:
-            return e
-    if info.vid in kb.CONTROLADOR_ESPECIAL or any(f.clave == "video" for f in info.funciones):
-        return "🖥️"
-    if any(f.clave == "red" for f in info.funciones):
-        return "🌐"
-    return "🔌"
 
 
 # ------------------------------------------------------------------ base

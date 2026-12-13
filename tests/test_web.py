@@ -12,7 +12,7 @@ import time
 import unittest
 from unittest import mock
 
-from confusb import i18n, paquetes, resolver, usbinfo, web, webconf, webservicio
+from confusb import fondosvg, i18n, iconos, paleta, paquetes, resolver, usbinfo, web, webconf, webservicio
 
 
 DIRECCIONES_REALES = webconf.direcciones_locales      # Base la sustituye en cada prueba; esta es la de verdad
@@ -491,9 +491,62 @@ class PruebasVigilante(Base):
         self.ciclo()
         d = self.v.estado()["dispositivos"][0]
         self.assertEqual((d["ruta"], d["titulo"], d["velocidad"]), ("1-1", "Teclado", "USB 2.0 · 480 Mb/s"))
-        self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "hub", "clases", "drivers", "controlador",
-                                  "capacidad", "velocidad", "puerto", "actividad", "historial"})
+        self.assertEqual(set(d), {"ruta", "id", "titulo", "fabricante", "emoji", "configuracion", "hub", "clases",
+                                  "drivers", "controlador", "capacidad", "velocidad", "puerto", "actividad", "historial"})
         self.assertEqual(len(d["historial"]), 1)
+
+    def test_cada_dispositivo_lleva_el_icono_que_le_pone_la_ventana(self):
+        self.ciclo()
+        self.assertEqual(self.v.estado()["dispositivos"][0]["emoji"], iconos.emoji_de(self.v.infos["1-1"]))
+        self.assertEqual(self.v.estado()["dispositivos"][0]["emoji"], "⌨️")      # se llama «Teclado»
+
+    def test_el_nivel_de_configuracion_sale_traducido_y_sin_nivel_sale_vacio(self):
+        with mock.patch.object(web.configuracion, "nivel_rapido", return_value="configurable"):
+            self.ciclo()
+        self.assertEqual(self.v.estado()["dispositivos"][0]["configuracion"], "Configurable")
+        self.v.infos["1-1"].nivel_config = ""
+        self.assertEqual(self.v.estado()["dispositivos"][0]["configuracion"], "")
+
+    def test_si_falla_calcular_la_configuracion_el_dispositivo_sale_igual(self):
+        with mock.patch.object(web.configuracion, "nivel_rapido", side_effect=OSError("no se puede")), \
+                mock.patch.object(web.funciones, "funciones_de", side_effect=ValueError("raro")):
+            self.ciclo()
+        (d,) = self.v.estado()["dispositivos"]
+        self.assertEqual((d["titulo"], d["configuracion"]), ("Teclado", ""))
+
+
+class PruebasPagina(unittest.TestCase):
+    """La página (HTML, JS y CSS) y lo que el servidor le ofrece tienen que casar: sin un navegador de por medio, que un
+    texto que pide el JavaScript no exista o una clase del CSS no se use se nota aquí y no en la pantalla."""
+
+    @staticmethod
+    def leer(nombre: str) -> str:
+        with open(os.path.join(web.RECURSOS, "web", nombre), encoding="utf-8") as f:
+            return f.read()
+
+    def test_todos_los_textos_que_pide_el_javascript_los_ofrece_el_servidor(self):
+        import re
+        pedidos = set(re.findall(r"\bT\.([a-z_]+)", self.leer("app.js")))
+        self.assertTrue(pedidos)
+        self.assertEqual(sorted(pedidos - set(web.TEXTOS)), [])
+
+    def test_la_pagina_no_usa_innerhtml_ni_estilos_en_linea(self):
+        import re
+        js = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.leer("app.js"), flags=re.S)       # sin los comentarios
+        for peligroso in (".innerHTML", ".outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+            self.assertNotIn(peligroso, js)            # lo que dicta un aparato USB nunca se interpreta como HTML
+        self.assertNotIn('setAttribute("style"', js)
+        self.assertNotIn("style=", self.leer("pagina.plantilla"))      # la política de contenido (CSP) los bloquea
+
+    def test_la_paleta_de_la_web_es_la_de_la_ventana(self):
+        css = self.leer("estilo.css")
+        oscuro, claro = css.split("@media (prefers-color-scheme: light)")
+        for nombre, valores in (("oscuro", oscuro), ("claro", claro)):
+            p = paleta.OSCURO if nombre == "oscuro" else paleta.CLARO
+            for clave, variable in (("bg", "--bg"), ("bg2", "--bg2"), ("panel", "--panel"), ("border", "--borde"),
+                                    ("text", "--texto"), ("dim", "--tenue"), ("ok", "--ok"), ("warn", "--aviso"),
+                                    ("danger", "--error")):
+                self.assertIn(f"{variable}: {p[clave]};", valores, f"{variable} del tema {nombre}")
 
 
 class PruebasTrabajos(unittest.TestCase):
@@ -584,11 +637,30 @@ class PruebasServidor(Base):
         return {"Cookie": cookie.split(";")[0]}
 
     def test_la_pagina_y_los_textos_son_publicos_y_la_api_no(self):
-        for ruta in ("/", "/app.js", "/estilo.css", "/logo.svg", "/icono.svg", "/api/textos"):
+        for ruta in ("/", "/app.js", "/estilo.css", "/logo.svg", "/icono.svg", "/api/textos", "/fondo-oscuro.svg",
+                     "/fondo-claro.svg", "/icono-claro.svg", "/logo-claro.svg"):
             self.assertEqual(self.pedir("GET", ruta)[0], 200, ruta)
         for ruta in ("/api/estado", "/api/dispositivo?ruta=1-5", "/api/software?ruta=1-5", "/api/sesion",
                      "/api/trabajo?id=x"):
             self.assertEqual(self.pedir("GET", ruta)[0], 401, ruta)
+
+    def test_el_fondo_es_el_de_la_ventana_en_su_paleta_clara_y_oscura(self):
+        _e, r, oscuro = self.pedir("GET", "/fondo-oscuro.svg")
+        self.assertEqual(r.getheader("Content-Type"), "image/svg+xml")
+        _e, _r, claro = self.pedir("GET", "/fondo-claro.svg")
+        self.assertIn(b"<svg", oscuro)
+        self.assertEqual(oscuro, fondosvg.svg(True).encode())
+        self.assertEqual(claro, fondosvg.svg(False).encode())
+        self.assertNotEqual(oscuro, claro)
+
+    def test_el_emblema_y_el_logo_tienen_su_variante_para_el_tema_claro(self):
+        for oscuro, claro in (("/icono.svg", "/icono-claro.svg"), ("/logo.svg", "/logo-claro.svg")):
+            _e, r, d_oscuro = self.pedir("GET", oscuro)
+            _e, r2, d_claro = self.pedir("GET", claro)
+            self.assertEqual(r2.getheader("Content-Type"), "image/svg+xml")
+            self.assertIn(b"#3fb950", d_oscuro)
+            self.assertNotIn(b"#3fb950", d_claro)                                    # el verde de marca del tema claro
+            self.assertIn(paleta.CLARO["brand"].encode(), d_claro)
 
     def test_cabeceras_de_seguridad(self):
         _e, r, _d = self.pedir("GET", "/")
@@ -685,7 +757,9 @@ class PruebasServidor(Base):
         i18n.activar("es")
         _e, _r, es = self.pedir("GET", "/api/textos")
         self.assertEqual(set(en), set(web.TEXTOS))
-        self.assertEqual(es["dispositivos"], "Dispositivos USB conectados")
+        self.assertEqual(es["subtitulo"], "Dispositivos USB")
+        self.assertEqual(es["conectados_n"], "Dispositivos USB conectados: {n}")
+        self.assertEqual(es["ver_info"], "Ver información →")             # los textos son los mismos que los de la ventana
 
 
 class PruebasServicio(Base):

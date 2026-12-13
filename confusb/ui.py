@@ -195,7 +195,6 @@ class DevicesWindow(VentanaBase):
 
     CON_FONDO = True
     _ultima_lectura = None      # (dispositivos, puertos) de la última lectura, para rehacer las tarjetas sin volver a leer
-    _ocultos_a_la_vista = False     # ¿se enseñan también los puertos ocultos o sin usar?
 
     def __init__(self, app, al_abrir):
         super().__init__(app, titulo_ventana(_("Connected USB devices")), _("USB devices"), 1280, 800)
@@ -291,9 +290,8 @@ class DevicesWindow(VentanaBase):
     def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
         """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído. Un puerto cuenta como
         físico en cuanto se ve algo enchufado en él (se apunta, y lo seguirá siendo al desenchufar); los que no se han
-        usado nunca y los que el usuario ha quitado como «Puerto físico» no se enseñan, ni se cuentan, ni se ofrecen
-        (aunque algo les llegue por dentro: no son para que él interactúe con ellos). La ubicación (delante o detrás) es
-        la que él indicó o, si no, la del firmware."""
+        usado nunca no se enseñan, ni se cuentan, ni se ofrecen. La ubicación (delante o detrás) es la que el usuario
+        indicó o, si no, la del firmware."""
         self._ultima_lectura = (lista, lista_puertos)
         lista_puertos = puertos.ajustar(lista_puertos, AJUSTES.aprender_puertos(lista_puertos))
         while (hijo := self.caja_mejoras.get_first_child()) is not None:
@@ -303,23 +301,15 @@ class DevicesWindow(VentanaBase):
             self.caja_mejoras.append(vistapuertos.tarjeta_mejoras(mejoras))
         self.caja_mejoras.set_visible(bool(mejoras))
         tarjeta_puertos = None
-        if any(p.usable or puertos.es_editable(p) for p in lista_puertos):
+        if any(p.usable for p in lista_puertos):
             titulos = {os.path.basename(i.syspath): i.title for i in lista}
-            tarjeta_puertos = vistapuertos.tarjeta_puertos(
-                lista_puertos, titulos, self._cambiar_puerto, self._ocultos_a_la_vista, self._alternar_ocultos)
+            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos, self._cambiar_puerto)
         self.panel.poner_puertos(tarjeta_puertos)
 
-    def _cambiar_puerto(self, clave: str, fisico: bool | None = None, lugar: str | None = None):
-        """El usuario ha tocado «Puerto físico» o «Ubicación» en la casilla de un puerto: se guarda y se rehacen las tarjetas
-        (cuando el clic ya ha terminado: las casillas que lo han lanzado se van a deshacer)."""
-        AJUSTES.modificar_puertos(lambda d: puertos.anotar(d, clave, fisico, lugar))
-        self._repintar_puertos()
-
-    def _alternar_ocultos(self):
-        self._ocultos_a_la_vista = not self._ocultos_a_la_vista
-        self._repintar_puertos()
-
-    def _repintar_puertos(self):
+    def _cambiar_puerto(self, clave: str, lugar: str):
+        """El usuario ha elegido la «Ubicación» de un puerto: se guarda y se rehacen las tarjetas (cuando el clic ya ha
+        terminado: el desplegable que lo ha lanzado se va a deshacer)."""
+        AJUSTES.modificar_puertos(lambda d: puertos.situar(d, clave, lugar))
         if self._ultima_lectura is not None:
             GLib.idle_add(lambda: self.pintar_puertos(*self._ultima_lectura) and False)
 

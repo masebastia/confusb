@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:57+0100\n"
+"POT-Creation-Date: 2026-12-13 09:15+0100\n"
 "PO-Revision-Date: 2026-11-22 13:32+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Български\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:413 confusb/ui.py:510
+#: confusb/funciones.py:175 confusb/ui.py:403 confusb/ui.py:500
 msgid "Capacity"
 msgstr "Капацитет"
 
@@ -468,13 +468,13 @@ msgstr "Уеб достъпът е включен: {url}"
 msgid "Web access is off."
 msgstr "Уеб достъпът е изключен."
 
-#: confusb/componentes.py:714 confusb/ui.py:802 confusb/ui.py:836
+#: confusb/componentes.py:714 confusb/ui.py:792 confusb/ui.py:826
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Работи се…"
 
-#: confusb/componentes.py:728 confusb/componentes.py:733 confusb/ui.py:808
-#: confusb/ui.py:842 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:728 confusb/componentes.py:733 confusb/ui.py:798
+#: confusb/ui.py:832 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Грешка: {error}"
@@ -775,20 +775,20 @@ msgstr "Поискайте от libratbag поддръжка"
 msgid "Configuration tools"
 msgstr "Инструменти за конфигуриране"
 
-#: confusb/configuracion.py:523 confusb/ui.py:419 confusb/ui.py:462
+#: confusb/configuracion.py:523 confusb/ui.py:409 confusb/ui.py:452
 msgid "Configuration"
 msgstr "Конфигурация"
 
-#: confusb/configuracion.py:523 confusb/ui.py:628
+#: confusb/configuracion.py:523 confusb/ui.py:618
 msgid "Can it be configured?"
 msgstr "Може ли да се конфигурира?"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:470
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:460
 #: confusb/web.py:64
 msgid "Connected"
 msgstr "Свързано"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:862
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:852
 #: confusb/web.py:65
 msgid "Disconnected"
 msgstr "Изключено"
@@ -805,7 +805,7 @@ msgstr "MAC адрес"
 msgid "Speed"
 msgstr "Скорост"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:417
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:407
 msgid "Driver"
 msgstr "Драйвер"
 
@@ -1206,7 +1206,7 @@ msgstr "Скриване на активността на устройстват
 msgid "Show the device activity"
 msgstr "Показване на активността на устройствата"
 
-#: confusb/panelinferior.py:34 confusb/vistapuertos.py:106 confusb/web.py:60
+#: confusb/panelinferior.py:34 confusb/vistapuertos.py:95 confusb/web.py:60
 msgid "USB ports"
 msgstr "USB портове"
 
@@ -1278,11 +1278,11 @@ msgstr "Показване на известие"
 msgid "Do nothing"
 msgstr "Без действие"
 
-#: confusb/puertos.py:30 confusb/vistapuertos.py:43
+#: confusb/puertos.py:30 confusb/vistapuertos.py:37
 msgid "Rear"
 msgstr "Отзад"
 
-#: confusb/puertos.py:30 confusb/vistapuertos.py:43
+#: confusb/puertos.py:30 confusb/vistapuertos.py:37
 msgid "Front"
 msgstr "Отпред"
 
@@ -1315,7 +1315,7 @@ msgstr "Долен"
 msgid "Bus {bus}, port {n}"
 msgstr "Шина {bus}, порт {n}"
 
-#: confusb/puertos.py:406
+#: confusb/puertos.py:404
 #, python-brace-format
 msgid ""
 "It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
@@ -1327,7 +1327,7 @@ msgstr ""
 "устройството просто е толкова старо). Опитайте с друг кабел или с порт "
 "директно на компютъра."
 
-#: confusb/puertos.py:412
+#: confusb/puertos.py:410
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
@@ -1337,7 +1337,7 @@ msgstr ""
 "в порт, поддържащ USB 3. Причина може да е кабелът (кабелите USB 2.0, като "
 "повечето за зареждане, ограничават скоростта): опитайте с друг."
 
-#: confusb/puertos.py:417
+#: confusb/puertos.py:415
 #, python-brace-format
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
@@ -1348,7 +1348,7 @@ msgstr ""
 "s), защото е свързано към порт или хъб, който поддържа само USB 2.0. Тези "
 "USB 3 портове са свободни: {ports}."
 
-#: confusb/puertos.py:422
+#: confusb/puertos.py:420
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
 "port it is in. All the USB 3 ports are in use: if another device does not "
@@ -1469,12 +1469,12 @@ msgstr "USB хъб"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Управлява се от драйвера «hub» на ядрото."
 
-#: confusb/resolver.py:220 confusb/ui.py:529
+#: confusb/resolver.py:220 confusb/ui.py:519
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Интерфейс {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:534
+#: confusb/resolver.py:221 confusb/ui.py:524
 msgid "none found"
 msgstr "не е намерен нито един"
 
@@ -1636,7 +1636,7 @@ msgstr "Грешка при заявката"
 msgid "USB device connected"
 msgstr "USB устройство е свързано"
 
-#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:282
+#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:281
 msgid "View information"
 msgstr "Показване на информацията"
 
@@ -1903,27 +1903,27 @@ msgstr "Относно"
 msgid "(no output)"
 msgstr "(няма изход)"
 
-#: confusb/ui.py:201 confusb/web.py:60
+#: confusb/ui.py:200 confusb/web.py:60
 msgid "Connected USB devices"
 msgstr "Свързани USB устройства"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:200
 msgid "USB devices"
 msgstr "USB устройства"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:206
 msgid "Refresh"
 msgstr "Обновяване"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:206
 msgid "Read the connected devices again"
 msgstr "Повторно прочитане на свързаните устройства"
 
-#: confusb/ui.py:248
+#: confusb/ui.py:247
 msgid "Could not reopen as administrator."
 msgstr "Не можа да се отвори отново като администратор."
 
-#: confusb/ui.py:253
+#: confusb/ui.py:252
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1931,183 +1931,183 @@ msgstr ""
 "pkexec не е инсталиран, затова оттук не могат да се поискат администраторски "
 "права. Стартирайте confusb със sudo от терминал."
 
-#: confusb/ui.py:266
+#: confusb/ui.py:265
 msgid "Notices"
 msgstr "Известия"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:269
 msgid "Dismiss all"
 msgstr "Отхвърляне на всички"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:279
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Свързано в {time}"
 
-#: confusb/ui.py:284
+#: confusb/ui.py:283
 msgid "Dismiss"
 msgstr "Отхвърляне"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:328
 msgid "Reading devices…"
 msgstr "Четене на устройствата…"
 
-#: confusb/ui.py:359
+#: confusb/ui.py:349
 msgid "Could not read the devices"
 msgstr "Устройствата не можаха да бъдат прочетени"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:350
 msgid "Error reading the devices"
 msgstr "Грешка при четене на устройствата"
 
-#: confusb/ui.py:369 confusb/web.py:64
+#: confusb/ui.py:359 confusb/web.py:64
 msgid "No USB devices connected"
 msgstr "Няма свързани USB устройства"
 
-#: confusb/ui.py:370
+#: confusb/ui.py:360
 msgid "Connect one and it will appear here automatically."
 msgstr "Свържете такова и то ще се появи тук автоматично."
 
-#: confusb/ui.py:373
+#: confusb/ui.py:363
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Свързани USB устройства: {n}"
 
-#: confusb/ui.py:381 confusb/ui.py:574 confusb/usbinfo.py:228
+#: confusb/ui.py:371 confusb/ui.py:564 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Свързано към този хъб"
 
-#: confusb/ui.py:393 confusb/ui.py:580
+#: confusb/ui.py:383 confusb/ui.py:570
 msgid "Nothing is connected to this hub."
 msgstr "Към този хъб няма нищо свързано."
 
-#: confusb/ui.py:408 confusb/ui.py:466 confusb/ui.py:508
+#: confusb/ui.py:398 confusb/ui.py:456 confusb/ui.py:498
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Неизвестен производител"
 
-#: confusb/ui.py:411
+#: confusb/ui.py:401
 msgid "Type"
 msgstr "Тип"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:407
 msgid "Port"
 msgstr "Порт"
 
-#: confusb/ui.py:417 confusb/ui.py:533
+#: confusb/ui.py:407 confusb/ui.py:523
 msgid "none"
 msgstr "няма"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:413
 msgid "View information →"
 msgstr "Преглед на информацията →"
 
-#: confusb/ui.py:451 confusb/web.py:61
+#: confusb/ui.py:441 confusb/web.py:61
 msgid "Back"
 msgstr "Назад"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:441
 msgid "Back to the list of devices"
 msgstr "Назад към списъка с устройства"
 
-#: confusb/ui.py:452
+#: confusb/ui.py:442
 msgid "Copy"
 msgstr "Копиране"
 
-#: confusb/ui.py:452
+#: confusb/ui.py:442
 msgid "Copy all the information to the clipboard"
 msgstr "Копиране на цялата информация в клипборда"
 
-#: confusb/ui.py:461
+#: confusb/ui.py:451
 msgid "Information"
 msgstr "Информация"
 
-#: confusb/ui.py:461 confusb/web.py:61
+#: confusb/ui.py:451 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Драйвери и приложения"
 
-#: confusb/ui.py:494
+#: confusb/ui.py:484
 msgid "Information copied to the clipboard"
 msgstr "Информацията е копирана в клипборда"
 
-#: confusb/ui.py:527 confusb/web.py:71
+#: confusb/ui.py:517 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Интерфейси"
 
-#: confusb/ui.py:527
+#: confusb/ui.py:517
 msgid "Each interface can have its own driver"
 msgstr "Всеки интерфейс може да има собствен драйвер"
 
-#: confusb/ui.py:531
+#: confusb/ui.py:521
 msgid "Class"
 msgstr "Клас"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:522
 msgid "Subclass / protocol"
 msgstr "Подклас / протокол"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:523
 msgid "Bound driver"
 msgstr "Свързан драйвер"
 
-#: confusb/ui.py:534
+#: confusb/ui.py:524
 msgid "Kernel modules"
 msgstr "Модули на ядрото"
 
-#: confusb/ui.py:541
+#: confusb/ui.py:531
 msgid "Nodes created in the system"
 msgstr "Възли, създадени в системата"
 
-#: confusb/ui.py:545
+#: confusb/ui.py:535
 msgid "Raw data"
 msgstr "Необработени данни"
 
-#: confusb/ui.py:546
+#: confusb/ui.py:536
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Свойства на udev ({n})"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:542 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Изход на lsusb -v (пълни USB дескриптори)"
 
-#: confusb/ui.py:567 confusb/usbinfo.py:222
+#: confusb/ui.py:557 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Какво предлага този хъб"
 
-#: confusb/ui.py:567 confusb/usbinfo.py:222
+#: confusb/ui.py:557 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Какво предлага"
 
-#: confusb/ui.py:614
+#: confusb/ui.py:604
 msgid "Checking what can be configured…"
 msgstr "Проверка какво може да се конфигурира…"
 
-#: confusb/ui.py:654
+#: confusb/ui.py:644
 msgid "Reading more information from the device…"
 msgstr "Четене на още информация от устройството…"
 
-#: confusb/ui.py:672
+#: confusb/ui.py:662
 msgid "Tips"
 msgstr "Съвети"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:687
 msgid "Looking for drivers and applications…"
 msgstr "Търсене на драйвери и приложения…"
 
-#: confusb/ui.py:720
+#: confusb/ui.py:710
 msgid "Checking that the camera reaches the applications…"
 msgstr "Проверка дали камерата стига до приложенията…"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:724
 msgid "Camera check"
 msgstr "Проверка на камерата"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:724
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Проверява стъпка по стъпка дали камерата стига до приложенията"
 
-#: confusb/ui.py:735
+#: confusb/ui.py:725
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2115,58 +2115,58 @@ msgstr ""
 "Всичко е наред. Ако вече отворено приложение не показва камерата, затворете "
 "го и го отворете отново."
 
-#: confusb/ui.py:737
+#: confusb/ui.py:727
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr "Намерен е проблем. Поправете го с бутона до него."
 
-#: confusb/ui.py:738
+#: confusb/ui.py:728
 msgid "No problem was found, but some steps could not be checked."
 msgstr "Не е намерен проблем, но някои стъпки не можаха да бъдат проверени."
 
-#: confusb/ui.py:746 confusb/ui.py:752
+#: confusb/ui.py:736 confusb/ui.py:742
 msgid "Check again"
 msgstr "Проверка отново"
 
-#: confusb/ui.py:749
+#: confusb/ui.py:739
 msgid "Still not working?"
 msgstr "Все още не работи?"
 
-#: confusb/ui.py:749
+#: confusb/ui.py:739
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Опитайте да рестартирате WirePlumber. Звукът се прекъсва за около секунда."
 
-#: confusb/ui.py:812
+#: confusb/ui.py:802
 msgid "Done. Checking the camera again…"
 msgstr "Готово. Повторна проверка на камерата…"
 
-#: confusb/ui.py:814
+#: confusb/ui.py:804
 msgid "The camera could not be fixed"
 msgstr "Камерата не можа да бъде поправена"
 
-#: confusb/ui.py:823
+#: confusb/ui.py:813
 msgid "No terminal emulator found"
 msgstr "Не е намерен емулатор на терминал"
 
-#: confusb/ui.py:825
+#: confusb/ui.py:815
 msgid "Press Enter to close…"
 msgstr "Натиснете Enter за затваряне…"
 
-#: confusb/ui.py:845
+#: confusb/ui.py:835
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(изходен код {code})"
 
-#: confusb/ui.py:849 confusb/web.py:71
+#: confusb/ui.py:839 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Инсталирането завърши"
 
-#: confusb/ui.py:853 confusb/web.py:71
+#: confusb/ui.py:843 confusb/web.py:71
 msgid "The installation failed"
 msgstr "Инсталирането не успя"
 
-#: confusb/ui.py:863 confusb/web.py:70
+#: confusb/ui.py:853 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Устройството е изключено"
 
@@ -2482,42 +2482,38 @@ msgid "{used} of {total} ports in use"
 msgstr "Използвани портове: {used} от {total}"
 
 #: confusb/vistapuertos.py:36
-msgid "Physical port"
-msgstr "Физически порт"
-
-#: confusb/vistapuertos.py:40
 msgid "Location"
 msgstr "Разположение"
 
-#: confusb/vistapuertos.py:43
+#: confusb/vistapuertos.py:37
 msgid "Not set"
 msgstr "Не е посочено"
 
-#: confusb/vistapuertos.py:66 confusb/web.py:65
+#: confusb/vistapuertos.py:57 confusb/web.py:65
 msgid "Free"
 msgstr "Свободен"
 
-#: confusb/vistapuertos.py:70 confusb/web.py:72
+#: confusb/vistapuertos.py:61 confusb/web.py:72
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "Работи със скорост {speed}"
 
-#: confusb/vistapuertos.py:109 confusb/web.py:93
+#: confusb/vistapuertos.py:98 confusb/web.py:93
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "Свободни: {free} от {total}"
 
-#: confusb/vistapuertos.py:111 confusb/web.py:95
+#: confusb/vistapuertos.py:100 confusb/web.py:95
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: свободни {free} от {total}"
 
-#: confusb/vistapuertos.py:123
+#: confusb/vistapuertos.py:112
 #, python-brace-format
 msgid "On the hub «{name}»"
 msgstr "На хъба „{name}“"
 
-#: confusb/vistapuertos.py:127
+#: confusb/vistapuertos.py:114
 msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
@@ -2525,27 +2521,20 @@ msgstr ""
 "Типът е скоростта, която портът поддържа. Компютърът не съобщава дали "
 "конекторът е A или C."
 
-#: confusb/vistapuertos.py:130
-msgid ""
-"A port is shown once something has been plugged into it. Untick «Physical "
-"port» on the ones you cannot use and they stay hidden, even if something "
-"inside the computer talks to them."
-msgstr "Портът се показва, след като в него е включено нещо. Махнете отметката «Физически порт» при тези, които не можете да ползвате: те остават скрити, дори и нещо вътре в компютъра да се обръща към тях."
+#: confusb/vistapuertos.py:117
+msgid "A port is shown once something has been plugged into it."
+msgstr "Портът се показва, след като в него е включено нещо."
 
-#: confusb/vistapuertos.py:134
-msgid "Hide the hidden and unused ports"
-msgstr "Скриване на скритите и неизползваните портове"
-
-#: confusb/vistapuertos.py:135
+#: confusb/vistapuertos.py:119
 #, python-brace-format
-msgid "Show the hidden and unused ports ({n})"
-msgstr "Показване на скритите и неизползваните портове ({n})"
+msgid "Ports not used yet: {n}"
+msgstr "Все още неизползвани портове: {n}"
 
-#: confusb/vistapuertos.py:145 confusb/web.py:72
+#: confusb/vistapuertos.py:126 confusb/web.py:72
 msgid "Could be better connected"
 msgstr "Биха могли да са свързани по-добре"
 
-#: confusb/vistapuertos.py:146
+#: confusb/vistapuertos.py:127
 msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."

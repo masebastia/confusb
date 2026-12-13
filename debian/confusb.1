@@ -65,16 +65,12 @@ and their type (USB 2.0, USB 3.0, USB 3.1 or USB 3.2) from the speed they suppor
 could be better connected (a drive that looks like USB 3 working at USB 2.0 speed, or a drive
 or camera working at USB 1.1 speed) another card says so and suggests a port or a cable.
 .PP
-The computer cannot say which of its USB ports have a real connector on the board, so a port is counted only once
-something has been seen plugged into it. Each port's tile has a
-.B Physical port
-box, which ticks itself when something is plugged in (the service notes it even with the window closed) and stays
-ticked afterwards, and a
+The computer cannot say which of its USB ports have a real connector on the board, so a port is shown, and counted,
+only once something has been seen plugged into it (the service notes it even with the window closed); from then on it
+stays, free or not. A port that has never been used is not shown, and the card says how many there are. Each port's
+tile has a
 .B Location
-(front or rear; the one the firmware declares, if it does, or the one chosen). A port that has never been used is not
-shown. A port whose box is unticked is hidden: not shown, not counted and not suggested in the tips, even if something
-inside the computer talks to it. A button in the card header says how many are hidden or unused and shows them
-again, dimmed, so that they can be ticked back.
+(front or rear): the one the firmware declares, if it does, or the one chosen.
 .PP
 A hub shows, as a tree inside its card, everything plugged into it (a USB 3 hub, which the system sees as two
 hubs, is shown as one). Its details list what it carries inside: Ethernet (link, speed, MAC address and driver),

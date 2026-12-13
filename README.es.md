@@ -51,14 +51,11 @@ interfaz en inglés.*
   la velocidad que admite el puerto. Los puertos cableados por dentro (una cámara o un Bluetooth integrados) no se
   muestran, porque no se pueden usar. Tampoco puede decir el equipo cuáles de sus puertos tienen un conector de verdad
   en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables, y algunas son solo
-  de uso interno), así que un puerto solo cuenta cuando se ha visto algo enchufado en él. La casilla de cada puerto
-  lleva dos controles: **Puerto físico** y **Ubicación** (frontal o trasera). La casilla se marca sola en cuanto
-  enchufas algo (el servicio lo apunta aunque la ventana esté cerrada) y el puerto se queda aunque luego lo desenchufes;
-  uno que nunca se ha usado no se muestra. Quita la marca en uno que no sea para ti (un conector interno con algo
-  integrado) y se oculta: no se muestra, no cuenta como libre ni sale en los consejos, aunque algo interno del equipo se
-  comunique con él. El botón de la cabecera de la tarjeta dice cuántos hay ocultos o sin usar y los enseña otra vez
-  (atenuados, para volver a marcarlos). La ubicación es la que declara el firmware, si lo hace (muchas placas solo lo
-  hacen en algunos puertos), o la que elijas. Lo que se enchufe en un puerto oculto sigue saliendo como dispositivo.
+  de uso interno), así que un puerto se muestra, y cuenta, solo cuando se ha visto algo enchufado en él (el servicio lo
+  apunta aunque la ventana esté cerrada); desde entonces se queda, libre o no. Un puerto que nunca se ha usado no se
+  muestra, y la tarjeta dice cuántos hay. No hay nada que marcar: un puerto que se ha usado es un puerto. Cada casilla
+  lleva una **Ubicación** (frontal o trasera): la que declara el firmware, si lo hace (muchas placas solo lo hacen en
+  algunos puertos), o la que elijas.
 - **Podrían ir mejor conectados** (tarjeta que solo aparece si hay algo que decir): dispositivos que funcionan por
   debajo de lo que podrían. Sin permisos de administrador no se puede leer si un dispositivo es de verdad USB 3, así que
   se guía por indicios (la versión USB 2.1 de su descriptor, su nombre, ser una unidad de almacenamiento) y lo dice con

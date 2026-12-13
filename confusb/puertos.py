@@ -88,7 +88,7 @@ class Puerto:
     nombre_hub: str = ""         # el nombre del hub, si es externo
     clave: str = ""              # «0000:02:00.0#4»: el controlador y el puerto, igual de un arranque a otro (solo en el equipo);
                                  # con una «s» al final si es un puerto solo USB 3 (sin pareja USB 2), para no confundirlo con el USB 2 del mismo número
-    fisico: bool = True          # ¿hay un conector de verdad en la placa? Lo dice el usuario (ver «ajustar»): el equipo no lo sabe
+    fisico: bool = True          # ¿hay un conector de verdad en la placa? El equipo no lo sabe: se da por cierto si el puerto ha tenido algo enchufado (ver «ajustar»)
 
     @property
     def velocidad_max(self) -> float:
@@ -268,8 +268,8 @@ _MAX_PUERTOS = 256                        # cuántos puertos se guardan como muc
 
 
 def es_editable(p: Puerto) -> bool:
-    """¿Se puede saber si es físico y dónde está? Los conectores del propio equipo (los de un hub externo existen porque
-    el hub los tiene) que no están cableados por dentro."""
+    """¿Se puede saber si ha sido usado y dónde está? Los conectores del propio equipo (los de un hub externo existen
+    porque el hub los tiene) que no están cableados por dentro."""
     return bool(p.clave) and not p.externo and not p.interno
 
 
@@ -278,8 +278,9 @@ def editables(puertos: list[Puerto]) -> list[Puerto]:
 
 
 def limpiar(datos) -> dict:
-    """Solo lo válido de lo que haya en el fichero de los puertos: claves razonables con «fisico» (sí o no) y/o «lugar»
-    conocido. Lo demás se tira."""
+    """Solo lo válido de lo que haya en el fichero de los puertos: claves razonables con «fisico» (que se ha visto algo
+    enchufado: solo se guarda el sí) y/o «lugar» conocido. Lo demás se tira, también un «no» de versiones anteriores, en
+    las que el usuario podía quitar un puerto: ahora lo que se ha usado es físico y no hay nada que decir en contra."""
     salida: dict = {}
     if not isinstance(datos, dict):
         return salida
@@ -287,8 +288,8 @@ def limpiar(datos) -> dict:
         if not isinstance(clave, str) or not 0 < len(clave) <= 120 or not isinstance(d, dict):
             continue
         limpio = {}
-        if isinstance(d.get("fisico"), bool):
-            limpio["fisico"] = d["fisico"]
+        if d.get("fisico") is True:
+            limpio["fisico"] = True
         if d.get("lugar") in LUGARES_USUARIO:
             limpio["lugar"] = d["lugar"]
         if limpio:
@@ -298,10 +299,10 @@ def limpiar(datos) -> dict:
 
 def ajustar(puertos: list[Puerto], datos: dict) -> list[Puerto]:
     """Los puertos con lo que se sabe de ellos (clave → {«fisico», «lugar»}): si uno es un conector de verdad y dónde está.
-    Todos siguen en la lista: lo que cambia es que los que no son físicos no se cuentan como libres ni se ofrecen en los
-    consejos. Un puerto es físico si el usuario lo ha dicho (la casilla) y, si no, mientras haya algo enchufado (se está
-    usando: lo es). Un puerto que no se ha usado nunca no se da por físico: el equipo declara líneas que no llevan
-    conector. La ubicación del usuario sustituye a la del firmware."""
+    Todos siguen en la lista, pero los que no son físicos no se cuentan como libres ni se ofrecen en los consejos. Un
+    puerto es físico si ha tenido algo enchufado, ahora o antes (el equipo declara líneas USB que no llevan conector, y
+    solo se ve cuáles son usándolas); uno que no se ha usado nunca no se da por físico. La ubicación del usuario
+    sustituye a la del firmware."""
     salida = []
     for p in puertos:
         if not es_editable(p):
@@ -309,23 +310,21 @@ def ajustar(puertos: list[Puerto], datos: dict) -> list[Puerto]:
             continue
         d = datos.get(p.clave)
         d = d if isinstance(d, dict) else {}
-        cambios: dict = {"fisico": d["fisico"] if isinstance(d.get("fisico"), bool) else bool(p.ocupante)}
+        cambios: dict = {"fisico": bool(p.ocupante) or d.get("fisico") is True}
         if d.get("lugar") in LUGARES_USUARIO:
             cambios["lugar"] = (LUGARES[d["lugar"]],)        # las palabras de LUGARES (se traducen al mostrarlas)
         salida.append(dataclasses.replace(p, **cambios))
     return salida
 
 
-def anotar(datos: dict, clave: str, fisico: bool | None = None, lugar: str | None = None) -> dict:
-    """Los datos con un cambio más, en un diccionario nuevo (el que se guarda): `fisico` es si el puerto es un conector
-    de verdad y `lugar` dónde está («» = sin indicar); `None` deja lo que había."""
+def situar(datos: dict, clave: str, lugar: str) -> dict:
+    """Los datos con la ubicación de un puerto («front», «back» o «» para dejarla sin indicar), en un diccionario nuevo (el
+    que se guarda)."""
     nuevos = {k: dict(v) for k, v in datos.items() if isinstance(v, dict)}
     d = nuevos.setdefault(clave, {})
-    if fisico is not None:
-        d["fisico"] = bool(fisico)
-    if lugar is not None:
+    if lugar in LUGARES_USUARIO:
         d["lugar"] = lugar
-    if d.get("lugar") not in LUGARES_USUARIO:
+    else:
         d.pop("lugar", None)
     if not d:
         del nuevos[clave]
@@ -333,12 +332,11 @@ def anotar(datos: dict, clave: str, fisico: bool | None = None, lugar: str | Non
 
 
 def aprender(puertos: list[Puerto], datos: dict) -> dict:
-    """Los datos con los puertos donde se ve un dispositivo dados por físicos (si el usuario no ha dicho otra cosa de
-    ellos): lo que se usa es un conector de verdad, y lo seguirá siendo cuando se desenchufe. Los que no se han usado
-    nunca no se dan por físicos. Es el mismo diccionario si no hay nada que aprender."""
+    """Los datos con los puertos donde se ve un dispositivo dados por físicos: lo que se usa es un conector de verdad, y lo
+    seguirá siendo cuando se desenchufe. Es el mismo diccionario si no hay nada que aprender."""
     for p in editables(puertos):
-        if p.ocupante and "fisico" not in (datos.get(p.clave) or {}):
-            datos = anotar(datos, p.clave, fisico=True)
+        if p.ocupante and (datos.get(p.clave) or {}).get("fisico") is not True:
+            datos = {**datos, p.clave: {**(datos.get(p.clave) or {}), "fisico": True}}
     return datos
 
 

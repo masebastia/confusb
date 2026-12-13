@@ -50,15 +50,11 @@ confusb detects that and offers to install it.
   computer, so the type is the speed the port supports. Ports wired inside the computer (a built-in camera or
   Bluetooth) are left out, since they cannot be used. The computer cannot say which of its ports have a real
   connector on the board (the chipset declares all its USB lines and the firmware marks them all as pluggable, and
-  some are only used inside the computer), so a port is counted only once something has been seen plugged into it.
-  Each port's tile has two controls: **Physical port** and **Location** (front or rear). The box ticks itself as soon
-  as something is plugged in (the service notes it even with the window closed), and the port stays once the device is
-  gone; a port that has never been used is not shown. Untick the box on one that is not for you to use (a header with
-  something built in) and it is hidden: not shown, not counted as free and not suggested in the tips, even if
-  something inside the computer talks to it. The button in the card header says how many are hidden or unused
-  and shows them again (dimmed, to tick them back). The location is the one the firmware declares, when it does (many
-  boards only do it for some ports), or the one you choose. Whatever is plugged into a hidden port still shows up as a
-  device.
+  some are only used inside the computer), so a port is shown, and counted, only once something has been seen plugged
+  into it (the service notes it even with the window closed); from then on it stays, free or not. A port that has never
+  been used is not shown, and the card says how many there are. There is nothing to tick: a port that has been used is
+  a port. Each tile has a **Location** (front or rear): the one the firmware declares, when it does (many boards only
+  do it for some ports), or the one you choose.
 - **Could be better connected** (a card that only appears when there is something to say): devices that work below
   what they could. Without administrator rights it is not possible to read whether a device really is USB 3, so it
   goes by clues (the USB 2.1 version in its descriptor, its name, being a drive) and says "may be": a drive that

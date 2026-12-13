@@ -2,8 +2,8 @@
 """Las tarjetas de la ventana principal sobre los puertos USB: «Puertos USB» (libres y ocupados, y de qué tipo) y
 «Podrían ir mejor conectados». Lo que se calcula está en «puertos.py».
 
-Cada casilla de un puerto del equipo lleva dos controles: «Puerto físico» (se marca sola al verlo en uso; el usuario puede
-quitarla en uno que no sea para él, y entonces se esconde) y «Ubicación» (delante o detrás)."""
+Solo se enseñan los puertos que se han visto en uso (un puerto es físico si ha tenido algo enchufado: se aprende solo,
+no hay nada que marcar). Cada casilla de un puerto del equipo lleva un desplegable «Ubicación» (delante o detrás)."""
 from __future__ import annotations
 
 from typing import Callable
@@ -19,7 +19,7 @@ from .i18n import _  # noqa: E402
 
 
 UBICACIONES = ("", *pt.LUGARES_USUARIO)        # lo que se elige en el desplegable: sin indicar, delante, detrás
-AlCambiar = Callable[..., None]                 # (clave, fisico=None, lugar=None)
+AlCambiar = Callable[[str, str], None]          # (clave del puerto, ubicación: «», «front» o «back»)
 
 
 def _ubicacion_de(p: pt.Puerto) -> str:
@@ -31,29 +31,20 @@ def _ubicacion_de(p: pt.Puerto) -> str:
 
 
 def _controles(p: pt.Puerto, al_cambiar: AlCambiar) -> Gtk.Widget:
-    """La casilla «Puerto físico» y el desplegable «Ubicación» de un puerto. Cada cambio se guarda al momento."""
+    """El desplegable «Ubicación» de un puerto. Cada cambio se guarda al momento."""
     fila = Gtk.Box(spacing=10, margin_top=4)
-    fisico = Gtk.CheckButton(label=_("Physical port"), active=p.fisico)
-    fisico.connect("toggled", lambda w, k=p.clave: al_cambiar(k, fisico=w.get_active()))
-    fila.append(fisico)
-    fila.append(Gtk.Box(hexpand=True))
-    donde = label(_("Location"), "dim", wrap=False)
-    donde.set_sensitive(p.fisico)
-    fila.append(donde)
+    fila.append(label(_("Location"), "dim", wrap=False))
     ubicacion = Gtk.DropDown.new_from_strings([_("Not set"), _("Front"), _("Rear")])
     ubicacion.set_selected(UBICACIONES.index(_ubicacion_de(p)))
-    ubicacion.set_sensitive(p.fisico)                    # un puerto que no existe no está en ningún sitio
-    ubicacion.connect("notify::selected", lambda d, *_a, k=p.clave: al_cambiar(k, lugar=UBICACIONES[d.get_selected()]))
+    ubicacion.connect("notify::selected", lambda d, *_a, k=p.clave: al_cambiar(k, UBICACIONES[d.get_selected()]))
     fila.append(ubicacion)
     return fila
 
 
 def _casilla(p: pt.Puerto, titulos: dict[str, str], al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
-    """Un puerto: su tipo, si está libre o qué hay enchufado y dónde está (y, si se puede, si es físico y dónde)."""
+    """Un puerto: su tipo, si está libre o qué hay enchufado y dónde está (y, si se puede, elegir dónde)."""
     c = pila(2)
     c.add_css_class("puerto")
-    if not p.usable and pt.es_editable(p):
-        c.add_css_class("no-fisico")
     c.add_css_class("libre" if p.libre else "ocupado")
     c.add_css_class("usb3" if p.es_usb3 else "usb2")
     cab = Gtk.Box(spacing=8)
@@ -62,8 +53,8 @@ def _casilla(p: pt.Puerto, titulos: dict[str, str], al_cambiar: AlCambiar | None
     velocidad.set_hexpand(True)
     cab.append(velocidad)
     c.append(cab)
-    if not p.ocupante:
-        c.append(label(_("Free"), "puerto-libre" if p.libre else "dim", wrap=False))
+    if p.libre:
+        c.append(label(_("Free"), "puerto-libre", wrap=False))
     else:
         c.append(label(titulos.get(p.ocupante) or p.producto or p.ocupante, "mod-name"))
         if p.velocidad:
@@ -91,15 +82,13 @@ def _hijos(flujo: Gtk.FlowBox):
         h = h.get_next_sibling()
 
 
-def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambiar: AlCambiar | None = None,
-                    ocultos_a_la_vista: bool = False,
-                    al_alternar: Callable[[], None] | None = None) -> Gtk.Widget:
+def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
     """«Puertos USB»: cuántos hay libres y, de cada uno, su tipo y lo que tiene enchufado. Los del equipo van juntos; los
     de cada hub externo, aparte. Solo se enseñan los que se pueden usar: ni los cableados por dentro (una cámara
-    integrada…), ni los que no se han usado nunca, ni los que el usuario ha quitado como «Puerto físico», aunque algo
-    les llegue por dentro. Un botón de la cabecera dice cuántos son y los enseña (atenuados, para poder marcarlos otra vez)."""
+    integrada…) ni los que no se han usado nunca (el equipo declara líneas USB que no llevan conector; se ve cuáles
+    son usándolas). De estos últimos se dice cuántos hay, para que se sepa por qué faltan."""
     usables = [p for p in puertos if p.usable]
-    ocultos = [p for p in puertos if pt.es_editable(p) and not p.fisico]
+    sin_usar = sum(1 for p in puertos if pt.es_editable(p) and not p.fisico)
     r = pt.resumir(puertos)
     c = tarjeta()
     cab = Gtk.Box(spacing=10)
@@ -110,13 +99,6 @@ def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambia
     if r.total_usb3:
         cuenta += " · " + _("USB 3: {free} free of {total}").format(free=r.libres_usb3, total=r.total_usb3)
     cab.append(label(cuenta, "dim", wrap=False))
-    if ocultos:                  # arriba, a la vista: la tarjeta se desplaza y abajo no se encontraría
-        texto = (_("Hide the hidden and unused ports") if ocultos_a_la_vista
-                 else _("Show the hidden and unused ports ({n})").format(n=len(ocultos)))
-        b = Gtk.Button(label=texto, valign=Gtk.Align.CENTER)
-        b.add_css_class("flat")
-        b.connect("clicked", lambda *_a: al_alternar and al_alternar())
-        cab.append(b)
     c.append(cab)
 
     propios = [p for p in usables if not p.externo]
@@ -129,14 +111,13 @@ def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambia
     for ps in hubs.values():
         c.append(label(_("On the hub «{name}»").format(name=ps[0].nombre_hub or ps[0].hub), "section"))
         c.append(_lista(ps, titulos))
-    if ocultos and ocultos_a_la_vista:
-        c.append(_lista(ocultos, titulos, al_cambiar))
     c.append(label(_("The type is the speed the port supports. The computer does not report whether the connector "
                      "is A or C."), "dim"))
     if any(pt.es_editable(p) for p in puertos):
-        c.append(label(_("A port is shown once something has been plugged into it. Untick «Physical port» on the ones "
-                         "you cannot use and they stay hidden, even if something inside the computer talks to them."),
-                       "dim"))
+        nota = _("A port is shown once something has been plugged into it.")
+        if sin_usar:
+            nota += " " + _("Ports not used yet: {n}").format(n=sin_usar)
+        c.append(label(nota, "dim"))
     return c
 
 

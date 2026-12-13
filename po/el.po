@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: confusb 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/masebastia/confusb/issues\n"
-"POT-Creation-Date: 2026-12-13 08:57+0100\n"
+"POT-Creation-Date: 2026-12-13 09:15+0100\n"
 "PO-Revision-Date: 2026-11-22 13:37+0000\n"
 "Last-Translator: Claude (AI), pending native review\n"
 "Language-Team: Ελληνικά\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: confusb/almacenamiento.py:153 confusb/almacenamiento.py:155
-#: confusb/funciones.py:175 confusb/ui.py:413 confusb/ui.py:510
+#: confusb/funciones.py:175 confusb/ui.py:403 confusb/ui.py:500
 msgid "Capacity"
 msgstr "Χωρητικότητα"
 
@@ -472,13 +472,13 @@ msgstr "Η πρόσβαση μέσω web είναι ενεργή: {url}"
 msgid "Web access is off."
 msgstr "Η πρόσβαση μέσω web είναι ανενεργή."
 
-#: confusb/componentes.py:714 confusb/ui.py:802 confusb/ui.py:836
+#: confusb/componentes.py:714 confusb/ui.py:792 confusb/ui.py:826
 #: confusb/web.py:66
 msgid "Working…"
 msgstr "Σε εξέλιξη…"
 
-#: confusb/componentes.py:728 confusb/componentes.py:733 confusb/ui.py:808
-#: confusb/ui.py:842 confusb/web.py:69 confusb/webconf.py:267
+#: confusb/componentes.py:728 confusb/componentes.py:733 confusb/ui.py:798
+#: confusb/ui.py:832 confusb/web.py:69 confusb/webconf.py:267
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "Σφάλμα: {error}"
@@ -780,20 +780,20 @@ msgstr "Ζητήστε από το libratbag να το υποστηρίξει"
 msgid "Configuration tools"
 msgstr "Εργαλεία ρύθμισης"
 
-#: confusb/configuracion.py:523 confusb/ui.py:419 confusb/ui.py:462
+#: confusb/configuracion.py:523 confusb/ui.py:409 confusb/ui.py:452
 msgid "Configuration"
 msgstr "Ρύθμιση"
 
-#: confusb/configuracion.py:523 confusb/ui.py:628
+#: confusb/configuracion.py:523 confusb/ui.py:618
 msgid "Can it be configured?"
 msgstr "Μπορεί να ρυθμιστεί;"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:470
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:460
 #: confusb/web.py:64
 msgid "Connected"
 msgstr "Συνδεδεμένο"
 
-#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:862
+#: confusb/funciones.py:80 confusb/funciones.py:132 confusb/ui.py:852
 #: confusb/web.py:65
 msgid "Disconnected"
 msgstr "Αποσυνδέθηκε"
@@ -810,7 +810,7 @@ msgstr "Διεύθυνση MAC"
 msgid "Speed"
 msgstr "Ταχύτητα"
 
-#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:417
+#: confusb/funciones.py:88 confusb/funciones.py:163 confusb/ui.py:407
 msgid "Driver"
 msgstr "Πρόγραμμα οδήγησης"
 
@@ -1220,7 +1220,7 @@ msgstr "Απόκρυψη της δραστηριότητας των συσκευ
 msgid "Show the device activity"
 msgstr "Εμφάνιση της δραστηριότητας των συσκευών"
 
-#: confusb/panelinferior.py:34 confusb/vistapuertos.py:106 confusb/web.py:60
+#: confusb/panelinferior.py:34 confusb/vistapuertos.py:95 confusb/web.py:60
 msgid "USB ports"
 msgstr "Θύρες USB"
 
@@ -1292,11 +1292,11 @@ msgstr "Εμφάνιση ειδοποίησης"
 msgid "Do nothing"
 msgstr "Καμία ενέργεια"
 
-#: confusb/puertos.py:30 confusb/vistapuertos.py:43
+#: confusb/puertos.py:30 confusb/vistapuertos.py:37
 msgid "Rear"
 msgstr "Πίσω"
 
-#: confusb/puertos.py:30 confusb/vistapuertos.py:43
+#: confusb/puertos.py:30 confusb/vistapuertos.py:37
 msgid "Front"
 msgstr "Μπροστά"
 
@@ -1329,7 +1329,7 @@ msgstr "Κάτω"
 msgid "Bus {bus}, port {n}"
 msgstr "Δίαυλος {bus}, θύρα {n}"
 
-#: confusb/puertos.py:406
+#: confusb/puertos.py:404
 #, python-brace-format
 msgid ""
 "It works at {speed}, much slower than USB 2.0 (480 Mb/s). A damaged or very "
@@ -1341,7 +1341,7 @@ msgstr ""
 "φθαρμένη θύρα (ή η συσκευή είναι απλώς τόσο παλιά). Δοκιμάστε άλλο καλώδιο ή "
 "θύρα απευθείας στον υπολογιστή."
 
-#: confusb/puertos.py:412
+#: confusb/puertos.py:410
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) in a port that "
 "supports USB 3. The cable may be the cause (USB 2.0 cables, like most "
@@ -1352,7 +1352,7 @@ msgstr ""
 "USB 2.0, όπως τα περισσότερα καλώδια φόρτισης, περιορίζουν την ταχύτητα): "
 "δοκιμάστε άλλο."
 
-#: confusb/puertos.py:417
+#: confusb/puertos.py:415
 #, python-brace-format
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because it is "
@@ -1363,7 +1363,7 @@ msgstr ""
 "επειδή είναι συνδεδεμένη σε θύρα ή διανομέα (hub) που υποστηρίζει μόνο USB "
 "2.0. Αυτές οι θύρες USB 3 είναι ελεύθερες: {ports}."
 
-#: confusb/puertos.py:422
+#: confusb/puertos.py:420
 msgid ""
 "It may be a USB 3 device working at USB 2.0 speed (480 Mb/s) because of the "
 "port it is in. All the USB 3 ports are in use: if another device does not "
@@ -1485,12 +1485,12 @@ msgstr "Διανομέας USB"
 msgid "Managed by the kernel's «hub» driver."
 msgstr "Διαχειρίζεται από το πρόγραμμα οδήγησης «hub» του πυρήνα."
 
-#: confusb/resolver.py:220 confusb/ui.py:529
+#: confusb/resolver.py:220 confusb/ui.py:519
 #, python-brace-format
 msgid "Interface {number} · {label}"
 msgstr "Διεπαφή {number} · {label}"
 
-#: confusb/resolver.py:221 confusb/ui.py:534
+#: confusb/resolver.py:221 confusb/ui.py:524
 msgid "none found"
 msgstr "δεν βρέθηκε καμία"
 
@@ -1656,7 +1656,7 @@ msgstr "Σφάλμα κατά το ερώτημα"
 msgid "USB device connected"
 msgstr "Συνδέθηκε συσκευή USB"
 
-#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:282
+#: confusb/servicio.py:215 confusb/servicio.py:292 confusb/ui.py:281
 msgid "View information"
 msgstr "Εμφάνιση πληροφοριών"
 
@@ -1923,27 +1923,27 @@ msgstr "Σχετικά"
 msgid "(no output)"
 msgstr "(καμία έξοδος)"
 
-#: confusb/ui.py:201 confusb/web.py:60
+#: confusb/ui.py:200 confusb/web.py:60
 msgid "Connected USB devices"
 msgstr "Συνδεδεμένες συσκευές USB"
 
-#: confusb/ui.py:201
+#: confusb/ui.py:200
 msgid "USB devices"
 msgstr "Συσκευές USB"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:206
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: confusb/ui.py:207
+#: confusb/ui.py:206
 msgid "Read the connected devices again"
 msgstr "Εκ νέου ανάγνωση των συνδεδεμένων συσκευών"
 
-#: confusb/ui.py:248
+#: confusb/ui.py:247
 msgid "Could not reopen as administrator."
 msgstr "Δεν ήταν δυνατό το επανάνοιγμα ως διαχειριστής."
 
-#: confusb/ui.py:253
+#: confusb/ui.py:252
 msgid ""
 "pkexec is not installed, so administrator rights cannot be requested from "
 "here. Start confusb with sudo from a terminal."
@@ -1951,183 +1951,183 @@ msgstr ""
 "Το pkexec δεν είναι εγκατεστημένο, επομένως δεν είναι δυνατό να ζητηθούν από "
 "εδώ δικαιώματα διαχειριστή. Ξεκινήστε το confusb με sudo από ένα τερματικό."
 
-#: confusb/ui.py:266
+#: confusb/ui.py:265
 msgid "Notices"
 msgstr "Ειδοποιήσεις"
 
-#: confusb/ui.py:270
+#: confusb/ui.py:269
 msgid "Dismiss all"
 msgstr "Απόρριψη όλων"
 
-#: confusb/ui.py:280
+#: confusb/ui.py:279
 #, python-brace-format
 msgid "Connected at {time}"
 msgstr "Συνδέθηκε στις {time}"
 
-#: confusb/ui.py:284
+#: confusb/ui.py:283
 msgid "Dismiss"
 msgstr "Απόρριψη"
 
-#: confusb/ui.py:338
+#: confusb/ui.py:328
 msgid "Reading devices…"
 msgstr "Ανάγνωση συσκευών…"
 
-#: confusb/ui.py:359
+#: confusb/ui.py:349
 msgid "Could not read the devices"
 msgstr "Δεν ήταν δυνατή η ανάγνωση των συσκευών"
 
-#: confusb/ui.py:360
+#: confusb/ui.py:350
 msgid "Error reading the devices"
 msgstr "Σφάλμα ανάγνωσης των συσκευών"
 
-#: confusb/ui.py:369 confusb/web.py:64
+#: confusb/ui.py:359 confusb/web.py:64
 msgid "No USB devices connected"
 msgstr "Δεν υπάρχουν συνδεδεμένες συσκευές USB"
 
-#: confusb/ui.py:370
+#: confusb/ui.py:360
 msgid "Connect one and it will appear here automatically."
 msgstr "Συνδέστε μία και θα εμφανιστεί εδώ αυτόματα."
 
-#: confusb/ui.py:373
+#: confusb/ui.py:363
 #, python-brace-format
 msgid "Connected USB devices: {n}"
 msgstr "Συνδεδεμένες συσκευές USB: {n}"
 
-#: confusb/ui.py:381 confusb/ui.py:574 confusb/usbinfo.py:228
+#: confusb/ui.py:371 confusb/ui.py:564 confusb/usbinfo.py:228
 msgid "Connected to this hub"
 msgstr "Συνδεδεμένο σε αυτόν τον διανομέα"
 
-#: confusb/ui.py:393 confusb/ui.py:580
+#: confusb/ui.py:383 confusb/ui.py:570
 msgid "Nothing is connected to this hub."
 msgstr "Δεν υπάρχει τίποτα συνδεδεμένο σε αυτόν τον διανομέα."
 
-#: confusb/ui.py:408 confusb/ui.py:466 confusb/ui.py:508
+#: confusb/ui.py:398 confusb/ui.py:456 confusb/ui.py:498
 #: confusb/vistaarbol.py:38
 msgid "Unknown manufacturer"
 msgstr "Άγνωστος κατασκευαστής"
 
-#: confusb/ui.py:411
+#: confusb/ui.py:401
 msgid "Type"
 msgstr "Τύπος"
 
-#: confusb/ui.py:417
+#: confusb/ui.py:407
 msgid "Port"
 msgstr "Θύρα"
 
-#: confusb/ui.py:417 confusb/ui.py:533
+#: confusb/ui.py:407 confusb/ui.py:523
 msgid "none"
 msgstr "κανένα"
 
-#: confusb/ui.py:423
+#: confusb/ui.py:413
 msgid "View information →"
 msgstr "Προβολή πληροφοριών →"
 
-#: confusb/ui.py:451 confusb/web.py:61
+#: confusb/ui.py:441 confusb/web.py:61
 msgid "Back"
 msgstr "Πίσω"
 
-#: confusb/ui.py:451
+#: confusb/ui.py:441
 msgid "Back to the list of devices"
 msgstr "Επιστροφή στη λίστα συσκευών"
 
-#: confusb/ui.py:452
+#: confusb/ui.py:442
 msgid "Copy"
 msgstr "Αντιγραφή"
 
-#: confusb/ui.py:452
+#: confusb/ui.py:442
 msgid "Copy all the information to the clipboard"
 msgstr "Αντιγραφή όλων των πληροφοριών στο πρόχειρο"
 
-#: confusb/ui.py:461
+#: confusb/ui.py:451
 msgid "Information"
 msgstr "Πληροφορίες"
 
-#: confusb/ui.py:461 confusb/web.py:61
+#: confusb/ui.py:451 confusb/web.py:61
 msgid "Drivers and applications"
 msgstr "Προγράμματα οδήγησης και εφαρμογές"
 
-#: confusb/ui.py:494
+#: confusb/ui.py:484
 msgid "Information copied to the clipboard"
 msgstr "Οι πληροφορίες αντιγράφηκαν στο πρόχειρο"
 
-#: confusb/ui.py:527 confusb/web.py:71
+#: confusb/ui.py:517 confusb/web.py:71
 msgid "Interfaces"
 msgstr "Διεπαφές"
 
-#: confusb/ui.py:527
+#: confusb/ui.py:517
 msgid "Each interface can have its own driver"
 msgstr "Κάθε διεπαφή μπορεί να έχει το δικό της πρόγραμμα οδήγησης"
 
-#: confusb/ui.py:531
+#: confusb/ui.py:521
 msgid "Class"
 msgstr "Κλάση"
 
-#: confusb/ui.py:532
+#: confusb/ui.py:522
 msgid "Subclass / protocol"
 msgstr "Υποκλάση / πρωτόκολλο"
 
-#: confusb/ui.py:533
+#: confusb/ui.py:523
 msgid "Bound driver"
 msgstr "Συσχετισμένο πρόγραμμα οδήγησης"
 
-#: confusb/ui.py:534
+#: confusb/ui.py:524
 msgid "Kernel modules"
 msgstr "Ενότητες πυρήνα"
 
-#: confusb/ui.py:541
+#: confusb/ui.py:531
 msgid "Nodes created in the system"
 msgstr "Κόμβοι που δημιουργήθηκαν στο σύστημα"
 
-#: confusb/ui.py:545
+#: confusb/ui.py:535
 msgid "Raw data"
 msgstr "Ακατέργαστα δεδομένα"
 
-#: confusb/ui.py:546
+#: confusb/ui.py:536
 #, python-brace-format
 msgid "udev properties ({n})"
 msgstr "Ιδιότητες udev ({n})"
 
-#: confusb/ui.py:552 confusb/web.py:70
+#: confusb/ui.py:542 confusb/web.py:70
 msgid "lsusb -v output (full USB descriptors)"
 msgstr "Έξοδος του lsusb -v (πλήρεις περιγραφείς USB)"
 
-#: confusb/ui.py:567 confusb/usbinfo.py:222
+#: confusb/ui.py:557 confusb/usbinfo.py:222
 msgid "What this hub offers"
 msgstr "Τι προσφέρει αυτός ο διανομέας"
 
-#: confusb/ui.py:567 confusb/usbinfo.py:222
+#: confusb/ui.py:557 confusb/usbinfo.py:222
 msgid "What it offers"
 msgstr "Τι προσφέρει"
 
-#: confusb/ui.py:614
+#: confusb/ui.py:604
 msgid "Checking what can be configured…"
 msgstr "Έλεγχος του τι μπορεί να ρυθμιστεί…"
 
-#: confusb/ui.py:654
+#: confusb/ui.py:644
 msgid "Reading more information from the device…"
 msgstr "Ανάγνωση περισσότερων πληροφοριών από τη συσκευή…"
 
-#: confusb/ui.py:672
+#: confusb/ui.py:662
 msgid "Tips"
 msgstr "Συμβουλές"
 
-#: confusb/ui.py:697
+#: confusb/ui.py:687
 msgid "Looking for drivers and applications…"
 msgstr "Αναζήτηση προγραμμάτων οδήγησης και εφαρμογών…"
 
-#: confusb/ui.py:720
+#: confusb/ui.py:710
 msgid "Checking that the camera reaches the applications…"
 msgstr "Έλεγχος ότι η κάμερα φτάνει στις εφαρμογές…"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:724
 msgid "Camera check"
 msgstr "Έλεγχος κάμερας"
 
-#: confusb/ui.py:734
+#: confusb/ui.py:724
 msgid "Checks, step by step, that the camera reaches the applications"
 msgstr "Ελέγχει βήμα προς βήμα ότι η κάμερα φτάνει στις εφαρμογές"
 
-#: confusb/ui.py:735
+#: confusb/ui.py:725
 msgid ""
 "Everything is fine. If an application that was already open does not show "
 "the camera, close it and open it again."
@@ -2135,63 +2135,63 @@ msgstr ""
 "Όλα είναι εντάξει. Αν μια εφαρμογή που ήταν ήδη ανοιχτή δεν εμφανίζει την "
 "κάμερα, κλείστε την και ανοίξτε την ξανά."
 
-#: confusb/ui.py:737
+#: confusb/ui.py:727
 msgid "A problem was found. Use the button next to it to fix it."
 msgstr ""
 "Βρέθηκε ένα πρόβλημα. Χρησιμοποιήστε το κουμπί δίπλα του για να το "
 "διορθώσετε."
 
-#: confusb/ui.py:738
+#: confusb/ui.py:728
 msgid "No problem was found, but some steps could not be checked."
 msgstr ""
 "Δεν βρέθηκε κανένα πρόβλημα, αλλά ορισμένα βήματα δεν ήταν δυνατό να "
 "ελεγχθούν."
 
-#: confusb/ui.py:746 confusb/ui.py:752
+#: confusb/ui.py:736 confusb/ui.py:742
 msgid "Check again"
 msgstr "Έλεγχος ξανά"
 
-#: confusb/ui.py:749
+#: confusb/ui.py:739
 msgid "Still not working?"
 msgstr "Εξακολουθεί να μην λειτουργεί;"
 
-#: confusb/ui.py:749
+#: confusb/ui.py:739
 msgid ""
 "Try restarting WirePlumber. The sound is interrupted for about a second."
 msgstr ""
 "Δοκιμάστε να επανεκκινήσετε το WirePlumber. Ο ήχος διακόπτεται για περίπου "
 "ένα δευτερόλεπτο."
 
-#: confusb/ui.py:812
+#: confusb/ui.py:802
 msgid "Done. Checking the camera again…"
 msgstr "Έτοιμο. Νέος έλεγχος της κάμερας…"
 
-#: confusb/ui.py:814
+#: confusb/ui.py:804
 msgid "The camera could not be fixed"
 msgstr "Δεν ήταν δυνατή η επιδιόρθωση της κάμερας"
 
-#: confusb/ui.py:823
+#: confusb/ui.py:813
 msgid "No terminal emulator found"
 msgstr "Δεν βρέθηκε εξομοιωτής τερματικού"
 
-#: confusb/ui.py:825
+#: confusb/ui.py:815
 msgid "Press Enter to close…"
 msgstr "Πατήστε Enter για κλείσιμο…"
 
-#: confusb/ui.py:845
+#: confusb/ui.py:835
 #, python-brace-format
 msgid "(exit code {code})"
 msgstr "(κωδικός εξόδου {code})"
 
-#: confusb/ui.py:849 confusb/web.py:71
+#: confusb/ui.py:839 confusb/web.py:71
 msgid "Installation completed"
 msgstr "Η εγκατάσταση ολοκληρώθηκε"
 
-#: confusb/ui.py:853 confusb/web.py:71
+#: confusb/ui.py:843 confusb/web.py:71
 msgid "The installation failed"
 msgstr "Η εγκατάσταση απέτυχε"
 
-#: confusb/ui.py:863 confusb/web.py:70
+#: confusb/ui.py:853 confusb/web.py:70
 msgid "The device has been disconnected"
 msgstr "Η συσκευή αποσυνδέθηκε"
 
@@ -2507,42 +2507,38 @@ msgid "{used} of {total} ports in use"
 msgstr "{used} από {total} θύρες σε χρήση"
 
 #: confusb/vistapuertos.py:36
-msgid "Physical port"
-msgstr "Φυσική θύρα"
-
-#: confusb/vistapuertos.py:40
 msgid "Location"
 msgstr "Θέση"
 
-#: confusb/vistapuertos.py:43
+#: confusb/vistapuertos.py:37
 msgid "Not set"
 msgstr "Δεν ορίστηκε"
 
-#: confusb/vistapuertos.py:66 confusb/web.py:65
+#: confusb/vistapuertos.py:57 confusb/web.py:65
 msgid "Free"
 msgstr "Ελεύθερη"
 
-#: confusb/vistapuertos.py:70 confusb/web.py:72
+#: confusb/vistapuertos.py:61 confusb/web.py:72
 #, python-brace-format
 msgid "Running at {speed}"
 msgstr "Λειτουργεί με {speed}"
 
-#: confusb/vistapuertos.py:109 confusb/web.py:93
+#: confusb/vistapuertos.py:98 confusb/web.py:93
 #, python-brace-format
 msgid "{free} free of {total}"
 msgstr "{free} ελεύθερες από {total}"
 
-#: confusb/vistapuertos.py:111 confusb/web.py:95
+#: confusb/vistapuertos.py:100 confusb/web.py:95
 #, python-brace-format
 msgid "USB 3: {free} free of {total}"
 msgstr "USB 3: {free} ελεύθερες από {total}"
 
-#: confusb/vistapuertos.py:123
+#: confusb/vistapuertos.py:112
 #, python-brace-format
 msgid "On the hub «{name}»"
 msgstr "Στον διανομέα «{name}»"
 
-#: confusb/vistapuertos.py:127
+#: confusb/vistapuertos.py:114
 msgid ""
 "The type is the speed the port supports. The computer does not report "
 "whether the connector is A or C."
@@ -2550,27 +2546,20 @@ msgstr ""
 "Ο τύπος είναι η ταχύτητα που υποστηρίζει η θύρα. Ο υπολογιστής δεν αναφέρει "
 "αν ο σύνδεσμος είναι A ή C."
 
-#: confusb/vistapuertos.py:130
-msgid ""
-"A port is shown once something has been plugged into it. Untick «Physical "
-"port» on the ones you cannot use and they stay hidden, even if something "
-"inside the computer talks to them."
-msgstr "Μια θύρα εμφανίζεται μόλις συνδεθεί κάτι σε αυτήν. Αποεπιλέξτε το «Φυσική θύρα» σε όσες δεν μπορείτε να χρησιμοποιήσετε: παραμένουν κρυμμένες, ακόμη κι αν κάτι μέσα στον υπολογιστή επικοινωνεί μαζί τους."
+#: confusb/vistapuertos.py:117
+msgid "A port is shown once something has been plugged into it."
+msgstr "Μια θύρα εμφανίζεται μόλις συνδεθεί κάτι σε αυτήν."
 
-#: confusb/vistapuertos.py:134
-msgid "Hide the hidden and unused ports"
-msgstr "Απόκρυψη των κρυφών και αχρησιμοποίητων θυρών"
-
-#: confusb/vistapuertos.py:135
+#: confusb/vistapuertos.py:119
 #, python-brace-format
-msgid "Show the hidden and unused ports ({n})"
-msgstr "Εμφάνιση των κρυφών και αχρησιμοποίητων θυρών ({n})"
+msgid "Ports not used yet: {n}"
+msgstr "Θύρες που δεν έχουν χρησιμοποιηθεί ακόμη: {n}"
 
-#: confusb/vistapuertos.py:145 confusb/web.py:72
+#: confusb/vistapuertos.py:126 confusb/web.py:72
 msgid "Could be better connected"
 msgstr "Θα μπορούσαν να είναι καλύτερα συνδεδεμένες"
 
-#: confusb/vistapuertos.py:146
+#: confusb/vistapuertos.py:127
 msgid ""
 "These devices may work faster or more reliably with another port or another "
 "cable."

@@ -24,7 +24,11 @@ interfaz en inglés.*
 ## Qué hace
 
 - **Ventana principal** (se abre maximizada): los dispositivos USB conectados, que se actualiza sola al
-  conectar o desconectar. Pulsa uno para ver su detalle. Junto al logo, arriba, se ve el **procesador** del equipo y la
+  conectar o desconectar. Van en **una sola fila** que se desplaza hacia los lados, con una flecha a cada lado (cada una
+  se apaga cuando ya no hay más que ver en ese sentido), para que el resto de la ventana quede para el panel de abajo;
+  todas las tarjetas de la fila miden lo mismo de alto. Pulsa uno para ver su detalle. Cada tarjeta dice además **en qué
+  está enchufado**: el tipo del puerto (USB 2.0, USB 3.0…), la velocidad a la que funciona, dónde está el puerto y su
+  **Ubicación** (más abajo). Junto al logo, arriba, se ve el **procesador** del equipo y la
   **RAM** usada sobre el total (se actualiza en vivo) y, si confusb no se ejecuta como administrador, un aviso de que
   es aconsejable hacerlo: sin esos permisos no se pueden leer algunos datos, como la salida completa de `lsusb -v`
   (todos los descriptores USB de cada dispositivo). El aviso lleva un botón **Reabrir como administrador**: abre
@@ -43,9 +47,12 @@ interfaz en inglés.*
   el resto (ratones, teclados, cámaras…), la **actividad** del dispositivo (peticiones por segundo), sin bytes ni
   dirección real: cada petición viaja hacia el dispositivo (azul) y su respuesta vuelve (verde). Se puede ocultar en
   *Configuración*.
-- **Puertos USB** (tarjeta del mismo panel de abajo, con su propia lengüeta junto a la de actividad): todos los puertos del equipo y de los hubs enchufados a él,
-  cuáles están **libres** y cuáles en uso (y con qué, y a qué velocidad funciona), y de **qué tipo** es cada uno: USB 2.0
-  (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… Las mitades USB 2 y USB 3 de un mismo conector se enseñan como un
+- **Puertos USB libres** (tarjeta del mismo panel de abajo, con su propia lengüeta junto a la de actividad): los puertos
+  del equipo y de los hubs enchufados a él que **no tienen nada enchufado**, y de **qué tipo** es cada uno: USB 2.0
+  (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… Los puertos en uso no se repiten aquí: cada uno está descrito en la
+  tarjeta del dispositivo que tiene enchufado (tipo de puerto, velocidad a la que funciona, lugar), y cuando un puerto
+  libre se ocupa pasa de esta tarjeta a la propia de ese dispositivo. La cabecera sigue contando cuántos hay libres del
+  total. Las mitades USB 2 y USB 3 de un mismo conector se enseñan como un
   solo puerto. Si el firmware dice dónde está un puerto (trasero, frontal, izquierda…) también se muestra. Lee
   `/sys/bus/usb/devices`, sin permisos especiales. La forma del conector (A o C) no la da el equipo, así que el tipo es
   la velocidad que admite el puerto. Los puertos cableados por dentro (una cámara o un Bluetooth integrados) no se
@@ -53,8 +60,8 @@ interfaz en inglés.*
   en la placa (el chipset declara todas sus líneas USB y el firmware las marca todas como enchufables, y algunas son solo
   de uso interno), así que un puerto se muestra, y cuenta, solo cuando se ha visto algo enchufado en él (el servicio lo
   apunta aunque la ventana esté cerrada); desde entonces se queda, libre o no. Un puerto que nunca se ha usado no se
-  muestra, y la tarjeta dice cuántos hay. No hay nada que marcar: un puerto que se ha usado es un puerto. Cada casilla
-  lleva una **Ubicación** (frontal o trasera): la que declara el firmware, si lo hace (muchas placas solo lo hacen en
+  muestra, y la tarjeta dice cuántos hay. No hay nada que marcar: un puerto que se ha usado es un puerto. Cada puerto,
+  en su casilla libre o en la tarjeta de su dispositivo, lleva una **Ubicación** (frontal o trasera): la que declara el firmware, si lo hace (muchas placas solo lo hacen en
   algunos puertos), o la que elijas.
 - **Podrían ir mejor conectados** (tarjeta que solo aparece si hay algo que decir): dispositivos que funcionan por
   debajo de lo que podrían. Sin permisos de administrador no se puede leer si un dispositivo es de verdad USB 3, así que
@@ -114,7 +121,7 @@ interfaz en inglés.*
   instaladas, y el análisis HID por si se quiere ver la evidencia. Cada tarjeta de la lista muestra el veredicto.
 - **Configuración** (botón «🎨 Configuración» de la ventana principal; vale para todas las ventanas): opacidad y esquinas de las tarjetas, **efecto cristal** (las tarjetas muestran el fondo desenfocado que tienen detrás, con
   desenfoque ajustable), color de los títulos, marco
-  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad y los puertos USB, **fondo de la ventana
+  (resaltado, atenuado o sin marco), sombra, pie «Ver información →», mostrar la tarjeta de actividad y la de puertos USB libres, **fondo de la ventana
   principal** (la imagen de circuitos o un color liso a tu gusto; las demás ventanas llevan un fondo liso; con un
   color liso el tema pasa a claro u oscuro, el que mejor se lea sobre él) y qué hacer al conectar un dispositivo
   (notificación, abrir ventana o nada; solo los nuevos; abrir las unidades de almacenamiento; comprobar y arreglar las cámaras). Los cambios se ven al momento y se guardan en

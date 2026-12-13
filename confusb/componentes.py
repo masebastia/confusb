@@ -14,7 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Graphene", "1.0")
 gi.require_version("Gsk", "4.0")
-from gi.repository import Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
+from gi.repository import Adw, Gdk, GLib, Graphene, Gsk, Gtk, Pango  # noqa: E402
 
 from . import __version__, conexion, elevar, fondo, sistema, webconf  # noqa: E402
 from .ajustes import AJUSTES, AL_CONECTAR, COLORES, DEFECTOS, FONDOS, MARCOS  # noqa: E402
@@ -243,6 +243,141 @@ class Masonry(Gtk.Box):
             i = heights.index(min(heights))
             self.cols[i].append(w)
             heights[i] += w.measure(Gtk.Orientation.VERTICAL, colw)[1] + self.gap
+
+
+# --------------------------------------------- las tarjetas, en una sola fila que se desplaza
+
+class _LayoutFila(Gtk.LayoutManager):
+    """Las tarjetas una junto a otra, todas con la misma altura (la de la más alta) y con un ancho fijo, para que la fila
+    se desplace en horizontal en vez de apretarlas. Si sobra sitio, se reparte entre ellas hasta un ancho máximo."""
+
+    def __init__(self, ancho: int, maximo: int, hueco: int):
+        super().__init__()
+        self.ancho, self.maximo, self.hueco = ancho, maximo, hueco
+
+    def _visibles(self, caja):
+        hijo, salida = caja.get_first_child(), []
+        while hijo is not None:
+            if hijo.get_visible():
+                salida.append(hijo)
+            hijo = hijo.get_next_sibling()
+        return salida
+
+    def _anchos(self, hijos):
+        """El ancho de cada tarjeta: el de la fila, o su mínimo si es mayor (un nombre que no se parte)."""
+        return [max(self.ancho, h.measure(Gtk.Orientation.HORIZONTAL, -1)[0]) for h in hijos]
+
+    def do_measure(self, caja, orientacion, para):
+        hijos = self._visibles(caja)
+        anchos = self._anchos(hijos)
+        if orientacion == Gtk.Orientation.HORIZONTAL:
+            total = sum(anchos) + self.hueco * max(0, len(hijos) - 1)       # mínimo = natural: es lo que se desplaza
+            return total, total, -1, -1
+        minimo = natural = 0
+        for h, ancho in zip(hijos, anchos):
+            m, n, _b1, _b2 = h.measure(Gtk.Orientation.VERTICAL, ancho)
+            minimo, natural = max(minimo, m), max(natural, n)
+        return minimo, natural, -1, -1
+
+    def do_allocate(self, caja, ancho, alto, linea_base):
+        hijos = self._visibles(caja)
+        if not hijos:
+            return
+        anchos = self._anchos(hijos)
+        sobra = ancho - sum(anchos) - self.hueco * (len(hijos) - 1)
+        if sobra > 0:
+            anchos = [min(a + sobra // len(hijos), max(a, self.maximo)) for a in anchos]
+        x = 0
+        for h, a in zip(hijos, anchos):
+            h.allocate(a, alto, -1, Gsk.Transform().translate(Graphene.Point().init(x, 0)))
+            x += a + self.hueco
+
+
+class FilaDeTarjetas(Gtk.Box):
+    """Todas las tarjetas en una sola línea que se desplaza en horizontal, con una flecha a cada lado (la de un extremo
+    se apaga cuando ya no hay más que ver). Así la zona de arriba ocupa lo que mide una tarjeta y el resto de la ventana
+    queda para el panel de abajo. Al rehacer las tarjetas (se quitan y se ponen en el mismo momento, sin que se llegue a
+    repartir una fila vacía) el desplazamiento se queda donde estaba, o en el final si ahora hay menos.
+
+    Misma interfaz que Masonry para quien la usa: «items», «add» y «clear»."""
+
+    ANCHO, MAXIMO, HUECO = 340, 460, 12
+
+    def __init__(self):
+        super().__init__(spacing=2, valign=Gtk.Align.START)
+        self.items: list[Gtk.Widget] = []
+        self.fila = Gtk.Box()
+        self.fila.set_layout_manager(_LayoutFila(self.ANCHO, self.MAXIMO, self.HUECO))
+        # sitio dentro del desplazamiento para la sombra de las tarjetas: lo que se sale de él se recorta
+        self.fila.set_margin_top(10)
+        self.fila.set_margin_bottom(22)
+        self.fila.set_margin_start(6)
+        self.fila.set_margin_end(6)
+        self.desplazamiento = Gtk.ScrolledWindow(child=self.fila, hexpand=True, propagate_natural_height=True,
+                                                 hscrollbar_policy=Gtk.PolicyType.EXTERNAL,
+                                                 vscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.izquierda = self._flecha("go-previous-symbolic", _("Scroll left"), -1)
+        self.derecha = self._flecha("go-next-symbolic", _("Scroll right"), 1)
+        self.append(self.izquierda)
+        self.append(self.desplazamiento)
+        self.append(self.derecha)
+        self._ajuste = self.desplazamiento.get_hadjustment()
+        for senal in ("changed", "value-changed"):
+            self._ajuste.connect(senal, self._poner_flechas)
+        self._destino: float | None = None       # adonde va el desplazamiento si hay uno en marcha
+        self._animacion = None
+        self._poner_flechas()
+
+    def _flecha(self, icono: str, ayuda: str, sentido: int) -> Gtk.Button:
+        b = Gtk.Button(icon_name=icono, valign=Gtk.Align.CENTER, tooltip_text=ayuda)
+        b.add_css_class("flecha")
+        b.set_cursor_from_name("pointer")
+        b.update_property([Gtk.AccessibleProperty.LABEL], [ayuda])
+        b.connect("clicked", lambda *_: self.desplazar(sentido))
+        return b
+
+    # ----------------------------------------------------------- como Masonry
+    def add(self, w: Gtk.Widget):
+        self.items.append(w)
+        self.fila.append(w)
+
+    def clear(self):
+        for w in self.items:
+            self.fila.remove(w)
+        self.items.clear()
+
+    # ------------------------------------------------------------ desplazar
+    def _tope(self) -> float:
+        return max(0.0, self._ajuste.get_upper() - self._ajuste.get_page_size())
+
+    def desplazar(self, sentido: int):
+        """Una tarjeta hacia la izquierda (-1) o la derecha (1), con una transición suave."""
+        en_marcha = self._animacion is not None and self._animacion.get_state() == Adw.AnimationState.PLAYING
+        base = self._destino if en_marcha and self._destino is not None else self._ajuste.get_value()
+        destino = min(max(base + sentido * (self.ANCHO + self.HUECO), 0.0), self._tope())
+        self.ir_a(destino)
+
+    def ir_a(self, destino: float):
+        if self._animacion is not None:
+            self._animacion.pause()
+        self._destino = destino
+        if not Gtk.Settings.get_default().get_property("gtk-enable-animations"):
+            self._ajuste.set_value(destino)
+            self._fin()
+            return
+        self._animacion = Adw.TimedAnimation.new(self, self._ajuste.get_value(), destino, 260,
+                                                 Adw.CallbackAnimationTarget.new(self._ajuste.set_value))
+        self._animacion.set_easing(Adw.Easing.EASE_OUT_CUBIC)
+        self._animacion.connect("done", lambda *_: self._fin())
+        self._animacion.play()
+
+    def _fin(self):
+        self._destino = None
+
+    def _poner_flechas(self, *_):
+        valor, tope = self._ajuste.get_value(), self._tope()
+        self.izquierda.set_sensitive(valor > 1)
+        self.derecha.set_sensitive(valor < tope - 1)
 
 
 # ------------------------------------------------- cabecera, píldoras, barra inferior
@@ -622,7 +757,7 @@ class InterfazDialogo(CristalDialogo):
         self.actividad = Gtk.CheckButton(label=_("Show the device activity graph"), active=AJUSTES.actividad)
         self.actividad.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(actividad=w.get_active()))
         c.append(self.actividad)
-        self.puertos = Gtk.CheckButton(label=_("Show the USB ports"), active=AJUSTES.puertos)
+        self.puertos = Gtk.CheckButton(label=_("Show the free USB ports"), active=AJUSTES.puertos)
         self.puertos.connect("toggled", lambda w: not self._ignorar and AJUSTES.cambiar(puertos=w.get_active()))
         c.append(self.puertos)
 

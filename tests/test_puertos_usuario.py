@@ -395,7 +395,7 @@ def descendientes(raiz):
 
 
 def casillas(tarjeta):
-    """Las casillas de los puertos de una tarjeta «Puertos USB»."""
+    """Las casillas de los puertos de una tarjeta (la de «Puertos USB libres» o la de un dispositivo)."""
     return [w for w in descendientes(tarjeta) if w.has_css_class("puerto")]
 
 
@@ -424,91 +424,141 @@ def cada_casilla(tarjeta):
 
 @CON_PANTALLA
 class PruebasCasilla(GtkBase):
-    """La casilla de cada puerto: solo la «Ubicación» (que un puerto sea físico se sabe usándolo)."""
+    """Lo que se enseña de cada puerto: los libres, en la tarjeta «Puertos USB libres» (con su «Ubicación»), y el puerto
+    ocupado, dentro de la tarjeta de su dispositivo (que un puerto sea físico se sabe usándolo: no hay nada que marcar)."""
 
     def tarjeta(self, datos=None):
         from confusb import vistapuertos
         self.cambios = []
         self.lista = puertos.ajustar(self.leer(), datos if datos is not None else puertos.aprender(self.leer(), {}))
-        return vistapuertos.tarjeta_puertos(self.lista, {}, lambda *a: self.cambios.append(a))
+        return vistapuertos.tarjeta_puertos(self.lista, lambda *a: self.cambios.append(a))
 
-    def test_cada_puerto_en_uso_lleva_la_ubicacion_y_nada_para_decir_que_no_es_fisico(self):
-        tarjeta = self.tarjeta()
-        por_puerto = cada_casilla(tarjeta)
-        self.assertEqual(sorted(por_puerto), ["Front · Left (Bus 1, port 5)", "Rear · Right (Bus 1, port 3)"])
-        for c in por_puerto.values():
-            self.assertIsNotNone(ubicacion_de(c))
-            self.assertIn("Location", self.textos(c))
+    def bloque(self, numero):
+        """El bloque del puerto con ese número (el del equipo), como lo lleva la tarjeta de su dispositivo."""
+        from confusb import vistapuertos
+        self.cambios = []
+        self.lista = puertos.ajustar(self.leer(), puertos.aprender(self.leer(), {}))
+        p = next(p for p in self.lista if p.numero == numero)
+        return vistapuertos.bloque_puerto(p, lambda *a: self.cambios.append(a))
+
+    def test_la_tarjeta_solo_lleva_los_puertos_libres(self):
+        tarjeta = self.tarjeta({P2: {"fisico": True}})                       # el 2, libre, ya se ha usado alguna vez
+        self.assertEqual(sorted(cada_casilla(tarjeta)), ["Rear · Left (Bus 1, port 2)"])
+        textos = self.textos(tarjeta)
+        self.assertEqual(textos[0], "Free USB ports")
+        self.assertIn("1 free of 3 · USB 3: 1 free of 1", textos)
+        self.assertIn("Free", textos)
+        self.assertNotIn("Front · Left (Bus 1, port 5)", textos)              # los ocupados están en su dispositivo
+        self.assertFalse([t for t in textos if "Keyboard" in t or "SSD" in t])
         self.assertFalse(hay_casilla_de_puerto_fisico(tarjeta))
-        self.assertNotIn("Physical port", self.textos(tarjeta))
+
+    def test_si_no_queda_ninguno_libre_lo_dice(self):
+        tarjeta = self.tarjeta()
+        self.assertEqual(casillas(tarjeta), [])
+        textos = self.textos(tarjeta)
+        self.assertIn("0 free of 2", textos)
+        self.assertIn("Every port is in use.", textos)
 
     def test_la_ubicacion_sale_elegida_con_lo_que_dice_el_firmware_o_el_usuario(self):
-        # el firmware dice «delante» en el puerto 5 y «detrás» en el 3
-        por_puerto = cada_casilla(self.tarjeta())
-        elegido = {k: ubicacion_de(c).get_selected() for k, c in por_puerto.items()}
-        self.assertEqual(elegido, {"Rear · Right (Bus 1, port 3)": 2, "Front · Left (Bus 1, port 5)": 1})
+        # el firmware dice «detrás» en el puerto 2
+        c = cada_casilla(self.tarjeta({P2: {"fisico": True}}))["Rear · Left (Bus 1, port 2)"]
+        self.assertEqual(ubicacion_de(c).get_selected(), 2)
+        self.assertIn("Location", self.textos(c))
         # y lo del usuario manda
-        por_puerto = cada_casilla(self.tarjeta({P3: {"fisico": True, "lugar": "front"}, P5: {"fisico": True}}))
-        self.assertEqual(ubicacion_de(por_puerto["Front (Bus 1, port 3)"]).get_selected(), 1)
+        c = cada_casilla(self.tarjeta({P2: {"fisico": True, "lugar": "front"}}))["Front (Bus 1, port 2)"]
+        self.assertEqual(ubicacion_de(c).get_selected(), 1)
 
-    def test_los_puertos_de_un_hub_no_llevan_ubicacion(self):
+    def test_los_puertos_libres_de_un_hub_no_llevan_ubicacion_y_van_bajo_su_hub(self):
         self.s.hub("1-3", 480, 2, producto="Generic Hub")
         self.s.puerto("1-3", 1)
         tarjeta = self.tarjeta()
-        sin = [c for c in casillas(tarjeta) if ubicacion_de(c) is None]
-        self.assertEqual(len(sin), 1)
+        (c,) = casillas(tarjeta)
+        self.assertIsNone(ubicacion_de(c))
+        self.assertIn("On the hub «Generic Hub»", self.textos(tarjeta))
 
     def test_construir_la_tarjeta_no_cambia_nada(self):
-        self.tarjeta()
+        self.tarjeta({P2: {"fisico": True}})
+        self.bloque(3)
         self.assertEqual(self.cambios, [])
 
     def test_elegir_la_ubicacion_avisa_de_que_puerto_y_que_se_eligio(self):
-        c = cada_casilla(self.tarjeta())["Rear · Right (Bus 1, port 3)"]
+        c = cada_casilla(self.tarjeta({P2: {"fisico": True}}))["Rear · Left (Bus 1, port 2)"]
         ubicacion_de(c).set_selected(1)
         ubicacion_de(c).set_selected(0)
-        self.assertEqual(self.cambios, [(P3, "front"), (P3, "")])
+        self.assertEqual(self.cambios, [(P2, "front"), (P2, "")])
 
     def test_los_puertos_sin_usar_no_se_enseñan_y_se_dice_cuantos_son(self):
-        tarjeta = self.tarjeta()
-        self.assertEqual(len(casillas(tarjeta)), 2)                          # el 3 y el 5; el 2 no se ha usado
-        textos = self.textos(tarjeta)
+        textos = self.textos(self.tarjeta())
         self.assertIn("A port is shown once something has been plugged into it. Ports not used yet: 1", textos)
 
     def test_sin_puertos_sin_usar_solo_se_explica_cuando_se_enseña(self):
-        tarjeta = self.tarjeta({P2: {"fisico": True}})
-        self.assertIn("A port is shown once something has been plugged into it.", self.textos(tarjeta))
-        self.assertEqual(len(casillas(tarjeta)), 3)
+        textos = self.textos(self.tarjeta({P2: {"fisico": True}}))
+        self.assertIn("A port is shown once something has been plugged into it.", textos)
 
-    def test_un_puerto_ya_usado_que_esta_libre_se_enseña_como_libre(self):
-        tarjeta = self.tarjeta({P2: {"fisico": True}})
-        libre = next(c for c in casillas(tarjeta) if c.has_css_class("libre"))
-        self.assertIn("Free", self.textos(libre))
-        self.assertIsNotNone(ubicacion_de(libre))                           # y se puede situar
+    def test_el_bloque_del_dispositivo_lleva_tipo_velocidad_ubicacion_y_el_selector(self):
+        bloque = self.bloque(3)                         # el del disco: un puerto USB 2 donde el firmware dice «detrás»
+        textos = self.textos(bloque)
+        self.assertEqual(textos[:3], ["Plugged into", "USB 2.0", "480 Mb/s"])
+        self.assertIn("Running at USB 2.0 · 480 Mb/s", textos)
+        self.assertIn("Rear · Right (Bus 1, port 3)", textos)
+        self.assertIn("Location", textos)
+        self.assertEqual(ubicacion_de(bloque).get_selected(), 2)
+        self.assertNotIn("Free", textos)
+        self.assertNotIn("Portable SSD", textos)        # el nombre ya está en la tarjeta del dispositivo: no se repite
+
+    def test_elegir_la_ubicacion_en_el_bloque_del_dispositivo_avisa(self):
+        bloque = self.bloque(5)
+        ubicacion_de(bloque).set_selected(2)
+        self.assertEqual(self.cambios, [(P5, "back")])
+
+    def test_el_bloque_de_un_puerto_de_un_hub_no_lleva_ubicacion(self):
+        from confusb import vistapuertos
+        self.s.hub("1-3", 480, 2, producto="Generic Hub")
+        self.s.puerto("1-3", 2, ocupante="1-3.2")
+        self.s.dispositivo("1-3.2", 480, " 2.00", "Pen drive")
+        p = next(p for p in self.leer() if p.externo and p.ocupante)
+        self.assertIsNone(ubicacion_de(vistapuertos.bloque_puerto(p, lambda *a: None)))
 
 
 @CON_PANTALLA
 class PruebasVentana(GtkBase):
-    """La ventana principal con un sysfs falso: aprende sola los puertos que se usan y obedece a la ubicación."""
+    """La ventana principal con un sysfs falso: aprende sola los puertos que se usan, enseña cada puerto ocupado en la
+    tarjeta de su dispositivo, deja los libres en la tarjeta de puertos y obedece a la ubicación."""
 
     def setUp(self):
         from gi.repository import Gtk
 
         from confusb import ui
+        from confusb.componentes import FilaDeTarjetas
         super().setUp()
         self.tarjetas = []
 
         class Ventana:
+            pintar = ui.DevicesWindow.pintar
             pintar_puertos = ui.DevicesWindow.pintar_puertos
             _cambiar_puerto = ui.DevicesWindow._cambiar_puerto
+            tarjeta_dispositivo = ui.DevicesWindow.tarjeta_dispositivo
+            arbol_en_tarjeta = ui.DevicesWindow.arbol_en_tarjeta
             _ultima_lectura = None
+            al_abrir = staticmethod(lambda ruta: None)
         self.ventana = Ventana()
+        self.ventana.pies = []
+        self.ventana.fila = FilaDeTarjetas()
         self.ventana.caja_mejoras = Gtk.Box()
         self.ventana.panel = SimpleNamespace(poner_puertos=self.tarjetas.append)
         self.disco = info("1-3", 480, "2.10", {0x08}, "Portable SSD")
+        self.teclado = info("1-5", 1.5, "1.10", {0x03}, "USB Keyboard")
+        self.lista = [self.disco, self.teclado]
 
-    def pintar(self):
-        self.ventana.pintar_puertos([self.disco], self.leer())
+    def pintar(self, lista=None):
+        """Pinta con lo que hay en el sysfs falso y devuelve la tarjeta de puertos."""
+        self.ventana.pintar(self.lista if lista is None else lista, self.leer())
         return self.tarjetas[-1]
+
+    def de(self, titulo):
+        """La tarjeta del dispositivo con ese nombre, de la fila."""
+        (c,) = [c for c in self.ventana.fila.items if titulo in self.textos(c)]
+        return c
 
     def soltar(self):
         """Deja que corran las tareas que la ventana deja para después (rehacer las tarjetas tras un clic)."""
@@ -528,49 +578,91 @@ class PruebasVentana(GtkBase):
         self.assertEqual(self.datos(), {P3: {"fisico": True}, P5: {"fisico": True}})      # y queda apuntado
         self.assertIsNone(self.ventana.caja_mejoras.get_first_child())         # el USB 3 libre no se ha usado: no se ofrece
         self.assertFalse(hay_casilla_de_puerto_fisico(tarjeta))
+        self.assertEqual(casillas(tarjeta), [])                                # los dos que se usan están en su dispositivo
+
+    def test_cada_puerto_ocupado_se_cuenta_en_la_tarjeta_de_su_dispositivo(self):
+        self.pintar()
+        disco, teclado = self.de("Portable SSD"), self.de("USB Keyboard")
+        self.assertIn("Rear · Right (Bus 1, port 3)", self.textos(disco))
+        self.assertIn("Front · Left (Bus 1, port 5)", self.textos(teclado))
+        self.assertIn("Running at USB 2.0 · 480 Mb/s", self.textos(disco))
+        self.assertIn("Running at USB 1.0 · 1.5 Mb/s", self.textos(teclado))
+        for tarjeta in (disco, teclado):
+            self.assertIn("Plugged into", self.textos(tarjeta))
+            self.assertEqual(len([c for c in casillas(tarjeta)]), 1)
+            self.assertIsNotNone(ubicacion_de(tarjeta))
+
+    def test_un_puerto_libre_pasa_de_la_tarjeta_de_puertos_a_la_del_dispositivo_que_se_enchufa(self):
+        os.makedirs(os.path.dirname(self.ajustes.ruta_puertos), exist_ok=True)
+        with open(self.ajustes.ruta_puertos, "w") as f:
+            json.dump({P2: {"fisico": True}}, f)                               # el 2 ya se había usado alguna vez
+        tarjeta = self.pintar()
+        self.assertEqual(list(cada_casilla(tarjeta)), ["Rear · Left (Bus 1, port 2)"])
+        self.assertIn("1 free of 3 · USB 3: 1 free of 1", self.textos(tarjeta))
+        self.assertEqual(len(self.ventana.fila.items), 2)
+        # se enchufa algo en él
+        enchufar(self.s, "usb1", 2, "1-2", "Flash drive", velocidad=5000)
+        tarjeta = self.pintar(self.lista + [info("1-2", 5000, "3.00", {0x08}, "Flash drive")])
+        self.assertEqual(casillas(tarjeta), [])                                # ya no está entre los libres…
+        self.assertIn("0 free of 3 · USB 3: 0 free of 1", self.textos(tarjeta))
+        nueva = self.de("Flash drive")                                         # …sino en la tarjeta de su dispositivo
+        self.assertIn("Rear · Left (Bus 1, port 2)", self.textos(nueva))
+        self.assertIn("Running at USB 3.0 · 5 Gb/s", self.textos(nueva))
+        self.assertEqual(len(self.ventana.fila.items), 3)
 
     def test_un_puerto_usado_sigue_ahi_al_desenchufar(self):
         self.pintar()
         desenchufar(self.s, "usb1", 5)
-        textos = self.textos(self.pintar())
+        tarjeta = self.pintar([self.disco])
+        textos = self.textos(tarjeta)
         self.assertIn("1 free of 2", textos)                                   # el 5 ahora libre, y se cuenta
+        self.assertEqual(list(cada_casilla(tarjeta)), ["Front · Left (Bus 1, port 5)"])
         self.assertIn("Free", textos)
+        self.assertEqual(len(self.ventana.fila.items), 1)                      # y la tarjeta del teclado ya no está
 
     def test_enchufar_algo_en_un_puerto_nuevo_lo_hace_aparecer(self):
         self.pintar()
         enchufar(self.s, "usb1", 2, "1-2", "Flash drive")
-        tarjeta = self.pintar()
-        self.assertEqual(len(casillas(tarjeta)), 3)
+        tarjeta = self.pintar(self.lista + [info("1-2", 480, "2.00", {0x08}, "Flash drive")])
         self.assertEqual(set(self.datos()), {P2, P3, P5})
         self.assertFalse([t for t in self.textos(tarjeta) if "not used yet" in t])      # ya no queda ninguno sin usar
+        self.assertIn("Plugged into", self.textos(self.de("Flash drive")))
 
     def test_aunque_algo_interno_se_comunique_con_un_puerto_aparece_como_usado(self):
         """Ya no hay forma de esconder un puerto: lo que se ve en uso es un puerto."""
         enchufar(self.s, "usb1", 2, "1-2", "Internal RGB controller")
-        tarjeta = self.pintar()
-        self.assertIn("Internal RGB controller", self.textos(tarjeta))
+        tarjeta = self.pintar(self.lista + [info("1-2", 480, "2.00", {0xFF}, "Internal RGB controller")])
         self.assertIn("0 free of 3 · USB 3: 0 free of 1", self.textos(tarjeta))
+        self.assertIn("Plugged into", self.textos(self.de("Internal RGB controller")))
+
+    def test_lo_que_va_en_un_puerto_cableado_por_dentro_no_lleva_el_bloque_del_puerto(self):
+        enchufar(self.s, "usb1", 1, "1-1", "Integrated camera")
+        self.pintar(self.lista + [info("1-1", 480, "2.00", {0x0E}, "Integrated camera")])
+        self.assertNotIn("Plugged into", self.textos(self.de("Integrated camera")))
+        self.assertIn("Plugged into", self.textos(self.de("Portable SSD")))
 
     def test_un_no_antiguo_en_los_datos_no_esconde_nada(self):
         os.makedirs(os.path.dirname(self.ajustes.ruta_puertos), exist_ok=True)
         with open(self.ajustes.ruta_puertos, "w") as f:
             json.dump({P3: {"fisico": False, "lugar": "front"}}, f)
         tarjeta = self.pintar()
-        self.assertEqual(len(casillas(tarjeta)), 2)
-        self.assertIn("Front (Bus 1, port 3)", self.textos(tarjeta))           # y la ubicación que se eligió, se respeta
+        self.assertIn("0 free of 2", self.textos(tarjeta))
+        self.assertIn("Front (Bus 1, port 3)", self.textos(self.de("Portable SSD")))   # y la ubicación que se eligió, se respeta
         self.assertEqual(self.datos()[P3], {"fisico": True, "lugar": "front"})
 
-    def test_elegir_la_ubicacion_se_guarda_y_sale_en_la_casilla(self):
-        tarjeta = self.pintar()
-        ubicacion_de(cada_casilla(tarjeta)["Rear · Right (Bus 1, port 3)"]).set_selected(1)
-        tarjeta = self.soltar()
+    def test_elegir_la_ubicacion_se_guarda_y_sale_en_la_tarjeta_del_dispositivo(self):
+        self.pintar()
+        ubicacion_de(self.de("Portable SSD")).set_selected(1)
+        self.soltar()
         self.assertEqual(self.datos()[P3], {"fisico": True, "lugar": "front"})
-        self.assertIn("Front (Bus 1, port 3)", self.textos(tarjeta))
+        self.assertIn("Front (Bus 1, port 3)", self.textos(self.de("Portable SSD")))   # las tarjetas se han rehecho
+        self.assertEqual(len(self.ventana.fila.items), 2)
 
-    def test_si_los_puertos_no_se_pueden_guardar_la_tarjeta_sale_igual(self):
+    def test_si_los_puertos_no_se_pueden_guardar_las_tarjetas_salen_igual(self):
         with mock.patch.object(preferencias.Preferencias, "_escribir_puertos", lambda *a: None):
-            tarjeta = self.pintar()
-        self.assertEqual(len(casillas(tarjeta)), 2)
+            self.pintar()
+        self.assertEqual(len(self.ventana.fila.items), 2)
+        self.assertEqual(len(casillas(self.de("Portable SSD"))), 1)
 
 
 if __name__ == "__main__":

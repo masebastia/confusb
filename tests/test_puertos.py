@@ -226,7 +226,7 @@ class PruebasTarjetas(unittest.TestCase):
         s.puerto("1-3", 2, ocupante="1-3.2")
         s.dispositivo("1-3.2", 480, " 2.00", "Pen drive")
         lista = puertos.leer_puertos(s.raiz)
-        tarjeta = vistapuertos.tarjeta_puertos(lista, {"1-5": "Keyboard"})
+        tarjeta = vistapuertos.tarjeta_puertos(lista)
         self.assertIsNotNone(tarjeta)
         mejoras = puertos.mejoras([info("1-3", 480, "2.10", {0x08}, "Portable SSD")], lista)
         self.assertEqual(len(mejoras), 1)

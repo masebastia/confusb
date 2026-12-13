@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """El panel de la parte baja de la ventana principal: la tarjeta de la lengüeta elegida («Actividad de los
-dispositivos» o «Puertos USB») y, debajo, la fila de lengüetas, como las hojas de una hoja de cálculo.
+dispositivos» o «Puertos USB libres») y, debajo, la fila de lengüetas, como las hojas de una hoja de cálculo.
 
 Las lengüetas no se mueven nunca: están siempre en el borde de abajo, una junto a otra, y lo que sube o baja es la
 tarjeta. Pulsar la lengüeta de otra tarjeta cambia a ella; pulsar la que está abierta recoge la tarjeta y solo quedan
@@ -31,7 +31,7 @@ SOMBRA = 18          # sitio que se deja por encima y a los lados de la tarjeta 
 # (clave del ajuste, título de la lengüeta, texto de «recoger», texto de «mostrar»): se traducen al mostrarlos
 PAGINAS = [
     ("actividad", N_("Device activity"), N_("Hide the device activity"), N_("Show the device activity")),
-    ("puertos", N_("USB ports"), N_("Hide the USB ports"), N_("Show the USB ports")),
+    ("puertos", N_("Free USB ports"), N_("Hide the free USB ports"), N_("Show the free USB ports")),
 ]
 
 
@@ -39,7 +39,7 @@ class PanelInferior(Gtk.Box):
     def __init__(self, emoji_de: Callable[[DeviceInfo], str]):
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         self.actividad = TarjetaActividad(emoji_de)
-        self.caja_puertos = pila(0)              # la tarjeta «Puertos USB» (la rehace la ventana al leer los puertos)
+        self.caja_puertos = pila(0)              # la tarjeta «Puertos USB libres» (la rehace la ventana al leer los puertos)
         self.hay_puertos = False
 
         # La sombra de una tarjeta se pinta fuera de ella, y el revelador y el desplazamiento recortan lo que se sale

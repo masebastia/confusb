@@ -51,6 +51,13 @@ button.lengueta.activa { background-color: @cx_card_bg; color: @cx_text; border-
 .puerto.usb3 .puerto-tipo { color: @accent_color; }
 .puerto-libre { color: @cx_ok; font-weight: 700; }
 
+/* ---- Flechas de la fila de tarjetas de dispositivo: redondas, discretas, y apagadas cuando no hay más que ver ---- */
+button.flecha { background-image: none; background-color: alpha(@cx_text, 0.08); color: @cx_text; box-shadow: none; min-height: 0;
+  min-width: 0; padding: 0; border: 1px solid @cx_border; border-radius: 17px; margin: 0 4px; }
+button.flecha image { min-width: 32px; min-height: 32px; }
+button.flecha:hover { background-color: @cx_card_hover; }
+button.flecha:disabled { opacity: 0.3; }
+
 /* ---- Navegación en botones: el elegido lleva el color de acento; los demás son botones normales ---- */
 .pastillas { padding: 0 20px; }
 .pastilla {

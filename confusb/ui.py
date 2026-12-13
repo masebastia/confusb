@@ -23,9 +23,9 @@ from .cristal import FuenteCristal  # noqa: E402
 from .panelinferior import PanelInferior, reparto  # noqa: E402
 from .ajustes import AJUSTES  # noqa: E402
 from .i18n import N_, _  # noqa: E402
-from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, InfoSistema, InterfazDialogo, Masonry,  # noqa: E402
-                          SelectorIdioma, boton, bruto, datos, desplazable, estado, icono, in_thread, label, pastillas,
-                          pila, rubrica, run_capture, tarjeta)
+from .componentes import (HUECO, AcercaDeDialogo, BarraEstado, Cabecera, FilaDeTarjetas, InfoSistema,  # noqa: E402
+                          InterfazDialogo, Masonry, SelectorIdioma, boton, bruto, datos, desplazable, estado, icono,
+                          in_thread, label, pastillas, pila, rubrica, run_capture, tarjeta)
 from .usbinfo import CLASS_NAMES, DeviceInfo, class_name  # noqa: E402
 
 
@@ -208,11 +208,9 @@ class DevicesWindow(VentanaBase):
         self.info_sistema = InfoSistema(self.reabrir_como_administrador)   # junto al emblema: administrador, CPU, RAM
         self.cabecera.poner_info(self.info_sistema)
 
-        self.grid = Masonry(min_col=340)
-        self.grid.set_margin_start(20)
-        self.grid.set_margin_end(20)
-        self.grid.set_margin_bottom(16)
-        self.grid.set_margin_top(8)
+        self.fila = FilaDeTarjetas()        # los dispositivos, en una sola línea que se desplaza (con flechas a los lados)
+        self.fila.set_margin_start(14)
+        self.fila.set_margin_end(14)
         self.caja_avisos = pila(0)          # tarjeta «Avisos»: lo que se ha ofrecido al conectar y sigue pendiente
         self.caja_avisos.set_margin_start(20)
         self.caja_avisos.set_margin_end(20)
@@ -228,7 +226,7 @@ class DevicesWindow(VentanaBase):
         contenido = pila(0)
         contenido.append(self.caja_avisos)
         contenido.append(self.caja_mejoras)
-        contenido.append(self.grid)
+        contenido.append(self.fila)
         self.cuerpo.append(reparto(desplazable(contenido), self.panel))
         self.pintar_avisos()
         self.refresh()
@@ -287,13 +285,26 @@ class DevicesWindow(VentanaBase):
             c.append(fila)
         self.caja_avisos.append(c)
 
-    def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
-        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB», con lo último que se ha leído. Un puerto cuenta como
-        físico en cuanto se ve algo enchufado en él (se apunta, y lo seguirá siendo al desenchufar); los que no se han
-        usado nunca no se enseñan, ni se cuentan, ni se ofrecen. La ubicación (delante o detrás) es la que el usuario
-        indicó o, si no, la del firmware."""
+    def pintar(self, lista: list[DeviceInfo], lista_puertos: list):
+        """Las tarjetas de los dispositivos, la de los puertos libres y los consejos, con lo último que se ha leído.
+        Un puerto cuenta como físico en cuanto se ve algo enchufado en él (se apunta, y lo seguirá siendo al
+        desenchufar); los que no se han usado nunca no se enseñan, ni se cuentan, ni se ofrecen. La ubicación (delante
+        o detrás) es la que el usuario indicó o, si no, la del firmware. Lo que se sabe del puerto de un dispositivo va
+        en la tarjeta de ese dispositivo; en la de puertos, solo los libres."""
         self._ultima_lectura = (lista, lista_puertos)
         lista_puertos = puertos.ajustar(lista_puertos, AJUSTES.aprender_puertos(lista_puertos))
+        en = puertos.por_ocupante(lista_puertos)
+        self.fila.clear()
+        self.pies = []
+        for nodo in jerarquia.construir(lista, jerarquia.gemelos(lista_puertos)):
+            self.fila.add(self.tarjeta_dispositivo(nodo, en.get(os.path.basename(nodo.info.syspath))))
+        if not lista:
+            self.fila.add(tarjeta(_("No USB devices connected"),
+                                  _("Connect one and it will appear here automatically.")))
+        self.pintar_puertos(lista, lista_puertos)
+
+    def pintar_puertos(self, lista: list[DeviceInfo], lista_puertos: list):
+        """Las tarjetas «Podrían ir mejor conectados» y «Puertos USB libres» (con los puertos ya ajustados)."""
         while (hijo := self.caja_mejoras.get_first_child()) is not None:
             self.caja_mejoras.remove(hijo)
         mejoras = puertos.mejoras(lista, lista_puertos)
@@ -302,8 +313,7 @@ class DevicesWindow(VentanaBase):
         self.caja_mejoras.set_visible(bool(mejoras))
         tarjeta_puertos = None
         if any(p.usable for p in lista_puertos):
-            titulos = {os.path.basename(i.syspath): i.title for i in lista}
-            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, titulos, self._cambiar_puerto)
+            tarjeta_puertos = vistapuertos.tarjeta_puertos(lista_puertos, self._cambiar_puerto)
         self.panel.poner_puertos(tarjeta_puertos)
 
     def _cambiar_puerto(self, clave: str, lugar: str):
@@ -311,7 +321,7 @@ class DevicesWindow(VentanaBase):
         terminado: el desplegable que lo ha lanzado se va a deshacer)."""
         AJUSTES.modificar_puertos(lambda d: puertos.situar(d, clave, lugar))
         if self._ultima_lectura is not None:
-            GLib.idle_add(lambda: self.pintar_puertos(*self._ultima_lectura) and False)
+            GLib.idle_add(lambda: self.pintar(*self._ultima_lectura) and False)
 
     def al_cambiar_ajustes(self):
         for p in self.pies:
@@ -321,13 +331,13 @@ class DevicesWindow(VentanaBase):
     def refresh(self, aviso: str | None = None):
         self.gen += 1
         gen = self.gen
-        if not self.grid.items:
+        if not self.fila.items:
             espera = tarjeta()
             fila = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
             fila.append(Gtk.Spinner(spinning=True))
             fila.append(label(_("Reading devices…"), "dim", wrap=False))
             espera.append(fila)
-            self.grid.add(espera)
+            self.fila.add(espera)
 
         def trabajo():
             infos = [usbinfo.collect(p, with_lsusb=False) for p in usbinfo.list_usb_devices()]
@@ -343,22 +353,16 @@ class DevicesWindow(VentanaBase):
         def hecho(res):
             if gen != self.gen:
                 return
-            self.grid.clear()
-            self.pies = []
             if isinstance(res, Exception):
-                self.grid.add(tarjeta(_("Could not read the devices"), str(res)))
+                self.fila.clear()
+                self.pies = []
+                self.fila.add(tarjeta(_("Could not read the devices"), str(res)))
                 self.barra.poner(_("Error reading the devices"))
                 return
             res, lista_puertos = res
             lista = [i for i in res if i.vid != "1d6b"]  # sin los root hubs del kernel
             self.panel.poner(lista)
-            # lo que cuelga de un hub va dentro de la tarjeta del hub, no en tarjetas aparte
-            for nodo in jerarquia.construir(lista, jerarquia.gemelos(lista_puertos)):
-                self.grid.add(self.tarjeta_dispositivo(nodo))
-            if not lista:
-                self.grid.add(tarjeta(_("No USB devices connected"),
-                                      _("Connect one and it will appear here automatically.")))
-            self.pintar_puertos(lista, lista_puertos)
+            self.pintar(lista, lista_puertos)    # lo que cuelga de un hub va dentro de la tarjeta del hub
             n = len(lista)
             self.barra.poner(_("Connected USB devices: {n}").format(n=n))
             if aviso:
@@ -382,9 +386,10 @@ class DevicesWindow(VentanaBase):
         else:
             c.append(label(_("Nothing is connected to this hub."), "dim"))
 
-    def tarjeta_dispositivo(self, nodo: jerarquia.Nodo) -> Gtk.Widget:
-        """Tarjeta de módulo: icono, nombre, VID:PID grande y «Ver información →». Toda ella es pulsable. La de un hub
-        lleva dentro, en árbol, lo que hay enchufado en él."""
+    def tarjeta_dispositivo(self, nodo: jerarquia.Nodo, puerto: puertos.Puerto | None = None) -> Gtk.Widget:
+        """Tarjeta de módulo: icono, nombre, VID:PID grande y «Ver información →». Toda ella es pulsable. Si se sabe en
+        qué puerto está enchufado, lleva el tipo de puerto, la velocidad a la que funciona y dónde está (con la
+        «Ubicación», que se puede elegir). La de un hub lleva dentro, en árbol, lo que hay enchufado en él."""
         info = nodo.info
         c = tarjeta(clase="modcard")
         cab = Gtk.Box(spacing=10)
@@ -401,17 +406,21 @@ class DevicesWindow(VentanaBase):
         filas = [(_("Type"), tipos)]
         if info.capacidad:
             filas.append((_("Capacity"), almacenamiento.formatear(info.capacidad)))
-        puerto = os.path.basename(info.syspath)
+        nombre = os.path.basename(info.syspath)
         if nodo.gemelo:                                     # un hub USB 3 son dos hubs para el sistema: uno por bus
-            puerto += " · " + os.path.basename(nodo.gemelo.syspath)
-        filas += [(_("Port"), puerto), (_("Driver"), ", ".join(info.drivers) or _("none"))]
+            nombre += " · " + os.path.basename(nodo.gemelo.syspath)
+        filas += [(_("Port"), nombre), (_("Driver"), ", ".join(info.drivers) or _("none"))]
         if info.nivel_config:
             filas.append((_("Configuration"), _(configuracion.NIVELES[info.nivel_config])))
         c.append(datos(filas))
+        if puerto is not None and puerto.usable:
+            c.append(vistapuertos.bloque_puerto(puerto, self._cambiar_puerto))
         if info.is_hub:
             self.arbol_en_tarjeta(c, nodo)
         pie = label(_("View information →"), "mod-pie", wrap=False)
         pie.set_margin_top(4)
+        pie.set_vexpand(True)               # las tarjetas de la fila miden todas lo mismo: el pie queda abajo
+        pie.set_valign(Gtk.Align.END)
         pie.set_visible(AJUSTES.pie)
         self.pies.append(pie)
         c.append(pie)

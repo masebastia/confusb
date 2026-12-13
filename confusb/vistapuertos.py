@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Las tarjetas de la ventana principal sobre los puertos USB: «Puertos USB» (libres y ocupados, y de qué tipo) y
-«Podrían ir mejor conectados». Lo que se calcula está en «puertos.py».
+"""Lo que la ventana principal cuenta de los puertos USB: el bloque «Puerto» de la tarjeta de cada dispositivo (de qué tipo es
+el puerto donde está enchufado, a qué velocidad funciona y dónde está), la tarjeta «Puertos USB libres» y «Podrían ir mejor
+conectados». Lo que se calcula está en «puertos.py».
 
-Solo se enseñan los puertos que se han visto en uso (un puerto es físico si ha tenido algo enchufado: se aprende solo,
-no hay nada que marcar). Cada casilla de un puerto del equipo lleva un desplegable «Ubicación» (delante o detrás)."""
+Un puerto ocupado se cuenta en la tarjeta de su dispositivo y no en dos sitios; la tarjeta de puertos solo lleva los libres,
+y cuando uno se ocupa pasa a la tarjeta del dispositivo que se ha enchufado. Solo se enseñan los puertos que se han visto en
+uso (un puerto es físico si ha tenido algo enchufado: se aprende solo, no hay nada que marcar). Cada puerto del equipo lleva
+un desplegable «Ubicación» (delante o detrás)."""
 from __future__ import annotations
 
 from typing import Callable
@@ -41,8 +44,9 @@ def _controles(p: pt.Puerto, al_cambiar: AlCambiar) -> Gtk.Widget:
     return fila
 
 
-def _casilla(p: pt.Puerto, titulos: dict[str, str], al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
-    """Un puerto: su tipo, si está libre o qué hay enchufado y dónde está (y, si se puede, elegir dónde)."""
+def _casilla(p: pt.Puerto, al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
+    """Un puerto: su tipo y la velocidad que admite, si está libre o a qué velocidad funciona lo que tiene enchufado,
+    dónde está (y, si se puede, elegir dónde)."""
     c = pila(2)
     c.add_css_class("puerto")
     c.add_css_class("libre" if p.libre else "ocupado")
@@ -55,21 +59,32 @@ def _casilla(p: pt.Puerto, titulos: dict[str, str], al_cambiar: AlCambiar | None
     c.append(cab)
     if p.libre:
         c.append(label(_("Free"), "puerto-libre", wrap=False))
-    else:
-        c.append(label(titulos.get(p.ocupante) or p.producto or p.ocupante, "mod-name"))
-        if p.velocidad:
-            c.append(label(_("Running at {speed}").format(speed=pt.nombre_velocidad(p.velocidad)), "dim"))
+    elif p.velocidad:
+        c.append(label(_("Running at {speed}").format(speed=pt.nombre_velocidad(p.velocidad)), "dim"))
     c.append(label(p.nombre_completo, "dim"))
     if al_cambiar is not None and pt.es_editable(p):
         c.append(_controles(p, al_cambiar))
+    # el clic en la casilla (el desplegable y su lista) no es un clic en la tarjeta del dispositivo, que la abriría
+    reclamar = Gtk.GestureClick()
+    reclamar.connect("pressed", lambda g, *_a: g.set_state(Gtk.EventSequenceState.CLAIMED))
+    c.add_controller(reclamar)
     return c
 
 
-def _lista(ps: list[pt.Puerto], titulos: dict[str, str], al_cambiar: AlCambiar | None = None) -> Gtk.FlowBox:
+def bloque_puerto(p: pt.Puerto, al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
+    """Lo que se cuenta del puerto en la tarjeta del dispositivo enchufado en él: el tipo de puerto, la velocidad a la que
+    funciona, dónde está y el desplegable de la ubicación."""
+    b = pila(4)
+    b.append(label(_("Plugged into"), "section"))
+    b.append(_casilla(p, al_cambiar))
+    return b
+
+
+def _lista(ps: list[pt.Puerto], al_cambiar: AlCambiar | None = None) -> Gtk.FlowBox:
     flujo = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, column_spacing=8, row_spacing=8,
                         min_children_per_line=2, max_children_per_line=8, valign=Gtk.Align.START)
     for p in ps:
-        flujo.append(_casilla(p, titulos, al_cambiar))
+        flujo.append(_casilla(p, al_cambiar))
     for hijo in _hijos(flujo):                 # que la casilla no se pueda enfocar ni elegir: es solo información
         hijo.set_focusable(False)
     return flujo
@@ -82,17 +97,19 @@ def _hijos(flujo: Gtk.FlowBox):
         h = h.get_next_sibling()
 
 
-def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
-    """«Puertos USB»: cuántos hay libres y, de cada uno, su tipo y lo que tiene enchufado. Los del equipo van juntos; los
-    de cada hub externo, aparte. Solo se enseñan los que se pueden usar: ni los cableados por dentro (una cámara
-    integrada…) ni los que no se han usado nunca (el equipo declara líneas USB que no llevan conector; se ve cuáles
-    son usándolas). De estos últimos se dice cuántos hay, para que se sepa por qué faltan."""
+def tarjeta_puertos(puertos: list[pt.Puerto], al_cambiar: AlCambiar | None = None) -> Gtk.Widget:
+    """«Puertos USB libres»: los que no tienen nada enchufado, con su tipo y dónde están. Los del equipo van juntos; los de
+    cada hub externo, aparte. Los ocupados no salen: ya están en la tarjeta de su dispositivo. Solo se cuentan y se enseñan
+    los que se pueden usar: ni los cableados por dentro (una cámara integrada…) ni los que no se han usado nunca (el equipo
+    declara líneas USB que no llevan conector; se ve cuáles son usándolas). De estos últimos se dice cuántos hay, para que
+    se sepa por qué faltan."""
     usables = [p for p in puertos if p.usable]
+    libres = [p for p in usables if p.libre]
     sin_usar = sum(1 for p in puertos if pt.es_editable(p) and not p.fisico)
     r = pt.resumir(puertos)
     c = tarjeta()
     cab = Gtk.Box(spacing=10)
-    titulo = label(_("USB ports"), "section")
+    titulo = label(_("Free USB ports"), "section")
     titulo.set_hexpand(True)
     cab.append(titulo)
     cuenta = _("{free} free of {total}").format(free=r.libres, total=r.total)
@@ -101,16 +118,18 @@ def tarjeta_puertos(puertos: list[pt.Puerto], titulos: dict[str, str], al_cambia
     cab.append(label(cuenta, "dim", wrap=False))
     c.append(cab)
 
-    propios = [p for p in usables if not p.externo]
+    if not libres:
+        c.append(label(_("Every port is in use.")))
+    propios = [p for p in libres if not p.externo]
     if propios:
-        c.append(_lista(propios, titulos, al_cambiar))
+        c.append(_lista(propios, al_cambiar))
     hubs: dict[str, list[pt.Puerto]] = {}
-    for p in usables:
+    for p in libres:
         if p.externo:
             hubs.setdefault(p.hub, []).append(p)
     for ps in hubs.values():
         c.append(label(_("On the hub «{name}»").format(name=ps[0].nombre_hub or ps[0].hub), "section"))
-        c.append(_lista(ps, titulos))
+        c.append(_lista(ps))
     c.append(label(_("The type is the speed the port supports. The computer does not report whether the connector "
                      "is A or C."), "dim"))
     if any(pt.es_editable(p) for p in puertos):

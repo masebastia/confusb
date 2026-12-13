@@ -371,7 +371,7 @@ class Mejora:
     texto: str         # qué pasa y qué se puede probar
 
 
-def _por_ocupante(puertos: list[Puerto]) -> dict[str, Puerto]:
+def por_ocupante(puertos: list[Puerto]) -> dict[str, Puerto]:
     return {e.ocupante: p for p in puertos for e in p.enlaces if e.ocupante}
 
 
@@ -388,7 +388,7 @@ def parece_usb3(info: DeviceInfo) -> bool:
 def mejoras(dispositivos: list[DeviceInfo], puertos: list[Puerto]) -> list[Mejora]:
     """Los dispositivos que podrían ir mejor conectados. Solo los que se benefician de más velocidad (discos y
     cámaras de vídeo; no un ratón ni un teclado) y con redacción cauta: no se puede comprobar del todo sin permisos."""
-    en = _por_ocupante(puertos)
+    en = por_ocupante(puertos)
     libres_usb3 = [p for p in puertos if p.libre and p.es_usb3]
     hay_usb3 = any(p.es_usb3 and p.usable for p in puertos)
     lista: list[Mejora] = []

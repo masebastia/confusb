@@ -292,7 +292,7 @@ class PruebasPanel(unittest.TestCase):
             etiquetas.append(b.get_label())
             b = b.get_next_sibling()
         self.assertEqual(len(etiquetas), 2)
-        self.assertEqual(etiquetas, ["Device activity", "USB ports"])
+        self.assertEqual(etiquetas, ["Device activity", "Free USB ports"])
 
     def test_las_lenguetas_estan_debajo_de_la_tarjeta_y_no_cambian_al_abrir_o_recoger(self):
         from gi.repository import Gtk

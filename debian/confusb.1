@@ -59,16 +59,19 @@ devices, only how busy they are (requests per second). It can be hidden from the
 .B Settings
 button.
 .PP
-A second card in the same bottom panel, with its own tab, lists the USB ports of the computer (and of the hubs
-plugged into it): which ones are free, what is plugged into the others and at what speed,
-and their type (USB 2.0, USB 3.0, USB 3.1 or USB 3.2) from the speed they support. When a device
+The connected devices are laid out in a single row that scrolls sideways, with an arrow on each side. Each card says
+what the device is plugged into: the type of the port (USB 2.0, USB 3.0, USB 3.1 or USB 3.2, from the speed it supports),
+the speed it is running at and where the port is.
+.PP
+A second card in the same bottom panel, with its own tab, lists the free USB ports of the computer (and of the hubs
+plugged into it) and their type; when one of them is occupied it moves to the card of the device plugged into it. When a device
 could be better connected (a drive that looks like USB 3 working at USB 2.0 speed, or a drive
 or camera working at USB 1.1 speed) another card says so and suggests a port or a cable.
 .PP
 The computer cannot say which of its USB ports have a real connector on the board, so a port is shown, and counted,
 only once something has been seen plugged into it (the service notes it even with the window closed); from then on it
-stays, free or not. A port that has never been used is not shown, and the card says how many there are. Each port's
-tile has a
+stays, free or not. A port that has never been used is not shown, and the card says how many there are. Each port,
+in its tile or in the card of its device, has a
 .B Location
 (front or rear): the one the firmware declares, if it does, or the one chosen.
 .PP

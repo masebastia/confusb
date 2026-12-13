@@ -23,7 +23,11 @@ confusb detects that and offers to install it.
 ## What it does
 
 - **Main window** (opens maximized): the connected USB devices, updated automatically when something is plugged
-  in or removed. Click one to see its details. Next to the logo, at the top, it shows the computer's **processor**
+  in or removed. They are laid out in **a single row** that scrolls sideways, with an arrow on each side (each one
+  turns grey when there is nothing more to see in that direction), so that the rest of the window is left for the
+  panel below; all the cards of the row are the same height. Click one to see its details. Each card also says **what
+  it is plugged into**: the type of the port (USB 2.0, USB 3.0…), the speed it is running at, where the port is and
+  its **Location** (see below). Next to the logo, at the top, it shows the computer's **processor**
   and the **RAM** in use out of the total (updated live) and, when confusb is not running as administrator, a
   notice saying that it is advisable to do so: without those rights some data cannot be read, such as the full
   output of `lsusb -v` (all the USB descriptors of each device). The notice has a **Reopen as administrator**
@@ -42,9 +46,12 @@ confusb detects that and offers to install it.
   throughput of an **audio** stream while it plays or records; and, for everything else (mice, keyboards,
   cameras…), the device's **activity** (requests per second), without bytes or real direction: each request travels
   towards the device (blue) and its response comes back (green). It can be hidden in *Settings*.
-- **USB ports** (a card in the same bottom panel, with its own tab next to the activity one): every port of the computer and of the hubs plugged into it,
-  which are **free** and which are in use (and by what, and at what speed it is running), and of **what type** each
-  one is: USB 2.0 (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… The USB 2 and USB 3 halves of one connector are
+- **Free USB ports** (a card in the same bottom panel, with its own tab next to the activity one): the ports of the
+  computer and of the hubs plugged into it that have **nothing plugged in**, and of **what type** each
+  one is: USB 2.0 (480 Mb/s), USB 3.0 (5 Gb/s), USB 3.1 (10 Gb/s)… The ports in use are not repeated here: each one is
+  described in the card of the device plugged into it (type of port, speed it is running at, place), and when a free
+  port gets occupied it moves from this card to that device's own card. The header still counts how many are free out
+  of the total. The USB 2 and USB 3 halves of one connector are
   shown as a single port. Where the firmware says where a port is (rear, front, left…) that is shown too. It reads
   `/sys/bus/usb/devices`, with no special permissions. The shape of the connector (A or C) is not reported by the
   computer, so the type is the speed the port supports. Ports wired inside the computer (a built-in camera or
@@ -53,7 +60,7 @@ confusb detects that and offers to install it.
   some are only used inside the computer), so a port is shown, and counted, only once something has been seen plugged
   into it (the service notes it even with the window closed); from then on it stays, free or not. A port that has never
   been used is not shown, and the card says how many there are. There is nothing to tick: a port that has been used is
-  a port. Each tile has a **Location** (front or rear): the one the firmware declares, when it does (many boards only
+  a port. Each port, in its free tile or in the card of its device, has a **Location** (front or rear): the one the firmware declares, when it does (many boards only
   do it for some ports), or the one you choose.
 - **Could be better connected** (a card that only appears when there is something to say): devices that work below
   what they could. Without administrator rights it is not possible to read whether a device really is USB 3, so it
@@ -115,7 +122,7 @@ confusb detects that and offers to install it.
 - **Settings** (the "🎨 Settings" button of the main window; it applies to all windows): card opacity and
   corners, a **glass effect** (the cards show the blurred background image behind them, with an adjustable blur),
   title colour, frame (highlighted, subtle or none), shadow, the "View information →" footer, showing the
-  activity card and the USB ports (and which ports are physical connectors and where they are), **main window background** (the circuit-board image or a solid colour of your choice; the other
+  activity card and the free USB ports card, **main window background** (the circuit-board image or a solid colour of your choice; the other
   windows have a plain background; with a solid colour the theme switches to light or dark, whichever reads
   better on it) and what to do when a device is connected (notification, open a window or nothing; only new
   devices; open storage drives; check and fix cameras). Changes show immediately and are saved in
